@@ -4,6 +4,15 @@ Notable changes to Le Jardin. Version numbers follow the game's internal release
 
 ## Unreleased
 
+## v0.89.1 — 2026-12-01 — what a click-through found
+
+Small fixes from clicking through the live game in Czech on a laptop and a phone.
+
+- **The Garden's words in the language's own quotation marks.** Whispers, the Living Lesson, the reflections, stories, challenges and the certificate put the Garden's words in English marks (“…”) in every language; they now follow the player's language: „…“ in Czech, German and Polish, « … » in French, «…» in Russian.
+- **The loading line in the player's language from the first moment.** *Preparing Le Jardin…* stayed in English until the catalogue arrived; the line is now in the game's own runtime for all nine languages, and a test keeps it equal to the catalogues.
+- **The garden can be asked, wherever the button is.** The unlock card said to press *Ask the garden for help* in the right-hand panel; on a phone it is under *Learn*. The card now names only the button, in all nine languages.
+- **The Living Lesson on a phone.** Its eyebrow ran under the close button, and *What connects* set its whole paragraph in small capitals; the eyebrow now stops before the button, and only the label is in capitals.
+
 ## v0.89.0 — 2026-11-14 — the Living Lesson speaks through Claude
 
 The garden's reflections come from Claude Haiku 5.5 through the Claude API, with a monthly spend limit as the hard ceiling, the notices name the Claude design canvas the game began on, and two checks now name their cause.

@@ -1607,7 +1607,7 @@ class Component extends DCLogic {
       cta:'Step into the kitchen',go:()=>this.openKitchen()},
     {key:'askgarden',art:'assets/unlocks/askgarden.webp',
       title:'The garden can be asked now',
-      text:'You have made enough for the garden to have something of yours to look at. Press ✦ Ask the garden for help in the right-hand panel — it will read your plot and offer one thing worth trying.',
+      text:'You have made enough for the garden to have something of yours to look at. Press ✦ Ask the garden for help — it will read your plot and offer one thing worth trying.',
       cta:'Ask the garden',go:()=>this.openLivingLesson()},
     {key:'seedsaved',art:'assets/unlocks/seedsaved.webp',
       title:'A harvest of your own seed',
