@@ -458,6 +458,14 @@ html,body{margin:0;padding:0}
 .pg-living-lesson-card:after{content:"";position:absolute;right:-22px;top:-27px;width:105px;height:105px;background:url("assets/ui/ornaments/corner-canopy.svg") center/contain no-repeat;opacity:.09;pointer-events:none}
 .pg-living-lesson-card>*{position:relative;z-index:1}
 .pg-living-lesson-kicker{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:900;letter-spacing:.13em;text-transform:uppercase;color:#536d48}
+/* the Garden's words in the quotation marks of the player's language (lang is set by lib/i18n.js) */
+.pg-q{quotes:"\201C" "\201D"}
+:lang(cs) .pg-q,:lang(de) .pg-q,:lang(pl) .pg-q{quotes:"\201E" "\201C"}
+:lang(fr) .pg-q{quotes:"\AB\202F" "\202F\BB"}
+:lang(ru) .pg-q{quotes:"\AB" "\BB"}
+.pg-q::before{content:open-quote}.pg-q::after{content:close-quote}
+/* the kicker runs under the close button on a phone otherwise */
+.pg-living-lesson-kicker{padding-right:48px}
 .pg-living-lesson-kicker img{width:17px;height:17px}
 .pg-living-lesson-card h3{margin:5px 0 4px;font:700 14px/1.2 Georgia,'Times New Roman',serif;color:#30402d}
 .pg-living-lesson-card p{margin:0;font-size:12px;line-height:1.5;color:#5A5240}
@@ -688,7 +696,7 @@ html,body{margin:0;padding:0}
 .pg-ll-question-label{display:block;font:900 10px/1 'Hanken Grotesk',sans-serif;letter-spacing:.19em;text-transform:uppercase;color:#96762F;margin-bottom:7px}
 .pg-ll-question p{margin:0;font:italic 17px/1.42 Georgia,'Times New Roman',serif;color:#4A3F26;text-wrap:balance}
 .pg-ll-connects{margin-bottom:12px}
-.pg-living-lesson-block span{display:block;font:900 10px/1 'Hanken Grotesk',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#6E7D5C;margin-bottom:5px}
+.pg-living-lesson-block>span{display:block;font:900 10px/1 'Hanken Grotesk',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#6E7D5C;margin-bottom:5px}
 .pg-living-lesson-block p{margin:0;font-size:13px;line-height:1.5;color:#4A5341}
 .pg-living-lesson-experiment{padding:17px 18px;border:1.5px solid rgba(88,115,71,.42);border-radius:17px;background:linear-gradient(150deg,#EDF4DE,#E2ECCB);box-shadow:0 12px 28px -22px rgba(40,70,25,.9)}
 .pg-ll-exp-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}

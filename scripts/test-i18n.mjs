@@ -88,4 +88,16 @@ i18n.clearMissing();
 i18n.translateValue(localized);
 assert.deepEqual(i18n.missing, [], "text already in the player's language is not reported");
 
+// the loading line in lib/i18n.js says what each catalogue says, before any catalogue arrives
+{
+  const { readdir } = await import("node:fs/promises");
+  const source = await readFile(path.join(root, "lib", "i18n.js"), "utf8");
+  for (const file of (await readdir(path.join(root, "assets", "i18n"))).filter(name => /^catalog\..+\.json$/u.test(name))) {
+    const catalog = JSON.parse(await readFile(path.join(root, "assets", "i18n", file), "utf8"));
+    const locale = file.slice("catalog.".length, -".json".length);
+    const text = (catalog.messages || catalog)["boot.preparing"];
+    assert.ok(source.includes(JSON.stringify(locale) + ": " + JSON.stringify(text)), `BOOT_PREPARING in lib/i18n.js says what ${file} says`);
+  }
+}
+
 console.log("i18n reverse lookup tests passed.");

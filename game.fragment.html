@@ -175,7 +175,7 @@
           </div>
         </section>
       </sc-for>
-      <div class="pg-footer-note" title="Choose an element, then place it on the plot. The circular-arrows symbol means the community can help you build it; seeds are free from the seed bank." style="font-size:12px;color:#655D4B;line-height:1.55;padding:7px 11px;background:#FBF8F1;border:1px solid #E7DECB;border-radius:12px;flex:none"><span class="pg-footer-desktop">Click or drag onto the plot</span><span class="pg-footer-touch">Tap an element, then tap the plot</span> · <span class="pg-icon-label">{{ reuseIconFooter }} build by sharing</span> · <span class="pg-icon-label">{{ seasonLegendIcons }} planting seasons</span> <span data-pg-version="true" data-pg-no-i18n="true">v0.89.0</span>
+      <div class="pg-footer-note" title="Choose an element, then place it on the plot. The circular-arrows symbol means the community can help you build it; seeds are free from the seed bank." style="font-size:12px;color:#655D4B;line-height:1.55;padding:7px 11px;background:#FBF8F1;border:1px solid #E7DECB;border-radius:12px;flex:none"><span class="pg-footer-desktop">Click or drag onto the plot</span><span class="pg-footer-touch">Tap an element, then tap the plot</span> · <span class="pg-icon-label">{{ reuseIconFooter }} build by sharing</span> · <span class="pg-icon-label">{{ seasonLegendIcons }} planting seasons</span> <span data-pg-version="true" data-pg-no-i18n="true">v0.89.1</span>
         <sc-if value="{{ freeExplore }}" hint-placeholder-val="false"><button class="pg-return-guided" sc-camel-on-click="{{ onSwitchGuided }}" style="display:block;border:0;background:transparent;color:#5E7E4A;font:inherit;font-weight:800;padding:5px 0 0;cursor:pointer">Return to Guided Journey</button></sc-if>
       </div>
     </div>
@@ -418,7 +418,7 @@
                 </sc-if>
                 <div style="flex:1;min-width:0">
                   <div style="font-size:10px;font-weight:800;letter-spacing:.17em;text-transform:uppercase;color:#718263;margin-bottom:2px">The garden notices</div>
-                  <div class="pg-garden-whisper-text">“{{ gardenWhisperText }}”</div>
+                  <div class="pg-garden-whisper-text"><span class="pg-q">{{ gardenWhisperText }}</span></div>
                 </div>
                 <button class="pg-garden-whisper-dismiss" sc-camel-on-click="{{ onDismissGardenWhisper }}" aria-label="Dismiss the garden's message" style="border-radius:50%;background:rgba(255,255,255,.48);border:1px solid #D0D9BD;color:#657558;cursor:pointer;flex:none">×</button>
               </div>
@@ -825,7 +825,7 @@
                       <div style="position:absolute;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.38);right:-42px;top:-70px"></div>
                       <div style="font-size:10px;font-weight:800;color:#9B7A3C;letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px">I have something to show you</div>
                       {{ gateView.scene }}
-                      <div class="pg-gate-story" style="max-width:680px;margin:0 auto 18px">“{{ gateView.gardenVoice }}”</div>
+                      <div class="pg-gate-story" style="max-width:680px;margin:0 auto 18px"><span class="pg-q">{{ gateView.gardenVoice }}</span></div>
                       <div style="font-size:12px;line-height:1.5;color:#665D4D;max-width:680px;margin:0 auto 13px">{{ gateView.story }}</div>
                       <img class="pg-divider-vine" sc-camel-src="assets/ui/divider-vine.webp" alt="" draggable="false">
                       <div style="background:rgba(255,253,246,.82);border:1px solid #E4DAC4;border-radius:14px;padding:12px 15px;text-align:left;max-width:550px;margin:0 auto">
@@ -903,7 +903,7 @@
         <div class="pg-res-body">
           <div class="pg-res-kicker"><img sc-camel-src="assets/ui/icons/garden-voice.svg" alt="">{{ residentStoryWho }} · {{ residentStoryStep }}</div>
           <h2 class="pg-res-title">{{ residentStoryTitle }}</h2>
-          <p class="pg-res-text">“{{ residentStoryText }}”</p>
+          <p class="pg-res-text"><span class="pg-q">{{ residentStoryText }}</span></p>
           <div class="pg-res-actions">
             <button class="pg-primary-action" sc-camel-on-click="{{ onDismissResidentStory }}">Stay a moment longer 🌿</button>
           </div>
@@ -919,7 +919,7 @@
         <div class="pg-res-body">
           <div class="pg-res-kicker"><img sc-camel-src="assets/ui/icons/garden-voice.svg" alt="">{{ pestStoryWho }} · {{ pestStoryStep }}</div>
           <h2 class="pg-res-title">{{ pestStoryTitle }}</h2>
-          <p class="pg-res-text">“{{ pestStoryText }}”</p>
+          <p class="pg-res-text"><span class="pg-q">{{ pestStoryText }}</span></p>
           <sc-if value="{{ pestStoryNeedsAction }}" hint-placeholder-val="{{ false }}">
             <div class="pg-pest-reading">
               <div class="pg-pest-reading-label">What the garden is missing</div>
@@ -1179,7 +1179,7 @@
             <sc-if value="{{ livingLessonHasArt }}" hint-placeholder-val="{{ true }}">
               <div class="pg-ll-art-frame" aria-hidden="true">{{ livingLessonArtEl }}<span class="pg-ll-focus">{{ livingLessonFocusLabel }}</span></div>
             </sc-if>
-            <div class="pg-living-lesson-voice">“{{ livingLessonObservation }}”</div>
+            <div class="pg-living-lesson-voice"><span class="pg-q">{{ livingLessonObservation }}</span></div>
           </div>
           <div class="pg-ll-question">
             <span class="pg-ll-question-label">{{ livingLessonQuestionLabel }}</span>
@@ -1370,7 +1370,7 @@
             <img class="pg-reflection-motif" sc-camel-src="{{ gardenReflectionMotifSrc }}" alt="" draggable="false">
           </div>
         </sc-if>
-        <div class="pg-garden-reflection-voice">“{{ gardenReflectionText }}”</div>
+        <div class="pg-garden-reflection-voice"><span class="pg-q">{{ gardenReflectionText }}</span></div>
         <div style="position:relative;z-index:1;font-size:12px;line-height:1.55;color:#6A6151;padding-top:12px;border-top:1px solid rgba(112,88,53,.18)">{{ gardenReflectionNote }}</div>
         <div style="position:relative;z-index:1;display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:18px">
           <button sc-camel-on-click="{{ onReplayGardenReflection }}" style="border:1px solid rgba(102,120,87,.28);background:rgba(255,252,243,.65);color:#54644A;border-radius:11px;padding:9px 12px;font-weight:700;font-size:11px;font-family:inherit;cursor:pointer">↺ Replay cue</button>
@@ -1388,7 +1388,7 @@
       <div class="pg-cinematic-copy">
         <div style="font-size:10px;font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:#EADDAF">{{ gardenCinematicKicker }}</div>
         <h2>{{ gardenCinematicTitle }}</h2>
-        <blockquote>“{{ gardenCinematicText }}”</blockquote>
+        <blockquote><span class="pg-q">{{ gardenCinematicText }}</span></blockquote>
         <div class="pg-cinematic-actions"><button class="pg-cinematic-replay" sc-camel-on-click="{{ onReplayGardenCinematic }}">↻ Replay garden voice</button><button sc-camel-on-click="{{ onDismissGardenCinematic }}">{{ gardenCinematicEnter }}</button></div>
       </div>
     </div>
@@ -1410,7 +1410,7 @@
           </div>
         </div>
 
-        <div style="font-family:Georgia,'Times New Roman',serif;font-size:14px;line-height:1.5;color:#45503F;font-style:italic;text-align:center;background:#F2F5E8;border:1px solid #D8E4C2;border-radius:13px;padding:10px 14px;margin-bottom:13px">“{{ summaryGardenVoice }}”</div>
+        <div style="font-family:Georgia,'Times New Roman',serif;font-size:14px;line-height:1.5;color:#45503F;font-style:italic;text-align:center;background:#F2F5E8;border:1px solid #D8E4C2;border-radius:13px;padding:10px 14px;margin-bottom:13px"><span class="pg-q">{{ summaryGardenVoice }}</span></div>
 
         <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:15px">
           <span style="font-size:12px;color:#8A7E66;font-weight:500">grown with care by</span>
@@ -1711,7 +1711,7 @@
         <div style="font-size:9.5px;font-weight:700;color:#9A8F77;letter-spacing:.09em;text-transform:uppercase;margin-bottom:4px">Who may benefit</div>
         <p style="font-size:12px;line-height:1.5;color:#4A4334;margin:0 0 14px">{{ guildCard.who }}</p>
         <sc-if value="{{ guildCardFresh }}" hint-placeholder-val="{{ true }}">
-          <div class="pg-guild-voice">“{{ guildCard.voice }}”</div>
+          <div class="pg-guild-voice"><span class="pg-q">{{ guildCard.voice }}</span></div>
         </sc-if>
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
           <sc-if value="{{ guildCard.isReview }}" hint-placeholder-val="{{ false }}">
