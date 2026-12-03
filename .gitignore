@@ -15,6 +15,7 @@ art-candidates/*
 !art-candidates/*-seedream*.jpeg
 !art-candidates/processed-crops-preview.png
 !art-candidates/processed-winter-gate-preview.png
+!art-candidates/*-elevenlabs-*.webp
 verification-*.png
 
 .vercel

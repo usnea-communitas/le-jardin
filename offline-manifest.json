@@ -1,5 +1,5 @@
 {
-  "version": "cf0aca67aece52ec",
+  "version": "9ac9f1df80419521",
   "files": {
     "index.html": [11738,"88e9a000947a3c37"],
     "game.template.js": [240139,"60d96ae4c88897a3"],
@@ -110,7 +110,7 @@
     "assets/gates/gate-autumn-transparent.webp": [33944,"05c2e8e8ed6c2540"],
     "assets/gates/gate-spring-transparent.webp": [32208,"774dfa300f5a0482"],
     "assets/gates/gate-summer-transparent.webp": [31040,"d2f6164048de28fd"],
-    "assets/gates/gate-winter-transparent.webp": [20674,"d9a56813848ac001"],
+    "assets/gates/gate-winter-transparent.webp": [24674,"d9f02204af7c3ec0"],
     "assets/guild-classroom.webp": [13846,"4ca57dcc83b75dc3"],
     "assets/guild-dripcorner.webp": [12512,"83f40e3d9db2a2fc"],
     "assets/guild-foodforest.webp": [16552,"cc9d81cdf00adf39"],

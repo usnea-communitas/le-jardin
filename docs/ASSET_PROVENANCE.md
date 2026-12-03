@@ -30,6 +30,29 @@ instead of 93–133 kB, and screenshots before and after at 1440 px (density 2) 
 390 px (density 3) look the same. Remake them from the earlier versions in git if
 the gate is ever drawn larger.
 
+### The winter gate from ElevenLabs (3 December 2026)
+
+The earlier winter gate (Picsart, v78) did not match the other three: a cream paper
+fill inside the arch, a ragged fringe around the willow and a paler, flatter style.
+`assets/gates/gate-winter-transparent.webp` is now made in ElevenLabs, where the
+project's media come from first:
+
+1. Seedream 5.5 edited the summer gate (`gate-summer-transparent.webp` at 564 × 528,
+   commit 1f7ca55) into the same gate in winter: bare willow, snow on the arch, sign and
+   picket tips, small snow drifts with dry seed heads and rosehips. Four variations;
+   the second (generation `qHueeGN0aDk1kIkwtugk`) was chosen.
+2. Seedream 5.5 with a transparent background redrew that image without its white
+   ground (generation `AGwAZNronQ45cLYUl8Si`), keeping the snow, which a background
+   remover (BiRefNet) had taken for background.
+3. Locally: cropped to the painted motif, scaled with premultiplied alpha to 317 px
+   high (the height of the summer gate), centred at the top of a 352 × 330 canvas like
+   the other gates, and encoded as WebP (quality 70, alpha quality 70): 24 kB instead
+   of 21 kB.
+
+The transparent master, cropped and scaled to 900 px wide, is kept as
+`art-candidates/winter-gate-elevenlabs-seedream-5.5.webp`. `assets/gate2-winter.webp`
+is the v78 Picsart gate, which the game no longer shows.
+
 ## Story paintings for phones
 
 `assets/story/phone/story-01-menet.webp` … `story-07-invitation.webp` are 600 × 900
