@@ -23,4 +23,6 @@ node scripts/facilitator-guide.mjs --check  # is every challenge chapter current
 
 The guide names the acts and the workshop controls exactly as the game does in each language, and `npm test` checks that it still does.
 
-The texts the chapter on the challenges takes from the game are covered by [LICENSE-ASSETS.md](../../LICENSE-ASSETS.md) (CC BY-NC-SA 4.0).
+## Licence
+
+The guide is © 2026 Martin Pazderník, all rights reserved for now. The texts the chapter on the challenges takes from the game stay under [LICENSE-ASSETS.md](../../LICENSE-ASSETS.md) (CC BY-NC-SA 4.0).

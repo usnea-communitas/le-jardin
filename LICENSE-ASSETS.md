@@ -28,5 +28,6 @@ Copyrightability of AI-assisted works varies by jurisdiction; the licence above 
 
 ## Not covered by this file
 
+- The **facilitator guide** in `docs/facilitator/` (its hand-written chapters, session plans, QR codes and PDFs): Copyright © 2026 Martin Pazderník. All rights reserved for now. The game texts that its challenge chapter quotes from `assets/i18n/` stay under CC BY-NC-SA 4.0 as described above.
 - Third-party software and fonts bundled in `vendor/`, installed from `package-lock.json`, or shipped as WOFF2 files keep their own licences (MIT, Apache-2.0, SIL OFL 1.1); see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [`licenses/`](licenses/).
 - The names and marks of third parties mentioned in the game or its documentation belong to their respective owners.

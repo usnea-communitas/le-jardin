@@ -4,6 +4,8 @@ Notable changes to Le Jardin. Version numbers follow the game's internal release
 
 ## Unreleased
 
+- **The facilitator guide is all rights reserved for now** (decision of 3 December 2026). Its hand-written chapters, session plans and PDFs in `docs/facilitator/` are © 2026 Martin Pazderník, all rights reserved; the game texts its challenge chapter quotes stay under CC BY-NC-SA 4.0. `LICENSE-ASSETS.md`, the README and the guide's own README say so, and the PDFs' footer reads "© 2026 Martin Pazderník · All rights reserved" in English, Czech and French.
+
 ## v0.90.0 — 2026-12-03 — a runtime of the game's own
 
 The game starts faster: it no longer reads its own template in the browser at every start, but draws a template the build has already made into code.
