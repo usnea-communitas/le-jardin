@@ -4,6 +4,7 @@ Notable changes to Le Jardin. Version numbers follow the game's internal release
 
 ## Unreleased
 
+- **A winter gate that belongs with the other three.** The winter gate had a cream paper fill inside the arch, a ragged fringe around the willow and a paler style than spring, summer and autumn. It is now the summer gate painted into winter in ElevenLabs (Seedream 5.5): bare willow with snow on the arch, the sign and the picket tips, small drifts with dry seed heads and rosehips, and the garden visible through the arch. Same size and place as the other gates, 24 kB; how it was made is in `docs/ASSET_PROVENANCE.md`.
 - **The facilitator guide is all rights reserved for now** (decision of 3 December 2026). Its hand-written chapters, session plans and PDFs in `docs/facilitator/` are © 2026 Martin Pazderník, all rights reserved; the game texts its challenge chapter quotes stay under CC BY-NC-SA 4.0. `LICENSE-ASSETS.md`, the README and the guide's own README say so, and the PDFs' footer reads "© 2026 Martin Pazderník · All rights reserved" in English, Czech and French.
 
 ## v0.90.0 — 2026-12-03 — a runtime of the game's own

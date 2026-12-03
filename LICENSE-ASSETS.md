@@ -22,7 +22,7 @@ The media were directed, selected, edited and integrated for this project by the
 
 - **Ambient video loop** (`assets/video/`): generated with Kling AI, which requires a plain-text credit when an output is used without an embedded brand mark. Keep the Kling attribution that the game shows in its onboarding/help panel.
 - **Voice, narration, music and sound effects** (`assets/audio/`): generated with ElevenLabs under a paid plan whose terms include a commercial licence for the generated output.
-- **Story paintings, harvest and gate artwork, visual concepts**: generated with Picsart (Seedream) and other image tools and processed locally; see `docs/ASSET_PROVENANCE.md`.
+- **Story paintings, harvest and gate artwork, visual concepts**: generated with Picsart (Seedream) and other image tools and processed locally; the winter gate since December 2026 with ElevenLabs (Seedream 5.5); see `docs/ASSET_PROVENANCE.md`.
 
 Copyrightability of AI-assisted works varies by jurisdiction; the licence above applies to the extent the author holds rights in these materials.
 
