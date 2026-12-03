@@ -44,6 +44,10 @@ Before opening a pull request:
 - Reference the issue you are addressing.
 - The maintainer reviews every pull request personally. Expect questions rather than silent rewrites.
 
+## Releases
+
+To release a version, raise it in `package.json` and add its section to [CHANGELOG.md](CHANGELOG.md) (`## v1.2.3 — date — a title`). After the merge, `.github/workflows/release.yml` tags the commit as `v1.2.3` and publishes the GitHub release with that section as its notes; a pull request that touches the version checks that the section exists.
+
 ## Commit messages
 
 Short imperative summary line, then a body if the change needs explanation. English is preferred; Czech is fine for Czech-specific content.
