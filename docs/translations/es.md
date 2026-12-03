@@ -689,6 +689,7 @@ A second reading on 13 November 2026 compared the Spanish texts with the English
 | `guild.heading` | Design connections | Conexiones de diseño | guild |
 | `guild.discovered` | Connection discovered! | ¡Conexión descubierta! | guild |
 | `guild.review` | A design connection in your garden | Una conexión de diseño en tu jardín | guild |
+| `guild.shareBadge` | +1 game share | +1 ficha de participación | guild |
 | `guild.voice` | You looked between the elements. That is where my strongest design lives. | Has mirado entre los elementos. Ahí es donde mi diseño cobra más fuerza. | guild |
 | `guild.hotbed.name` | Hot-bed idea | Idea de cama caliente | guild |
 | `guild.hotbed.what` | Compost beside a greenhouse suggests a hot-bed experiment — but an ordinary bin outside will not heat the seedlings. | El compost junto a un invernadero sugiere un experimento con una cama caliente, pero un contenedor normal en el exterior no calentará los plantones. | guild |

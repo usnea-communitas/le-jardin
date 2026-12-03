@@ -686,6 +686,7 @@ A second reading on 13 November 2026 compared the Russian texts with the English
 | `guild.heading` | Design connections | Проектные связи | guild |
 | `guild.discovered` | Connection discovered! | Связь обнаружена! | guild |
 | `guild.review` | A design connection in your garden | Проектная связь в твоём саду | guild |
+| `guild.shareBadge` | +1 game share | +1 игровой жетон участия | guild |
 | `guild.voice` | You looked between the elements. That is where my strongest design lives. | Ты посмотрел между элементами. Там рождается сила моего замысла. | guild |
 | `guild.hotbed.name` | Hot-bed idea | Идея тёплой грядки | guild |
 | `guild.hotbed.what` | Compost beside a greenhouse suggests a hot-bed experiment — but an ordinary bin outside will not heat the seedlings. | Компост рядом с теплицей подсказывает провести эксперимент с тёплой грядкой — но обычный контейнер снаружи не согреет рассаду. | guild |

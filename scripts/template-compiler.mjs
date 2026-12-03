@@ -176,8 +176,9 @@ function compilePath(text, scope) {
 // An attribute: one whole {{ value }} keeps the value as it is (an object, a
 // function, true), text around values joins them as text, and the rest is text.
 // As in the canvas, an attribute that begins with {{ and ends with }} is one value
-// even when it holds several, so "{{ a }} {{ b }}" gives nothing: such a label is
-// joined in renderVals(), where its words can be translated as a whole.
+// even when it holds several, so "{{ a }} {{ b }}" would give nothing: the build
+// stops on it (Compiler.wholeValues), and such a label is joined in renderVals(),
+// where each part is translated before the language's template joins them.
 function compileAttribute(raw, scope) {
   const whole = WHOLE_VALUE.exec(raw);
   if (whole) return { code: compileValue(whole[1], scope) };
@@ -236,6 +237,18 @@ class Compiler {
     }
   }
 
+  // An attribute that begins with {{ and ends with }} but holds several values is
+  // read as one value that never exists, so it would always be empty (four labels
+  // were empty this way up to v0.90.0): it stops the build.
+  wholeValues(attr, node) {
+    const raw = String(attr.value);
+    if (!WHOLE_VALUE.test(raw) || [...raw.matchAll(VALUE)].length < 2) return;
+    const at = node.sourceCodeLocation;
+    const start = (at && at.attrs && at.attrs[attr.name]) || at;
+    const line = this.firstLine - 1 + (start ? start.startLine : 1);
+    throw new TemplateError(`Template line ${line}: ${attr.name}="${raw}" gives nothing, because an attribute that begins with {{ and ends with }} is one value; join it in renderVals() and give it as one {{ value }}.`);
+  }
+
   // A class for each different style-hover (or style-focus, style-before…), in the
   // order the template first uses them, and its rule for game.css.
   pseudoClass(pseudo, css, node) {
@@ -268,7 +281,10 @@ class Compiler {
       return this.text(node.value, scope, place);
     }
     if (!node.tagName) return null; // a comment
-    for (const attr of node.attrs || []) this.readable(attr.value, node, attr.name);
+    for (const attr of node.attrs || []) {
+      this.readable(attr.value, node, attr.name);
+      this.wholeValues(attr, node);
+    }
     const name = node.tagName.toLowerCase();
     if (name === "sc-for") return this.loop(node, scope, depth, place);
     if (name === "sc-if") return this.condition(node, scope, depth, place);

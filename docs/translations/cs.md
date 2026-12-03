@@ -679,6 +679,7 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `guild.heading` | Design connections | Návrhová propojení | guild |
 | `guild.discovered` | Connection discovered! | Propojení objeveno! | guild |
 | `guild.review` | A design connection in your garden | Návrhové propojení v tvé zahradě | guild |
+| `guild.shareBadge` | +1 game share | +1 žeton | guild |
 | `guild.voice` | You looked between the elements. That is where my strongest design lives. | Teď už vidíš i to, co je mezi jednotlivými prvky. Právě v jejich vztazích spočívá síla mého uspořádání. | guild |
 | `guild.hotbed.name` | Hot-bed idea | Nápad na teplý záhon | guild |
 | `guild.hotbed.what` | Compost beside a greenhouse suggests a hot-bed experiment — but an ordinary bin outside will not heat the seedlings. | Kompost vedle skleníku naznačuje pokus s teplým záhonem — obyčejný venkovní kompostovací box ale sazenice nezahřeje. | guild |
