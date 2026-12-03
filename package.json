@@ -60,14 +60,14 @@
     "test:e2e:garden-file": "node scripts/run-local-e2e.mjs scripts/e2e-garden-file.mjs"
   },
   "dependencies": {
-    "@ai-sdk/anthropic": "^4.0.96",
-    "ai": "^7.0.162",
+    "@ai-sdk/anthropic": "^4.0.110",
+    "ai": "^7.0.183",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "marked": "18.1.2",
-    "parse5": "8.0.1",
-    "playwright": "^1.64.1",
+    "marked": "18.3.0",
+    "parse5": "8.1.1",
+    "playwright": "^1.65.1",
     "qrcode-svg": "1.1.0"
   }
 }
