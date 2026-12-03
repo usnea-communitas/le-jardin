@@ -209,6 +209,7 @@ Issues and pull requests are welcome — bug reports, translation fixes, accessi
 
 - **Code** (HTML, JavaScript, CSS, build and test scripts): [MIT License](LICENSE), © 2026 Martin Pazderník.
 - **Game media and texts** (artwork, audio, video, narrative and learning texts in `assets/` and in the source): [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](LICENSE-ASSETS.md), © 2026 Martin Pazderník, with the attributions listed there.
+- **Facilitator guide** (`docs/facilitator/`, chapters and PDFs): © 2026 Martin Pazderník, all rights reserved for now; the game texts it quotes stay under CC BY-NC-SA 4.0 (see [LICENSE-ASSETS.md](LICENSE-ASSETS.md)).
 - Bundled open-source dependencies and fonts keep their own licences; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [`licenses/`](licenses/).
 
 ## Acknowledgements

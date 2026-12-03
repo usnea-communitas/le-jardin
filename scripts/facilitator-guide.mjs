@@ -213,9 +213,9 @@ export async function challengesMarkdown(locale) {
 
 // The parts of each PDF, in order, and the words around them.
 export const GUIDES = {
-  en: { parts: ["guide.md", "challenges.md", "plans.md"], title: "Le Jardin · Facilitator guide", lead: "Workshop mode, the six acts, the eleven challenges and session plans", page: "page", contents: "Contents" },
-  cs: { parts: ["pruvodce.md", "vyzvy.md", "plany.md"], title: "Le Jardin · Průvodce pro facilitátory", lead: "Režim workshopu, šest dějství, jedenáct výzev a plány lekcí", page: "strana", contents: "Obsah" },
-  fr: { parts: ["guide.md", "defis.md", "deroulements.md"], title: "Le Jardin · Guide d’animation", lead: "Le mode atelier, les six actes, les onze défis et des déroulés de séance", page: "page", contents: "Sommaire" }
+  en: { parts: ["guide.md", "challenges.md", "plans.md"], title: "Le Jardin · Facilitator guide", lead: "Workshop mode, the six acts, the eleven challenges and session plans", page: "page", contents: "Contents", rights: "All rights reserved" },
+  cs: { parts: ["pruvodce.md", "vyzvy.md", "plany.md"], title: "Le Jardin · Průvodce pro facilitátory", lead: "Režim workshopu, šest dějství, jedenáct výzev a plány lekcí", page: "strana", contents: "Obsah", rights: "Všechna práva vyhrazena" },
+  fr: { parts: ["guide.md", "defis.md", "deroulements.md"], title: "Le Jardin · Guide d’animation", lead: "Le mode atelier, les six actes, les onze défis et des déroulés de séance", page: "page", contents: "Sommaire", rights: "Tous droits réservés" }
 };
 export const pdfName = locale => `le-jardin-facilitator-guide-${locale}.pdf`;
 
@@ -328,7 +328,7 @@ export async function writePdfs() {
         format: "A4", printBackground: true, preferCSSPageSize: true, displayHeaderFooter: true,
         headerTemplate: "<span></span>",
         footerTemplate: `<div style="width:100%;margin:0 17mm;font:7.5px sans-serif;color:#5f584a;display:flex;justify-content:space-between">` +
-          `<span>${guide.title} · © 2026 Martin Pazderník</span><span>${guide.page} <span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`
+          `<span>${guide.title} · © 2026 Martin Pazderník · ${guide.rights}</span><span>${guide.page} <span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`
       });
       await writeFile(path.join(GUIDE, "pdf", pdfName(locale)), bytes);
       await tab.close();
