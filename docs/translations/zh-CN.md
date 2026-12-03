@@ -677,6 +677,7 @@ A second reading on 13 November 2026 compared the Chinese (Simplified) texts wit
 | `guild.heading` | Design connections | 设计关联 | guild |
 | `guild.discovered` | Connection discovered! | 发现关联！ | guild |
 | `guild.review` | A design connection in your garden | 花园中的一项设计关联 | guild |
+| `guild.shareBadge` | +1 game share | +1游戏参与点 | guild |
 | `guild.voice` | You looked between the elements. That is where my strongest design lives. | 你看见了元素之间的关联。我的设计力量正蕴藏在那里。 | guild |
 | `guild.hotbed.name` | Hot-bed idea | 堆肥温床构想 | guild |
 | `guild.hotbed.what` | Compost beside a greenhouse suggests a hot-bed experiment — but an ordinary bin outside will not heat the seedlings. | 温室旁的堆肥让人想到堆肥温床实验——但普通的室外堆肥箱不会给幼苗加热。 | guild |

@@ -4,6 +4,7 @@ Notable changes to Le Jardin. Version numbers follow the game's internal release
 
 ## Unreleased
 
+- **Four labels a screen reader read as nothing now have names.** The wildlife and design-connection dialogs, the four garden-system rows and the next step had labels joined from two values in the template (`"{{ a }} {{ b }}"`), which the template's language reads as one value that never exists, so they were empty in every language since the game began. Each label is now joined in the game's logic from its translated parts with the language's own template (Chinese joins without a space): for example "Connection discovered! 🔥 Hot-bed idea", „Živá půda. Holá půda zatím nemá téměř žádnou ochranu.“. The build now stops on such an attribute, and the i18n surface audit fails on a dialog, progress bar or label with an empty name; it also opens a freshly discovered connection and a single new visitor, which found that the card's "+1 game share" was English in every language (now translated).
 - **The facilitator guide is all rights reserved for now** (decision of 3 December 2026). Its hand-written chapters, session plans and PDFs in `docs/facilitator/` are © 2026 Martin Pazderník, all rights reserved; the game texts its challenge chapter quotes stay under CC BY-NC-SA 4.0. `LICENSE-ASSETS.md`, the README and the guide's own README say so, and the PDFs' footer reads "© 2026 Martin Pazderník · All rights reserved" in English, Czech and French.
 
 ## v0.90.0 — 2026-12-03 — a runtime of the game's own

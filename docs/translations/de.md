@@ -678,6 +678,7 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `guild.heading` | Design connections | Gestaltungsbeziehungen | guild |
 | `guild.discovered` | Connection discovered! | Beziehung entdeckt! | guild |
 | `guild.review` | A design connection in your garden | Eine Gestaltungsbeziehung in deinem Garten | guild |
+| `guild.shareBadge` | +1 game share | +1 Mitmachpunkt | guild |
 | `guild.voice` | You looked between the elements. That is where my strongest design lives. | Du hast zwischen den Elementen hingesehen. Dort entfaltet meine Gestaltung ihre größte Kraft. | guild |
 | `guild.hotbed.name` | Hot-bed idea | Idee für ein Warmbeet | guild |
 | `guild.hotbed.what` | Compost beside a greenhouse suggests a hot-bed experiment — but an ordinary bin outside will not heat the seedlings. | Kompost neben einem Gewächshaus legt ein Warmbeet-Experiment nahe – doch ein gewöhnlicher Behälter draußen wird die Jungpflanzen nicht erwärmen. | guild |

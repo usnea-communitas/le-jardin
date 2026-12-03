@@ -1278,7 +1278,7 @@ function f60(v) {
   "\n              ",
   h("div", {key: 1, className: "pg-modal-backdrop", style: {position: "absolute", inset: "0", zIndex: "44", display: "grid", placeItems: "center", background: "rgba(44,53,37,.34)", backdropFilter: "blur(2px)"}},
       "\n                ",
-      h("div", {key: 1, "data-pg-dialog": "wildlife", role: "dialog", "aria-modal": "true", "aria-label": void 0, tabindex: "-1", style: {position: "relative", width: "min(380px,88%)", maxHeight: "96%", overflowY: "auto", background: "#FBF8F1", border: "2px solid #CFE0AC", borderRadius: "24px", padding: "22px 22px 18px", boxShadow: "0 34px 80px -24px rgba(20,35,10,.75)", textAlign: "center", animation: "pop .5s cubic-bezier(.2,.9,.3,1.4)"}},
+      h("div", {key: 1, "data-pg-dialog": "wildlife", role: "dialog", "aria-modal": "true", "aria-label": v.arrival?.aria, tabindex: "-1", style: {position: "relative", width: "min(380px,88%)", maxHeight: "96%", overflowY: "auto", background: "#FBF8F1", border: "2px solid #CFE0AC", borderRadius: "24px", padding: "22px 22px 18px", boxShadow: "0 34px 80px -24px rgba(20,35,10,.75)", textAlign: "center", animation: "pop .5s cubic-bezier(.2,.9,.3,1.4)"}},
         "\n                  ",
         h("span", {key: 1, style: {position: "absolute", left: "16%", top: "12%", fontSize: "15px", color: "#C99A3C", animation: "confetti 2.6s ease-in infinite"}},
           "✦"),
@@ -1799,7 +1799,7 @@ function f87(v, a1, i1) {
 function f88(v, a1, i1) {
   return [
   "\n            ",
-  h("div", {key: 1, className: "pg-system-row", tabindex: "0", role: "progressbar", "aria-valuenow": a1?.value, "aria-valuemin": "0", "aria-valuemax": "100", "aria-label": void 0, title: a1?.reason},
+  h("div", {key: 1, className: "pg-system-row", tabindex: "0", role: "progressbar", "aria-valuenow": a1?.value, "aria-valuemin": "0", "aria-valuemax": "100", "aria-label": a1?.aria, title: a1?.reason},
       "\n              ",
       h("div", {key: 1, style: {display: "flex", alignItems: "center", gap: "7px", fontSize: "10.5px", fontWeight: "700", color: "#5A5240"}},
         h("span", {key: 0, className: "pg-system-icon", "aria-hidden": "true"},
@@ -1887,7 +1887,7 @@ function f94(v) {
 function f95(v) {
   return [
   "\n              ",
-  h("div", {key: 1, tabindex: "0", "aria-label": void 0, title: v.nextStep?.why, style: {fontFamily: "'Bricolage Grotesque',sans-serif", fontWeight: "700", fontSize: "13px", color: "#2C3525", lineHeight: "1.15", cursor: "help"}},
+  h("div", {key: 1, tabindex: "0", "aria-label": v.nextStep?.aria, title: v.nextStep?.why, style: {fontFamily: "'Bricolage Grotesque',sans-serif", fontWeight: "700", fontSize: "13px", color: "#2C3525", lineHeight: "1.15", cursor: "help"}},
       h(F, {key: 0}, "", hole(1, v.nextStep?.label, "nextStep.label"), "")),
   "\n            "
   ];
@@ -4374,7 +4374,7 @@ function f219(v) {
   "\n    ",
   h("div", {key: 1, className: "pg-modal-backdrop", onClick: v.onDismissGuild, style: {position: "absolute", inset: "0", background: "rgba(44,53,37,.61)", backdropFilter: "blur(5px)", display: "grid", placeItems: "center", zIndex: "58", padding: "20px", animation: "gfade .2s ease"}},
       "\n      ",
-      h("div", {key: 1, "data-pg-dialog": "guild", role: "dialog", "aria-modal": "true", "aria-label": void 0, tabindex: "-1", onClick: v.stopProp, style: {width: "min(360px,94%)", background: "#FBF8F1", border: "2px solid #E0C583", borderRadius: "20px", padding: "18px 20px", boxShadow: "0 30px 72px -24px rgba(80,60,10,.62)", animation: "floatIn .35s ease"}},
+      h("div", {key: 1, "data-pg-dialog": "guild", role: "dialog", "aria-modal": "true", "aria-label": v.guildCard?.aria, tabindex: "-1", onClick: v.stopProp, style: {width: "min(360px,94%)", background: "#FBF8F1", border: "2px solid #E0C583", borderRadius: "20px", padding: "18px 20px", boxShadow: "0 30px 72px -24px rgba(80,60,10,.62)", animation: "floatIn .35s ease"}},
         "\n        ",
         h("div", {key: 1, style: {height: "120px", borderRadius: "14px", overflow: "hidden", marginBottom: "14px", boxShadow: "inset 0 0 0 1px rgba(180,150,80,.35),0 4px 12px -6px rgba(80,60,10,.4)", background: "#EFE7D2"}},
           h(F, {key: 0}, "", hole(1, v.guildCard?.vignette, "guildCard.vignette"), "")),
