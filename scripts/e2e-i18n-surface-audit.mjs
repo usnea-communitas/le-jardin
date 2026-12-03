@@ -308,7 +308,21 @@ async function capture(label) {
         .map(element => (element.textContent || element.getAttribute("aria-label") || "").trim().slice(0, 120))
         .filter(Boolean)
       : [];
+    // A dialog, a progress bar or a labelled element with an empty accessible name
+    // (an aria-label that came out empty, or a dialog with no label at all).
+    const unnamed = [...document.querySelectorAll('[role="dialog"],[role="progressbar"],[aria-label]')]
+      .filter(element => {
+        const box = element.getBoundingClientRect();
+        if (box.width <= 1 || box.height <= 1 || element.closest('[aria-hidden="true"]')) return false;
+        if (element.hasAttribute("aria-labelledby")) {
+          return !element.getAttribute("aria-labelledby").split(/\s+/)
+            .some(id => (document.getElementById(id)?.textContent || "").trim());
+        }
+        return !(element.getAttribute("aria-label") || "").trim();
+      })
+      .map(element => element.getAttribute("data-pg-dialog") || element.className || element.tagName.toLowerCase());
     const result = {
+      unnamed,
       missing: window.PermacultureI18n?.missing || [],
       overflow: root.scrollWidth > window.innerWidth + 1,
       dialogOverflow: rect
@@ -323,7 +337,8 @@ async function capture(label) {
     label,
     overflow: result.overflow,
     dialogOverflow: result.dialogOverflow,
-    clipped: result.clipped
+    clipped: result.clipped,
+    unnamed: result.unnamed
   });
   for (const entry of result.missing) {
     if (!missing.has(entry.value)) missing.set(entry.value, { count: 0, scenarios: new Set() });
@@ -458,6 +473,7 @@ try {
   for (const key of guilds) {
     await scenario(`guild:${key}`, { guildCard: key, guildReview: true });
   }
+  await scenario(`guild:${guilds[0]}:discovered`, { guildCard: guilds[0], guildReview: false });
 
   for (const key of wildlife) {
     await scenario(`visit:${key}:ask`, {
@@ -473,6 +489,7 @@ try {
   await scenario("arrival:return-single", { returnQueue: ["bee"], season: "Spring" });
   await scenario("arrival:return-batch", { returnQueue: ["bee", "bird", "butterfly"], season: "Spring" });
   await scenario("arrival:new-batch", { arrivalQueue: ["worm", "bee", "bird"] });
+  await scenario("arrival:new-single", { arrivalQueue: ["worm"] });
 
   for (const key of challenges) {
     const gate = { key, target: challengeTargets[key], status: "brief", d: "init" };
@@ -533,6 +550,8 @@ try {
       .sort((a, b) => b.count - a.count || a.value.localeCompare(b.value)),
     layoutIssues: scenarios.filter(item =>
       item.overflow || item.dialogOverflow || item.clipped.length),
+    unnamed: scenarios.filter(item => item.unnamed.length)
+      .map(item => ({ scenario: item.label, elements: item.unnamed })),
     browserErrors
   };
   await mkdir(path.join(root, ".tmp"), { recursive: true });
@@ -544,6 +563,7 @@ try {
   console.log(
     `i18n surface audit (${targetLocale}): ${report.scenarioCount} scenarios, ` +
     `${report.missing.length} untranslated values, ${report.layoutIssues.length} layout flags, ` +
+    `${report.unnamed.length} scenarios with an unnamed element, ` +
     `${report.browserErrors.length} browser errors.`
   );
   if (report.missing.length) {
@@ -551,7 +571,10 @@ try {
       console.log(`MISSING ${JSON.stringify(item.value)} (${item.count})`);
     }
   }
-  if (report.missing.length || report.layoutIssues.length || report.browserErrors.length) {
+  for (const item of report.unnamed.slice(0, 20)) {
+    console.log(`UNNAMED in ${item.scenario}: ${item.elements.join(", ")}`);
+  }
+  if (report.missing.length || report.layoutIssues.length || report.unnamed.length || report.browserErrors.length) {
     process.exitCode = 1;
   }
 } catch (error) {

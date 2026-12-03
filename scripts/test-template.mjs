@@ -127,10 +127,10 @@ const plain = (node) => Array.isArray(node) ? node.map(plain)
 }
 {
   // attributes: one whole value keeps its kind, text around values joins them
-  const { tree } = draw('<input value="{{ missing }}" checked="{{ missing }}"><input value="{{ v }}" checked="{{ c }}"><a title="Go to {{ place }}{{ none }}!" aria-label="{{ a }} {{ b }}" style="{{ s }}" data-n="{{ n }}"></a><a style="color: red; --gap: 2px;-webkit-line-clamp:2;bad"></a><a style="width:{{ w }}px"></a>', { v: 0, c: true, place: "Menet", a: "x", b: "y", s: { color: "blue" }, n: 7, w: 12 });
+  const { tree } = draw('<input value="{{ missing }}" checked="{{ missing }}"><input value="{{ v }}" checked="{{ c }}"><a title="Go to {{ place }}{{ none }}!" style="{{ s }}" data-n="{{ n }}"></a><a style="color: red; --gap: 2px;-webkit-line-clamp:2;bad"></a><a style="width:{{ w }}px"></a>', { v: 0, c: true, place: "Menet", s: { color: "blue" }, n: 7, w: 12 });
   assert.deepEqual(plain(tree[0]).props, { value: "", checked: false }, "a value and checked never left undefined");
   assert.deepEqual(plain(tree[1]).props, { value: 0, checked: true });
-  assert.deepEqual(plain(tree[2]).props, { title: "Go to Menet!", "aria-label": undefined, style: { color: "blue" }, "data-n": 7 }, "an attribute that begins with {{ and ends with }} is one value, as in the canvas");
+  assert.deepEqual(plain(tree[2]).props, { title: "Go to Menet!", style: { color: "blue" }, "data-n": 7 });
   assert.deepEqual(plain(tree[3]).props.style, { color: "red", "--gap": "2px", WebkitLineClamp: "2" });
   assert.deepEqual(plain(tree[4]).props.style, { width: "12px" });
 }
@@ -206,6 +206,8 @@ for (const [markup, why] of [
   ['<b style-hover="a{b}"></b>', /style-hover holds styles only/],
   ['<p>\n{{ a + b }}</p>', /line 2: \{\{ a \+ b \}\} can never be read/],
   ['<b title="{{ a.b-c }}"></b>', /can never be read/],
+  ['<div\n aria-label="{{ a }} {{ b }}"></div>', /line 2: aria-label="\{\{ a \}\} \{\{ b \}\}" gives nothing/],
+  ['<b title="{{ a }}. {{ b }}"></b>', /join it in renderVals\(\)/],
 ]) {
   assert.throws(() => compileTemplate(markup), (error) => error instanceof TemplateError && why.test(error.message), markup);
 }

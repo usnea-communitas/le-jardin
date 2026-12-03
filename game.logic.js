@@ -4204,6 +4204,14 @@ class Component extends DCLogic {
 
     const hasSeedbank=st.placed.some(p=>p.type==='seedbank');
     const localText=(key,fallback,vars)=>i18n?i18n.t(key,vars||null,fallback):fallback;
+    // An accessible name made of two texts the page shows: each part is translated on its own,
+    // then the language's template joins them ("{label} {name}" is "{label}{name}" in Chinese).
+    // Joined in English first, the parts could not be told apart again.
+    const localJoin=(key,fallback,vars)=>{
+      const parts={};
+      Object.keys(vars).forEach(name=>{const part=String(vars[name]==null?'':vars[name]);parts[name]=i18n&&i18n.translateValue?i18n.translateValue(part,0):part;});
+      return localText(key,fallback.replace(/\{(\w+)\}/g,(all,name)=>parts[name]!=null?parts[name]:all),parts);
+    };
     const termHelpMap={
       hugel:localText('termHelp.hugel','a raised growing bed built over woody material'),
       mulch:localText('termHelp.mulch','a protective surface cover laid without digging it into the soil'),
@@ -4479,7 +4487,7 @@ class Component extends DCLogic {
       {name:localText('pillars.sharing.name','Sharing'),ok:community,iconSrc:designIcons.sharing,tip:localText(giftActionCount===1?'pillars.sharing.tip.one':'pillars.sharing.tip.other','Fair share — {count} gift action'+(giftActionCount===1?'':'s')+' completed',{count:giftActionCount})}
     ].map(p=>({name:p.name,icon:designIcon(p.iconSrc),tip:p.tip,style:pillStyle(p.ok)}));
 
-    const systemView=systems.view.map(v=>({name:v.name,emoji:v.emoji,icon:designIcon(designIcons[v.key]||designIcons.voice),value:v.value,reason:v.reason,hasLearned:v.learned.length>0,learned:v.learned.join(' · '),learnedLine:'Learned practice · '+v.learned.join(' · '),
+    const systemView=systems.view.map(v=>({aria:localJoin('a11y.system','{name}. {reason}',{name:v.name,reason:v.reason}),name:v.name,emoji:v.emoji,icon:designIcon(designIcons[v.key]||designIcons.voice),value:v.value,reason:v.reason,hasLearned:v.learned.length>0,learned:v.learned.join(' · '),learnedLine:'Learned practice · '+v.learned.join(' · '),
       barStyle:{height:'100%',width:v.value+'%',borderRadius:'5px',background:v.key==='water'?'#6F9DB2':(v.key==='food'?'#C99A3C':(v.key==='habitat'?'#7A9A58':'#6F5530')),transition:'width .55s ease'},
       valueStyle:{fontFamily:"'Bricolage Grotesque',sans-serif",fontSize:'10px',fontWeight:'800',color:v.value<35?'#B5613A':(v.value<65?'#9A7428':'#4E6B3D')}}));
     const lessonBox=st.livingLesson,lesson=lessonBox&&lessonBox.lesson,lessonExperiment=st.livingLessonExperiment;
@@ -4623,7 +4631,7 @@ class Component extends DCLogic {
       num:nextStepNumber,total:_steps.length,done:_doneCount,unit:nextStepUnit,
       kicker:localeApi?localeApi.t('journey.nextStep',{unit:nextStepUnit,number:nextStepNumber,total:_steps.length},nextStepKickerFallback):nextStepKickerFallback,
       progress:localeApi?localeApi.t('journey.progress',{done:_doneCount,total:_steps.length,unit:nextStepUnit},nextStepProgressFallback):nextStepProgressFallback,
-      label:_cur.label,why:_cur.why,allDone:_doneCount>=_steps.length,todo:_doneCount<_steps.length,pct:Math.round(_doneCount/_steps.length*100),
+      label:_cur.label,why:_cur.why,aria:localJoin('a11y.system','{name}. {reason}',{name:_cur.label,reason:_cur.why}),allDone:_doneCount>=_steps.length,todo:_doneCount<_steps.length,pct:Math.round(_doneCount/_steps.length*100),
       barStyle:{width:Math.round(_doneCount/_steps.length*100)+'%',height:'100%',background:'#6E924F',borderRadius:'4px',transition:'width .4s'}
     };
     const disc=st.discovered||[];
@@ -4647,6 +4655,7 @@ class Component extends DCLogic {
       voice:'You looked between the elements. That is where my strongest design lives.',
       eyebrow:st.guildReview?'A design connection in your garden':'Connection discovered!',
       isReview:!!st.guildReview,
+      aria:localJoin('a11y.guild','{eyebrow} {title}',{eyebrow:st.guildReview?'A design connection in your garden':'Connection discovered!',title:cardDef.emoji+' '+cardDef.name}),
       vignette:((seasonNow==='Winter'?this.winterGuildVignettes[cardDef.key]:null)||this.guildVignettes[cardDef.key]||null),
       artA:this.sprites[cardDef.types[0]],artB:this.sprites[cardDef.types[1]]
     }:{title:'',what:'',why:'',eyebrow:'',isReview:false,vignette:null,artA:null,artB:null};
@@ -5150,7 +5159,7 @@ class Component extends DCLogic {
       onRemove:()=>this.removeSelected(),
       onMoveSelected:()=>this.beginMoveSelected(),
       arrivalVisible:!!arrival&&!arrivalBatch&&!cardDef&&!st.showSummary&&!st.intro,
-      arrival:arrival||{name:'',art:null,why:'',label:''},
+      arrival:arrival?Object.assign({},arrival,{aria:localJoin('a11y.wildlifeArrival','{label} {name}',{label:arrival.label,name:arrival.name})}):{name:'',art:null,why:'',label:'',aria:''},
       arrivalBatchVisible:!!arrivalBatch&&!cardDef&&!st.showSummary&&!st.intro,
       arrivalBatch:arrivalBatch||{label:'',items:[],onWelcomeAll:()=>{}},
       ghostTargets:ghostTargets,
