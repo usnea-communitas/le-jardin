@@ -465,7 +465,7 @@ function f18(v) {
             h(F, {key: 0}, "", hole(1, v.seasonLegendIcons, "seasonLegendIcons"), " planting seasons")),
           " ",
           h("span", {key: 7, "data-pg-version": "true", "data-pg-no-i18n": "true"},
-            "v0.90.0"),
+            "v0.91.0"),
           "\n        ",
           (v.freeExplore ? h(F, {key: 9}, f29(v)) : null),
           "\n      "),
