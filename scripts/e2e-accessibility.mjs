@@ -375,6 +375,80 @@ try {
     await dprContext.close();
   }
 
+  // -----------------------------------------------------------------------
+  // Dialogs stand above the header and the garden, open at their title, and
+  // can always be closed. The plot keeps its room beside full panels.
+  // -----------------------------------------------------------------------
+  for (const [name, width, height] of [['phone', 390, 844], ['landscape phone', 844, 390], ['desktop', 1440, 900]]) {
+    const layerContext = await browser.newContext({ viewport: { width, height }, hasTouch: width < 1000, reducedMotion: 'reduce' });
+    try {
+      const layerPage = await layerContext.newPage();
+      await layerPage.goto(baseUrl, { waitUntil: 'networkidle' });
+      await layerPage.waitForFunction(() => window.__PERMAGARDEN_APP__, null, { timeout: 15000 });
+      await layerPage.evaluate(({ key, state }) => {
+        localStorage.setItem(key, JSON.stringify(state));
+        sessionStorage.clear();
+      }, { key: storeKey, state: savedState({ placed: [{ id: 'layer-1', type: 'compost', x: 50, y: 50 }, { id: 'layer-2', type: 'mulch', x: 25, y: 60 }, { id: 'layer-3', type: 'hugel', x: 70, y: 70 }], basket: { cherries: 2, apples: 2, roots: 2 } }) });
+      await layerPage.reload({ waitUntil: 'networkidle' });
+      await layerPage.waitForFunction(() => window.__PERMAGARDEN_APP__, null, { timeout: 15000 });
+      const show = patch => layerPage.evaluate(async next => {
+        const app = window.__PERMAGARDEN_APP__;
+        for (const key of ['_residentStoryT', '_pestStoryT', '_unlockT', '_whisperStartT', '_reflectionT']) {
+          if (app[key]) clearTimeout(app[key]);
+          app[key] = null;
+        }
+        if (next.arrivalQueue?.[0] === 'first') next = { ...next, arrivalQueue: [...app.activeOf(app.state.placed)].slice(0, 1) };
+        if (next.gate) next = { ...next, gate: { ...next.gate, d: app.gateDefs()[next.gate.key].init(app.state, next.gate.target) } };
+        await new Promise(resolve => app.setState({ residentStory: null, pestStory: null, unlockCard: null, gardenWhisper: null, gardenReflection: null, gardenCinematic: null, guildCard: null, visit: null, arrivalQueue: [], intro: false, story: false, helpAgain: false, showSummary: false, gate: null, ...next }, resolve));
+        await new Promise(resolve => setTimeout(resolve, 250));
+      }, patch);
+      // every button of the open dialog that is on the screen can really be pressed
+      const covered = () => layerPage.evaluate(() => {
+        const dialog = [...document.querySelectorAll('[role="dialog"]')].filter(element => element.getBoundingClientRect().width > 1).pop();
+        if (!dialog) return ['no dialog'];
+        return [...dialog.querySelectorAll('button')].filter(button => {
+          const box = button.getBoundingClientRect(), x = box.left + box.width / 2, y = box.top + box.height / 2;
+          if (box.width < 2 || x < 0 || y < 0 || x > innerWidth || y > innerHeight || button.closest('[inert]')) return false;
+          const top = document.elementFromPoint(x, y);
+          return !!top && !dialog.contains(top);
+        }).map(button => button.getAttribute('aria-label') || button.textContent.trim());
+      });
+      const layered = async (label, patch) => {
+        await show(patch);
+        const hidden = await covered();
+        check(hidden.length === 0, `${name}: nothing covers the ${label}`, hidden);
+      };
+      await layered('first wildlife moment', { arrivalQueue: ['first'], selectedPlacedId: 'layer-1', gardenWhisper: { key: 'soil', text: 'I hold the water now.' } });
+      check(await layerPage.locator('.pg-band .pg-garden-whisper').count() === 0, `${name}: the speech bubble waits while a dialog is open`);
+      await layered('visitor question', { visit: { key: 'bird', status: 'ask', picked: [] }, visitSeason: 'Summer' });
+      await layered('story', { story: true, storyStarted: true, storyScene: 0 });
+      await layered('ending', { showSummary: true, mode: 'guided', endingSeen: true });
+      const close = await layerPage.locator('.pg-summary-close').boundingBox();
+      check(close.width >= 44 && close.height >= 44, `${name}: the ending's close button is a full touch target`, close);
+      await layerPage.getByTestId('summary-keep-caring').click();
+      await layerPage.waitForFunction(() => !window.__PERMAGARDEN_APP__.state.showSummary);
+      await layered('help', { intro: true, helpAgain: true });
+      check(await layerPage.getByTestId('howto').count() === 1, `${name}: the help shows how to play`);
+      await layerPage.getByTestId('help-close').click();
+      await layerPage.waitForFunction(() => !window.__PERMAGARDEN_APP__.state.intro);
+      await show({ intro: true, helpAgain: true });
+      await layerPage.keyboard.press('Escape');
+      await layerPage.waitForFunction(() => !window.__PERMAGARDEN_APP__.state.intro);
+      for (const key of ['compost', 'kitchen', 'hugel', 'shelter']) {
+        await show({ gate: { key, target: 'Autumn', status: 'brief' } });
+        const scroll = await layerPage.locator('[data-pg-dialog="gate"]').evaluate(element => [element, ...element.querySelectorAll('*')].reduce((most, part) => Math.max(most, part.scrollTop), 0));
+        check(scroll === 0, `${name}: the ${key} challenge opens at its title`, scroll);
+      }
+      await show({});
+      if (name === 'desktop') {
+        const plotBox = await layerPage.locator('#pg-garden-plot').boundingBox();
+        check(plotBox.height >= 340, 'desktop: full panels leave the plot its room', plotBox);
+      }
+    } finally {
+      await layerContext.close();
+    }
+  }
+
   check(browserErrors.length === 0, 'no browser console or runtime errors were recorded', browserErrors);
   console.log('ACCESSIBILITY REGRESSION COMPLETE');
 } finally {
