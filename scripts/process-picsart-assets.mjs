@@ -22,7 +22,6 @@ const jobs = [
   ['cabbage-seedream.jpeg', 'harvest-cabbage.webp', 300, 300, 18],
   ['herbs-seedream.jpeg', 'harvest-herbs.webp', 300, 300, 18],
   ['apples-seedream.jpeg', 'harvest-apples.webp', 300, 300, 18],
-  ['winter-gate-seedream-v2.jpeg', 'gate2-winter.webp', 564, 528, 8],
 ];
 
 const median = values => {

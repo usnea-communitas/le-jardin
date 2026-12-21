@@ -12,10 +12,18 @@ on:
 permissions:
   contents: read
 
+# A newer push to a pull request replaces the run of the older one; every commit
+# on main keeps its own run to the end.
+concurrency:
+  group: browsers-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   e2e:
     name: Journeys in ${{ matrix.browser }}
     runs-on: ubuntu-latest
+    # installing WebKit has once taken 14 minutes
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:

@@ -61,6 +61,20 @@ assert.equal(acts.unlocked("askgarden", garden(["bench", "sign"])), false, "aski
 assert.equal(acts.unlocked("askgarden", garden(["bench", "sign", "birdbath"])), true);
 assert.equal(acts.unlocked("seedsaved", garden([], { seedStock: { crop_root: 0 } })), false);
 assert.equal(acts.unlocked("nothing", busy), false);
+assert.equal(acts.nextUnlock({ ...busy, sharedActs: 1 }), "seedbank", "after a first gift the table needs no announcement");
+assert.equal(acts.nextUnlock({ ...busy, journeyMoments: ["share"] }), "seedbank");
+
+// Lines that wait in the queue: only those of the latest act still fit
+const line = key => ({ key, text: key });
+const keys = list => list.map(item => item.key || item.id);
+assert.deepEqual(keys(acts.currentWhispers([line("soil"), line("water"), line("kitchen-note")], { journeyMoments: ["soil", "water"] })), ["water", "kitchen-note"]);
+assert.deepEqual(keys(acts.currentWhispers([line("water")], { journeyMoments: ["soil", "water", "food"] })), []);
+assert.deepEqual(keys(acts.currentWhispers([line("begin")], { journeyMoments: [] })), ["begin"]);
+assert.deepEqual(keys(acts.currentWhispers([line("begin")], { journeyMoments: ["soil"] })), []);
+assert.deepEqual(acts.currentWhispers(null, {}), []);
+const thoughts = [{ id: "three-layers" }, { id: "fair-share" }, { id: "other" }];
+assert.deepEqual(keys(acts.currentReflections(thoughts, garden(["compost", "rain", "crop_leafy"]))), ["three-layers", "fair-share", "other"]);
+assert.deepEqual(keys(acts.currentReflections(thoughts, garden(["compost", "rain", "crop_leafy", "pollinator"]))), ["fair-share", "other"]);
 
 // What the guided journey suggests
 const atShare = garden(["compost", "rain", "crop_leafy", "pollinator"]);
@@ -68,9 +82,14 @@ assert.equal(acts.nudge(atShare, true), "share");
 assert.equal(acts.nudge({ ...atShare, cherryPicks: 2 }, false), "pick");
 assert.equal(acts.nudge(atShare, false), "grow");
 assert.equal(acts.nudge({ ...atShare, sharedActs: 1 }, false), "season", "after the gift, turn the season");
-assert.equal(acts.nudge(garden(["compost"]), true), null, "the first acts need no suggestion");
-assert.equal(acts.nudge({ ...atShare, mode: "explore" }, true), null);
-assert.equal(acts.nudge(all, true), null);
+assert.deepEqual([[], ["compost"], ["compost", "rain"], ["compost", "rain", "crop_leafy"]].map(types => acts.nudge(garden(types), true)), ["soil", "water", "food", "shelter"], "an act that asks for an element suggests itself");
+assert.equal(acts.nudge({ ...atShare, mode: "explore" }, true), null, "free play is never told what to do");
+assert.equal(acts.nudge(all, true), "relationship", "six acts done, but no two elements stand close");
+
+// Whatever was given keeps the table open; stories wait for the whole journey
+assert.equal(acts.sharingOpen(garden(["compost"])), false);
+assert.equal(acts.sharingOpen({ ...garden(["compost"]), sharedActs: 1 }), true, "a seed packet given counts as a gift");
+assert.deepEqual([acts.storiesAllowed({ ...garden(["compost"]), mode: "guided" }), acts.storiesAllowed({ ...garden(["compost"]), mode: "explore" }), acts.storiesAllowed(all)], [false, true, true]);
 
 // The first cycle and a flourishing garden
 const strong = { soil: 60, water: 50, food: 45, habitat: 70 };
@@ -82,4 +101,45 @@ assert.deepEqual(acts.completion(garden([]), { links: 0, values: { soil: 0, wate
 assert.deepEqual(acts.completion({ ...flourishing, seasonTurns: 3 }, { links: 1, values: { ...strong, food: 44 }, connections: 1 }).missing, ["seasons", "resilience", "connections"]);
 assert.equal(acts.completion({ ...flourishing, gardenEffects: { compost: 1, rain: 1 } }, { links: 1, values: strong, connections: 2 }).flourishingReady, false, "three different challenges");
 
-console.log("Act rules OK: six acts, progress, what opens, unlock cards, suggestions, first cycle and flourishing.");
+// The finale: once, in the guided journey, when the first cycle is complete
+const cycle = { ...all, mode: "guided", finaleSeen: false };
+assert.equal(acts.finaleDue(cycle, 1), true);
+assert.equal(acts.finaleDue(cycle, 0), false, "not before the garden shows a relationship");
+assert.equal(acts.finaleDue({ ...cycle, finaleSeen: true }, 1), false, "once");
+assert.equal(acts.finaleDue({ ...cycle, mode: "explore" }, 1), false);
+assert.equal(acts.finaleDue({ ...atShare, mode: "guided" }, 1), false);
+
+// …and what it tells: only what the garden holds
+const told = garden(["mulch", "rain", "herbspiral", "compost", "appletree", "bughotel", "pollinator"], { sharedActs: 2, journeyMoments: ["share", "challenge"], gardenEffects: { bee: 0, rain: 1, mulch: 1 }, firstGift: { kind: "produce", key: "cherries" } });
+assert.deepEqual(acts.retell(told, { links: [{ kind: "soil", a: "mulch", b: "appletree" }, { kind: "habitat", a: "bughotel", b: "pollinator" }] }), [
+  { act: "soil", elements: ["mulch", "compost"], link: ["mulch", "appletree"] },
+  { act: "water", elements: ["rain"], link: null },
+  { act: "food", elements: ["herbspiral", "appletree"], link: null },
+  { act: "shelter", elements: ["bughotel", "pollinator"], link: null },
+  { act: "share", gift: { kind: "produce", key: "cherries" }, count: 2 },
+  { act: "challenge", challenge: "rain" }
+]);
+assert.deepEqual(acts.retell(garden([]), {}), [], "an empty garden has nothing to tell");
+assert.deepEqual(acts.retell(garden([], { sharedActs: 3, journeyMoments: ["challenge"] }), {}), [{ act: "share", gift: null, count: 3 }], "an unknown gift and an unknown challenge are not made up");
+assert.deepEqual(acts.firstGift({ sharedActs: 0 }, "seed", "crop_leafy"), { kind: "seed", key: "crop_leafy" });
+assert.deepEqual(acts.firstGift({ sharedActs: 4, firstGift: { kind: "element", key: "mulch" } }, "seed", "crop_leafy"), { kind: "element", key: "mulch" });
+assert.equal(acts.firstGift({ sharedActs: 4 }, "seed", "crop_leafy"), null, "a later gift is not the first");
+
+console.log("Act rules OK: six acts, progress, what opens, unlock cards, suggestions, first cycle, finale and flourishing.");
+// …and what it suggests after the six acts
+const facts = { links: 1, values: strong, connections: 2 };
+const looked = { ...flourishing, unlocksSeen: [acts.CYCLE_SEEN] };
+assert.equal(acts.nudge(all, true, facts), "reflect", "the first cycle is complete: look back on it");
+assert.equal(acts.nudge(flourishing, true, facts), "certificate", "a flourishing garden opens its certificate");
+assert.equal(acts.nudge({ ...flourishing, endingSeen: true }, true, facts), null, "and then nothing is asked any more");
+assert.equal(acts.nudge(looked, true, { ...facts, links: 0 }), "relationship", "whatever else is done, a missing relationship comes first");
+assert.equal(acts.nudge(looked, true, { ...facts, connections: 1 }), "connections");
+assert.equal(acts.nudge({ ...looked, sharedActs: 1 }, true, facts), "gifts");
+assert.equal(acts.nudge({ ...looked, sharedActs: 1, cherryPicks: 2 }, false, facts), "pick", "nothing to give yet, but cherries hang on the tree");
+assert.equal(acts.nudge({ ...looked, sharedActs: 1 }, false, facts), "grow", "nothing to give, nothing to pick");
+assert.equal(acts.nudge({ ...looked, harvestEver: false }, false, { ...facts, ripe: true }), "harvest");
+assert.equal(acts.nudge({ ...looked, gardenEffects: { compost: 1 } }, false, facts), "challenges");
+assert.equal(acts.nudge({ ...looked, seasonTurns: 3 }, false, facts), "seasons");
+assert.equal(acts.nudge(looked, false, { ...facts, values: { ...strong, food: 44 } }), "resilience");
+assert.ok(!acts.UNLOCKS.includes(acts.CYCLE_SEEN), "looking back is not an unlock card");
+

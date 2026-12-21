@@ -17,6 +17,7 @@ const mime = {
   ".json": "application/json; charset=utf-8",
   ".mp3": "audio/mpeg",
   ".mp4": "video/mp4",
+  ".png": "image/png",
   ".svg": "image/svg+xml",
   ".webm": "video/webm",
   ".webmanifest": "application/manifest+json; charset=utf-8",

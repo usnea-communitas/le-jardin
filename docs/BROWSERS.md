@@ -35,7 +35,8 @@ interrupts (NS_BINDING_ABORTED).
   the console line for it, in Firefox too ("A ServiceWorker intercepted the
   request…"). WebKit also asks for `sw.js` without a connection, its own
   check for a newer worker; the first visit may fetch
-  `manifest.webmanifest`, which WebKit does and the others do not.
+  `manifest.webmanifest`, which WebKit does and the others do not, and
+  Firefox fetches the home-screen icon to show it on the tab.
 
 ## Left out, and why
 

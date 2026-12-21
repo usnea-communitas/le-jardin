@@ -33,12 +33,14 @@ const FIRST_VISIT_SHARED = [
   "game.logic.js",
   "game.template.js",
   "lib/acts.js",
+  "lib/album.js",
   "lib/community-table.js",
   "lib/economy.js",
   "lib/i18n.js",
   "lib/living-lesson.js",
   "lib/runtime.js",
   "lib/seasons.js",
+  "lib/relationships.js",
   "lib/wildlife.js",
   "lib/workshop.js",
   "vendor/react-dom.production.min.js",
@@ -49,8 +51,9 @@ const FIRST_VISIT_SHARED = [
   "assets/i18n/catalog.en.json"
 ];
 // Fetched by some browsers only (Safari reads the web app manifest at once,
-// Chromium when it needs it): counted in the sum, allowed to be absent.
-export const FIRST_VISIT_SOMETIMES = ["manifest.webmanifest"];
+// Chromium when it needs it; Firefox shows the home-screen icon on the tab):
+// counted in the sum, allowed to be absent.
+export const FIRST_VISIT_SOMETIMES = ["manifest.webmanifest", "assets/icons/apple-touch-icon.png"];
 export const FIRST_VISIT = {
   phone: [...FIRST_VISIT_SHARED, "assets/story/phone/story-01-menet.webp"].sort(),
   desktop: [...FIRST_VISIT_SHARED, "assets/story/story-01-menet.webp"].sort()
@@ -78,7 +81,7 @@ export function measure(root) {
     voice: Object.fromEntries(Object.entries(manifest.groups.voice).map(([lang, files]) => [lang, size(files)])),
     music: size(manifest.groups.music),
     gameSounds: size(core.filter(file => file.endsWith(".mp3"))),
-    pictures: size(core.filter(file => /\.(webp|jpg|svg)$/.test(file) && !file.startsWith("assets/story/"))),
+    pictures: size(core.filter(file => /\.(webp|jpg|svg|png)$/.test(file) && !file.startsWith("assets/story/"))),
     fonts: size(core.filter(file => file.endsWith(".woff2"))),
     catalogs: Object.fromEntries(Object.entries(manifest.groups.catalogs).map(([lang, files]) => [lang, size(files)]))
   };

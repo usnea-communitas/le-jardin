@@ -62,15 +62,6 @@ async function clearGardenDialogs(page) {
   }
 }
 
-// such a dialog may also open between finding a button and clicking it, more
-// often in a slower engine (WebKit in CI): close it and click again
-async function clickPast(page, locator) {
-  for (let attempt = 0; ; attempt++) {
-    try { await locator.click({ timeout: 5000 }); return; }
-    catch (error) { if (attempt >= 3) throw error; await clearGardenDialogs(page); }
-  }
-}
-
 // a player only ever sees labels — find the way in by its accessible name
 async function findWayIn(page, label) {
   const want = new RegExp(label.replace(/^Open (the )?/, ''), 'i');
@@ -95,20 +86,34 @@ async function findWayIn(page, label) {
   return null;
 }
 
+// Such a dialog may also open between finding a button and clicking it, more
+// often in a slower engine (WebKit or Firefox in CI). It covers the button, and
+// on a phone it closes the menu the button was in, so look for it again.
+async function goIn(page, label) {
+  for (let attempt = 0; ; attempt++) {
+    const wayIn = await findWayIn(page, label);
+    if (!wayIn) return null;
+    try {
+      const box = await wayIn.boundingBox({ timeout: 5000 });
+      await wayIn.click({ timeout: 5000 });
+      return { box };
+    } catch (error) { if (attempt >= 3) throw error; }
+  }
+}
+
 for (const viewport of [{ width: 1280, height: 900 }, { width: 820, height: 1180 }, { width: 390, height: 844 }]) {
   const { context, page, tag } = await play(viewport);
 
   // ---- the way in has to be findable without knowing the game -------------
-  const kitchenWayIn = await findWayIn(page, 'Open the garden kitchen');
+  const kitchenWayIn = await goIn(page, 'Open the garden kitchen');
   check(!!kitchenWayIn, tag + ': a player can find a way into the kitchen without hunting');
   if (!kitchenWayIn) { await context.close(); continue; }
 
-  const box = await kitchenWayIn.boundingBox();
+  const { box } = kitchenWayIn;
   check(!!box && box.height >= 44 || viewport.width >= 1180,
     tag + ': the way into the kitchen is a real touch target', box);
 
-  // ---- open the kitchen by clicking it ------------------------------------
-  await clickPast(page, kitchenWayIn);
+  // ---- the click opened the kitchen ---------------------------------------
   await page.waitForSelector('[data-pg-dialog="kitchen"]', { timeout: 8000 });
   await page.waitForTimeout(700);
   check(true, tag + ': clicking that button opens the garden kitchen');
@@ -155,10 +160,9 @@ for (const viewport of [{ width: 1280, height: 900 }, { width: 820, height: 1180
   // ---- close and walk to the seed bank ------------------------------------
   await page.keyboard.press('Escape');
   await page.waitForTimeout(500);
-  const seedWayIn = await findWayIn(page, 'Open the seed bank');
+  const seedWayIn = await goIn(page, 'Open the seed bank');
   check(!!seedWayIn, tag + ': a player can find a way into the seed bank too');
   if (seedWayIn) {
-    await clickPast(page, seedWayIn);
     await page.waitForSelector('[data-pg-dialog="seedbank"]', { timeout: 8000 });
     await page.waitForTimeout(600);
     check(true, tag + ': clicking that button opens the seed bank');

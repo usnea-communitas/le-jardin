@@ -76,12 +76,12 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `viewSize.widthAria` | Adjust garden plot width | Upravit šířku zahradní plochy | viewSize |
 | `viewSize.heightAria` | Adjust garden plot height | Upravit výšku zahradní plochy | viewSize |
 | `viewSize.customNote` | Drag either slider. The surrounding panels stay available and become scrollable when the garden needs more room. | Posuň kterýkoli jezdec. Okolní panely zůstanou dostupné a při zvětšení zahrady se v nich bude dát posouvat. | viewSize |
-| `economy.freshStall.button` | Stall · €15 | Stánek · €15 | economy |
-| `economy.freshStall.buttonTitle` | Sell one fresh cherry cluster at the Menet village stall for €15 | Prodat jeden košík čerstvých třešní na vesnickém stánku v Menet za €15 | economy |
-| `economy.freshStall.description` | Fresh cherries can go straight to the Menet stall for €15. A kitchen is only needed to preserve them; a jar later earns €25. Selling supports the project fund but does not count as a fair-share gift. | Čerstvé třešně můžeš prodat rovnou na stánku v Menet za €15. Kuchyni potřebuješ jen na zavaření; sklenice pak přinese €25. Prodej podpoří fond projektu, ale nepočítá se jako dar v rámci spravedlivého sdílení. | economy |
+| `economy.freshStall.button` | Stall · €15 | Stánek · 15 € | economy |
+| `economy.freshStall.buttonTitle` | Sell one fresh cherry cluster at the Menet village stall for €15 | Prodat jeden košík čerstvých třešní na vesnickém stánku v Menet za 15 € | economy |
+| `economy.freshStall.description` | Fresh cherries can go straight to the Menet stall for €15. A kitchen is only needed to preserve them; a jar later earns €25. Selling supports the project fund but does not count as a fair-share gift. | Čerstvé třešně můžeš prodat rovnou na stánku v Menet za 15 €. Kuchyni potřebuješ jen na zavaření; sklenice pak přinese 25 €. Prodej podpoří fond projektu, ale nepočítá se jako dar v rámci spravedlivého sdílení. | economy |
 | `economy.freshStall.title` | Fresh cherries went to the village stall | Čerstvé třešně putovaly na vesnický stánek | economy |
-| `economy.freshStall.note` | {name} sold fresh for €{amount}. The money supports the garden project; this sale is not a fair-share gift. | Čerstvá úroda putovala na stánek: {name}. Prodej přinesl €{amount} na zahradní projekt, ale nepočítá se jako dar v rámci spravedlivého sdílení. | economy |
-| `economy.freshStall.toast` | 🍒 €{amount} returned to the garden fund from fresh cherries. | 🍒 Z prodeje čerstvých třešní se do fondu zahrady vrátilo €{amount}. | economy |
+| `economy.freshStall.note` | {name} sold fresh for €{amount}. The money supports the garden project; this sale is not a fair-share gift. | Čerstvá úroda putovala na stánek: {name}. Prodej přinesl {amount} € na zahradní projekt, ale nepočítá se jako dar v rámci spravedlivého sdílení. | economy |
+| `economy.freshStall.toast` | 🍒 €{amount} returned to the garden fund from fresh cherries. | 🍒 Z prodeje čerstvých třešní se do fondu zahrady vrátilo {amount} €. | economy |
 | `insights.onlyNow` | Only this matters now | Teď záleží jen na tomhle | insights |
 | `insights.stepsAria` | Choose, place, notice | Zvolit, umístit, všimnout si | insights |
 | `insights.choose` | 1 · Choose | 1 · Zvolit | insights |
@@ -90,14 +90,14 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `insights.show` | Show how the garden works | Ukázat, jak zahrada funguje | insights |
 | `insights.hide` | Hide the detailed garden model | Skrýt podrobný model zahrady | insights |
 | `economy.stall.title` | A jar went to the village stall | Sklenice putovala na vesnický stánek | economy |
-| `economy.stall.note` | {name} sold locally. €{amount} returned to the shared project fund; this is income for the garden, not a fair-share gift. | Na místním stánku se prodala položka {name}. Do společného fondu projektu se vrátilo €{amount}; jde o příjem zahrady, ne o dar v rámci spravedlivého sdílení. | economy |
-| `economy.stall.toast` | €{amount} returned to the project garden fund through the village stall. | Přes vesnický stánek se do fondu projektu vrátilo €{amount}. | economy |
+| `economy.stall.note` | {name} sold locally. €{amount} returned to the shared project fund; this is income for the garden, not a fair-share gift. | Na místním stánku se prodala položka {name}. Do společného fondu projektu se vrátilo {amount} €; jde o příjem zahrady, ne o dar v rámci spravedlivého sdílení. | economy |
+| `economy.stall.toast` | €{amount} returned to the project garden fund through the village stall. | Přes vesnický stánek se do fondu projektu vrátilo {amount} €. | economy |
 | `economy.stall.give` | Give | Darovat | economy |
-| `economy.stall.buttonTitle` | Sell one jar at the village stall and return €25 to the project garden fund | Prodat jednu sklenici na vesnickém stánku a vrátit €25 do fondu zahrady | economy |
-| `economy.stall.button` | Village stall · €25 | Vesnický stánek · €25 | economy |
+| `economy.stall.buttonTitle` | Sell one jar at the village stall and return €25 to the project garden fund | Prodat jednu sklenici na vesnickém stánku a vrátit 25 € do fondu zahrady | economy |
+| `economy.stall.button` | Village stall · €25 | Vesnický stánek · 25 € | economy |
 | `economy.stall.label` | Village stall | Vesnický stánek | economy |
-| `economy.stall.description` | A jar can be gifted, or sold at the small village stall. A sale returns €25 to the shared project fund so the garden can keep investing. | Sklenici lze darovat, nebo prodat na malém vesnickém stánku. Prodej vrátí €25 do společného fondu projektu, aby zahrada mohla dál investovat. | economy |
-| `economy.stall.income` | €{amount} returned | Vráceno €{amount} | economy |
+| `economy.stall.description` | A jar can be gifted, or sold at the small village stall. A sale returns €25 to the shared project fund so the garden can keep investing. | Sklenici lze darovat, nebo prodat na malém vesnickém stánku. Prodej vrátí 25 € do společného fondu projektu, aby zahrada mohla dál investovat. | economy |
+| `economy.stall.income` | €{amount} returned | Vráceno {amount} € | economy |
 | `economy.stall.sales#one` | {count} jar sold | {count} prodaná sklenice | economy |
 | `economy.stall.sales#few` | {count} jars sold | {count} prodané sklenice | economy |
 | `economy.stall.sales#other` | {count} jars sold | {count} prodaných sklenic | economy |
@@ -183,6 +183,17 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `onboarding.explore.description` | Open every element and system now. Best when you already know the garden or want to experiment. | Otevři hned všechny prvky a systémy. Hodí se, když už zahradu znáš nebo chceš experimentovat. | onboarding |
 | `onboarding.explore.cta` | Explore freely | Volně objevovat | onboarding |
 | `onboarding.modeNote` | You can switch modes later without losing your garden. | Režim můžeš později změnit bez ztráty zahrady. | onboarding |
+| `howto.place.title` | Place an element | Umísti | howto |
+| `howto.place.text` | Pick an element from the list, then tap the spot on the plot where it should stand. | Vyber prvek ze seznamu a potom klepni na místo na pozemku, kde má stát. | howto |
+| `howto.move.title` | Move it | Přesuň | howto |
+| `howto.move.text` | Drag an element to a new spot. On a phone, tap it and choose Move on the plot. | Přetáhni prvek na nové místo. Na telefonu na něj klepni a zvol „Přesunout na pozemku“. | howto |
+| `howto.connect.title` | Connect neighbours | Propoj | howto |
+| `howto.connect.text` | Put elements that help each other side by side. A line appears once they work together. | Postav vedle sebe prvky, které si pomáhají. Jakmile začnou spolupracovat, objeví se mezi nimi linka. | howto |
+| `howto.share.title` | Share what is spare | Sdílej | howto |
+| `howto.share.text` | Give a spare element or part of the harvest to the community table. The shared pool grows and neighbours have more to offer. | Daruj prvek navíc nebo část úrody na komunitní stůl. Společná zásoba poroste a sousedé budou mít víc co nabídnout. | howto |
+| `howto.season.title` | Turn the season | Změň roční období | howto |
+| `howto.season.text` | When you are ready, press Next season above the plot. A short challenge waits there, and then the garden changes. | Až budeš chtít, stiskni nad pozemkem „Další roční období“. Čeká tam krátká výzva a potom se zahrada promění. | howto |
+| `howto.modes` | Two ways to play | Dva způsoby hry | howto |
 | `onboarding.openAllTools` | Open every tool instead | Raději otevřít všechny nástroje | onboarding |
 | `onboarding.returnGuided` | Return to Guided Journey | Vrátit se k provázené cestě | onboarding |
 | `onboarding.startGardening` | Start gardening 🌱 | Začít zahradničit 🌱 | onboarding |
@@ -259,17 +270,26 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `journey.challenge.voice` | Turn the season. Read what changed, then act with the whole system in mind. | Nech přijít další roční období. Všimni si, co se změnilo, a potom jednej s ohledem na celou zahradu. | journey |
 | `journey.complete.eyebrow` | Six acts woven together | Šest dějství propojených v jeden celek | journey |
 | `journey.complete.label` | The garden is ready to reflect | Zahrada je připravená k zamyšlení | journey |
-| `journey.complete.why` | You have cared for soil, water, food, habitat, community and a changing season — and connected at least one useful relationship. The ending is now yours to open. | Postaral ses o půdu, vodu, potraviny, životní prostor, komunitu i proměny ročních období — a propojil jsi alespoň jeden užitečný vztah. Teď můžeš otevřít závěr. | journey |
+| `journey.complete.why` | You have cared for soil, water, food, habitat, community and a changing season, and at least two neighbours stand in a close relationship. The ending is now yours to open. Design connections, counted above the plot, are special pairs you can keep discovering. | Půda, voda, potraviny, životní prostor, komunita i proměny ročních období mají tvou péči a alespoň dva sousedé spolu mají blízký vztah. Teď můžeš otevřít závěr. Návrhová propojení, která se počítají nad pozemkem, jsou zvláštní dvojice a můžeš je objevovat dál. | journey |
 | `journey.ready.eyebrow` | One last relationship | Poslední vztah | journey |
-| `journey.ready.label` | Connect what you have built | Propoj vybudované prvky | journey |
-| `journey.nudge.share.title` | Now give one away | Teď jeden dej pryč | journey |
-| `journey.nudge.share.text` | Your basket has something to spare — find it beside the community sharing table. Press Share next to it; this act asks for a gift, not a bigger harvest. | V košíku máš něco navíc — najdi to vedle komunitního stolu sdílení. Stiskni u toho Sdílet; tento krok vyžaduje dar, ne větší úrodu. | journey |
-| `journey.nudge.pick.title` | Pick the glowing cherries | Natrhej zářící třešně | journey |
-| `journey.nudge.pick.text` | Tap a glowing cherry cluster on the plot. Your basket then appears beside the community sharing table, ready to give one away. | Klepni na zářící trs třešní na pozemku. Vedle komunitního stolu sdílení se potom objeví tvůj košík, ze kterého můžeš jednu položku darovat. | journey |
-| `journey.nudge.grow.title` | Grow something worth giving | Vypěstuj něco, co stojí za to darovat | journey |
-| `journey.nudge.grow.text` | The garden is asking for a gift. Harvest a crop or pick ripe fruit first, then share one. | Zahrada žádá o dar. Nejdřív skliď plodinu nebo utrhni zralé ovoce a potom se o jednu položku poděl. | journey |
-| `journey.nudge.season.title` | Turn to the next season | Přejdi do dalšího ročního období | journey |
-| `journey.nudge.season.text` | Press Next season above the plot. A challenge will meet you there — that is where the garden teaches. | Stiskni nad pozemkem Další období. Čeká tam výzva — právě jejím prostřednictvím zahrada učí. | journey |
+| `journey.ready.label` | Just one thing left: bring two elements together | Zbývá už jen jedno: přibliž k sobě dva prvky | journey |
+| `journey.now.kicker` | Now | Teď | journey |
+| `journey.now.place` | Now choose a place for it on the plot. | Vyber místo na pozemku. | journey |
+| `journey.now.soil` | Choose compost or mulch and lay it on the bare ground. | Vyber kompost nebo mulč a polož ho na holou půdu. | journey |
+| `journey.now.water` | Add rain harvesting where a growing bed can stand close by. | Přidej zachytávání dešťové vody tam, kde bude mít poblízku místo záhon. | journey |
+| `journey.now.food` | Plant something edible: a bed, a fruit tree, a herb spiral or an arch. | Zasaď něco k jídlu: záhon, ovocný strom, bylinkovou spirálu nebo oblouk s popínavkami. | journey |
+| `journey.now.shelter` | Make room for wildlife: flowers, a bug hotel or a bird house. | Dej prostor divokým sousedům: květiny, hmyzí hotel nebo ptačí budku. | journey |
+| `journey.now.pick` | Pick a glowing cherry cluster from the tree. | Utrhni ze stromu zářící trs třešní. | journey |
+| `journey.now.share` | Give one thing from your basket to the community table. | Dej něco z košíku na komunitní stůl. | journey |
+| `journey.now.grow` | Grow and harvest something, then give one piece away. | Něco vypěstuj a skliď, a kousek z toho daruj. | journey |
+| `journey.now.season` | Turn to the next season and meet its challenge. | Přejdi do dalšího ročního období a přijmi jeho výzvu. | journey |
+| `journey.now.reflect` | Look back at your first garden cycle. | Ohlédni se za svým prvním zahradním cyklem. | journey |
+| `journey.now.connections` | Discover a design connection: two partners, side by side. | Objev návrhové propojení: dva partneři vedle sebe. | journey |
+| `journey.now.gifts` | Let another gift travel to the community table. | Pošli na komunitní stůl další dar. | journey |
+| `journey.now.harvest` | Something is ripe. Harvest it. | Něco dozrálo. Skliď to. | journey |
+| `journey.now.challenges` | Turn the season and learn from another challenge. | Přejdi do dalšího období a uč se z další výzvy. | journey |
+| `journey.now.seasons` | Keep turning the seasons and watch the garden through a full year. | Pokračuj dalšími obdobími a sleduj zahradu po celý rok. | journey |
+| `journey.now.certificate` | Your garden flourishes. Open your learning certificate. | Tvoje zahrada vzkvétá. Otevři své osvědčení o učení. | journey |
 | `unlock.sharing.title` | The community table is open | Komunitní stůl je otevřený | unlock |
 | `unlock.sharing.text` | Whatever your garden can spare can now go to the table. Giving is not losing here — the shared pool is what carries this place through a bad year. | Čeho má tvoje zahrada skutečný přebytek, může teď putovat na stůl. Dar tu nepřijde nazmar — společná zásoba pomáhá tomuto místu překonat nepříznivý rok. | unlock |
 | `unlock.sharing.cta` | Show me the table | Ukaž mi stůl | unlock |
@@ -288,7 +308,7 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `unlock.kicker` | Something new is possible | Teď je možné něco nového | unlock |
 | `catalog.compost.name` | Compost | Kompost | catalog |
 | `catalog.compost.category` | Soil & nutrient cycling | Půda a koloběh živin | catalog |
-| `catalog.compost.description` | A three-stage bin system that turns kitchen scraps and garden waste into dark, living soil. | Systém tří kompostovacích boxů, který mění kuchyňské zbytky a zahradní odpad v tmavý kompost pro živou půdu. | catalog |
+| `catalog.compost.description` | A three-stage bin system that turns kitchen scraps and garden waste into dark, crumbly compost. | Systém tří kompostovacích boxů, který mění kuchyňské zbytky a zahradní odpad v tmavý kompost pro živou půdu. | catalog |
 | `catalog.compost.why` | It keeps many local organic materials in the nutrient cycle, returning them to the soil instead of treating them as waste. Compost heaps can shelter wildlife, including hedgehogs, so check carefully before turning or forking one. | Udržuje mnoho místních organických materiálů v koloběhu živin a vrací je do půdy, místo aby z nich dělal odpad. Kompost může ukrývat divoké sousedy včetně ježků, proto ho před přehazováním nebo nabíráním vidlemi pečlivě zkontroluj. | catalog |
 | `catalog.hugel.name` | Hügelkultur bed | Dřevem vyplněný vyvýšený záhon (hügelkultur) | catalog |
 | `catalog.hugel.category` | Soil & nutrient cycling | Půda a koloběh živin | catalog |
@@ -332,12 +352,12 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `catalog.birdBath.why` | Fresh shallow water with an easy escape route can support birds and insects through dry spells. When birds are using it, replace the water daily and clean the bath at least weekly to reduce disease spread. It does not store enough water for thirsty beds. | Čerstvá mělká voda se snadnou únikovou cestou může pomáhat ptákům a hmyzu během sucha. Pokud ji využívají ptáci, měň vodu denně a pítko alespoň jednou týdně vyčisti, aby se omezilo šíření nemocí. Pro žíznivé záhony však dost vody neuchová. | catalog |
 | `catalog.birdHouse.name` | Bird house | Ptačí budka | catalog |
 | `catalog.birdHouse.category` | Habitat | Životní prostor | catalog |
-| `catalog.birdHouse.description` | A nest box for cavity-nesting birds. | Hnízdní budka pro ptáky hnízdící v dutině. | catalog |
+| `catalog.birdHouse.description` | A nest box for cavity-nesting birds. | Hnízdní budka pro ptáky hnízdící v dutinách. | catalog |
 | `catalog.birdHouse.why` | A correctly sized, safely placed box may support a suitable cavity-nesting species. It can go up at any time, although autumn is ideal; never disturb an active nest. | Správně velká a bezpečně umístěná budka může podpořit vhodný druh ptáků hnízdících v dutinách. Vyvěsit ji lze kdykoli, pokud je to bezpečné, ideální je však podzim; aktivní hnízdo nikdy neruš. | catalog |
 | `catalog.bench.name` | Bench | Lavička | catalog |
 | `catalog.bench.category` | People & learning | Lidé a učení | catalog |
 | `catalog.bench.description` | A simple seat tucked among the beds — care for people, not just plants. | Jednoduché posezení mezi záhony — péče o lidi, nejen o rostliny. | catalog |
-| `catalog.bench.why` | A garden you linger in is a garden you tend: rest, observe and share it with the community. | O zahradu, ve které rád pobýváš, se také lépe staráš: odpočívej, pozoruj a sdílej ji s komunitou. | catalog |
+| `catalog.bench.why` | A garden you linger in is a garden you tend: rest, observe and share it with the community. | O zahradu, ve které se ti dobře pobývá, se také lépe staráš: odpočívej, pozoruj a sdílej ji s komunitou. | catalog |
 | `catalog.sign.name` | Garden sign | Zahradní cedule | catalog |
 | `catalog.sign.category` | People & learning | Lidé a učení | catalog |
 | `catalog.sign.description` | Hand-painted labels naming the plants and beds. | Ručně malované štítky s názvy rostlin a záhonů. | catalog |
@@ -357,7 +377,7 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `catalog.root.name` | Root vegetables | Kořenová zelenina | catalog |
 | `catalog.root.category` | Seed bank | Komunitní semínkovna | catalog |
 | `catalog.root.description` | Carrots and beets from saved seed — they store all winter in sand. | Mrkev a řepa z uchovaných semen — celou zimu se skladují v písku. | catalog |
-| `catalog.root.why` | Root crops are winter food security — harvested in autumn, shared long after the beds sleep. | Kořenové plodiny jsou zimní potravinovou jistotou – sklizené na podzim, sdílené dlouho po spánku záhonů. | catalog |
+| `catalog.root.why` | Root crops are winter food security — harvested in autumn, shared long after the beds sleep. | Kořenové plodiny jsou zimní potravinovou jistotou – sklizené na podzim, sdílené ještě dlouho poté, co záhony usnou. | catalog |
 | `catalog.leafy.name` | Leafy greens | Listová zelenina | catalog |
 | `catalog.leafy.category` | Seed bank | Komunitní semínkovna | catalog |
 | `catalog.leafy.description` | Lettuce, chard and spinach — quick growers for spring and summer salads. | Salát, mangold a špenát — rychle rostoucí plodiny do jarních a letních salátů. | catalog |
@@ -377,7 +397,7 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `plantWindow.herb.why` | herb cuttings only take root in warm, living soil. | řízky bylin zakořeňují pouze v teplé, živé půdě. | plantWindow |
 | `plantWindow.appleTree.why` | trees are planted while dormant — autumn or early spring, never into summer heat or frozen ground. | stromy se sázejí ve vegetačním klidu — na podzim nebo brzy na jaře, nikdy do letních veder nebo zmrzlé půdy. | plantWindow |
 | `plantWindow.hugel.why` | you can’t dig a hügel bed into frozen winter ground. | dřevem vyplněný vyvýšený záhon nelze zakládat ve zmrzlé zimní půdě. | plantWindow |
-| `plantWindow.herbSpiral.why` | stone-laying and planting need unfrozen, workable ground. | kladení kamene a výsadba vyžaduje nezmrzlou, zpracovatelnou půdu. | plantWindow |
+| `plantWindow.herbSpiral.why` | stone-laying and planting need unfrozen, workable ground. | kladení kamene a výsadba vyžadují nezmrzlou, zpracovatelnou půdu. | plantWindow |
 | `plantWindow.pollinator.why` | a flower strip is sown into warm soil so it blooms the same year. | květinový pás se vysévá do teplé půdy, aby mohl vykvést ještě téhož roku. | plantWindow |
 | `plantWindow.birdHouse.why` | nest boxes can go up whenever it is safe, although autumn is ideal; never disturb an active nest. | hnízdní budku lze vyvěsit kdykoli, pokud je to bezpečné, ideální je však podzim; aktivní hnízdo nikdy neruš. | plantWindow |
 | `produce.cherries` | Cherries | Třešně | produce |
@@ -395,10 +415,10 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `produce.clampedPotatoes` | Clamped potatoes | Brambory uložené v krechtu | produce |
 | `produce.clampedRoots` | Clamped roots | Kořenová zelenina uložená v krechtu | produce |
 | `recipe.cherries.verb` | simmered into jam | pomalu povařené na džem | recipe |
-| `recipe.apples.verb` | sliced and dried into rings | nakrájená a usušená na kroužky | recipe |
+| `recipe.apples.verb` | sliced and dried into rings | nakrájená na kroužky a usušená | recipe |
 | `recipe.cabbage.verb` | salted and packed as sauerkraut | nasolené a naložené jako kysané zelí | recipe |
 | `recipe.herbs.verb` | tied and hung to dry | svázané a zavěšené k usušení | recipe |
-| `recipe.roots.fermentVerb` | salted into a crock | nasolená a naložená do kvasného hrnce | recipe |
+| `recipe.roots.fermentVerb` | salted into a crock | nasolená a naložená do kvasicího hrnce | recipe |
 | `recipe.roots.storeVerb` | laid down in damp sand and dark | uložená ve vlhkém písku a temnu | recipe |
 | `recipe.potatoes.verb` | laid down in sand and dark | uložené v písku a temnu | recipe |
 | `kitchen.title` | The garden kitchen | Zahradní kuchyně | kitchen |
@@ -442,7 +462,7 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `seedBank.savedSeed` | Saved seed | Uchované osivo | seedBank |
 | `seedBank.savedSeed.description` | Seed you saved yourself can be sown again without waiting for the season's one packet — and it can be given away, which is the only way seed truly survives. | Vlastní uchované osivo můžeš znovu vysít bez čekání na jediný sezónní sáček — a můžeš ho darovat dál, což mu dává šanci skutečně přežít. | seedBank |
 | `seedBank.drawers` | The drawers | Přihrádky | seedBank |
-| `seedBank.empty` | The drawers are empty. Harvest a crop while the seed bank stands in the garden, and a little seed will find its way here. | Šuplíky jsou prázdné. Sklid úrodu, když semínkovna stojí v zahradě, a trocha osiva si najde cestu sem. | seedBank |
+| `seedBank.empty` | The drawers are empty. Harvest a crop while the seed bank stands in the garden, and a little seed will find its way here. | Přihrádky jsou prázdné. Skliď úrodu, když semínkovna stojí v zahradě, a trocha osiva si najde cestu sem. | seedBank |
 | `seedBank.community.description` | Seed given away is the only seed that survives a bad year. Someone else keeps a copy for you. | Darované osivo je jediné, které přežije špatný rok. Někdo jiný za tebe uchová jeho kopii. | seedBank |
 | `seedBank.note.locked.title` | The table is not open yet | Stůl zatím není otevřený | seedBank |
 | `seedBank.note.locked.text` | Sharing opens in the community act, once the garden has soil, water, food and habitat of its own. | Sdílení se otevře, jakmile bude mít zahrada vlastní půdu, vodu, potraviny a životní prostor. | seedBank |
@@ -452,8 +472,8 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `seedLore.root.keeps` | Carrots and beets set seed in their second year, not their first. | Mrkev a řepa vytvářejí semena až ve druhém roce, ne v prvním. | seedLore |
 | `seedLore.root.note` | A root left in the ground over winter will flower the following summer and set seed then. Both cross readily with relatives nearby, so saved seed does not always come true to the parent. | Kořenová zelenina ponechaná přes zimu v půdě následující léto vykvete a vytvoří semena. Obě plodiny se snadno kříží s blízkými příbuznými, takže osivo z vlastní sklizně nemusí vždy zachovat vlastnosti původní rostliny. | seedLore |
 | `seedLore.leafy.keeps` | Lettuce runs to seed in heat, and the seed is easy to catch. | Salát vybíhá v horku do květu a jeho semena se snadno sbírají. | seedLore |
-| `seedLore.leafy.note` | Let one good plant bolt, let the heads dry, and the seed can be rubbed out by hand. Lettuce mostly self-pollinates, which is part of why it is a forgiving place to start saving seed. | Nech jednu dobrou rostlinu vykvést, hlávky uschnout a semena pak můžeš rukou vydrolit. Salát se většinou opyluje sám, a proto se na něm uchovávání osiva snadno učí. | seedLore |
-| `seedLore.cabbage.keeps` | Brassicas flower in their second year and cross with almost every relative. | Košťáloviny kvetou ve druhém roce a kříží se téměř s každou příbuznou rostlinou. | seedLore |
+| `seedLore.leafy.note` | Let one good plant bolt, let the heads dry, and the seed can be rubbed out by hand. Lettuce mostly self-pollinates, which is part of why it is a forgiving place to start saving seed. | Nech jednu dobrou rostlinu vykvést a její květní úbory uschnout; semena pak můžeš rukou vydrolit. Salát se většinou opyluje sám, a proto se na něm uchovávání osiva snadno učí. | seedLore |
+| `seedLore.cabbage.keeps` | Brassicas flower in their second year and cross with every variety of the same species. | Košťáloviny kvetou ve druhém roce a kříží se s každou odrůdou stejného druhu. | seedLore |
 | `seedLore.cabbage.note` | Kale, cabbage, broccoli, cauliflower and kohlrabi are one species and cross freely with each other — turnip is a different one and does not. Isolation follows the species, not the name on the packet, and the distance you need varies with wind, insects and what your neighbours grow — a reason seed libraries and hand pollination exist at all. | Kadeřávek, zelí, brokolice, květák a kedlubna patří k jednomu druhu a volně se mezi sebou kříží — vodnice je jiný druh a s nimi se nekříží. Izolace se řídí druhem, ne názvem na sáčku, a potřebná vzdálenost se liší podle větru, hmyzu a toho, co pěstují sousedé — právě proto vůbec existují semínkovny a ruční opylování. | seedLore |
 | `seedLore.herb.keeps` | Most culinary herbs give seed generously at the end of summer. | Většina kuchyňských bylinek vytváří na konci léta semena ve velkém. | seedLore |
 | `seedLore.herb.note` | Dill, coriander and chervil set seed within one season and are among the simplest to save. Perennial herbs are more often divided or struck from cuttings than grown from seed. | Kopr, koriandr a kerblík vytvoří semena během jediné sezóny a patří k nejjednodušším druhům na uchování osiva. Vytrvalé bylinky se častěji dělí nebo množí řízky než pěstují ze semen. | seedLore |
@@ -506,7 +526,7 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `give.cabbage` | firm cabbage heads | pevné hlávky zelí | give |
 | `give.herb` | fresh herb bunches | svazky čerstvých bylinek | give |
 | `wildlife.heading` | Who might visit your garden | Kdo by mohl navštívit tvou zahradu | wildlife |
-| `wildlife.description` | Food, water, shelter and living soil can make visits more likely; wildlife is never guaranteed. Hover a tile to explore useful habitat clues. | Jídlo, voda, úkryt a živá půda mohou zvýšit šanci na návštěvu; přítomnost volně žijících druhů ale není zaručená. Přejeď kurzorem přes dlaždici a prozkoumej nápovědy k užitečnému životnímu prostoru. | wildlife |
+| `wildlife.description` | Food, water, shelter and living soil can make visits more likely; wildlife is never guaranteed. Hover a tile to explore useful habitat clues. | Potrava, voda, úkryt a živá půda mohou zvýšit šanci na návštěvu; přítomnost volně žijících druhů ale není zaručená. Přejeď kurzorem přes dlaždici a prozkoumej nápovědy k užitečnému životnímu prostoru. | wildlife |
 | `wildlife.worm.name` | Earthworms | Žížaly | wildlife |
 | `wildlife.worm.tip` | Organic matter and moist, undisturbed cover can support earthworms | Organická hmota a vlhký, nenarušovaný pokryv mohou podpořit žížaly | wildlife |
 | `wildlife.worm.why` | Organic matter and surface cover may support earthworms, although populations also depend on soil type, moisture, temperature and species. Their burrows and casts can contribute to soil structure and nutrient cycling. | Organická hmota a půdní pokryv mohou podpořit žížaly, jejich početnost však závisí také na typu půdy, vlhkosti, teplotě a druhu. Jejich chodbičky a trus mohou přispívat ke struktuře půdy a koloběhu živin. | wildlife |
@@ -546,7 +566,7 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `visit.hedgehog.option.0` | Milk and bread | Mléko a chléb | visit |
 | `visit.hedgehog.option.1` | Meaty cat food | Masové krmivo pro kočky | visit |
 | `visit.hedgehog.option.2` | Plain fresh water | Čistá čerstvá voda | visit |
-| `visit.hedgehog.option.3` | Chopped unsalted nuts | Nasekané nesolené ořechy | visit |
+| `visit.hedgehog.option.3` | Crushed dry cat biscuits | Drcené suché granule pro kočky | visit |
 | `visit.hedgehog.fact` | Milk and bread can make hedgehogs ill. Fresh water is the safest everyday help; meaty cat or dog food may be used only as supplementary food, never as a replacement for a healthy habitat. | Mléko a chléb mohou ježkům způsobit zdravotní potíže. Čerstvá voda je nejbezpečnější každodenní pomoc; masové krmivo pro kočky nebo psy lze použít jen jako doplňkové krmení, nikdy jako náhradu zdravého životního prostoru. | visit |
 | `visit.bird.intro` | a robin keeps landing on the neighbour’s fence, watching your beds with interest! | červenka pořád přilétá na sousedův plot a se zájmem sleduje tvé záhony! | visit |
 | `visit.bird.question` | Pick the 3 foods a robin can safely find or be offered in your garden: | Vyber 3 potraviny, které může červenka bezpečně najít nebo dostat na tvé zahradě: | visit |
@@ -556,21 +576,21 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `visit.bird.option.3` | Whole peanuts in nesting season | Celé arašídy v období hnízdění | visit |
 | `visit.bird.option.4` | Salted bread | Slané pečivo | visit |
 | `visit.bird.option.5` | Milk-soaked oats | Ovesné vločky namočené v mléce | visit |
-| `visit.bird.fact` | Robins hunt invertebrates and berries. Salt is toxic to birds, they cannot digest milk — and whole peanuts can choke chicks in spring. | Červenky loví bezobratlé živočichy a bobule. Sůl je pro ptáky toxická, mléko nedokážou trávit — a celými arašídy se mohou jarní mláďata udusit. | visit |
+| `visit.bird.fact` | Robins eat invertebrates and berries. Salt is toxic to birds, they cannot digest milk — and whole peanuts can choke chicks in spring. | Červenky loví bezobratlé živočichy a zobou bobule. Sůl je pro ptáky toxická, mléko nedokážou trávit — a celými arašídy se mohou jarní mláďata udusit. | visit |
 | `visit.bee.intro` | a honeybee scout is circling the neighbour’s lavender — and just noticed your garden! | Průzkumnice z řad včel medonosných krouží kolem sousedovy levandule — a právě si všimla tvé zahrady! | visit |
 | `visit.bee.question` | Back at the hive she performs the waggle dance. What does it tell the other bees? | Po návratu do úlu předvádí včelám natřásavý tanec. Co jim sděluje? | visit |
 | `visit.bee.option.0` | Direction AND distance to the flowers | Směr a vzdálenost ke květům | visit |
-| `visit.bee.option.1` | That the queen is healthy | Že je královna zdravá | visit |
+| `visit.bee.option.1` | That the queen is healthy | Že je včelí matka zdravá | visit |
 | `visit.bee.option.2` | Where the swarm should move | Kam se má roj přestěhovat | visit |
 | `visit.bee.option.3` | That rain is coming | Že se blíží déšť | visit |
 | `visit.bee.fact` | The dance angle mirrors the sun’s direction and the waggle length encodes distance — a map, danced in the dark of the hive. | Úhel tance udává směr vzhledem ke slunci a délka natřásání kóduje vzdálenost — mapa protančená v temnotě úlu. | visit |
 | `visit.butterfly.intro` | a peacock butterfly is sunning itself on the neighbour’s wall, eyeing your flowers! | Babočka paví oko se vyhřívá na slunci na sousedově zdi a pošilhává po tvých květech! | visit |
-| `visit.butterfly.question` | Peacock and tortoiseshell butterflies lay their eggs almost ONLY on… | Babočka paví oko a babočka kopřivová kladou vajíčka téměř VÝHRADNĚ na… | visit |
+| `visit.butterfly.question` | Peacock and small tortoiseshell butterflies lay their eggs almost ONLY on… | Babočka paví oko a babočka kopřivová kladou vajíčka téměř VÝHRADNĚ na… | visit |
 | `visit.butterfly.option.0` | Stinging nettles | Kopřivy | visit |
 | `visit.butterfly.option.1` | Lavender | Levanduli | visit |
 | `visit.butterfly.option.2` | Rose leaves | Listy růží | visit |
 | `visit.butterfly.option.3` | Apple bark | Kůru jabloní | visit |
-| `visit.butterfly.fact` | Stinging nettle is the main larval food plant for peacocks and many tortoiseshells. Other butterfly species need different host plants, so nectar flowers alone are not enough. | Kopřiva je hlavní živnou rostlinou housenek babočky paví oko a mnoha dalších baboček. Jiné druhy motýlů potřebují jiné živné rostliny, takže samotné nektarodárné květy nestačí. | visit |
+| `visit.butterfly.fact` | Stinging nettle is the main larval food plant for peacocks and small tortoiseshells. Other butterfly species need different host plants, so nectar flowers alone are not enough. | Kopřiva je hlavní živnou rostlinou housenek babočky paví oko a babočky kopřivové. Jiné druhy motýlů potřebují jiné živné rostliny, takže samotné nektarodárné květy nestačí. | visit |
 | `visit.ladybug.intro` | a ladybug landed on the neighbour’s bean poles — one hop from your garden! | Slunéčko přistálo na sousedových fazolových tyčích — jen jeden skok od tvé zahrady! | visit |
 | `visit.ladybug.question` | Before it pupates, one ladybug LARVA eats about how many of these aphids? | Kolik těchto mšic asi sežere jedna larva slunéčka, než se zakuklí? | visit |
 | `visit.ladybug.option.0` | About 35 | Asi 35 | visit |
@@ -597,7 +617,7 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `visit.oyster.option.0` | Tiny roundworms (nematodes) | Drobné hlístice (nematody) | visit |
 | `visit.oyster.option.1` | Ants | Mravence | visit |
 | `visit.oyster.option.2` | Aphids | Mšice | visit |
-| `visit.oyster.option.3` | Snail eggs | Vajíčka slimáků | visit |
+| `visit.oyster.option.3` | Snail eggs | Vajíčka šneků | visit |
 | `visit.oyster.fact` | Oyster mycelium can immobilise tiny nematodes and obtain nutrients from them while also decomposing wood. Cultivation still requires verified spawn and correct conditions; this fact is not an identification guide. | Podhoubí hlívy může znehybnit drobné hlístice a získávat z nich živiny, zatímco zároveň rozkládá dřevo. Pěstování přesto vyžaduje sadbu z ověřeného zdroje a správné podmínky; tato skutečnost neslouží k určování hub. | visit |
 | `visit.fieldCap.intro` | a ring of unidentified wild mushrooms appeared on the neighbour’s lawn. Safety: observe them, but never identify or eat one from this game or appearance alone. | Na sousedově trávníku se objevil kruh neurčených divokých hub. Bezpečnost: pozoruj je, ale nikdy žádnou neurčuj ani nejez jen podle této hry nebo vzhledu. | visit |
 | `visit.fieldCap.question` | That “fairy ring” of mushrooms reveals… | Tento „čarodějný kruh“ hub odhaluje… | visit |
@@ -625,6 +645,26 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `community.disclaimer` | “Shares” are game tokens for participation. A real fair share may be time, care, knowledge, access or surplus, without expecting equal repayment. | „Žetony“ ve hře vyjadřují zapojení. Skutečné spravedlivé sdílení může znamenat čas, péči, znalosti, přístup nebo přebytek — bez očekávání stejně velké protislužby. | community |
 | `community.pool.explanation` | A transparent learning-game estimate: giving grows the shared pool; taking uses it. | Srozumitelný model pro výukovou hru: dáváním roste společná zásoba, braním se z ní čerpá. | community |
 | `community.fairShare` | share later · no personal payout | daruj později · bez osobní odměny | community |
+| `community.gift.cherries.reply` | These go into a clafoutis for everyone who helps in the garden today. | Z těch bude bublanina pro všechny, kdo dnes pomáhají na zahradě. | community |
+| `community.gift.cherries.became` | The clafoutis fed the whole work-day, and three neighbours asked for the recipe. | Bublanina nasytila celou brigádu a tři sousedé chtěli recept. | community |
+| `community.gift.apples.reply` | A basket by the school gate, so that everyone can take one on the way home. | Košík ke školní brance, ať si každý může jedno vzít cestou domů. | community |
+| `community.gift.apples.became` | The children still ask whose apples those were. The pips are saved for sowing. | Děti se pořád ptají, čí ta jablka byla. Jadérka jsou schovaná na výsev. | community |
+| `community.gift.roots.reply` | Tonight they go into the soup that simmers for the whole lane. | Dnes večer půjdou do polévky, která se vaří pro celou uličku. | community |
+| `community.gift.roots.became` | That soup lasted two evenings, and the peelings are already feeding the compost. | Ta polévka vydržela dva večery a slupky už živí kompost. | community |
+| `community.gift.greens.reply` | Fresh leaves for the shared lunch, straight from your bed. | Čerstvé listy ke společnému obědu, rovnou z tvého záhonu. | community |
+| `community.gift.greens.became` | The shared lunch has become a habit. Everyone brings one thing from their own garden. | Ze společného oběda se stal zvyk. Každý přinese něco ze své zahrady. | community |
+| `community.gift.herbs.reply` | One bunch will hang by the stove, the rest goes from door to door. | Jeden svazek bude viset u kamen, zbytek půjde od dveří ke dveřím. | community |
+| `community.gift.herbs.became` | Your herbs went into the bread from the village oven. The scent filled the whole square. | Tvoje bylinky skončily v chlebu z obecní pece. Voněla celá náves. | community |
+| `community.gift.jar.reply` | This jar will wait for a day when the beds have nothing to give. | Tahle sklenice počká na den, kdy záhony nebudou mít co dát. | community |
+| `community.gift.jar.became` | Your jar was opened on a grey evening and went round the whole table. | Tvoje sklenice se otevřela jednoho šedivého večera a obešla celý stůl. | community |
+| `community.gift.dried.reply` | Light to carry and slow to spoil. Some of it will travel on to the farms up the hill. | Lehké na cestu a dlouho vydrží. Něco z toho poputuje až na statky v kopci. | community |
+| `community.gift.dried.became` | What you dried travelled as far as the next village. | Tvoje sušená zásoba doputovala až do vedlejší vesnice. | community |
+| `community.gift.seed.reply` | It gets a label with the place and the season, so its story stays with it. | Dostane štítek s místem a sezónou, aby s ním zůstal i jeho příběh. | community |
+| `community.gift.seed.became` | Your seed now waits in two other gardens. If one has a bad year, the other still keeps it. | Tvoje osivo teď čeká ve dvou dalších zahradách. Když bude mít jedna špatný rok, druhá ho uchová. | community |
+| `community.gift.division.reply` | There is a bare corner by the school waiting for exactly this. | U školy je holý kout, který čeká přesně na tohle. | community |
+| `community.gift.division.became` | The bare corner by the school is cared for now, and it began with your share. | O holý kout u školy se teď někdo stará a začalo to tvým darem. | community |
+| `community.gift.element.reply` | A new garden is just starting nearby. This will stand well there. | Kousek odtud právě začíná nová zahrada. Tam to bude dobře stát. | community |
+| `community.gift.element.became` | It found its place in the new garden, and the neighbours there already look after it. | V nové zahradě to našlo své místo a tamní sousedé se o to už starají. | community |
 | `community.freshRule` | Fresh produce is shared in its season — preserves keep for winter gifts. | Čerstvé plodiny se sdílejí v sezóně — zavařeniny a další zásoby vydrží na zimní dary. | community |
 | `community.person.camille.role` | keeps the shared pantry | stará se o společnou spižírnu | community |
 | `community.person.noa.role` | collects seed stories | sbírá příběhy osiva | community |
@@ -643,7 +683,7 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `community.offer.pollinator` | Perennial divisions looking for a new flowering strip | Trvalky rozdělené pro nový květinový pás | community |
 | `community.offer.bench` | Old fence planks, sound enough for a gathering bench | Staré plotové fošny, dost pevné na lavičku pro setkávání | community |
 | `community.offer.birdHouse` | Scrap planks cut for a nest box before spring | Odřezané fošny připravené na hnízdní budku ještě před jarem | community |
-| `community.offer.sign` | Painted offcuts ready to share one useful lesson | Namalované odřezky připravené předat jednu užitečnou informaci | community |
+| `community.offer.sign` | Painted offcuts ready to share one useful lesson | Pomalované odřezky připravené předat jednu užitečnou informaci | community |
 | `community.offer.rain` | A clean old barrel ready before the dry weeks | Čistý starý sud připravený před suchými týdny | community |
 | `community.offer.compost` | Spare market pallets for a community compost bay | Přebytečné tržní palety pro komunitní kompostovací box | community |
 | `community.offer.shares` | This game recognises your help at the village work-day (+2 shares) | Tahle hra oceňuje tvoji pomoc při vesnickém pracovním dni (+2 žetony) | community |
@@ -652,6 +692,11 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `community.offer.window` | One sound window kept aside after a renovation | Jedno zachovalé okno odložené po rekonstrukci | community |
 | `community.offer.bricks` | Clean bricks left after a chimney repair | Čisté cihly, které zbyly po opravě komína | community |
 | `community.offer.straw` | Dry straw left after the harvest fair | Suchá sláma, která zbyla po dožínkové slavnosti | community |
+| `community.gift.compost` | a bucket of finished compost | kbelík hotového kompostu | community |
+| `community.gift.mulch` | a share of the mulch pile | část hromady mulče | community |
+| `community.gift.herbs` | rooted herb cuttings | zakořeněné řízky bylinek | community |
+| `community.memory.itemThanks` | thanks for your help at the village work-day | poděkování za tvoji pomoc při vesnickém pracovním dni | community |
+| `community.memory.itemFund` | money from the shared garden fund | peníze ze společného zahradního fondu | community |
 | `winter.worm` | less active in frost-free soil and sheltered organic matter | méně aktivní v půdě bez mrazu a v chráněné organické hmotě | winter |
 | `winter.bee` | overwintering in species-specific ways — a colony, adult, larva or pupa | přezimuje podle druhu — jako celé včelstvo, dospělec, larva nebo kukla | winter |
 | `winter.butterfly` | overwintering in a species-specific stage — egg, caterpillar, chrysalis or adult | přezimuje ve stadiu typickém pro daný druh — jako vajíčko, housenka, kukla nebo dospělec | winter |
@@ -677,6 +722,13 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `season.winter.passage.title` | Quiet is another kind of work | Klid je jiný druh práce | season |
 | `season.winter.passage.voice` | I have drawn my energy inward. Beneath cover and bark, many lives wait without becoming absent. | Stáhla jsem svou sílu dovnitř. Pod přikrývkou půdy a pod kůrou čeká mnoho životů — skrytých, ale stále přítomných. | season |
 | `guild.heading` | Design connections | Návrhová propojení | guild |
+| `guild.relationships` | Relationships in your garden | Vztahy v tvé zahradě | guild |
+| `relationship.help.water` | water | voda | relationship |
+| `relationship.help.nutrients` | nutrients | živiny | relationship |
+| `relationship.help.cover` | soil cover | půdní pokryv | relationship |
+| `relationship.help.shelter` | shelter | úkryt | relationship |
+| `relationship.help.pollination` | pollination | opylení | relationship |
+| `relationship.help.learning` | shared learning | společné učení | relationship |
 | `guild.discovered` | Connection discovered! | Propojení objeveno! | guild |
 | `guild.review` | A design connection in your garden | Návrhové propojení v tvé zahradě | guild |
 | `guild.shareBadge` | +1 game share | +1 žeton | guild |
@@ -700,14 +752,14 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `guild.seedLibrary.name` | Living seed library | Živá semínkovna | guild |
 | `guild.seedLibrary.what` | A seed bank beside flowering plants invites careful observation of pollination, maturity and seed harvest. | Semínkovna vedle kvetoucích rostlin vybízí k pečlivému pozorování opylení, zralosti a sklizně semen. | guild |
 | `guild.seedLibrary.why` | Open-pollinated seed selected over generations may develop useful local traits, but isolation, population size and accidental crossing must be managed. | Volně opylované osivo vybírané po generace si může vytvořit užitečné místní vlastnosti, ale je třeba hlídat izolační vzdálenost, velikost populace i náhodné křížení. | guild |
-| `guild.seedLibrary.who` | Pollinating insects may visit the flowering strip; seed savers still need to manage crossing. | Kvetoucí pás mohou navštěvovat opylující živočichové; ti, kdo uchovávají osivo, ale stále musí řídit křížení. | guild |
+| `guild.seedLibrary.who` | Pollinating insects may visit the flowering strip; seed savers still need to manage crossing. | Kvetoucí pás může navštěvovat opylující hmyz; ti, kdo uchovávají osivo, ale stále musí řídit křížení. | guild |
 | `guild.classroom.name` | Outdoor classroom | Venkovní učebna | guild |
 | `guild.classroom.what` | A bench beside the garden sign — a place to sit, read and learn. | Lavička vedle zahradní cedule — místo k sezení, čtení a učení. | guild |
 | `guild.classroom.why` | Care for people: a garden that teaches builds the community that sustains it. | Péče o lidi: zahrada, která učí, buduje komunitu, jež ji udržuje při životě. | guild |
 | `guild.classroom.who` | People — the community that keeps the garden alive. | Lidé — komunita, která udržuje zahradu při životě. | guild |
 | `guild.nectarCover.name` | Nectar and cover | Nektar a úkryt | guild |
 | `guild.nectarCover.what` | Flowers beside undisturbed mulch may feed and shelter the same insects at different stages of their lives. | Květy vedle nenarušeného mulče mohou v různých fázích života poskytovat potravu a úkryt stejnému hmyzu. | guild |
-| `guild.nectarCover.why` | Many beneficial insects need more than nectar — somewhere to overwinter, to pupate, or to shelter between meals. Flowering plants next to ground that is not dug can cover more of that cycle than either does alone, although which species benefit depends on the plants, the mulch and what surrounds the garden. | Mnoho užitečného hmyzu potřebuje víc než nektar — místo, kde přezimuje, zakuklí se nebo se ukryje mezi jednotlivými jídly. Kvetoucí rostliny vedle půdy, která se neryje, mohou společně pokrýt větší část tohoto cyklu než každá zvlášť, i když to, kterým druhům prospívají, závisí na rostlinách, mulči a okolí zahrady. | guild |
+| `guild.nectarCover.why` | Many beneficial insects need more than nectar — somewhere to overwinter, to pupate, or to shelter between meals. Flowering plants next to ground that is not dug can cover more of that cycle than either does alone, although which species benefit depends on the plants, the mulch and what surrounds the garden. | Mnoho užitečného hmyzu potřebuje víc než nektar — místo, kde přezimuje, zakuklí se nebo se ukryje, když zrovna neshání potravu. Kvetoucí rostliny vedle půdy, která se neryje, mohou společně pokrýt větší část tohoto cyklu než každá zvlášť, i když to, kterým druhům prospívají, závisí na rostlinách, mulči a okolí zahrady. | guild |
 | `guild.nectarCover.who` | Hoverflies, solitary bees and ground beetles may use the two together, at different points in their year. | Pestřenky, samotářské včely a střevlíci mohou obojí využívat společně, v různých obdobích roku. | guild |
 | `guild.birdNeighbours.name` | Bird neighbours | Ptačí sousedé | guild |
 | `guild.birdNeighbours.what` | A suitable nest box near a growing bed may give some cavity-nesting birds access to varied foraging habitat. | Vhodná hnízdní budka poblíž pěstebního záhonu může některým ptákům hnízdícím v dutinách nabídnout pestré prostředí k hledání potravy. | guild |
@@ -748,7 +800,7 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `pest.aphid.3.text` | There are ladybugs on the same stems now. I cannot tell you they will clear every one, and I would not want them to — a predator that finishes its prey has nowhere left to live. What you built was not a weapon. It was a place for something to stay long enough to matter. | Na stejných stoncích jsou teď slunéčka. Nemohu slíbit, že odstraní každou mšici — a ani bych to nechtěla. Lovec, který sní všechnu kořist, už nemá kde žít. Nevznikla tu zbraň. Vzniklo místo, kde může zůstat dost dlouho, aby jeho přítomnost začala mít význam. | pest |
 | `pest.slug.name` | Slugs | Slimáci | pest |
 | `pest.slug.reading` | the cover holds water and hides them, and nothing forages here after dark | pokryv zadržuje vodu a ukrývá je, zatímco po setmění tu nic nehledá potravu | pest |
-| `pest.slug.relief` | Lift the boards at dusk and move them on | Za soumraku zvedni prkna a přesuň je | pest |
+| `pest.slug.relief` | Lift the boards at dusk and move the slugs on | Za soumraku zvedni prkna a slimáky přenes jinam | pest |
 | `pest.slug.reliefWhy` | Collecting by hand at dusk works and harms nothing else. It also has to be done again every week the cause remains. | Ruční sběr za soumraku funguje a ničemu dalšímu neublíží. Dokud zůstane příčina, musíš ho ale každý týden opakovat. | pest |
 | `pest.slug.1.title` | Silver trails across the leaves | Stříbrné cestičky přes listy | pest |
 | `pest.slug.1.text` | By morning the young leaves had holes, and the trails were still bright across the soil. The damp cover you laid is good for much of what lives here. It is good for this, too. | Ráno byly mladé listy děravé a přes půdu se stále leskly stopy slizu. Vlhká přikrývka prospívá mnoha zdejším životům. A také tomuto. | pest |
@@ -758,7 +810,7 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `pest.slug.3.text` | Something works through the litter after dark. Slugs are still here — they will be, and that is not failure. Hedgehogs, birds and ground beetles eat many things, and the balance they keep is never a clean sweep. Fewer holes in the leaves is all I can honestly report. It is enough. | Po setmění teď někdo prochází listím. Slimáci tu stále jsou — a budou, což není selhání. Ježci, ptáci a střevlíci jedí mnoho různých věcí; rovnováha, kterou udržují, nikdy neznamená úplné vyčištění. Mohu poctivě říct jen to, že listy mají méně děr. To stačí. | pest |
 | `pest.caterpillar.name` | Caterpillars | Housenky | pest |
 | `pest.caterpillar.reading` | nothing includes these rows in its morning | nikdo tyto řádky nezahrnuje do svého ranního jídelníčku | pest |
-| `pest.caterpillar.relief` | Check the undersides and lift them off | Prohlédni spodní strany listů a sundej je | pest |
+| `pest.caterpillar.relief` | Check the undersides and lift them off | Prohlédni spodní strany listů a housenky posbírej | pest |
 | `pest.caterpillar.reliefWhy` | Going leaf by leaf works on a small plot and takes only patience. It changes nothing about why they were the only ones looking. | Kontrola list po listu funguje na malé ploše a vyžaduje jen trpělivost. Nemění ale důvod, proč tu housenky zatím nic neloví. | pest |
 | `pest.caterpillar.1.title` | Eaten from the inside out | Vyžírané zevnitř | pest |
 | `pest.caterpillar.1.text` | White butterflies came to the brassicas, and what they left behind is feeding now. It is easy to resent this. I would rather you look at it first — the same wings you welcomed among the flowers laid these eggs. They were never two different visitors. | Bělásci přiletěli k brukvím a to, co po sobě zanechali, se teď živí. Je snadné se zlobit. Raději se nejprve podívej: stejná křídla vítaná mezi květy nakladla i tato vajíčka. Nikdy to nebyli dva různí návštěvníci. | pest |
@@ -781,6 +833,37 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `book.tab.balance.intro` | When something multiplies beyond what the rest can absorb, it is describing an absence. These pages are about reading that, not about winning against it. | Když se něco přemnoží natolik, že to zbytek systému nedokáže absorbovat, ukazuje to na něco, co chybí. Tyto stránky učí, jak to číst, ne jak nad tím zvítězit. | book |
 | `book.tab.keeping.label` | Keeping | Uchování | book |
 | `book.tab.keeping.intro` | A season gives more than a week can eat. These pages are about the two ways a garden carries itself forward — food kept, and seed kept. | Zahrada může za jednu sezónu dát víc, než se dá sníst za týden. Tyto stránky ukazují dva způsoby, jak její dary uchovat do budoucna — potraviny a osivo. | book |
+| `book.tab.album.label` | Your garden | Tvoje zahrada | book |
+| `book.tab.album.intro` | How your own garden changed, season by season. The pictures stay in this browser and in your garden file. | Jak se tvoje vlastní zahrada proměňovala, období po období. Obrázky zůstávají v tomto prohlížeči a v souboru s tvou zahradou. | book |
+| `album.meta` | Season album | Album ročních období | album |
+| `album.picture` | Your garden, {season} | Tvoje zahrada, {season} | album |
+| `album.season` | {season} · season {number} | {season} · {number}. období | album |
+| `album.today` | Your garden today | Tvoje zahrada dnes | album |
+| `album.empty` | When the season turns, a small picture of your garden is kept here, so you can see how it changed. | Až se roční období promění, uloží se sem malý obrázek tvé zahrady. Uvidíš tak, jak se změnila. | album |
+| `album.first` | The first picture in your album. | První obrázek v tvém albu. | album |
+| `album.bare` | A bare plot, with room for everything. | Holé políčko, na kterém je místo pro všechno. | album |
+| `album.compare` | Then and now | Tehdy a teď | album |
+| `album.then` | Then · {season} | Tehdy · {season} | album |
+| `album.now` | Now · {season} | Teď · {season} | album |
+| `album.slider` | Slide between then and now | Posouvej mezi tehdy a teď | album |
+| `album.sliderValue` | Then {value}% | Tehdy {value} % | album |
+| `album.pick` | Compare today with | Porovnat dnešek s obrázkem | album |
+| `album.count.elements#one` | {count} element | {count} prvek | album |
+| `album.count.elements#few` | {count} elements | {count} prvky | album |
+| `album.count.elements#many` | {count} elements | {count} prvku | album |
+| `album.count.elements#other` | {count} elements | {count} prvků | album |
+| `album.count.pairs#one` | {count} pair helping each other | {count} dvojice, která si pomáhá | album |
+| `album.count.pairs#few` | {count} pairs helping each other | {count} dvojice, které si pomáhají | album |
+| `album.count.pairs#many` | {count} pairs helping each other | {count} dvojice, která si pomáhá | album |
+| `album.count.pairs#other` | {count} pairs helping each other | {count} dvojic, které si pomáhají | album |
+| `album.count.neighbours#one` | {count} possible wild neighbour | {count} možný divoký soused | album |
+| `album.count.neighbours#few` | {count} possible wild neighbours | {count} možní divocí sousedé | album |
+| `album.count.neighbours#many` | {count} possible wild neighbours | {count} možného divokého souseda | album |
+| `album.count.neighbours#other` | {count} possible wild neighbours | {count} možných divokých sousedů | album |
+| `album.added` | New since then: {list}. | Od té doby přibylo: {list}. | album |
+| `album.gone` | No longer here: {list}. | Už tu není: {list}. | album |
+| `album.same` | The same elements still stand here; only the season has changed. | Stojí tu pořád stejné prvky, změnilo se jen roční období. | album |
+| `album.heading` | How your garden changed | Jak se tvoje zahrada proměnila | album |
 | `book.meta.wildNeighbour` | Wild neighbour | Divoký soused | book |
 | `book.meta.pairwiseConnection` | Pairwise design connection | Návrhové propojení dvou prvků | book |
 | `book.meta.principle` | Principle | Princip | book |
@@ -799,7 +882,7 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `book.keeping.ferment.name` | Fermenting | Kvašení | book |
 | `book.keeping.ferment.meta` | The crock | Kvasicí hrnec | book |
 | `book.keeping.ferment.description` | The vegetable makes the acid that keeps it. | Zelenina si vytváří kyselinu, která ji uchová. | book |
-| `book.keeping.ferment.text` | Under salt and without air, lactic acid bacteria already present on the vegetable produce acid that preserves it. It suits cabbage and many roots. Salt ratio, temperature and keeping everything below the brine all matter; consult a current, tested guide before eating anything you have fermented. | V přítomnosti soli a bez přístupu vzduchu vytvářejí bakterie mléčného kvašení, které se už na zelenině nacházejí, kyselinu, jež ji konzervuje. Hodí se pro zelí a mnoho kořenových zelenin. Záleží na poměru soli, teplotě i na tom, aby vše zůstalo pod lákem; než sníš cokoli, co jsi nechal zkvasit, poraď se s aktuálním ověřeným návodem. | book |
+| `book.keeping.ferment.text` | Under salt and without air, lactic acid bacteria already present on the vegetable produce acid that preserves it. It suits cabbage and many roots. Salt ratio, temperature and keeping everything below the brine all matter; consult a current, tested guide before eating anything you have fermented. | V přítomnosti soli a bez přístupu vzduchu vytvářejí bakterie mléčného kvašení, které se už na zelenině nacházejí, kyselinu, jež ji konzervuje. Hodí se pro zelí a mnoho kořenových zelenin. Záleží na poměru soli, teplotě i na tom, aby vše zůstalo pod lákem; než sníš cokoli vlastnoručně zkvašeného, podívej se do aktuálního ověřeného návodu. | book |
 | `book.keeping.store.name` | Simply keeping | Prosté skladování | book |
 | `book.keeping.store.meta` | The cold store | Chladný sklad | book |
 | `book.keeping.store.description` | Some crops need no processing at all — only the right dark. | Některé plodiny nepotřebují žádné zpracování — jen správnou tmu. | book |
@@ -807,7 +890,7 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `book.keeping.seed.name` | Keeping seed | Uchování osiva | book |
 | `book.keeping.seed.meta` | The seed bank | Semínkovna | book |
 | `book.keeping.seed.description` | The only harvest that makes next year possible. | Jediná úroda, která umožní příští rok. | book |
-| `book.keeping.seed.text` | Seed saved from your own garden is adapted a little to your own ground, and costs nothing to sow again. How easily it comes true varies enormously: lettuce mostly selfs and is forgiving, brassicas cross with every relative nearby, and biennials like carrot only flower in their second year. Seed given away is also the only seed that survives a bad year in one garden. | Osivo z vlastní zahrady je trochu přizpůsobené tvé vlastní půdě a při dalším výsevu nic nestojí. Jak snadno si zachová své vlastnosti v potomstvu, se velmi liší: salát se většinou opyluje sám a leccos mu odpustíš, košťáloviny se kříží s každým blízkým příbuzným a dvouleté rostliny, jako je mrkev, kvetou až ve druhém roce. Osivo, které daruješ dál, je také jediné, které přežije špatný rok v jedné zahradě. | book |
+| `book.keeping.seed.text` | Seed saved from your own garden is adapted a little to your own ground, and costs nothing to sow again. How easily it comes true varies enormously: lettuce mostly selfs and is forgiving, brassicas cross with every variety of their species nearby, and biennials like carrot only flower in their second year. Seed given away is also the safest seed: it survives a bad year in one garden. | Osivo z vlastní zahrady je trochu přizpůsobené tvé vlastní půdě a při dalším výsevu nic nestojí. Jak snadno si zachová své vlastnosti v potomstvu, se velmi liší: salát se většinou opyluje sám a leccos mu odpustíš, košťáloviny se kříží s každou odrůdou stejného druhu v okolí a dvouleté rostliny, jako je mrkev, kvetou až ve druhém roce. Osivo, které daruješ dál, je také nejlépe pojištěné: přežije i špatný rok v jedné zahradě. | book |
 | `book.balance.reading.name` | The problem is the solution | Problém je řešení | book |
 | `book.balance.reading.meta` | Principle | Princip | book |
 | `book.balance.reading.description` | An outbreak names what a garden is missing. Removing the outbreak does not supply it. | Přemnožení ukazuje, co zahradě chybí. Samotné odstranění přemnožených jedinců chybějící vztah nenahradí. | book |
@@ -815,7 +898,7 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `book.balance.aphid.name` | Aphids and their predators | Mšice a jejich predátoři | book |
 | `book.balance.aphid.meta` | Reading an outbreak | Čtení přemnožení | book |
 | `book.balance.aphid.description` | A sudden rise in aphid numbers is information about the garden, not only about the aphids. | Náhlý nárůst počtu mšic je informací o zahradě, nejen o mšicích. | book |
-| `book.balance.aphid.text` | Aphid populations can build very quickly in warm weather. Where a long flowering season and dry overwintering cavities exist, predators such as some ladybird species, hoverfly larvae and lacewings may be present as well — although which species arrive, and how much difference they make, varies with place, weather and season. Broad pesticide treatments reduce those predators too, which is why an outbreak often returns worse after them. | Populace mšic se za teplého počasí mohou zvětšit velmi rychle. Tam, kde je dlouhá kvetoucí sezóna a suché dutiny pro přezimování, mohou být přítomní i predátoři, například některé druhy slunéček, larvy pestřenek a zlatooček — to, které druhy dorazí a jak velký rozdíl udělají, se však liší podle místa, počasí a ročního období. Širokospektrální pesticidy omezují i tyto predátory, a proto se přemnožení po jejich použití často vrací ještě horší. | book |
+| `book.balance.aphid.text` | Aphid populations can build very quickly in warm weather. Where a long flowering season and dry overwintering cavities exist, predators such as some ladybug species, hoverfly larvae and lacewings may be present as well — although which species arrive, and how much difference they make, varies with place, weather and season. Broad pesticide treatments reduce those predators too, which is why an outbreak often returns worse after them. | Populace mšic se za teplého počasí mohou zvětšit velmi rychle. Tam, kde je dlouhá kvetoucí sezóna a suché dutiny pro přezimování, mohou být přítomní i predátoři, například některé druhy slunéček, larvy pestřenek a zlatooček — to, které druhy dorazí a jak velký rozdíl udělají, se však liší podle místa, počasí a ročního období. Širokospektrální pesticidy omezují i tyto predátory, a proto se přemnožení po jejich použití často vrací ještě horší. | book |
 | `book.balance.slug.name` | Slugs and night foragers | Slimáci a noční hledači potravy | book |
 | `book.balance.slug.meta` | Reading an outbreak | Čtení přemnožení | book |
 | `book.balance.slug.description` | Damp cover is good for soil life. It is also good for slugs — one decision does both. | Vlhký pokryv prospívá životu v půdě. Prospívá i slimákům — jedno rozhodnutí dělá obojí. | book |
@@ -894,7 +977,7 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `livingLesson.ready.label` | ✦ Ask the garden for help | ✦ Požádej zahradu o pomoc | livingLesson |
 | `livingLesson.ready.hint` | The garden looks at your plot and offers one thing worth trying. | Zahrada se podívá na tvůj pozemek a nabídne jednu věc, kterou stojí za to vyzkoušet. | livingLesson |
 | `livingLesson.again.label` | ✦ Ask the garden again | ✦ Zeptej se zahrady znovu | livingLesson |
-| `livingLesson.error.locked` | Let soil and water begin their conversation first — complete two learning acts, then listen again. | Nejdřív nech půdu a vodu, aby se propojily — dokonči dva kroky učení a potom naslouchej znovu. | livingLesson |
+| `livingLesson.error.locked` | Let soil and water begin their conversation first — complete two learning acts, then listen again. | Nejdřív propoj půdu s vodou — dokonči dva kroky učení a potom naslouchej znovu. | livingLesson |
 | `livingLesson.error.active` | The garden is still waiting on what it already asked of you. Change something, then come back. | Zahrada stále čeká na to, k čemu tě už vyzvala. Něco změň a vrať se. | livingLesson |
 | `livingLesson.toast.started` | ✦ The garden asked something of you | ✦ Zahrada tě o něco požádala | livingLesson |
 | `livingLesson.toast.completed` | ✦ The garden saw it. What you changed is now part of what it knows. | ✦ Zahrada změnu zaznamenala. Výsledek je teď součástí dalšího pozorování. | livingLesson |
@@ -934,9 +1017,9 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `livingLesson.candidate.share.why` | Fair share connects ecological abundance with people; it is an action, not just a score. | Spravedlivé sdílení propojuje hojnost zahrady s lidmi; je to skutečný čin, ne jen skóre. | livingLesson |
 | `livingLesson.candidate.share.success` | Complete one sharing action. | Daruj jednu věc prostřednictvím komunitního stolu. | livingLesson |
 | `livingLesson.candidate.guild.title` | Help good neighbours cooperate | Pomoz dobrým sousedům spolupracovat | livingLesson |
-| `livingLesson.candidate.guild.action` | Move or add related elements beside one another until their useful relationship forms an active guild. | Přesuň nebo přidej související prvky vedle sebe, dokud mezi nimi nevznikne aktivní návrhové propojení. | livingLesson |
+| `livingLesson.candidate.guild.action` | Move or add related elements beside one another until their useful relationship forms an active design connection. | Přesuň nebo přidej související prvky vedle sebe, dokud mezi nimi nevznikne aktivní návrhové propojení. | livingLesson |
 | `livingLesson.candidate.guild.why` | Permaculture design asks what each element gives and needs, then uses placement to connect them. | Permakulturní návrh se ptá, co každý prvek poskytuje a potřebuje, a potom jejich propojení vytváří pomocí umístění. | livingLesson |
-| `livingLesson.candidate.guild.success` | Discover the first active garden guild. | Objev první aktivní návrhové propojení. | livingLesson |
+| `livingLesson.candidate.guild.success` | Discover the first active design connection. | Objev první aktivní návrhové propojení. | livingLesson |
 | `livingLesson.candidate.balance.title` | Balance the living web | Hledej rovnováhu v živé síti | livingLesson |
 | `livingLesson.candidate.balance.action` | Improve the weakest relationship without removing the strongest one; watch whether the gap narrows. | Zlepši nejslabší vztah bez odstranění toho nejsilnějšího; sleduj, jestli se rozdíl zmenšuje. | livingLesson |
 | `livingLesson.candidate.balance.why` | A resilient garden depends on several relationships supporting one another, not one isolated maximum. | Odolná zahrada závisí na několika vztazích, které se navzájem podporují, ne na jednom izolovaném maximu. | livingLesson |
@@ -956,6 +1039,8 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `livingLesson.action.habitat.connect` | Place shelter close to food or cover so wildlife finds a connected refuge. | Umísti úkryt blízko potravy nebo pokryvu, aby volně žijící druhy našly propojené útočiště. | livingLesson |
 | `challenge.start` | Start challenge → | Začít výzvu → | challenge |
 | `challenge.skip` | Skip the challenge | Přeskočit výzvu | challenge |
+| `challenge.later` | Leave it for later | Nechat na později | challenge |
+| `challenge.waiting` | Challenge waiting | Výzva čeká | challenge |
 | `challenge.practiceRetained` | Practice retained | Dovednost zachována | challenge |
 | `challenge.whatRemains` | What remains | Co zůstává | challenge |
 | `challenge.complete` | Challenge complete — the lesson remains | Výzva dokončena — zkušenost zůstává | challenge |
@@ -994,7 +1079,7 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `challenge.hugel.title` | Test a layered wood bed | Vyzkoušej vrstvený záhon se dřevem | challenge |
 | `challenge.hugel.principle` | Observe experimental systems | Pozoruj experimentální systémy | challenge |
 | `challenge.hugel.story` | Suitable untreated woody material can be tested in a raised bed instead of removed. Results vary with soil, climate, wood, construction and time. | Vhodný neošetřený dřevitý materiál můžeš místo odstranění vyzkoušet ve vyvýšeném záhonu. Výsledky se liší podle půdy, podnebí, dřeva, konstrukce a času. | challenge |
-| `challenge.hugel.prompt` | Build one common layer sequence from the ground up, then plan to monitor settling, moisture and plant growth rather than assuming success. | Sestav jednu běžnou posloupnost vrstev od země nahoru a potom plánuj sledování sesedání, vlhkosti a růstu rostlin, místo abys předem počítal s úspěchem. | challenge |
+| `challenge.hugel.prompt` | Build one common layer sequence from the ground up, then plan to monitor settling, moisture and plant growth rather than assuming success. | Sestav jednu běžnou posloupnost vrstev od země nahoru a potom naplánuj sledování sesedání, vlhkosti a růstu rostlin; s úspěchem předem nepočítej. | challenge |
 | `challenge.hugel.skill` | building a layered hügelkultur bed | stavba vrstveného záhonu typu hügelkultur | challenge |
 | `challenge.hugel.lesson` | Logs, branches, organic matter, compost and soil are one common sequence — not a proven universal recipe. Avoid treated, diseased or invasive wood, expect settling and observe whether the bed actually helps in your conditions. | Kmeny, větve, organická hmota, kompost a půda tvoří jednu běžnou posloupnost — ne univerzálně ověřený recept. Vyhni se ošetřenému, nemocnému nebo invaznímu dřevu, počítej se sesedáním a pozoruj, jestli záhon ve tvých podmínkách skutečně pomáhá. | challenge |
 | `challenge.hugel.layer.logs.name` | Logs & trunks | Kmeny a polena | challenge |
@@ -1008,6 +1093,16 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `challenge.hugel.layer.soil.name` | Topsoil & plants | Ornice a rostliny | challenge |
 | `challenge.hugel.layer.soil.note` | make the living growing layer | vytvoří živou pěstební vrstvu | challenge |
 | `challenge.hugel.nextLayer` | next layer? | další vrstva? | challenge |
+| `challenge.hugel.right.logs` | Yes — logs and trunks form the woody base. | Ano — kmeny a polena vytvoří dřevitý základ. | challenge |
+| `challenge.hugel.right.branches` | Yes — branches and twigs fill the larger gaps. | Ano — větve a větvičky vyplní větší mezery. | challenge |
+| `challenge.hugel.right.leaves` | Yes — leaves and straw add a carbon-rich layer. | Ano — listí a sláma přidají vrstvu bohatou na uhlík. | challenge |
+| `challenge.hugel.right.compost` | Yes — finished compost places fertility near the roots. | Ano — zralý kompost dodá živiny ke kořenům. | challenge |
+| `challenge.hugel.right.soil` | Yes — topsoil and plants make the living, growing layer. | Ano — ornice a rostliny vytvoří živou pěstební vrstvu. | challenge |
+| `challenge.hugel.next.logs` | Not yet. Logs and trunks come first: they form the woody base. | Ještě ne. Nejdřív přijdou kmeny a polena: vytvoří dřevitý základ. | challenge |
+| `challenge.hugel.next.branches` | Not yet. Branches and twigs come next: they fill the larger gaps. | Ještě ne. Teď jsou na řadě větve a větvičky: vyplní větší mezery. | challenge |
+| `challenge.hugel.next.leaves` | Not yet. Leaves and straw come next: they add a carbon-rich layer. | Ještě ne. Teď je na řadě listí a sláma: přidají vrstvu bohatou na uhlík. | challenge |
+| `challenge.hugel.next.compost` | Not yet. Finished compost comes next: it places fertility near the roots. | Ještě ne. Teď je na řadě zralý kompost: dodá živiny ke kořenům. | challenge |
+| `challenge.hugel.next.soil` | Not yet. Topsoil and plants come last: they make the living, growing layer. | Ještě ne. Nakonec přijdou ornice a rostliny: vytvoří živou pěstební vrstvu. | challenge |
 | `challenge.hugel.impact` | The woody-bed practice supports water awareness while the mound remains in the garden. | Zkušenost s dřevem vyplněným záhonem prohlubuje porozumění vodě, dokud záhon zůstává v zahradě. | challenge |
 | `challenge.rain.title` | Guide every drop | Veď každou kapku | challenge |
 | `challenge.rain.principle` | Slow, spread & sink | Zpomal, rozveď a nech vsáknout | challenge |
@@ -1024,7 +1119,7 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `challenge.rain.screen.name` | Leaf screen | Sítko na listí | challenge |
 | `challenge.rain.screen.note` | keep debris out | zachytí nečistoty | challenge |
 | `challenge.rain.barrel.name` | Covered barrel | Zakrytý sud | challenge |
-| `challenge.rain.barrel.note` | store clean water | uchová zachycenou vodu | challenge |
+| `challenge.rain.barrel.note` | store the screened water | uchová zachycenou vodu | challenge |
 | `challenge.rain.swale.name` | Planted swale | Osázený vsakovací průleh | challenge |
 | `challenge.rain.swale.note` | soak overflow into soil | vsákne přepad do půdy | challenge |
 | `challenge.rain.impact` | The safe rain-chain practice supports a rain-harvesting element while it remains in the garden. | Tato dovednost posiluje účinek zachytávání dešťové vody, dokud systém zůstává v zahradě. | challenge |
@@ -1054,7 +1149,7 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `challenge.kitchen.impact` | The preservation plan supports food continuity while the kitchen remains in the garden. | Plán uchování úrody pomáhá zajistit potraviny i mimo sklizeň, dokud kuchyně zůstává v zahradě. | challenge |
 | `challenge.ladybug.title` | Restore the balance | Obnov rovnováhu | challenge |
 | `challenge.ladybug.principle` | Work with living systems | Spolupracuj s živými systémy | challenge |
-| `challenge.ladybug.story` | Aphids have appeared on the young leaves. The goal is not to erase every insect, but to rebuild the relationships that keep outbreaks in check. | Na mladých listech se objevily mšice. Cílem není vyhubit každý hmyz, ale obnovit vztahy, které udržují přemnožení pod kontrolou. | challenge |
+| `challenge.ladybug.story` | Aphids have appeared on the young leaves. The goal is not to erase every insect, but to rebuild the relationships that keep outbreaks in check. | Na mladých listech se objevily mšice. Cílem není vyhubit všechen hmyz, ale obnovit vztahy, které udržují přemnožení pod kontrolou. | challenge |
 | `challenge.ladybug.prompt` | Select the three actions that support ladybugs, hoverflies and other natural predators, then restore balance. | Vyber tři kroky, které podporují slunéčka, pestřenky a další přirozené predátory, a potom obnov rovnováhu. | challenge |
 | `challenge.ladybug.skill` | choosing habitat-based pest management | volba šetrné ochrany rostlin založené na podpoře životního prostoru | challenge |
 | `challenge.ladybug.lesson` | Flowering plants feed adult predators, hollow stems offer shelter and patient observation gives them time to respond. Broad pesticides break this balance. | Kvetoucí rostliny živí dospělé predátory, duté stonky poskytují úkryt a trpělivé pozorování jim dává čas zareagovat. Širokospektrální pesticidy tuto rovnováhu narušují. | challenge |
@@ -1113,15 +1208,15 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `challenge.seeds.prompt` | Inspect each simplified seed batch and decide whether to store it, wait for better conditions, or reject it. Real crops may require species-specific guidance. | Prohlédni každou zjednodušenou dávku osiva a rozhodni, jestli ji uložit, počkat na lepší podmínky, nebo odmítnout. Skutečné plodiny mohou vyžadovat pokyny pro konkrétní druh. | challenge |
 | `challenge.seeds.skill` | reading seed maturity, dryness, health and breeding context | posuzování zralosti, suchosti, zdravotního stavu osiva a šlechtitelských souvislostí | challenge |
 | `challenge.seeds.lesson` | Save fully dry, mature seed from suitable open-pollinated plants. Hybrid offspring may not resemble the parent, and cross-pollinating crops need enough plants and suitable isolation. Disease risk is crop- and pathogen-specific: visibly mouldy seed should not be stored, while a symptom on the parent does not automatically mean every seed is unsafe. | Uchovávej zcela suchá a zralá semena vhodných volně opylovaných rostlin. Potomstvo hybridů nemusí vypadat jako rodič a plodiny opylované křížem potřebují dostatek rostlin i vhodnou izolaci. Riziko chorob závisí na plodině a patogenu: viditelně plesnivé osivo se nemá skladovat, zatímco příznak na mateřské rostlině automaticky neznamená, že je každé semeno nebezpečné. | challenge |
-| `challenge.seeds.batch.herb.title` | Dry herb seed heads | Suché hlávky bylinek se semeny | challenge |
-| `challenge.seeds.batch.herb.clue` | Brown, crisp and from the healthiest plant | Hnědé, křehké a z nejzdravější rostliny | challenge |
-| `challenge.seeds.batch.leafy.title` | Green lettuce seed heads | Zelené hlávky salátu se semeny | challenge |
-| `challenge.seeds.batch.leafy.clue` | Soft, green and still filling | Měkké, zelené a stále se plní | challenge |
-| `challenge.seeds.batch.cabbageWet.title` | Pods after morning rain | Lusky po ranním dešti | challenge |
+| `challenge.seeds.batch.herb.title` | Dry herb seed heads | Suchá plodenství bylinek | challenge |
+| `challenge.seeds.batch.herb.clue` | Brown, crisp and from the healthiest plant | Hnědá, křehká a z nejzdravější rostliny | challenge |
+| `challenge.seeds.batch.leafy.title` | Green lettuce seed heads | Zelená plodenství salátu | challenge |
+| `challenge.seeds.batch.leafy.clue` | Soft, green and still filling | Měkká, zelená a stále se plní | challenge |
+| `challenge.seeds.batch.cabbageWet.title` | Pods after morning rain | Šešule po ranním dešti | challenge |
 | `challenge.seeds.batch.cabbageWet.clue` | Mature, but damp to the touch | Zralé, ale na dotek vlhké | challenge |
 | `challenge.seeds.batch.mould.title` | Mouldy seed batch | Plesnivá dávka osiva | challenge |
 | `challenge.seeds.batch.mould.clue` | The seed itself is damp and visibly mouldy | Samotné osivo je vlhké a viditelně plesnivé | challenge |
-| `challenge.seeds.batch.cabbageDry.title` | Clean cabbage pods | Čisté lusky zelí | challenge |
+| `challenge.seeds.batch.cabbageDry.title` | Clean cabbage pods | Čisté šešule zelí | challenge |
 | `challenge.seeds.batch.cabbageDry.clue` | Papery, dry and fully mature | Papírově suché a zcela zralé | challenge |
 | `challenge.seeds.action.save.name` | Store in seed bank | Ulož do semínkovny | challenge |
 | `challenge.seeds.action.save.note` | mature, dry and healthy | zralé, suché a zdravé | challenge |
@@ -1149,7 +1244,7 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `challenge.quiz.hot.dig.label` | Dig the beds open | Rozryj záhony | challenge |
 | `challenge.quiz.hot.dig.note` | let air reach the roots | ať se vzduch dostane ke kořenům | challenge |
 | `challenge.quiz.hot.explanation` | Deep morning watering plus mulch reaches roots and slows evaporation. | Ranní hluboká zálivka spolu s mulčem dostane vodu ke kořenům a zpomalí odpařování. | challenge |
-| `challenge.quiz.bed.question` | You want a new bed on lawn without damaging the soil web. | Chceš založit nový záhon na trávníku, aniž bys poškodil živou půdní síť. | challenge |
+| `challenge.quiz.bed.question` | You want a new bed on lawn without damaging the soil web. | Chceš založit nový záhon na trávníku a nepoškodit přitom živou půdní síť. | challenge |
 | `challenge.quiz.bed.layer.label` | Layer cardboard, compost & mulch | Navrstvi karton, kompost a mulč | challenge |
 | `challenge.quiz.bed.layer.note` | plant through the surface | sázej přímo do povrchu | challenge |
 | `challenge.quiz.bed.rotavate.label` | Rotavate the soil twice | Dvakrát půdu prokypři rotavátorem | challenge |
@@ -1184,6 +1279,7 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `completion.summary.flourishing.eyebrow` | Le Jardin · Learning certificate | Le Jardin · Osvědčení o učení | completion |
 | `completion.summary.closeReflection` | Close garden reflection | Zavřít zamyšlení se zahradou | completion |
 | `completion.summary.closeCertificate` | Close learning certificate | Zavřít osvědčení o učení | completion |
+| `completion.summary.keepCaring` | Keep caring for the garden | Dál pečovat o zahradu | completion |
 | `completion.summary.nameReflection` | Gardener name for this reflection | Jméno zahradníka pro toto zamyšlení | completion |
 | `completion.summary.nameCertificate` | Gardener name on the learning certificate | Jméno zahradníka na osvědčení o učení | completion |
 | `completion.summary.first.voice` | You completed a first cycle of care. Now let time, harvest and repeated relationships test what you designed. | První cyklus péče je dokončený. Teď nech čas, úrodu a opakující se vztahy prověřit svůj návrh. | completion |
@@ -1203,6 +1299,27 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `completion.summary.print` | 🖨 Print | 🖨 Tisk | completion |
 | `completion.summary.credit` | Le Jardin | Le Jardin | completion |
 | `completion.summary.perfect` | Every learning theme is represented — keep observing the real garden. | Každé téma učení je zastoupené — dál pozoruj skutečnou zahradu. | completion |
+| `finale.kicker` | Six acts, one garden | Šest dějství, jedna zahrada | finale |
+| `finale.title` | This is your garden | Tohle je tvoje zahrada | finale |
+| `finale.oldest` | Standing here longest: {element} | Nejdéle tu stojí: {element} | finale |
+| `finale.soil.linked` | {pair}: a cover that protects the roots nearby. | {pair}: pokryv, který chrání kořeny poblíž. | finale |
+| `finale.soil.plain` | What the soil received from you: {elements}. | Co od tebe dostala půda: {elements}. | finale |
+| `finale.water.linked` | {pair}: caught rain with somewhere useful to go. | {pair}: zachycený déšť, který má kde být užitečný. | finale |
+| `finale.water.plain` | Here the rain can pause: {elements}. | Tady se déšť může zastavit: {elements}. | finale |
+| `finale.food.linked` | {pair}: flowers that help the harvest nearby. | {pair}: květy, které pomáhají úrodě poblíž. | finale |
+| `finale.food.plain` | Food is growing here: {elements}. | Tady roste jídlo: {elements}. | finale |
+| `finale.shelter.plain` | Room for other lives: {elements}. | Místo pro jiné živé tvory: {elements}. | finale |
+| `finale.share.first` | Your first gift to the community: {gift}. | Tvůj první dar komunitě: {gift}. | finale |
+| `finale.share.count#one` | {count} gift has gone out through your gate. | Tvou brankou odešel {count} dar. | finale |
+| `finale.share.count#few` | {count} gifts have gone out through your gate. | Tvou brankou odešly {count} dary. | finale |
+| `finale.share.count#many` | {count} gifts have gone out through your gate. | Tvou brankou odešlo {count} daru. | finale |
+| `finale.share.count#other` | {count} gifts have gone out through your gate. | Tvou brankou odešlo {count} darů. | finale |
+| `finale.gift.seed` | {name} (seed) | {name} (osivo) | finale |
+| `finale.challenge` | What the changing season asked of you: {title}. | Co po tobě chtěla proměna ročního období: {title}. | finale |
+| `finale.toReflection` | Reflect on this cycle → | Zamyslet se nad tímto cyklem → | finale |
+| `finale.backToReflection` | Back to my reflection | Zpět k zamyšlení | finale |
+| `finale.skip` | Skip the scene | Přeskočit scénu | finale |
+| `finale.replay` | Watch your garden come alive | Podívat se, jak tvoje zahrada ožívá | finale |
 | `completion.status.bare` | A bare plot — ready to begin | Holý pozemek — připravený začít | completion |
 | `completion.status.beginning` | A living beginning | Živý začátek | completion |
 | `completion.status.connections` | Connections taking shape | Propojení se utvářejí | completion |
@@ -1216,7 +1333,7 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `completion.reason.seasons` | Observe the design through a full turn of four seasons. | Pozoruj návrh během celého cyklu čtyř ročních období. | completion |
 | `completion.reason.systems` | Bring every resilience relationship to at least 45%. | Dostaň každý vztah odolnosti alespoň na 45 %. | completion |
 | `completion.reason.guilds` | Keep at least two useful design connections active in the current garden. | Udrž v aktuální zahradě alespoň dvě užitečná návrhová propojení aktivní. | completion |
-| `completion.reason.sharing` | Let two genuine gifts circulate without expecting personal repayment. | Nech obíhat dva opravdové dary, aniž bys čekal osobní protislužbu. | completion |
+| `completion.reason.sharing` | Let two genuine gifts circulate without expecting personal repayment. | Nech obíhat dva opravdové dary bez očekávání osobní protislužby. | completion |
 | `completion.reason.harvest` | Grow and harvest something from this garden. | Vypěstuj a skliď něco z této zahrady. | completion |
 | `completion.reason.challenges` | Retain learning from at least three different seasonal challenges. | Uchovej si poznatky alespoň ze tří různých sezónních výzev. | completion |
 | `certificate.title` | Certificate of Learning | Osvědčení o učení | certificate |
@@ -1255,9 +1372,9 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `garden.empty.guided.title` | Begin with my soil | Začít s mou půdou | garden |
 | `garden.empty.explore.title` | Start shaping your garden | Začni utvářet svou zahradu | garden |
 | `garden.empty.guided.desktop` | Choose compost or mulch on the left, then place it on the bare plot. One meaningful action is enough to begin. | Vlevo vyber kompost nebo mulč a potom ho umísti na holý pozemek. Na začátek stačí jeden smysluplný krok. | garden |
-| `garden.empty.guided.mobile` | Choose compost or mulch under Build, then place it on the bare plot. One meaningful action is enough to begin. | V části Stavba vyber kompost nebo mulč a potom ho umísti na holý pozemek. Na začátek stačí jeden smysluplný krok. | garden |
+| `garden.empty.guided.mobile` | Choose compost or mulch under Build, then place it on the bare plot. One meaningful action is enough to begin. | V části Stavět vyber kompost nebo mulč a potom ho umísti na holý pozemek. Na začátek stačí jeden smysluplný krok. | garden |
 | `garden.empty.explore.desktop` | Choose any element on the left, then place it on the plot. Related neighbours become stronger when they are close. | Vlevo vyber libovolný prvek a potom ho umísti na pozemek. Související prvky se mohou navzájem podporovat, když jsou blízko sebe. | garden |
-| `garden.empty.explore.mobile` | Choose any element under Build, then place it on the plot. Related neighbours become stronger when they are close. | V části Stavba vyber libovolný prvek a potom ho umísti na pozemek. Související prvky se mohou navzájem podporovat, když jsou blízko sebe. | garden |
+| `garden.empty.explore.mobile` | Choose any element under Build, then place it on the plot. Related neighbours become stronger when they are close. | V části Stavět vyber libovolný prvek a potom ho umísti na pozemek. Související prvky se mohou navzájem podporovat, když jsou blízko sebe. | garden |
 | `garden.placement.chooseNew` | Choose a new place | Vyber nové místo | garden |
 | `garden.placement.tap` | Tap anywhere inside the garden plot. | Klepni kamkoli dovnitř zahradního pozemku. | garden |
 | `garden.placement.clear` | Tap a clear place inside the garden plot. | Klepni na volné místo uvnitř zahradního pozemku. | garden |
@@ -1273,37 +1390,37 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `garden.remove` | Remove from plot | Odstranit z pozemku | garden |
 | `garden.give` | Give to | Darovat komu | garden |
 | `error.dropOutside` | Drop it on the green plot to plant it. | Polož to na zelený pozemek a zasaď to. | error |
-| `error.seedBankRequired` | 🌰 Plant a Seed bank first — every crop here starts as saved community seed. | 🌰 Nejprve zasaď semínkovnu — každá plodina tady začíná jako uchované komunitní osivo. | error |
+| `error.seedBankRequired` | 🌰 Plant a Seed bank first — every crop here starts as saved community seed. | 🌰 Nejprve umísti semínkovnu — každá plodina tady začíná jako uchované komunitní osivo. | error |
 | `error.saveUnavailable` | This browser could not save your garden. Keep this tab open, or save the garden to a file. | Prohlížeč nedokázal tvoji zahradu uložit. Nech tuhle kartu otevřenou, nebo si zahradu ulož do souboru. | error |
 | `error.seedPacketUsed` | One seed packet of this crop is available per season — or sow from your own saved seed. Turn the season before sowing it again. | Pro každé roční období je k dispozici jeden sáček osiva této plodiny — nebo zasej vlastní uchované osivo. Než plodinu zaseješ z dalšího sáčku, přejdi do dalšího období. | error |
 | `error.resources` | Not enough game shares or budget — share a genuine surplus, learn through a challenge or wait for a community offering. | Nemáš dost žetonů zapojení ani rozpočtu — sdílej skutečný přebytek, uč se ve výzvě nebo počkej na nabídku komunity. | error |
 | `error.kitchenRequired` | 🏵 Build a Garden kitchen first — preserving needs a stove and shelves. | 🏵 Nejprve postav zahradní kuchyni — uchovávání úrody potřebuje sporák a police. | error |
-| `error.seedStorageRequired` | 🌰 Plant a Seed bank first — saved seed needs somewhere dry to wait. | 🌰 Nejprve zasaď semínkovnu — uchované osivo potřebuje suché místo, kde počká. | error |
+| `error.seedStorageRequired` | 🌰 Plant a Seed bank first — saved seed needs somewhere dry to wait. | 🌰 Nejprve umísti semínkovnu — uchované osivo potřebuje suché místo, kde počká. | error |
 | `error.sharingLocked` | Sharing opens in the community act, after the garden has soil, water, food and habitat. | Sdílení se otevře, až bude mít zahrada půdu, vodu, potraviny a životní prostor. | error |
 | `error.cherryLocked` | The cherry surplus will glow when the community act begins. First build soil, water, food and habitat. | Přebytek třešní se rozzáří, až se otevře komunitní část hry. Nejdřív vybuduj půdu, vodu, potraviny a životní prostor. | error |
 | `error.giveLocked` | The sharing table opens in the community act. Build the garden’s four living layers first. | Stůl sdílení se otevře po dokončení čtyř živých vrstev zahrady. | error |
-| `error.tableContribution` | The table begins with contribution, not a vending machine. Share one real harvest or established spare, then neighbours may answer in time. | Stůl začíná příspěvkem, ne jako automat na zboží. Sdílej skutečnou úrodu nebo ustálený přebytek a sousedé možná časem odpoví. | error |
+| `error.tableContribution` | The table begins with a contribution; it is not a vending machine. Share one real harvest or established spare, then neighbours may answer in time. | Stůl začíná příspěvkem; není to automat na zboží. Sdílej skutečnou úrodu nebo zakořeněný přebytek a sousedé možná časem odpoví. | error |
 | `error.tableFull` | The table is already full — take what you need first. | Stůl je už plný — nejdřív si vezmi, co potřebuješ. | error |
 | `error.checkedAlready` | You already checked since the last gift or seasonal turn. Let the community rhythm breathe before checking again. | Od posledního daru nebo sezónního tahu už proběhla kontrola. Nech rytmus komunity chvíli plynout, než se podíváš znovu. | error |
 | `error.noSurplus` | Nobody has surplus right now — check back after another genuine gift or the next season. | Nikdo teď nemá přebytek — podívej se znovu po dalším opravdovém daru nebo v další sezóně. | error |
 | `error.outOfSeason` | This produce is out of season — preserve it in the kitchen to share later. | Tato úroda není v sezóně — uchovej ji v kuchyni a poděl se o ni později. | error |
 | `error.seasonOrder` | Seasons move in order. | Roční období postupují v daném pořadí. | error |
 | `toast.payShares` | 🌱 Paying with participation shares — contributed time and knowledge. | 🌱 Platíš žetony zapojení — věnovaným časem a znalostmi. | toast |
-| `toast.payEuros` | € Paying from the project garden fund. | € Platíš z fondu projektové zahrady. | toast |
+| `toast.payEuros` | € Paying from the project garden fund. | € Platíš z fondu zahradního projektu. | toast |
 | `toast.community.noSurplus` | Nobody has surplus right now — check back after another genuine gift or the next season. | Nikdo teď nemá přebytek — podívej se znovu po dalším opravdovém daru nebo v další sezóně. | toast |
 | `toast.spring.seedlings` | 🌱 Spring sowing! Your seed bank earned free seedlings on the sharing table. | 🌱 Jarní výsev! Tvoje semínkovna získala na stole sdílení sazenice zdarma. | toast |
-| `toast.autumn.surplus` | 🍒 The cherry tree gave a seasonal surplus. The shared pool grew by 3; harvest it if you want to make a personal gift. | 🍒 Třešeň dala sezónní přebytek. Společná zásoba vzrostla o 3; skliď ho, pokud chceš věnovat osobní dar. | toast |
+| `toast.autumn.surplus` | 🍒 The cherry tree gave a seasonal surplus. The shared pool grew by 3. The next cherries ripen in summer: pick some then for a gift of your own. | 🍒 Třešeň dala sezónní přebytek. Společná zásoba vzrostla o 3. Další třešně dozrají v létě: tehdy si nějaké natrhej na vlastní dar. | toast |
 | `toast.summer.thirst` | ☀️ High summer — the beds are thirsty. Add safe rain harvesting for irrigation; a bird bath supports wildlife but does not water the beds. | ☀️ Vrcholné léto — záhony mají žízeň. Přidej zachytávání dešťové vody pro zavlažování; ptačí pítko a koupátko podpoří volně žijící druhy, ale záhony nezavlaží. | toast |
 | `toast.winter.mulched` | ❄️ The garden sleeps — your mulch blanket keeps the soil life safe underneath. | ❄️ Zahrada spí — tvoje mulčovací pokrývka chrání život v půdě pod sebou. | toast |
 | `toast.winter.bare` | ❄️ Frost bites bare soil — a mulch blanket would protect the life underneath. | ❄️ Mráz kouše do holé půdy — mulčovací pokrývka by chránila život pod ní. | toast |
-| `toast.cherries.clean` | The tree is picked clean — share them fresh or preserve them as jam. | Na stromě nezůstala jediná třešeň — poděl se o ně čerstvé, nebo je uchovej jako džem. | toast |
+| `toast.cherries.clean` | The tree is picked clean — share them, sell them fresh at the village stall, or preserve them once the kitchen is built. | Strom je obraný — třešně sdílej, prodej čerstvé na vesnickém stánku, nebo je zavař, až bude stát kuchyně. | toast |
 | `toast.apples` | 🍎 Apples harvested (+3) — share them fresh or dry them in the kitchen. | 🍎 Jablka sklizena (+3) — poděl se o ně čerstvá, nebo je usuš v zahradní kuchyni. | toast |
 | `toast.forage.reward` | 🌿 You gathered wild nettles & greens for free compost tea — a gift of fertility for the community. +1 share! | 🌿 Plané kopřivy a zelené části rostlin nasbírány na kompostový výluh zdarma — dar živin pro komunitu. +1 žeton! | toast |
-| `toast.forage.repeat` | 🌿 Wild greens gathered for your compost tea — nature’s free plant food. | 🌿 Divoké zelené složky nasbírány na kompostový výluh — bezplatná potrava pro rostliny od přírody. | toast |
-| `toast.forage.missing` | 🌿 Wild greens gathered! With a compost or mulch bed they would brew free plant feed. | 🌿 Divoké zelené složky nasbírány! S kompostem nebo mulčovacím záhonem by z nich vzniklo bezplatné rostlinné hnojivo. | toast |
+| `toast.forage.repeat` | 🌿 Wild greens gathered for your compost tea — nature’s free plant food. | 🌿 Plané zelené rostliny nasbírány na kompostový výluh — bezplatná potrava pro rostliny od přírody. | toast |
+| `toast.forage.missing` | 🌿 Wild greens gathered! With a compost or mulch bed they would brew free plant feed. | 🌿 Plané zelené rostliny nasbírány! S kompostem nebo zamulčovaným záhonem by z nich vzniklo bezplatné rostlinné hnojivo. | toast |
 | `toast.leaves.reward` | 🍂 All leaves raked into your compost — nature’s free fertility. +1 share! | 🍂 Všechno listí shrabané do kompostu — živiny zdarma od přírody. +1 žeton! | toast |
 | `toast.leaves.repeat` | 🍂 All leaves raked into your compost — the soil food web says thank you. | 🍂 Všechno listí shrabané do kompostu — potravní síť v půdě děkuje. | toast |
-| `toast.leaves.missing` | 🍂 Leaves raked! With a compost or mulch bed they would become free fertility. | 🍂 Listí shrabané! S kompostem nebo mulčovacím záhonem by se proměnilo v živiny pro půdu zdarma. | toast |
+| `toast.leaves.missing` | 🍂 Leaves raked! With a compost or mulch bed they would become free fertility. | 🍂 Listí shrabané! S kompostem nebo zamulčovaným záhonem by se proměnilo v živiny pro půdu zdarma. | toast |
 | `a11y.gameAreas` | Game areas | Oblasti hry | a11y |
 | `a11y.buildAndPlant` | Build and plant | Stavění a sázení | a11y |
 | `a11y.communitySharing` | Community sharing | Komunitní sdílení | a11y |
@@ -1385,6 +1502,8 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `visit.lost` | 🌫 They kept searching… for now. | 🌫 Zatím pořád hledali… | visit |
 | `community.giveSelection` | 🌿 Choose an established duplicate. Your garden keeps one; the spare continues through the community. (Esc cancels) | 🌿 Vyber již zakořeněný duplicitní prvek. Tvoje zahrada si jeden ponechá; druhý poputuje dál komunitou. (Esc zruší akci) | community |
 | `season.skipVoice` | You let the challenge pass, and the season turned all the same. It will be waiting above the plot whenever you want it. | Výzva zůstala stranou a roční období se přesto změnilo. Až budeš chtít, bude čekat nad pozemkem. | season |
+| `season.winterMature` | Mature crops remain, but new growth pauses. | Dospělé plodiny zůstávají, ale nový růst se zastavil. | season |
+| `season.winterGreenhouse` | greenhouse salads kept growing | saláty ve skleníku rostly dál | season |
 | `guild.undiscovered` | ✦ Undiscovered — place them side by side | ✦ Neobjeveno — umísti je vedle sebe | guild |
 | `systems.missing.soil` | Strengthen living soil — combine organic matter with nearby protective mulch | Posilni živou půdu — spoj organickou hmotu s ochranným mulčem poblíž | systems |
 | `systems.missing.water` | Connect caught water to a nearby growing area | Propoj zachycenou vodu s blízkou pěstební plochou | systems |
@@ -1397,13 +1516,13 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `challenge.compost.feedback.contaminant.one` | One chosen item is a contaminant. Keep plastic and cooked meat out of this simple compost. | Jedna vybraná položka je kontaminant. Do tohoto jednoduchého kompostu nedávej plasty ani vařené maso. | challenge |
 | `completion.status.firstCycle` | First learning cycle complete · keep tending toward flourishing | První učební cyklus dokončen · pokračuj v péči na cestě k rozkvětu | completion |
 | `garden.partner.move` | ✦ move us side by side! | ✦ přesuň nás vedle sebe! | garden |
-| `garden.plotAria.empty` | Garden plot. Select a garden element first, or use Tab to explore placed elements and seasonal harvests. | Záhon zahrady. Nejprve vyber prvek zahrady, nebo pomocí Tab procházej umístěné prvky a sezónní sklizně. | garden |
-| `garden.plotAria.move` | Garden plot. Move mode is active. Tap a new place, or move the marker with arrow keys and press Enter. | Záhon zahrady. Režim přesunu je aktivní. Klepni na nové místo, nebo přesuň značku šipkami a stiskni Enter. | garden |
+| `garden.plotAria.empty` | Garden plot. Select a garden element first, or use Tab to explore placed elements and seasonal harvests. | Pozemek zahrady. Nejprve vyber prvek zahrady, nebo pomocí Tab procházej umístěné prvky a sezónní sklizně. | garden |
+| `garden.plotAria.move` | Garden plot. Move mode is active. Tap a new place, or move the marker with arrow keys and press Enter. | Pozemek zahrady. Režim přesunu je aktivní. Klepni na nové místo, nebo přesuň značku šipkami a stiskni Enter. | garden |
 | `garden.harvest.seedSaved` |  — and a little seed went to the seed bank. |  — a trochu osiva putovalo do semínkovny. | garden |
 | `garden.harvest.biennial` |  — no seed from this one: it would have flowered next summer, and you have eaten it. |  — z této rostliny semena nebudou: vykvetla by až příští léto, ale skončila ve sklizni. | garden |
-| `garden.harvest.shareOrPreserve` |  — share fresh, or preserve in the garden kitchen. |  — poděl se čerstvě, nebo úrodu uchovej v zahradní kuchyni. | garden |
+| `garden.harvest.shareOrPreserve` |  — share fresh, or preserve in the garden kitchen. |  — sdílej úrodu čerstvou, nebo ji uchovej v zahradní kuchyni. | garden |
 | `milestone.participationShares` | ✨ Game milestone: your participation adds 5 shares. | ✨ Herní milník: tvoje zapojení přidává 5 žetonů. | milestone |
-| `milestone.perennialCuttings` | 🌿 Game milestone: perennial cuttings are now available on the learning-story table. | 🌿 Herní milník: vytrvalé řízky jsou nyní dostupné na stole učebního příběhu. | milestone |
+| `milestone.perennialCuttings` | 🌿 Game milestone: perennial cuttings are now available on the learning-story table. | 🌿 Herní milník: řízky trvalek jsou nyní dostupné na stole učebního příběhu. | milestone |
 | `milestone.gardenFund` | 🎁 Game milestone: the learning-story garden fund adds €100. | 🎁 Herní milník: fond zahrady učebního příběhu přidává 100 €. | milestone |
 | `seedBank.aboutHeading` | About this seed | O tomto osivu | seedBank |
 | `seedBank.drawersHeading` | Seed drawers | Přihrádky s osivem | seedBank |
@@ -1413,8 +1532,8 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `audio.muteGarden` | Mute garden sounds | Ztlumit zvuky zahrady | audio |
 | `garden.autumnLeavesHint` | Autumn leaves — click to rake them up | Podzimní listí — kliknutím ho shrabeš | garden |
 | `garden.cherriesHint` | Ripe cherries — click to pick | Zralé třešně — kliknutím je otrháš | garden |
-| `garden.dragHint` | Click or drag onto the plot | Klikni na záhon nebo na něj prvek přetáhni | garden |
-| `garden.tapHint` | Tap an element, then tap the plot | Klepni na prvek a potom na záhon | garden |
+| `garden.dragHint` | Click or drag onto the plot | Klikni na pozemek nebo na něj prvek přetáhni | garden |
+| `garden.tapHint` | Tap an element, then tap the plot | Klepni na prvek a potom na pozemek | garden |
 | `garden.moveHint` | Move mode — tap the new place on the garden, or use the arrow keys and press Enter. (Esc cancels) | Režim přesunu — klepni na nové místo v zahradě, nebo použij šipky a stiskni Enter. (Esc zruší akci) | garden |
 | `garden.emptyStatus` | A bare plot — ready to begin | Holý pozemek — připravený začít | garden |
 | `garden.growingStatus` | Growing garden | Rostoucí zahrada | garden |
@@ -1443,7 +1562,7 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `journey.keepSoil` | Keep caring for soil | Pokračuj v péči o půdu | journey |
 | `journey.nextPages` | Next pages | Další stránky | journey |
 | `journey.previousPages` | Previous pages | Předchozí stránky | journey |
-| `journey.skipPlot` | Skip to garden plot | Přejít na záhon zahrady | journey |
+| `journey.skipPlot` | Skip to garden plot | Přejít na pozemek zahrady | journey |
 | `journey.chooseAnyElement` | Choose any element | Vyber libovolný prvek | journey |
 | `journey.chooseCompostOrMulch` | Choose compost or mulch | Vyber kompost nebo mulč | journey |
 | `journey.completeLivingLayers` | Complete the four living layers before opening the community table. | Dokonči čtyři živé vrstvy, než otevřeš komunitní stůl. | journey |
@@ -1462,6 +1581,7 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `community.poolLow` | Pool low | Společná zásoba je nízká | community |
 | `community.poolTooLow` | The shared pool is too low for this offering. Let another genuine gift circulate first. | Společná zásoba je pro tuto nabídku příliš malá. Nech nejdřív projít další opravdový dar. | community |
 | `community.newElement` | Newly placed — let it establish through one seasonal turn, then it can spare | Právě umístěno — nech prvek během jednoho sezónního tahu zakořenit, potom může nabídnout část | community |
+| `community.gift.herbspiral` | rooted herb cuttings | zakořeněné bylinkové řízky | community |
 | `community.establishedSpare` | Established duplicate available as a genuine spare. | Již zakořeněný duplicitní prvek je k dispozici jako skutečný přebytek. | community |
 | `community.noSpare` | No established spare yet. | Zatím není k dispozici žádný již zakořeněný přebytek. | community |
 | `community.fillsNeed` | Fills a need | Naplní potřebu | community |
@@ -1514,6 +1634,7 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `principle.rainFlow` | The next rain can pause, fill, overflow and sink instead of hurrying away. | Příští déšť se může zastavit, naplnit zásobu, přetéct a vsáknout, místo aby jen spěchal pryč. | principle |
 | `principle.rainFlowPoetic` | The next rain will pause, fill, overflow and sink — instead of hurrying away. | Příští déšť se zastaví, naplní zásobu, přeteče a vsákne se — místo aby jen spěchal pryč. | principle |
 | `principle.mulchResult` | The driest beds are now covered. Their soil can lose water more slowly in hot weather. | Nejsušší záhony jsou teď zakryté. Jejich půda může za horkého počasí ztrácet vodu pomaleji. | principle |
+| `principle.hugelResult` | The woody bed is now treated as a moisture-holding experiment that still needs observation. | Dřevitý záhon je teď pokusem se zadržováním vlhkosti, který je potřeba dál pozorovat. | principle |
 | `principle.preserveResult` | The pantry plan keeps suitable harvests useful beyond their fresh season. | Plán spižírny pomáhá uchovat vhodnou úrodu i po skončení její čerstvé sezóny. | principle |
 | `principle.pollinatorResult` | The planting plan reduces seasonal gaps in nectar and pollen. | Plán výsadby omezuje sezónní mezery v nabídce nektaru a pylu. | principle |
 | `principle.predatorResult` | Predators have food and shelter, while young plants receive targeted protection. | Predátoři mají potravu a úkryt, zatímco mladé rostliny dostávají cílenou ochranu. | principle |
@@ -1542,12 +1663,12 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `challenge.goodSystemsThinking` | Good systems thinking. | Dobré systémové uvažování. | challenge |
 | `summary.bareDecision` | You paused to observe before filling the empty plot. | Nejdřív přišlo pozorování, teprve potom zaplnění prázdného pozemku. | summary |
 | `summary.guildReflection` | You looked between the elements — that is where my strongest design lives. | Teď už vidíš i to, co je mezi jednotlivými prvky. Právě v jejich vztazích spočívá síla mého uspořádání. | summary |
-| `summary.pauseReflection` | You paused before acting. That small pause is one of the best tools you can bring me. | Nejdřív ses zastavil a teprve potom jednal. Taková krátká pauza je jeden z nejlepších nástrojů, které mi můžeš přinést. | summary |
-| `summary.systemsReflection` | You practised decisions that account for several parts of the system at once. | Procvičil sis rozhodování, které zohledňuje několik částí systému najednou. | summary |
-| `summary.connectionReflection` | You practised reading a design connection as an exchange of needs and yields, not a collection of objects. | Procvičil sis čtení návrhového propojení jako výměny potřeb a výstupů, ne jako sbírky předmětů. | summary |
-| `summary.mulchReflection` | You read my driest places first. Now sunlight can reach the leaves without taking so much from the soil. | Nejdřív ses podíval na má nejsušší místa. Teď může slunce dosáhnout na listy, aniž by si tolik bralo z půdy. | summary |
-| `summary.mulchReflectionAlt` | You read my driest places first. Now the sun reaches the leaves without stealing so much from the soil. | Nejdřív ses podíval na má nejsušší místa. Teď slunce dosáhne na listy, aniž by tolik vysušovalo půdu. | summary |
-| `summary.predatorReflection` | You did not silence every insect. You rebuilt the conversation between them. | Neumlčel jsi všechen hmyz. Obnovil jsi mezi jeho obyvateli rozhovor. | summary |
+| `summary.pauseReflection` | You paused before acting. That small pause is one of the best tools you can bring me. | Před činem přišla krátká pauza. Je to jeden z nejlepších nástrojů, které mi můžeš přinést. | summary |
+| `summary.systemsReflection` | You practised decisions that account for several parts of the system at once. | Máš za sebou procvičení rozhodnutí, která zohledňují několik částí systému najednou. | summary |
+| `summary.connectionReflection` | You practised reading a design connection as an exchange of needs and yields, not a collection of objects. | Máš za sebou procvičení toho, jak číst návrhové propojení jako výměnu potřeb a výstupů, ne jako sbírku předmětů. | summary |
+| `summary.mulchReflection` | You read my driest places first. Now sunlight can reach the leaves without taking so much from the soil. | Moje nejsušší místa dostala přednost. Teď může slunce dosáhnout na listy, aniž by si tolik bralo z půdy. | summary |
+| `summary.mulchReflectionAlt` | You read my driest places first. Now the sun reaches the leaves without stealing so much from the soil. | Moje nejsušší místa dostala přednost. Teď slunce dosáhne na listy, aniž by tolik vysušovalo půdu. | summary |
+| `summary.predatorReflection` | You did not silence every insect. You rebuilt the conversation between them. | Hmyz tu nemusel zmlknout. Mezi zdejšími obyvateli se obnovil rozhovor. | summary |
 | `summary.allLayers` | 🌻 Every learning layer is represented — now watch how the real garden responds. | 🌻 Každá vrstva učení je zastoupená — teď sleduj, jak zareaguje skutečná zahrada. | summary |
 | `summary.allThemes` | 🏆 Every learning theme is represented. A real garden remains an ongoing practice of observation and care. | 🏆 Každé téma učení je zastoupené. Skutečná zahrada zůstává trvalým cvičením v pozorování a péči. | summary |
 | `summary.lovely` | Lovely! | Krása! | summary |
@@ -1598,15 +1719,15 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `guild.activeBadge` | ✓ Active in your garden | ✓ Aktivní ve tvé zahradě | guild |
 | `guild.voiceButton` | ↻ Garden voice | ↻ Hlas zahrady | guild |
 | `reflection.replayCue` | ↺ Replay cue | ↺ Přehrát znovu | reflection |
-| `footer.helpTitle` | Choose an element, then place it on the plot. The circular-arrows symbol means the community can help you build it; seeds are free from the seed bank. | Vyber prvek a potom ho umísti na záhon. Symbol kruhových šipek znamená, že ti ho komunita může pomoct postavit; semena jsou zdarma z komunitní semínkovny. | footer |
+| `footer.helpTitle` | Choose an element, then place it on the plot. The circular-arrows symbol means the community can help you build it; seeds are free from the seed bank. | Vyber prvek a potom ho umísti na pozemek. Symbol kruhových šipek znamená, že ti ho komunita může pomoct postavit; semena jsou zdarma z komunitní semínkovny. | footer |
 | `season.autumnPreview` | Autumn preview · Established, well-connected apple trees and mature annual crops can be harvested; fallen leaves become a soil resource. | Náhled podzimu · Zavedené a dobře propojené jabloně i dozrálé jednoleté plodiny můžeš sklízet; spadané listí se stává zdrojem pro půdu. | season |
 | `winter.safeInGarden` | safe in the garden | v bezpečí v zahradě | winter |
-| `catalog.lock.needs` | 🔒 {name} needs {ways}. Both grow at the community sharing table below the plot — and every design connection you discover adds a share. | 🔒 {name} potřebuje {ways}. Obojí přibývá u komunitního stolu sdílení pod zahradou — a každé objevené návrhové propojení přidá žeton. | catalog |
+| `catalog.lock.needs` | 🔒 {name} needs {ways}. Both grow at the community sharing table below the plot — and every design connection you discover adds a share. | 🔒 {name}: potřebuješ {ways}. Obojí přibývá u komunitního stolu sdílení pod pozemkem — a každé objevené návrhové propojení přidá žeton. | catalog |
 | `catalog.lock.shares#one` | {count} share (you have {have}) | {count} žeton (máš {have}) | catalog |
 | `catalog.lock.shares#few` | {count} shares (you have {have}) | {count} žetony (máš {have}) | catalog |
 | `catalog.lock.shares#many` | {count} shares (you have {have}) | {count} žetonu (máš {have}) | catalog |
 | `catalog.lock.shares#other` | {count} shares (you have {have}) | {count} žetonů (máš {have}) | catalog |
-| `catalog.lock.money` | €{price} (you have €{have}) | €{price} (máš €{have}) | catalog |
+| `catalog.lock.money` | €{price} (you have €{have}) | {price} € (máš {have} €) | catalog |
 | `season.preview.winter.hardy#one` | {count} hardy young crop can wait under mulch | {count} odolná mladá plodina může přečkat pod mulčem | season |
 | `season.preview.winter.hardy#few` | {count} hardy young crops can wait under mulch | {count} odolné mladé plodiny mohou přečkat pod mulčem | season |
 | `season.preview.winter.hardy#many` | {count} hardy young crops can wait under mulch | {count} odolné mladé plodiny může přečkat pod mulčem | season |
@@ -1616,7 +1737,7 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `season.preview.winter.atRisk#few` | {count} other young crops remain at risk from frost | {count} další mladé plodiny jsou ohroženy mrazem | season |
 | `season.preview.winter.atRisk#many` | {count} other young crops remain at risk from frost | {count} další mladé plodiny je ohroženo mrazem | season |
 | `season.preview.winter.atRisk#other` | {count} other young crops remain at risk from frost | {count} dalších mladých plodin je ohroženo mrazem | season |
-| `season.preview.winter.protected` | the modeled young crops are protected for this turn | modelované mladé plodiny jsou v tomto tahu chráněné | season |
+| `season.preview.winter.protected` | the modelled young crops are protected for this turn | modelované mladé plodiny jsou v tomto tahu chráněné | season |
 | `community.fromPerson` |  from {person} |  (od: {person}) | community |
 | `visit.deferred.unknownName` | The visitor | Návštěvník | visit |
 | `workshop.cover.label` | Where does this group begin? | Kde tahle skupina začne? | workshop |
@@ -1709,7 +1830,7 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `gardenFile.title` | Your garden in a file | Tvoje zahrada v souboru | gardenFile |
 | `gardenFile.open` | Save or load the garden | Uložit nebo načíst zahradu | gardenFile |
 | `gardenFile.menu` | Garden file | Zahrada v souboru | gardenFile |
-| `gardenFile.intro` | Your garden is kept only in this browser. Save it as a file to keep it safe or to play on another device, and load it there. | Tvoje zahrada je uložená jen v tomto prohlížeči. Ulož si ji do souboru, aby se neztratila nebo abys mohl hrát na jiném zařízení, a tam ji načti. | gardenFile |
+| `gardenFile.intro` | Your garden is kept only in this browser. Save it as a file to keep it safe or to play on another device, and load it there. | Tvoje zahrada je uložená jen v tomto prohlížeči. Ulož si ji do souboru, aby se neztratila. Na jiném zařízení ji pak ze souboru načteš a můžeš hrát dál. | gardenFile |
 | `gardenFile.introWorkshop` | This group’s garden is kept only in this browser. Save it as a file to take it with you, and load it here or on another device to go on. | Zahrada této skupiny je uložená jen v tomto prohlížeči. Ulož si ji do souboru a vezmi s sebou; načtením tady nebo na jiném zařízení skupina pokračuje. | gardenFile |
 | `gardenFile.save` | Save the garden as a file | Uložit zahradu do souboru | gardenFile |
 | `gardenFile.load` | Load a garden from a file | Načíst zahradu ze souboru | gardenFile |
@@ -1730,4 +1851,4 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `groupEntry.text` | Workshop mode lets a group begin at any act and keeps its garden apart from anyone’s own game. | V režimu workshopu může skupina začít u kteréhokoli dějství a její zahrada zůstane oddělená od vlastní hry kohokoli. | groupEntry |
 | `groupEntry.workshop` | Open workshop mode | Otevřít režim workshopu | groupEntry |
 | `groupEntry.guide` | Facilitator guide (PDF) | Průvodce pro facilitátory (PDF) | groupEntry |
-| `intro.keepGarden` | Your garden is kept in this browser. To keep it safe or play on another device, save it as a file with Garden file in the header or the menu. | Tvoje zahrada je uložená v tomto prohlížeči. Aby se neztratila nebo abys mohl hrát jinde, ulož si ji do souboru přes Zahradu v souboru v záhlaví nebo v nabídce. | intro |
+| `intro.keepGarden` | Your garden is kept in this browser. To keep it safe or play on another device, save it as a file with Garden file in the header or the menu. | Tvoje zahrada je uložená v tomto prohlížeči. Aby se neztratila nebo aby se dalo hrát i jinde, ulož si ji do souboru přes Zahradu v souboru v záhlaví nebo v nabídce. | intro |

@@ -150,6 +150,24 @@ await page.keyboard.press('Escape');
 await dialog.waitFor({ state: 'detached' });
 check(await page.evaluate(() => document.activeElement && document.activeElement.dataset.testid === 'offline-open'), 'Escape closes the panel and focus returns to its button');
 
+// a change that stops half way (music, and the connection drops) leaves the download as it was
+part = '1b. failed change';
+await tool.click();
+await page.locator('[data-testid="offline-ready"]').waitFor();
+const readyBefore = await page.locator('[data-testid="offline-ready"]').innerText();
+await page.locator('[data-testid="offline-music"]').check();
+await page.evaluate(() => { window.__fetch = window.fetch; window.fetch = (url, init) => /audio\/music\//.test(String(url)) ? Promise.reject(new TypeError('Failed to fetch')) : window.__fetch(url, init); });
+await page.locator('[data-testid="offline-download"]').click();
+await page.locator('[data-testid="offline-status"]').filter({ hasText: 'stopped before the end' }).waitFor({ timeout: 30000 });
+const kept = await page.evaluate(async () => {
+  const status = await window.PermacultureOffline.status(caches, document.baseURI);
+  return { ready: document.querySelector('[data-testid="offline-ready"]').textContent, again: document.querySelector('[data-testid="offline-download"]').textContent.trim(), settings: status && status.settings, choice: await window.PermacultureOffline.readSettings(caches, document.baseURI) };
+});
+await page.evaluate(() => { window.fetch = window.__fetch; });
+check(kept.ready === readyBefore && kept.settings && !kept.settings.music && kept.choice && !kept.choice.music, 'a change that fails half way leaves the download that was here, and the panel says so', { readyBefore, kept });
+await page.keyboard.press('Escape');
+await dialog.waitFor({ state: 'detached' });
+
 // ── 2. the server is switched off: the game opens and the first act is played ──
 await quiet();
 part = '2. offline play';

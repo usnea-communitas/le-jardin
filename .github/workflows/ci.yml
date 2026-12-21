@@ -5,10 +5,17 @@ on:
     branches: [main]
   pull_request:
 
+# A newer push to a pull request replaces the run of the older one; every commit
+# on main keeps its own run to the end.
+concurrency:
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   test:
     name: Build, check and test
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -35,7 +42,7 @@ jobs:
       - run: npm ci
       - name: Install Chromium for Playwright
         run: npx playwright install --with-deps chromium
-      - name: Playthrough, touch, responsive, Living Lesson and release audit
+      - name: The core journeys (test:e2e:core in package.json)
         run: npm run test:e2e:core
 
   layout:

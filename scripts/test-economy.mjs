@@ -92,6 +92,8 @@ assert.deepEqual(economy.giftable(garden([{ id: "a", type: "bench" }]), "a", fal
 assert.deepEqual(economy.giftable(garden([{ id: "a", type: "crop_leafy" }]), "a", true, type => type.startsWith("crop_")), { eligible: false, reason: "crop" }, "a crop gives its harvest");
 assert.deepEqual(economy.giftable(garden([{ id: "a", type: "compost", placedAtTurn: 3 }]), "a", true, notCrop), { eligible: false, reason: "new", mode: "division" });
 assert.deepEqual(economy.giftable(garden([{ id: "a", type: "compost", placedAtTurn: 2 }]), "a", true, notCrop), { eligible: true, mode: "division" }, "established compost can spare a division and stay");
+assert.deepEqual(economy.giftable(garden([{ id: "a", type: "compost", placedAtTurn: 0, dividedAtTurn: 3 }]), "a", true, notCrop), { eligible: false, reason: "divided", mode: "division" }, "one division a season");
+assert.deepEqual(economy.giftable(garden([{ id: "a", type: "compost", placedAtTurn: 0, dividedAtTurn: 2 }]), "a", true, notCrop), { eligible: true, mode: "division" }, "the next season it can share again");
 assert.deepEqual(economy.giftable(garden([{ id: "a", type: "bench", placedAtTurn: 0 }]), "a", true, notCrop), { eligible: false, reason: "keep" }, "the garden keeps one of everything");
 assert.deepEqual(economy.giftable(garden([{ id: "a", type: "bench", placedAtTurn: 0 }, { id: "b", type: "bench", placedAtTurn: 3 }]), "b", true, notCrop), { eligible: false, reason: "new", mode: "spare" });
 assert.deepEqual(economy.giftable(garden([{ id: "a", type: "bench", placedAtTurn: 0 }, { id: "b", type: "bench", placedAtTurn: 2 }]), "b", true, notCrop), { eligible: true, mode: "spare" });

@@ -20,7 +20,7 @@ In scope:
 
 - the game code in this repository (the canonical source, `lib/`, `api/`, `scripts/`);
 - the production deployment at <https://permaculture-garden.vercel.app/>;
-- the Living Lesson endpoint: origin checks, rate limits, prompt and response handling, what leaves the browser (it must never be more than element types, season, relationship metrics, bounded progression counts and a language code);
+- the Living Lesson endpoint: origin checks, rate limits, prompt and response handling, what leaves the browser (it must never be more than element types, season, relationship metrics, bounded progression counts, the keys of the game's own challenges and design connections, a language code and a random client id that the browser makes up for the daily limit; the function keeps only a hash of that id, in its memory for the day's limit, and passes the hash to the model provider as an anonymous user id);
 - the handling of saved game state and URL parameters.
 
 Out of scope:

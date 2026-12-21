@@ -31,13 +31,13 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `termHelp.pollinator` | a long-season strip of flowering habitat | ein Blühstreifen, der über eine lange Saison hinweg Lebensraum bietet | termHelp |
 | `termHelp.seedbank` | shared, labelled storage for locally useful seed | ein gemeinsamer, beschrifteter Vorrat an Saatgut, das für die örtlichen Bedingungen geeignet ist | termHelp |
 | `pillars.soil.name` | Soil | Boden | pillars |
-| `pillars.soil.tip` | Living soil {value}% — organic matter, cover and proximity all matter | Lebendiger Boden {value}% — organische Substanz, Bodenbedeckung und Nähe sind gleichermaßen wichtig | pillars |
+| `pillars.soil.tip` | Living soil {value}% — organic matter, cover and proximity all matter | Lebendiger Boden {value} % — organische Substanz, Bodenbedeckung und Nähe sind gleichermaßen wichtig | pillars |
 | `pillars.water.name` | Water | Wasser | pillars |
-| `pillars.water.tip` | Water security {value}% — catch it, then connect it to plants | Wasserresilienz {value}% — fange Wasser auf und verbinde es dann mit den Pflanzen | pillars |
+| `pillars.water.tip` | Water security {value}% — catch it, then connect it to plants | Wasserresilienz {value} % — fange Wasser auf und verbinde es dann mit den Pflanzen | pillars |
 | `pillars.food.name` | Food | Nahrung | pillars |
-| `pillars.food.tip` | Food web {value}% — edible layers benefit from flowers and seed | Nahrungsnetz {value}% — essbare Ebenen profitieren von Blüten und Saatgut | pillars |
+| `pillars.food.tip` | Food web {value}% — edible layers benefit from flowers and seed | Nahrungsnetz {value} % — essbare Ebenen profitieren von Blüten und Saatgut | pillars |
 | `pillars.habitat.name` | Habitat | Lebensraum | pillars |
-| `pillars.habitat.tip` | Habitat {value}% — shelter works best beside food and water | Lebensraum {value}% — Schutz funktioniert am besten in der Nähe von Nahrung und Wasser | pillars |
+| `pillars.habitat.tip` | Habitat {value}% — shelter works best beside food and water | Lebensraum {value} % — Schutz funktioniert am besten in der Nähe von Nahrung und Wasser | pillars |
 | `pillars.sharing.name` | Sharing | Teilen | pillars |
 | `pillars.sharing.tip.one` | Fair share — {count} gift action completed | Gerechtes Teilen — {count} Geschenk weitergegeben | pillars |
 | `pillars.sharing.tip.other` | Fair share — {count} gift actions completed | Gerechtes Teilen — {count} Geschenke weitergegeben | pillars |
@@ -66,22 +66,22 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `viewSize.description` | Use a preset or tune the plot’s width and height. Focus gives the garden the full workspace. | Nutze eine Voreinstellung oder passe Breite und Höhe der Fläche an. Fokus gibt dem Garten den ganzen Arbeitsbereich. | viewSize |
 | `viewSize.close` | Close garden view choices | Auswahl der Gartenansicht schließen | viewSize |
 | `viewSize.balanced` | Balanced | Ausgewogen | viewSize |
-| `viewSize.balancedHint` | tools + plot | Werkzeuge + Beet | viewSize |
+| `viewSize.balancedHint` | tools + plot | Werkzeuge + Fläche | viewSize |
 | `viewSize.large` | Large | Groß | viewSize |
 | `viewSize.largeHint` | more garden | mehr Garten | viewSize |
 | `viewSize.focus` | Focus | Fokus | viewSize |
-| `viewSize.focusHint` | plot only | nur das Beet | viewSize |
+| `viewSize.focusHint` | plot only | nur die Fläche | viewSize |
 | `viewSize.width` | Width | Breite | viewSize |
 | `viewSize.height` | Height | Höhe | viewSize |
 | `viewSize.widthAria` | Adjust garden plot width | Breite der Gartenfläche anpassen | viewSize |
 | `viewSize.heightAria` | Adjust garden plot height | Höhe der Gartenfläche anpassen | viewSize |
 | `viewSize.customNote` | Drag either slider. The surrounding panels stay available and become scrollable when the garden needs more room. | Ziehe einen der Regler. Die umliegenden Bereiche bleiben erreichbar und werden scrollbar, wenn der Garten mehr Platz braucht. | viewSize |
-| `economy.freshStall.button` | Stall · €15 | Dorfstand · €15 | economy |
-| `economy.freshStall.buttonTitle` | Sell one fresh cherry cluster at the Menet village stall for €15 | Einen Korb frischer Kirschen am Dorfstand in Menet für €15 verkaufen | economy |
-| `economy.freshStall.description` | Fresh cherries can go straight to the Menet stall for €15. A kitchen is only needed to preserve them; a jar later earns €25. Selling supports the project fund but does not count as a fair-share gift. | Frische Kirschen können direkt am Stand in Menet für €15 verkauft werden. Die Küche brauchst du nur zum Einkochen; ein Glas bringt später €25. Der Verkauf unterstützt den Projektfonds, zählt aber nicht als Geschenk im Sinne des gerechten Teilens. | economy |
+| `economy.freshStall.button` | Stall · €15 | Dorfstand · 15 € | economy |
+| `economy.freshStall.buttonTitle` | Sell one fresh cherry cluster at the Menet village stall for €15 | Einen Korb frischer Kirschen am Dorfstand in Menet für 15 € verkaufen | economy |
+| `economy.freshStall.description` | Fresh cherries can go straight to the Menet stall for €15. A kitchen is only needed to preserve them; a jar later earns €25. Selling supports the project fund but does not count as a fair-share gift. | Frische Kirschen können direkt am Stand in Menet für 15 € verkauft werden. Die Küche brauchst du nur zum Einkochen; ein Glas bringt später 25 €. Der Verkauf unterstützt den Projektfonds, zählt aber nicht als Geschenk im Sinne des gerechten Teilens. | economy |
 | `economy.freshStall.title` | Fresh cherries went to the village stall | Frische Kirschen gingen zum Dorfstand | economy |
-| `economy.freshStall.note` | {name} sold fresh for €{amount}. The money supports the garden project; this sale is not a fair-share gift. | {name} wurden frisch für €{amount} verkauft. Das Geld unterstützt das Gartenprojekt; dieser Verkauf zählt nicht als Geschenk im Sinne des gerechten Teilens. | economy |
-| `economy.freshStall.toast` | 🍒 €{amount} returned to the garden fund from fresh cherries. | 🍒 €{amount} aus frischen Kirschen flossen in den Gartenfonds zurück. | economy |
+| `economy.freshStall.note` | {name} sold fresh for €{amount}. The money supports the garden project; this sale is not a fair-share gift. | {name} wurden frisch für {amount} € verkauft. Das Geld unterstützt das Gartenprojekt; dieser Verkauf zählt nicht als Geschenk im Sinne des gerechten Teilens. | economy |
+| `economy.freshStall.toast` | 🍒 €{amount} returned to the garden fund from fresh cherries. | 🍒 {amount} € aus frischen Kirschen flossen in den Gartenfonds zurück. | economy |
 | `insights.onlyNow` | Only this matters now | Nur das zählt jetzt | insights |
 | `insights.stepsAria` | Choose, place, notice | Auswählen, platzieren, beobachten | insights |
 | `insights.choose` | 1 · Choose | 1 · Auswählen | insights |
@@ -90,14 +90,14 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `insights.show` | Show how the garden works | Zeigen, wie der Garten funktioniert | insights |
 | `insights.hide` | Hide the detailed garden model | Detailliertes Gartenmodell ausblenden | insights |
 | `economy.stall.title` | A jar went to the village stall | Ein Glas ging zum Dorfstand | economy |
-| `economy.stall.note` | {name} sold locally. €{amount} returned to the shared project fund; this is income for the garden, not a fair-share gift. | {name} wurde vor Ort verkauft. €{amount} flossen in den gemeinsamen Projektfonds zurück; das ist ein Einkommen für den Garten, kein Geschenk im Sinne des gerechten Teilens. | economy |
-| `economy.stall.toast` | €{amount} returned to the project garden fund through the village stall. | Über den Dorfstand flossen €{amount} in den Gartenfonds des Projekts zurück. | economy |
+| `economy.stall.note` | {name} sold locally. €{amount} returned to the shared project fund; this is income for the garden, not a fair-share gift. | {name} wurde vor Ort verkauft. {amount} € flossen in den gemeinsamen Projektfonds zurück; das ist ein Einkommen für den Garten, kein Geschenk im Sinne des gerechten Teilens. | economy |
+| `economy.stall.toast` | €{amount} returned to the project garden fund through the village stall. | Über den Dorfstand flossen {amount} € in den Gartenfonds des Projekts zurück. | economy |
 | `economy.stall.give` | Give | Weitergeben | economy |
-| `economy.stall.buttonTitle` | Sell one jar at the village stall and return €25 to the project garden fund | Ein Glas am Dorfstand verkaufen und €25 in den Gartenfonds zurückführen | economy |
-| `economy.stall.button` | Village stall · €25 | Dorfstand · €25 | economy |
+| `economy.stall.buttonTitle` | Sell one jar at the village stall and return €25 to the project garden fund | Ein Glas am Dorfstand verkaufen und 25 € in den Gartenfonds zurückführen | economy |
+| `economy.stall.button` | Village stall · €25 | Dorfstand · 25 € | economy |
 | `economy.stall.label` | Village stall | Dorfstand | economy |
-| `economy.stall.description` | A jar can be gifted, or sold at the small village stall. A sale returns €25 to the shared project fund so the garden can keep investing. | Ein Glas kann verschenkt oder am kleinen Dorfstand verkauft werden. Ein Verkauf führt €25 in den gemeinsamen Projektfonds zurück, damit der Garten weiter investieren kann. | economy |
-| `economy.stall.income` | €{amount} returned | €{amount} zurückgeführt | economy |
+| `economy.stall.description` | A jar can be gifted, or sold at the small village stall. A sale returns €25 to the shared project fund so the garden can keep investing. | Ein Glas kann verschenkt oder am kleinen Dorfstand verkauft werden. Ein Verkauf führt 25 € in den gemeinsamen Projektfonds zurück, damit der Garten weiter investieren kann. | economy |
+| `economy.stall.income` | €{amount} returned | {amount} € zurückgeführt | economy |
 | `economy.stall.sales#one` | {count} jar sold | {count} Glas verkauft | economy |
 | `economy.stall.sales#other` | {count} jars sold | {count} Gläser verkauft | economy |
 | `common.next` | Next | Weiter | common |
@@ -122,7 +122,7 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `common.spread` | Spread | Doppelseite | common |
 | `common.of` | of | von | common |
 | `common.given` | given | gegeben | common |
-| `common.putBy` | put by | angelegt von | common |
+| `common.putBy` | put by | eingelagert | common |
 | `common.connections` | connections | Verbindungen | common |
 | `score.dialLabel` | Resilience | Resilienz | score |
 | `score.explain` | Resilience (0–100) mostly reflects the four living layers below, plus wild neighbours, active design connections and genuine gifts. It describes this practice plot — it is not a grade for you. | Die Resilienz (0–100) folgt vor allem den vier lebendigen Ebenen unten, dazu wilden Nachbarn, aktiven Gestaltungsbeziehungen und echten Geschenken. Sie beschreibt diese Versuchsfläche – sie ist keine Note für dich. | score |
@@ -134,13 +134,13 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `common.build` | Build | Bauen | common |
 | `common.community` | Community | Gemeinschaft | common |
 | `common.learn` | Learn | Lernen | common |
-| `header.playStory` | Play story | Geschichte spielen | header |
+| `header.playStory` | Play story | Geschichte abspielen | header |
 | `header.gardenBook` | Garden book | Gartenbuch | header |
 | `header.kitchen` | Kitchen | Küche | header |
 | `header.seedBank` | Seed bank | Saatgutbank | header |
 | `header.howToPlay` | How to play | So wird gespielt | header |
 | `header.reset` | Reset | Zurücksetzen | header |
-| `header.menu.playStory` | Play opening story | Auftaktgeschichte spielen | header |
+| `header.menu.playStory` | Play opening story | Eröffnungsgeschichte abspielen | header |
 | `header.menu.gardenBook` | Garden book | Gartenbuch | header |
 | `header.menu.kitchen` | Garden kitchen | Gartenküche | header |
 | `header.menu.seedBank` | Seed bank | Saatgutbank | header |
@@ -182,13 +182,24 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `onboarding.explore.description` | Open every element and system now. Best when you already know the garden or want to experiment. | Öffne jetzt jedes Element und jedes System. Ideal, wenn du den Garten schon kennst oder experimentieren möchtest. | onboarding |
 | `onboarding.explore.cta` | Explore freely | Frei erkunden | onboarding |
 | `onboarding.modeNote` | You can switch modes later without losing your garden. | Du kannst den Modus später wechseln, ohne deinen Garten zu verlieren. | onboarding |
+| `howto.place.title` | Place an element | Platzieren | howto |
+| `howto.place.text` | Pick an element from the list, then tap the spot on the plot where it should stand. | Wähle ein Element aus der Liste und tippe dann auf die Stelle der Fläche, an der es stehen soll. | howto |
+| `howto.move.title` | Move it | Verschieben | howto |
+| `howto.move.text` | Drag an element to a new spot. On a phone, tap it and choose Move on the plot. | Zieh ein Element an eine neue Stelle. Tippe es auf dem Handy an und wähle „Auf der Fläche bewegen“. | howto |
+| `howto.connect.title` | Connect neighbours | Verbinden | howto |
+| `howto.connect.text` | Put elements that help each other side by side. A line appears once they work together. | Stelle Elemente nebeneinander, die einander helfen. Sobald sie zusammenwirken, erscheint eine Linie. | howto |
+| `howto.share.title` | Share what is spare | Teilen | howto |
+| `howto.share.text` | Give a spare element or part of the harvest to the community table. The shared pool grows and neighbours have more to offer. | Gib ein überzähliges Element oder einen Teil der Ernte auf den Gabentisch. Der gemeinsame Vorrat wächst und die Nachbarschaft kann mehr anbieten. | howto |
+| `howto.season.title` | Turn the season | Jahreszeit wechseln | howto |
+| `howto.season.text` | When you are ready, press Next season above the plot. A short challenge waits there, and then the garden changes. | Wenn du so weit bist, drücke über der Fläche auf „Nächste Jahreszeit“. Dort wartet eine kurze Aufgabe, danach verändert sich der Garten. | howto |
+| `howto.modes` | Two ways to play | Zwei Spielweisen | howto |
 | `onboarding.openAllTools` | Open every tool instead | Stattdessen alle Werkzeuge öffnen | onboarding |
 | `onboarding.returnGuided` | Return to Guided Journey | Zum begleiteten Weg zurückkehren | onboarding |
 | `onboarding.startGardening` | Start gardening 🌱 | Mit dem Gärtnern beginnen 🌱 | onboarding |
 | `onboarding.backToGarden` | Back to garden 🌱 | Zurück zum Garten 🌱 | onboarding |
 | `story.cover.title` | The Garden Is Waiting | Der Garten wartet | story |
 | `story.cover.subtitle` | At the edge of Menet, a real community garden inspired this story — and left a place in it for you. | Am Rand von Menet hat ein echter Gemeinschaftsgarten diese Geschichte inspiriert – und einen Platz darin für dich freigelassen. | story |
-| `story.cover.duration` | An opening story · about one minute | Eine Auftaktgeschichte · etwa eine Minute | story |
+| `story.cover.duration` | An opening story · about one minute | Eine Eröffnungsgeschichte · etwa eine Minute | story |
 | `story.cover.sound` | Gentle sound begins when you press play · captions stay on | Sanfte Klänge beginnen, wenn du auf „Wiedergabe“ drückst · Untertitel bleiben eingeschaltet | story |
 | `story.begin` | Begin the story | Geschichte beginnen | story |
 | `story.skip` | Skip story | Geschichte überspringen | story |
@@ -254,21 +265,30 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `journey.share.voice` | What leaves my gate is not lost. It becomes someone else’s beginning. | Was mein Tor verlässt, ist nicht verloren. Es wird zum Anfang für jemand anderen. | journey |
 | `journey.challenge.eyebrow` | Sixth act · Learn through change | Sechste Handlung · Durch Veränderung lernen | journey |
 | `journey.challenge.label` | Turn to the next season | Zur nächsten Jahreszeit wechseln | journey |
-| `journey.challenge.why` | Advance the season and solve one garden challenge. Your answer will leave a lasting effect. | Rücke die Jahreszeit vor und löse eine Gartenherausforderung. Deine Antwort wird eine bleibende Wirkung hinterlassen. | journey |
+| `journey.challenge.why` | Advance the season and solve one garden challenge. Your answer will leave a lasting effect. | Rücke die Jahreszeit vor und löse eine Gartenaufgabe. Deine Antwort wird eine bleibende Wirkung hinterlassen. | journey |
 | `journey.challenge.voice` | Turn the season. Read what changed, then act with the whole system in mind. | Wechsle die Jahreszeit. Schau, was sich verändert hat, und handle mit dem ganzen System im Blick. | journey |
 | `journey.complete.eyebrow` | Six acts woven together | Sechs verbundene Handlungen | journey |
 | `journey.complete.label` | The garden is ready to reflect | Der Garten ist bereit für deine Reflexion | journey |
-| `journey.complete.why` | You have cared for soil, water, food, habitat, community and a changing season — and connected at least one useful relationship. The ending is now yours to open. | Du hast dich um Boden, Wasser, Nahrung, Lebensraum, Gemeinschaft und eine wechselnde Jahreszeit gekümmert – und mindestens eine nützliche Beziehung geschaffen. Nun kannst du selbst das Ende öffnen. | journey |
+| `journey.complete.why` | You have cared for soil, water, food, habitat, community and a changing season, and at least two neighbours stand in a close relationship. The ending is now yours to open. Design connections, counted above the plot, are special pairs you can keep discovering. | Du hast dich um Boden, Wasser, Nahrung, Lebensraum, Gemeinschaft und eine wechselnde Jahreszeit gekümmert, und mindestens zwei Elemente leben in enger Nachbarschaft. Nun kannst du selbst das Ende öffnen. Gestaltungsbeziehungen, die über der Fläche gezählt werden, sind besondere Paare, die du weiter entdecken kannst. | journey |
 | `journey.ready.eyebrow` | One last relationship | Eine letzte Beziehung | journey |
-| `journey.ready.label` | Connect what you have built | Verbinde, was du aufgebaut hast | journey |
-| `journey.nudge.share.title` | Now give one away | Gib jetzt etwas weiter | journey |
-| `journey.nudge.share.text` | Your basket has something to spare — find it beside the community sharing table. Press Share next to it; this act asks for a gift, not a bigger harvest. | Dein Korb enthält etwas zum Abgeben – du findest ihn neben dem gemeinschaftlichen Gabentisch. Drücke daneben auf „Teilen“; hier geht es um ein Geschenk, nicht um eine größere Ernte. | journey |
-| `journey.nudge.pick.title` | Pick the glowing cherries | Pflücke die leuchtenden Kirschen | journey |
-| `journey.nudge.pick.text` | Tap a glowing cherry cluster on the plot. Your basket then appears beside the community sharing table, ready to give one away. | Tippe auf dem Gelände eine leuchtende Kirschgruppe an. Danach erscheint dein Korb neben dem gemeinschaftlichen Gabentisch – bereit, etwas weiterzugeben. | journey |
-| `journey.nudge.grow.title` | Grow something worth giving | Lass etwas wachsen, das du verschenken kannst | journey |
-| `journey.nudge.grow.text` | The garden is asking for a gift. Harvest a crop or pick ripe fruit first, then share one. | Der Garten bittet um ein Geschenk. Ernte zuerst eine Kultur oder pflücke reifes Obst und teile dann etwas davon. | journey |
-| `journey.nudge.season.title` | Turn to the next season | Zur nächsten Jahreszeit wechseln | journey |
-| `journey.nudge.season.text` | Press Next season above the plot. A challenge will meet you there — that is where the garden teaches. | Drücke über dem Gelände auf „Nächste Jahreszeit“. Dort wartet eine Herausforderung auf dich – hier bringt dir der Garten etwas bei. | journey |
+| `journey.ready.label` | Just one thing left: bring two elements together | Nur eines fehlt noch: Bringe zwei Elemente zusammen | journey |
+| `journey.now.kicker` | Now | Jetzt | journey |
+| `journey.now.place` | Now choose a place for it on the plot. | Wähle auf der Fläche einen Platz dafür. | journey |
+| `journey.now.soil` | Choose compost or mulch and lay it on the bare ground. | Wähle Kompost oder Mulch und bring ihn auf den nackten Boden. | journey |
+| `journey.now.water` | Add rain harvesting where a growing bed can stand close by. | Platziere die Regenwassernutzung dort, wo ein Beet in der Nähe Platz hat. | journey |
+| `journey.now.food` | Plant something edible: a bed, a fruit tree, a herb spiral or an arch. | Pflanze etwas Essbares: ein Beet, einen Obstbaum, eine Kräuterspirale oder einen Rankbogen. | journey |
+| `journey.now.shelter` | Make room for wildlife: flowers, a bug hotel or a bird house. | Schaffe Platz für Wildtiere: Blumen, ein Insektenhotel oder einen Nistkasten. | journey |
+| `journey.now.pick` | Pick a glowing cherry cluster from the tree. | Pflücke eine leuchtende Kirschgruppe vom Baum. | journey |
+| `journey.now.share` | Give one thing from your basket to the community table. | Lege etwas aus deinem Korb auf den Gabentisch. | journey |
+| `journey.now.grow` | Grow and harvest something, then give one piece away. | Baue etwas an, ernte es und verschenke einen Teil davon. | journey |
+| `journey.now.season` | Turn to the next season and meet its challenge. | Geh weiter in die nächste Jahreszeit und nimm ihre Aufgabe an. | journey |
+| `journey.now.reflect` | Look back at your first garden cycle. | Blicke auf deinen ersten Gartenzyklus zurück. | journey |
+| `journey.now.connections` | Discover a design connection: two partners, side by side. | Entdecke eine Gestaltungsbeziehung: zwei Partner nebeneinander. | journey |
+| `journey.now.gifts` | Let another gift travel to the community table. | Schicke noch ein Geschenk auf den Gabentisch. | journey |
+| `journey.now.harvest` | Something is ripe. Harvest it. | Etwas ist reif. Ernte es. | journey |
+| `journey.now.challenges` | Turn the season and learn from another challenge. | Geh in die nächste Jahreszeit und lerne aus einer weiteren Aufgabe. | journey |
+| `journey.now.seasons` | Keep turning the seasons and watch the garden through a full year. | Geh weiter durch die Jahreszeiten und beobachte den Garten ein ganzes Jahr lang. | journey |
+| `journey.now.certificate` | Your garden flourishes. Open your learning certificate. | Dein Garten gedeiht. Öffne dein Lernzertifikat. | journey |
 | `unlock.sharing.title` | The community table is open | Der Gemeinschaftstisch ist geöffnet | unlock |
 | `unlock.sharing.text` | Whatever your garden can spare can now go to the table. Giving is not losing here — the shared pool is what carries this place through a bad year. | Alles, was dein Garten abgeben kann, darf nun auf den Tisch. Geben bedeutet hier nicht verlieren – der Gemeinschaftsvorrat trägt diesen Ort durch ein schlechtes Jahr. | unlock |
 | `unlock.sharing.cta` | Show me the table | Zeig mir den Tisch | unlock |
@@ -276,10 +296,10 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `unlock.seedbank.text` | The seed bank is standing. Click it — or the Seed bank button up in the header — to choose what to sow, read what each plant wants, and swap packets with neighbours. | Die Saatgutbank steht bereit. Klicke auf sie oder oben in der Kopfzeile auf „Saatgutbank“, um auszuwählen, was du aussäen möchtest, zu lesen, was jede Pflanze braucht, und Päckchen mit Nachbarn zu tauschen. | unlock |
 | `unlock.seedbank.cta` | Open the seed bank | Saatgutbank öffnen | unlock |
 | `unlock.kitchen.title` | You can keep what you grow | Du kannst bewahren, was du anbaust | unlock |
-| `unlock.kitchen.text` | The garden kitchen is built. Simmer, dry, ferment or simply store — press the Kitchen button in the header and decide how each harvest should last. | Die Gartenküche ist fertig. Koche etwas sanft, trockne, fermentiere oder lagere es einfach ein – drücke in der Kopfzeile auf „Küche“ und entscheide, wie lange jede Ernte halten soll. | unlock |
+| `unlock.kitchen.text` | The garden kitchen is built. Simmer, dry, ferment or simply store — press the Kitchen button in the header and decide how each harvest should last. | Die Gartenküche ist fertig. Koche etwas sanft, trockne, fermentiere oder lagere es einfach ein – drücke in der Kopfzeile auf „Küche“ und entscheide, wie du jede Ernte haltbar machst. | unlock |
 | `unlock.kitchen.cta` | Step into the kitchen | Die Küche betreten | unlock |
 | `unlock.askGarden.title` | The garden can be asked now | Du kannst den Garten jetzt fragen | unlock |
-| `unlock.askGarden.text` | You have made enough for the garden to have something of yours to look at. Press ✦ Ask the garden for help — it will read your plot and offer one thing worth trying. | Du hast genug für den Garten geschaffen, damit er etwas von dir betrachten kann. Drücke auf ✦ Den Garten um Hilfe bitten – er liest dein Beet und schlägt dir eine Sache vor, die du ausprobieren kannst. | unlock |
+| `unlock.askGarden.text` | You have made enough for the garden to have something of yours to look at. Press ✦ Ask the garden for help — it will read your plot and offer one thing worth trying. | Du hast genug für den Garten geschaffen, damit er etwas von dir betrachten kann. Drücke auf ✦ Bitte den Garten um Hilfe – er liest deine Gartenfläche und schlägt dir eine Sache vor, die du ausprobieren kannst. | unlock |
 | `unlock.askGarden.cta` | Ask the garden | Frag den Garten | unlock |
 | `unlock.seedSaved.title` | A harvest of your own seed | Eine Ernte aus deinem eigenen Saatgut | unlock |
 | `unlock.seedSaved.text` | Some of what you just picked went back into the seed bank. Seed you saved yourself sows for free, ignores the season’s single packet, and can be given away. | Ein Teil dessen, was du eben geerntet hast, ist zurück in die Saatgutbank gelangt. Selbst gewonnenes Saatgut kannst du kostenlos aussäen, es verbraucht nicht das eine Saatgutpäckchen der Saison und du kannst es verschenken. | unlock |
@@ -287,7 +307,7 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `unlock.kicker` | Something new is possible | Etwas Neues wird möglich | unlock |
 | `catalog.compost.name` | Compost | Kompost | catalog |
 | `catalog.compost.category` | Soil & nutrient cycling | Boden & Nährstoffkreislauf | catalog |
-| `catalog.compost.description` | A three-stage bin system that turns kitchen scraps and garden waste into dark, living soil. | Ein dreistufiges Behältersystem, das Küchenreste und Gartenabfälle in dunklen, lebendigen Boden verwandelt. | catalog |
+| `catalog.compost.description` | A three-stage bin system that turns kitchen scraps and garden waste into dark, crumbly compost. | Ein dreistufiges Behältersystem, das Küchenreste und Gartenabfälle in dunklen, krümeligen Kompost verwandelt. | catalog |
 | `catalog.compost.why` | It keeps many local organic materials in the nutrient cycle, returning them to the soil instead of treating them as waste. Compost heaps can shelter wildlife, including hedgehogs, so check carefully before turning or forking one. | Viele organische Materialien aus der Umgebung bleiben dadurch im Nährstoffkreislauf und kehren in den Boden zurück, statt als Abfall behandelt zu werden. Komposthaufen können Wildtieren, auch Igeln, Unterschlupf bieten. Prüfe deshalb vorsichtig, bevor du einen Haufen umsetzt oder mit der Gabel bearbeitest. | catalog |
 | `catalog.hugel.name` | Hügelkultur bed | Hügelbeet (Hügelkultur) | catalog |
 | `catalog.hugel.category` | Soil & nutrient cycling | Boden & Nährstoffkreislauf | catalog |
@@ -297,7 +317,7 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `catalog.rain.category` | Water care | Umgang mit Wasser | catalog |
 | `catalog.rain.description` | A covered, stable barrel or tank that catches water from a suitable roof through a screened inlet. | Eine abgedeckte, standsichere Tonne oder ein Tank, der Wasser von einem geeigneten Dach über einen Zulauf mit Schutzgitter auffängt. | catalog |
 | `catalog.rain.why` | Stored rain can reduce mains-water use for irrigation. Treat it as non-potable, follow local rules, secure the lid and base, screen mosquitoes and direct overflow safely. A closed barrel is not a wildlife drinking place. | Gesammeltes Regenwasser kann den Leitungswasserverbrauch für die Bewässerung senken. Behandle es als Wasser, das nicht zum Trinken geeignet ist, beachte örtliche Vorschriften, sichere Deckel und Untergrund, halte Mücken fern und leite Überlauf sicher ab. Eine geschlossene Tonne ist kein Trinkplatz für Wildtiere. | catalog |
-| `catalog.mulch.name` | Mulch / no-dig | Mulch / grabenloser Anbau | catalog |
+| `catalog.mulch.name` | Mulch / no-dig | Mulch / Anbau ohne Umgraben | catalog |
 | `catalog.mulch.category` | Soil & nutrient cycling | Boden & Nährstoffkreislauf | catalog |
 | `catalog.mulch.description` | Sheet mulching with cardboard, leaves and wood chips, laid on top instead of digging. | Flächenmulch aus Pappe, Laub und Holzhäckseln, der obenauf liegt, statt dass du den Boden umgräbst. | catalog |
 | `catalog.mulch.why` | It slows evaporation, feeds soil organisms and suppresses many weeds; low disturbance helps protect soil structure and fungal networks. | Er bremst die Verdunstung, ernährt Bodenorganismen und unterdrückt viele Unkräuter. Die geringe Bodenstörung hilft, Bodenstruktur und Myzelnetzwerke zu schützen. | catalog |
@@ -324,7 +344,7 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `catalog.seedBank.name` | Seed bank | Saatgutbank | catalog |
 | `catalog.seedBank.category` | Food, seed & season | Nahrung, Saatgut & Jahreszeit | catalog |
 | `catalog.seedBank.description` | Labelled, fully dry seed saved from healthy open-pollinated plants and stored for another season. | Beschriftetes, vollständig trockenes Saatgut von gesunden, offen bestäubten Pflanzen, das für eine weitere Saison aufbewahrt wird. | catalog |
-| `catalog.seedBank.why` | Careful selection over several generations may develop useful local traits. Hybrid seed may not breed true, and isolation distance, population size and the crop’s biology all matter. | Sorgfältige Auswahl über mehrere Generationen kann nützliche lokale Eigenschaften fördern. Hybridsaatgut kann sich nicht sortenecht vermehren. Auch Isolationsabstand, Populationsgröße und die Biologie der Kultur spielen eine Rolle. | catalog |
+| `catalog.seedBank.why` | Careful selection over several generations may develop useful local traits. Hybrid seed may not breed true, and isolation distance, population size and the crop’s biology all matter. | Sorgfältige Auswahl über mehrere Generationen kann nützliche lokale Eigenschaften fördern. Nachkommen von Hybriden fallen möglicherweise nicht sortenecht aus. Auch Isolationsabstand, Populationsgröße und die Biologie der Kultur spielen eine Rolle. | catalog |
 | `catalog.birdBath.name` | Bird bath | Vogeltränke | catalog |
 | `catalog.birdBath.category` | Water care | Umgang mit Wasser | catalog |
 | `catalog.birdBath.description` | A shallow, regularly cleaned drinking and bathing place for wildlife — separate from crop irrigation. | Ein flacher, regelmäßig gereinigter Trink- und Badeplatz für Wildtiere – getrennt von der Bewässerung der Kulturen. | catalog |
@@ -344,7 +364,7 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `catalog.appleTree.name` | Apple tree | Apfelbaum | catalog |
 | `catalog.appleTree.category` | Food, seed & season | Nahrung, Saatgut & Jahreszeit | catalog |
 | `catalog.appleTree.description` | A young grafted apple tree from the community swap — planted while dormant, then given years to establish. | Ein junger veredelter Apfelbaum aus dem Gemeinschaftstausch – in der Winterruhe gepflanzt und anschließend über Jahre beim Anwachsen begleitet. | catalog |
-| `catalog.appleTree.why` | A fruit tree is the garden’s long game. Most apples need pollen from a different compatible cultivar flowering at the same time, carried by insects. In this training garden, place two established apple trees near a flower strip or herb spiral before expecting fruit. | Ein Obstbaum ist das langfristige Projekt des Gartens. Die meisten Äpfel brauchen Pollen einer anderen kompatiblen Sorte, die zur gleichen Zeit blüht und von Insekten übertragen wird. Setze in diesem Lehrgarten zwei gut eingewachsene Apfelbäume in die Nähe eines Blühstreifens oder einer Kräuterspirale, bevor du mit Früchten rechnest. | catalog |
+| `catalog.appleTree.why` | A fruit tree is the garden’s long game. Most apples need pollen from a different compatible cultivar flowering at the same time, carried by insects. In this training garden, place two established apple trees near a flower strip or herb spiral before expecting fruit. | Ein Obstbaum ist das langfristige Projekt des Gartens. Die meisten Apfelbäume brauchen Pollen einer anderen kompatiblen Sorte, die zur gleichen Zeit blüht; Insekten übertragen ihn. Setze in diesem Lehrgarten zwei gut eingewachsene Apfelbäume in die Nähe eines Blühstreifens oder einer Kräuterspirale, bevor du mit Früchten rechnest. | catalog |
 | `catalog.kitchen.name` | Garden kitchen | Gartenküche | catalog |
 | `catalog.kitchen.category` | People & learning | Menschen & Lernen | catalog |
 | `catalog.kitchen.description` | An outdoor kitchen with a stove, worktop and shelves for preserving the harvest. | Eine Außenküche mit Herd, Arbeitsfläche und Regalen zum Haltbarmachen der Ernte. | catalog |
@@ -356,7 +376,7 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `catalog.root.name` | Root vegetables | Wurzelgemüse | catalog |
 | `catalog.root.category` | Seed bank | Saatgutbank | catalog |
 | `catalog.root.description` | Carrots and beets from saved seed — they store all winter in sand. | Karotten und Rote Bete aus selbst gewonnenem Saatgut – sie lassen sich den ganzen Winter über in Sand lagern. | catalog |
-| `catalog.root.why` | Root crops are winter food security — harvested in autumn, shared long after the beds sleep. | Wurzelgemüse sorgt im Winter für Nahrungssicherheit: Im Herbst geerntet, kann es noch lange geteilt werden, nachdem die Beete ruhen. | catalog |
+| `catalog.root.why` | Root crops are winter food security — harvested in autumn, shared long after the beds sleep. | Wurzelgemüse sorgt im Winter für Nahrungssicherheit: Im Herbst geerntet, kann es noch geteilt werden, wenn die Beete längst ruhen. | catalog |
 | `catalog.leafy.name` | Leafy greens | Blattgemüse | catalog |
 | `catalog.leafy.category` | Seed bank | Saatgutbank | catalog |
 | `catalog.leafy.description` | Lettuce, chard and spinach — quick growers for spring and summer salads. | Salat, Mangold und Spinat – schnell wachsende Pflanzen für Salate im Frühling und Sommer. | catalog |
@@ -371,13 +391,13 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `catalog.herb.why` | Herbs feed pollinators in flower and people in the kitchen — fresh in summer, dried for winter. | Kräuter ernähren Bestäuber, wenn sie blühen, und Menschen in der Küche – frisch im Sommer, getrocknet im Winter. | catalog |
 | `plantWindow.potato.why` | seed potatoes go into warming spring soil and need the whole season to bulk up for an autumn lift. | Pflanzkartoffeln kommen in die wärmer werdende Frühlingserde und brauchen die ganze Saison, um bis zur Herbsternte Knollen zu bilden. | plantWindow |
 | `plantWindow.root.why` | carrots and beets are sown while the soil is warm, so the roots can size up before the cold. | Karotten und Rote Bete werden in warme Erde gesät, damit die Wurzeln vor der Kälte noch wachsen können. | plantWindow |
-| `plantWindow.leafy.why` | salads want mild weather — they bolt in a heat wave and sulk in frost. | Salate mögen mildes Wetter – bei einer Hitzewelle schießen sie, bei Frost ziehen sie sich zurück. | plantWindow |
+| `plantWindow.leafy.why` | salads want mild weather — they bolt in a heat wave and sulk in frost. | Salate mögen mildes Wetter – bei einer Hitzewelle schießen sie, bei Frost kümmern sie. | plantWindow |
 | `plantWindow.cabbage.why` | cabbage seedlings go out in spring so the heads can firm up by autumn. | Kohlpflanzen kommen im Frühling ins Beet, damit die Köpfe bis zum Herbst fest werden können. | plantWindow |
 | `plantWindow.herb.why` | herb cuttings only take root in warm, living soil. | Kräuterstecklinge wurzeln nur in warmer, lebendiger Erde. | plantWindow |
 | `plantWindow.appleTree.why` | trees are planted while dormant — autumn or early spring, never into summer heat or frozen ground. | Bäume werden in der Winterruhe gepflanzt – im Herbst oder frühen Frühling, niemals bei Sommerhitze oder in gefrorenen Boden. | plantWindow |
-| `plantWindow.hugel.why` | you can’t dig a hügel bed into frozen winter ground. | Ein Hügelbeet kannst du nicht in gefrorenen Winterboden graben. | plantWindow |
+| `plantWindow.hugel.why` | you can’t dig a hügel bed into frozen winter ground. | ein Hügelbeet kannst du nicht in gefrorenen Winterboden graben. | plantWindow |
 | `plantWindow.herbSpiral.why` | stone-laying and planting need unfrozen, workable ground. | Steine setzen und Pflanzen brauchen frostfreien, bearbeitbaren Boden. | plantWindow |
-| `plantWindow.pollinator.why` | a flower strip is sown into warm soil so it blooms the same year. | Ein Blühstreifen wird in warme Erde gesät, damit er noch im selben Jahr blüht. | plantWindow |
+| `plantWindow.pollinator.why` | a flower strip is sown into warm soil so it blooms the same year. | ein Blühstreifen wird in warme Erde gesät, damit er noch im selben Jahr blüht. | plantWindow |
 | `plantWindow.birdHouse.why` | nest boxes can go up whenever it is safe, although autumn is ideal; never disturb an active nest. | Nistkästen kannst du aufhängen, sobald es sicher ist. Ideal ist jedoch der Herbst. Störe niemals ein aktives Nest. | plantWindow |
 | `produce.cherries` | Cherries | Kirschen | produce |
 | `produce.apples` | Apples | Äpfel | produce |
@@ -447,13 +467,13 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `seedBank.note.locked.text` | Sharing opens in the community act, once the garden has soil, water, food and habitat of its own. | Das Teilen wird mit der Gemeinschaftsaktion freigeschaltet, sobald der Garten eigenen Boden, Wasser, Nahrung und Lebensraum hat. | seedBank |
 | `seedBank.note.shared.title` | A packet went to the table | Ein Päckchen ist auf dem Tisch gelandet | seedBank |
 | `seedLore.potato.keeps` | Saved as whole seed tubers, kept frost-free and dark until the soil warms. | Als ganze Pflanzkartoffeln aufbewahren, frostfrei und dunkel, bis sich der Boden erwärmt. | seedLore |
-| `seedLore.potato.note` | Potatoes are grown from tubers rather than true seed. Certified seed potato reduces the risk of carrying disease into a new bed, which is why gardeners often buy fresh stock rather than saving their own. Late blight spreads quickly in warm, wet weather; do not put infected foliage in a home compost heap, and follow current local disposal guidance. | Kartoffeln werden aus Knollen statt aus echtem Saatgut gezogen. Zertifizierte Pflanzkartoffeln verringern das Risiko, Krankheiten in ein neues Beet einzuschleppen. Deshalb kaufen Gärtnerinnen und Gärtner oft frisches Pflanzgut, statt eigenes aufzubewahren. Kraut- und Knollenfäule breitet sich bei warmem, feuchtem Wetter schnell aus. Infiziertes Laub gehört nicht auf den Hauskompost. Befolge die aktuellen Entsorgungshinweise vor Ort. | seedLore |
-| `seedLore.root.keeps` | Carrots and beets set seed in their second year, not their first. | Möhren und Rote Beten bilden erst im zweiten Jahr Saatgut, nicht im ersten. | seedLore |
+| `seedLore.potato.note` | Potatoes are grown from tubers rather than true seed. Certified seed potato reduces the risk of carrying disease into a new bed, which is why gardeners often buy fresh stock rather than saving their own. Late blight spreads quickly in warm, wet weather; do not put infected foliage in a home compost heap, and follow current local disposal guidance. | Kartoffeln werden aus Knollen statt aus echtem Saatgut gezogen. Zertifizierte Pflanzkartoffeln verringern das Risiko, Krankheiten in ein neues Beet einzuschleppen. Deshalb kaufen Gärtnerinnen und Gärtner oft frisches Pflanzgut, statt eigenes aufzubewahren. Kraut- und Knollenfäule breitet sich bei warmem, feuchtem Wetter schnell aus. Infiziertes Kraut gehört nicht auf den Hauskompost. Befolge die aktuellen Entsorgungshinweise vor Ort. | seedLore |
+| `seedLore.root.keeps` | Carrots and beets set seed in their second year, not their first. | Karotten und Rote Beten bilden erst im zweiten Jahr Saatgut, nicht im ersten. | seedLore |
 | `seedLore.root.note` | A root left in the ground over winter will flower the following summer and set seed then. Both cross readily with relatives nearby, so saved seed does not always come true to the parent. | Eine Wurzel, die über den Winter im Boden bleibt, blüht im folgenden Sommer und bildet dann Saatgut. Beide kreuzen sich leicht mit verwandten Pflanzen in der Nähe. Deshalb bleibt selbst gewonnenes Saatgut nicht immer sortenecht. | seedLore |
 | `seedLore.leafy.keeps` | Lettuce runs to seed in heat, and the seed is easy to catch. | Salat schießt bei Hitze, und das Saatgut lässt sich leicht auffangen. | seedLore |
 | `seedLore.leafy.note` | Let one good plant bolt, let the heads dry, and the seed can be rubbed out by hand. Lettuce mostly self-pollinates, which is part of why it is a forgiving place to start saving seed. | Lass eine kräftige Pflanze schießen und die Blütenköpfe trocknen. Danach kannst du das Saatgut von Hand ausreiben. Salat bestäubt sich größtenteils selbst. Das macht ihn zu einem dankbaren Einstieg in die Saatgutgewinnung. | seedLore |
-| `seedLore.cabbage.keeps` | Brassicas flower in their second year and cross with almost every relative. | Kohl blüht im zweiten Jahr und kreuzt sich mit fast allen Verwandten. | seedLore |
-| `seedLore.cabbage.note` | Kale, cabbage, broccoli, cauliflower and kohlrabi are one species and cross freely with each other — turnip is a different one and does not. Isolation follows the species, not the name on the packet, and the distance you need varies with wind, insects and what your neighbours grow — a reason seed libraries and hand pollination exist at all. | Grünkohl, Kopfkohl, Brokkoli, Blumenkohl und Kohlrabi gehören zu einer Art und kreuzen sich frei miteinander – die Rübe gehört zu einer anderen Art und tut das nicht. Der nötige Isolationsabstand richtet sich nach der Art, nicht nach dem Namen auf dem Päckchen. Wie groß er sein muss, hängt von Wind, Insekten und den Pflanzen deiner Nachbarschaft ab – unter anderem deshalb gibt es Saatgutbibliotheken und Handbestäubung. | seedLore |
+| `seedLore.cabbage.keeps` | Brassicas flower in their second year and cross with every variety of the same species. | Kohl blüht im zweiten Jahr und kreuzt sich mit jeder Sorte derselben Art. | seedLore |
+| `seedLore.cabbage.note` | Kale, cabbage, broccoli, cauliflower and kohlrabi are one species and cross freely with each other — turnip is a different one and does not. Isolation follows the species, not the name on the packet, and the distance you need varies with wind, insects and what your neighbours grow — a reason seed libraries and hand pollination exist at all. | Grünkohl, Kopfkohl, Brokkoli, Blumenkohl und Kohlrabi gehören zu einer Art und kreuzen sich frei miteinander – die Speiserübe gehört zu einer anderen Art und tut das nicht. Der nötige Isolationsabstand richtet sich nach der Art, nicht nach dem Namen auf dem Päckchen. Wie groß er sein muss, hängt von Wind, Insekten und den Pflanzen deiner Nachbarschaft ab – unter anderem deshalb gibt es Saatgutbibliotheken und Handbestäubung. | seedLore |
 | `seedLore.herb.keeps` | Most culinary herbs give seed generously at the end of summer. | Die meisten Küchenkräuter bilden am Ende des Sommers reichlich Saatgut. | seedLore |
 | `seedLore.herb.note` | Dill, coriander and chervil set seed within one season and are among the simplest to save. Perennial herbs are more often divided or struck from cuttings than grown from seed. | Dill, Koriander und Kerbel bilden innerhalb einer Saison Saatgut und gehören zu den einfachsten Pflanzen für die Saatgutgewinnung. Mehrjährige Kräuter werden häufiger geteilt oder über Stecklinge vermehrt als aus Saatgut gezogen. | seedLore |
 | `material.planks.name` | Wood planks | Holzbretter | material |
@@ -479,7 +499,7 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `economy.appleTree.material` | a grafted sapling from the seed swap | ein veredelter Setzling aus dem Saatguttausch | economy |
 | `economy.kitchen.material` | planks, bricks and an old window | Bretter, Ziegelsteine und ein altes Fenster | economy |
 | `economy.potato.material` | seed potatoes from the seed bank | Pflanzkartoffeln aus der Saatgutbank | economy |
-| `economy.root.material` | carrot and beet seed from the bank | Möhren- und Rote-Bete-Saatgut aus der Saatgutbank | economy |
+| `economy.root.material` | carrot and beet seed from the bank | Karotten- und Rote-Bete-Saatgut aus der Saatgutbank | economy |
 | `economy.leafy.material` | salad seed from the bank | Salatsaatgut aus der Saatgutbank | economy |
 | `economy.cabbage.material` | cabbage seedlings from the bank | Kohlsetzlinge aus der Saatgutbank | economy |
 | `economy.herb.material` | herb cuttings from the bank | Kräuterstecklinge aus der Saatgutbank | economy |
@@ -500,7 +520,7 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `give.appleTree` | windfall apples and grafted saplings | Fallobst und veredelte Setzlinge | give |
 | `give.kitchen` | warm meals and jars of preserves | warme Mahlzeiten und Gläser mit Eingemachtem | give |
 | `give.potato` | seed potatoes for the swap | Pflanzkartoffeln zum Tauschen | give |
-| `give.root` | bundles of carrots and beets | Bündel aus Möhren und Roten Beten | give |
+| `give.root` | bundles of carrots and beets | Bündel aus Karotten und Roten Beten | give |
 | `give.leafy` | fresh salad leaves | frische Salatblätter | give |
 | `give.cabbage` | firm cabbage heads | feste Kohlköpfe | give |
 | `give.herb` | fresh herb bunches | frische Kräuterbündel | give |
@@ -523,7 +543,7 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `wildlife.bee.why` | A long flowering season and safe shallow water may support visiting bees. A closed rain barrel is not a drinking source, and pollination varies with crop, weather and the insects present. | Eine lange Blütezeit und sicheres, flaches Wasser können Bienenbesuche unterstützen. Ein geschlossenes Regenfass ist keine Trinkquelle, und die Bestäubung hängt von Kultur, Wetter und vorhandenen Insekten ab. | wildlife |
 | `wildlife.butterfly.name` | Butterflies | Schmetterlinge | wildlife |
 | `wildlife.butterfly.tip` | Adults need nectar; caterpillars need the right host plant for their species | Erwachsene Tiere brauchen Nektar; Raupen brauchen die passende Futterpflanze ihrer Art | wildlife |
-| `wildlife.butterfly.why` | Nectar flowers may feed adults, but each butterfly species also needs particular larval host plants — such as nettles for peacocks and many tortoiseshells. A generic “wild corner” cannot meet every species’ needs. | Nektarblüten können erwachsene Tiere ernähren. Jede Schmetterlingsart braucht aber auch bestimmte Raupenfutterpflanzen – etwa Brennnesseln für Tagpfauenaugen und viele Arten aus der Familie der Edelfalter. Eine allgemeine „wilde Ecke“ kann nicht die Bedürfnisse jeder Art erfüllen. | wildlife |
+| `wildlife.butterfly.why` | Nectar flowers may feed adults, but each butterfly species also needs particular larval host plants — such as nettles for peacocks and many tortoiseshells. A generic “wild corner” cannot meet every species’ needs. | Nektarblüten können erwachsene Tiere ernähren. Jede Schmetterlingsart braucht aber auch bestimmte Raupenfutterpflanzen – etwa Brennnesseln für Tagpfauenaugen und Kleine Füchse. Eine allgemeine „wilde Ecke“ kann nicht die Bedürfnisse jeder Art erfüllen. | wildlife |
 | `wildlife.bird.name` | Birds | Vögel | wildlife |
 | `wildlife.bird.tip` | Clean shallow water and a safe nest box may suit some bird species | Sauberes, flaches Wasser und ein sicherer Nistkasten können für manche Vogelarten geeignet sein | wildlife |
 | `wildlife.bird.why` | Some cavity-nesting birds may use a correctly designed box and clean shallow water. A closed rain barrel is not a drinking place, and every species has different food, territory and nesting needs. | Manche Höhlenbrüter nutzen möglicherweise einen passend gestalteten Nistkasten und sauberes, flaches Wasser. Ein geschlossenes Regenfass ist keine Trinkstelle, und jede Art hat andere Ansprüche an Nahrung, Revier und Nistplatz. | wildlife |
@@ -545,7 +565,7 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `visit.hedgehog.option.0` | Milk and bread | Milch und Brot | visit |
 | `visit.hedgehog.option.1` | Meaty cat food | Fleischhaltiges Katzenfutter | visit |
 | `visit.hedgehog.option.2` | Plain fresh water | Klares frisches Wasser | visit |
-| `visit.hedgehog.option.3` | Chopped unsalted nuts | Gehackte, ungesalzene Nüsse | visit |
+| `visit.hedgehog.option.3` | Crushed dry cat biscuits | Zerkleinertes Katzentrockenfutter | visit |
 | `visit.hedgehog.fact` | Milk and bread can make hedgehogs ill. Fresh water is the safest everyday help; meaty cat or dog food may be used only as supplementary food, never as a replacement for a healthy habitat. | Milch und Brot können Igel krank machen. Frisches Wasser ist die sicherste Alltagshilfe. Fleischhaltiges Katzen- oder Hundefutter kann nur als Ergänzungsfutter dienen, niemals als Ersatz für einen gesunden Lebensraum. | visit |
 | `visit.bird.intro` | a robin keeps landing on the neighbour’s fence, watching your beds with interest! | Ein Rotkehlchen landet immer wieder auf dem Zaun der Nachbarschaft und beobachtet interessiert deine Beete! | visit |
 | `visit.bird.question` | Pick the 3 foods a robin can safely find or be offered in your garden: | Wähle die 3 Nahrungsmittel, die ein Rotkehlchen in deinem Garten sicher finden oder angeboten bekommen kann: | visit |
@@ -555,7 +575,7 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `visit.bird.option.3` | Whole peanuts in nesting season | Ganze Erdnüsse während der Brutzeit | visit |
 | `visit.bird.option.4` | Salted bread | Gesalzenes Brot | visit |
 | `visit.bird.option.5` | Milk-soaked oats | In Milch eingeweichte Haferflocken | visit |
-| `visit.bird.fact` | Robins hunt invertebrates and berries. Salt is toxic to birds, they cannot digest milk — and whole peanuts can choke chicks in spring. | Rotkehlchen jagen Wirbellose und fressen Beeren. Salz ist für Vögel giftig, Milch können sie nicht verdauen – und ganze Erdnüsse können im Frühjahr Küken zum Ersticken bringen. | visit |
+| `visit.bird.fact` | Robins eat invertebrates and berries. Salt is toxic to birds, they cannot digest milk — and whole peanuts can choke chicks in spring. | Rotkehlchen jagen Wirbellose und fressen Beeren. Salz ist für Vögel giftig, Milch können sie nicht verdauen – und ganze Erdnüsse können im Frühjahr Küken zum Ersticken bringen. | visit |
 | `visit.bee.intro` | a honeybee scout is circling the neighbour’s lavender — and just noticed your garden! | Eine Honigbienenkundschafterin kreist über dem Lavendel der Nachbarschaft – und hat gerade deinen Garten entdeckt! | visit |
 | `visit.bee.question` | Back at the hive she performs the waggle dance. What does it tell the other bees? | Zurück im Bienenstock führt sie den Schwänzeltanz auf. Was teilt sie den anderen Bienen damit mit? | visit |
 | `visit.bee.option.0` | Direction AND distance to the flowers | Richtung UND Entfernung zu den Blüten | visit |
@@ -564,12 +584,12 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `visit.bee.option.3` | That rain is coming | Dass Regen kommt | visit |
 | `visit.bee.fact` | The dance angle mirrors the sun’s direction and the waggle length encodes distance — a map, danced in the dark of the hive. | Der Tanzwinkel entspricht der Richtung der Sonne, und die Länge des Schwänzelns verschlüsselt die Entfernung – eine Karte, die im Dunkel des Bienenstocks getanzt wird. | visit |
 | `visit.butterfly.intro` | a peacock butterfly is sunning itself on the neighbour’s wall, eyeing your flowers! | Ein Tagpfauenauge sonnt sich auf der Mauer der Nachbarschaft und hat deine Blüten im Blick! | visit |
-| `visit.butterfly.question` | Peacock and tortoiseshell butterflies lay their eggs almost ONLY on… | Tagpfauenaugen und viele Edelfalter legen ihre Eier fast NUR auf … | visit |
+| `visit.butterfly.question` | Peacock and small tortoiseshell butterflies lay their eggs almost ONLY on… | Tagpfauenaugen und Kleine Füchse legen ihre Eier fast NUR auf … | visit |
 | `visit.butterfly.option.0` | Stinging nettles | Brennnesseln | visit |
 | `visit.butterfly.option.1` | Lavender | Lavendel | visit |
 | `visit.butterfly.option.2` | Rose leaves | Rosenblättern | visit |
 | `visit.butterfly.option.3` | Apple bark | Apfelrinde | visit |
-| `visit.butterfly.fact` | Stinging nettle is the main larval food plant for peacocks and many tortoiseshells. Other butterfly species need different host plants, so nectar flowers alone are not enough. | Brennnesseln sind die wichtigste Raupenfutterpflanze für Tagpfauenaugen und viele Edelfalter. Andere Schmetterlingsarten brauchen andere Futterpflanzen. Nektarblüten allein reichen daher nicht aus. | visit |
+| `visit.butterfly.fact` | Stinging nettle is the main larval food plant for peacocks and small tortoiseshells. Other butterfly species need different host plants, so nectar flowers alone are not enough. | Brennnesseln sind die wichtigste Raupenfutterpflanze für Tagpfauenaugen und Kleine Füchse. Andere Schmetterlingsarten brauchen andere Futterpflanzen. Nektarblüten allein reichen daher nicht aus. | visit |
 | `visit.ladybug.intro` | a ladybug landed on the neighbour’s bean poles — one hop from your garden! | Ein Marienkäfer ist auf den Bohnenstangen der Nachbarschaft gelandet – nur einen Sprung von deinem Garten entfernt! | visit |
 | `visit.ladybug.question` | Before it pupates, one ladybug LARVA eats about how many of these aphids? | Wie viele dieser Blattläuse frisst eine Marienkäferlarve ungefähr, bevor sie sich verpuppt? | visit |
 | `visit.ladybug.option.0` | About 35 | Etwa 35 | visit |
@@ -598,7 +618,7 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `visit.oyster.option.2` | Aphids | Blattläuse | visit |
 | `visit.oyster.option.3` | Snail eggs | Schneckeneier | visit |
 | `visit.oyster.fact` | Oyster mycelium can immobilise tiny nematodes and obtain nutrients from them while also decomposing wood. Cultivation still requires verified spawn and correct conditions; this fact is not an identification guide. | Das Myzel des Austernseitlings kann winzige Fadenwürmer immobilisieren und Nährstoffe aus ihnen gewinnen, während es zugleich Holz zersetzt. Für die Kultivierung braucht es trotzdem Pilzbrut aus verlässlicher Quelle und passende Bedingungen; diese Information dient nicht zur Bestimmung. | visit |
-| `visit.fieldCap.intro` | a ring of unidentified wild mushrooms appeared on the neighbour’s lawn. Safety: observe them, but never identify or eat one from this game or appearance alone. | Auf dem Rasen des Nachbarn ist ein Ring unbekannter Wildpilze aufgetaucht. Sicherheit: Beobachte sie, aber bestimme oder iss niemals einen Pilz aus diesem Spiel oder allein anhand seines Aussehens. | visit |
+| `visit.fieldCap.intro` | a ring of unidentified wild mushrooms appeared on the neighbour’s lawn. Safety: observe them, but never identify or eat one from this game or appearance alone. | Auf dem Rasen des Nachbarn ist ein Ring unbekannter Wildpilze aufgetaucht. Sicherheit: Beobachte sie, aber bestimme oder iss niemals einen Pilz nur anhand dieses Spiels oder seines Aussehens. | visit |
 | `visit.fieldCap.question` | That “fairy ring” of mushrooms reveals… | Dieser „Hexenring“ aus Pilzen verrät … | visit |
 | `visit.fieldCap.option.0` | The fungus growing outward underground, year by year | Dass der Pilz Jahr für Jahr unterirdisch nach außen wächst | visit |
 | `visit.fieldCap.option.1` | Where a tree once stood | Wo früher einmal ein Baum stand | visit |
@@ -624,6 +644,26 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `community.disclaimer` | “Shares” are game tokens for participation. A real fair share may be time, care, knowledge, access or surplus, without expecting equal repayment. | „Mitmachpunkte“ sind Spielmarken für Beteiligung. Gerechtes Teilen kann in der echten Welt auch Zeit, Fürsorge, Wissen, Zugang oder Überschüsse bedeuten – ohne eine gleichwertige Gegenleistung zu erwarten. | community |
 | `community.pool.explanation` | A transparent learning-game estimate: giving grows the shared pool; taking uses it. | Eine transparente Schätzung für das Lernspiel: Geben vergrößert den Gemeinschaftsvorrat, Nehmen nutzt ihn. | community |
 | `community.fairShare` | share later · no personal payout | später teilen · keine persönliche Auszahlung | community |
+| `community.gift.cherries.reply` | These go into a clafoutis for everyone who helps in the garden today. | Daraus wird ein Clafoutis für alle, die heute im Garten helfen. | community |
+| `community.gift.cherries.became` | The clafoutis fed the whole work-day, and three neighbours asked for the recipe. | Der Clafoutis hat den ganzen Arbeitstag satt gemacht, und dreimal wurde nach dem Rezept gefragt. | community |
+| `community.gift.apples.reply` | A basket by the school gate, so that everyone can take one on the way home. | Ein Korb ans Schultor, damit sich alle auf dem Heimweg einen nehmen können. | community |
+| `community.gift.apples.became` | The children still ask whose apples those were. The pips are saved for sowing. | Die Kinder fragen noch immer, wessen Äpfel das waren. Die Kerne sind für die Aussaat aufgehoben. | community |
+| `community.gift.roots.reply` | Tonight they go into the soup that simmers for the whole lane. | Heute Abend kommen sie in die Suppe, die für die ganze Gasse köchelt. | community |
+| `community.gift.roots.became` | That soup lasted two evenings, and the peelings are already feeding the compost. | Die Suppe hat zwei Abende gereicht, und die Schalen nähren schon den Kompost. | community |
+| `community.gift.greens.reply` | Fresh leaves for the shared lunch, straight from your bed. | Frische Blätter für das gemeinsame Mittagessen, direkt aus deinem Beet. | community |
+| `community.gift.greens.became` | The shared lunch has become a habit. Everyone brings one thing from their own garden. | Das gemeinsame Mittagessen ist zur Gewohnheit geworden. Alle bringen etwas aus dem eigenen Garten mit. | community |
+| `community.gift.herbs.reply` | One bunch will hang by the stove, the rest goes from door to door. | Ein Bund hängt bald am Herd, der Rest geht von Tür zu Tür. | community |
+| `community.gift.herbs.became` | Your herbs went into the bread from the village oven. The scent filled the whole square. | Deine Kräuter kamen ins Brot aus dem Dorfbackofen. Der ganze Platz duftete. | community |
+| `community.gift.jar.reply` | This jar will wait for a day when the beds have nothing to give. | Dieses Glas wartet auf einen Tag, an dem die Beete nichts zu geben haben. | community |
+| `community.gift.jar.became` | Your jar was opened on a grey evening and went round the whole table. | Dein Glas wurde an einem grauen Abend geöffnet und ging um den ganzen Tisch. | community |
+| `community.gift.dried.reply` | Light to carry and slow to spoil. Some of it will travel on to the farms up the hill. | Leicht zu tragen und lange haltbar. Etwas davon wandert weiter zu den Höfen oben am Hang. | community |
+| `community.gift.dried.became` | What you dried travelled as far as the next village. | Was du getrocknet hast, ist bis ins nächste Dorf gereist. | community |
+| `community.gift.seed.reply` | It gets a label with the place and the season, so its story stays with it. | Es bekommt ein Etikett mit Ort und Jahreszeit, damit seine Geschichte dabeibleibt. | community |
+| `community.gift.seed.became` | Your seed now waits in two other gardens. If one has a bad year, the other still keeps it. | Dein Saatgut wartet jetzt in zwei weiteren Gärten. Hat einer ein schlechtes Jahr, bewahrt es der andere. | community |
+| `community.gift.division.reply` | There is a bare corner by the school waiting for exactly this. | An der Schule wartet eine kahle Ecke genau darauf. | community |
+| `community.gift.division.became` | The bare corner by the school is cared for now, and it began with your share. | Die kahle Ecke an der Schule wird jetzt gepflegt, und angefangen hat es mit deinem Ableger. | community |
+| `community.gift.element.reply` | A new garden is just starting nearby. This will stand well there. | Ganz in der Nähe entsteht gerade ein neuer Garten. Dort wird es gut stehen. | community |
+| `community.gift.element.became` | It found its place in the new garden, and the neighbours there already look after it. | Es hat im neuen Garten seinen Platz gefunden, und die Nachbarschaft dort kümmert sich schon darum. | community |
 | `community.freshRule` | Fresh produce is shared in its season — preserves keep for winter gifts. | Frische Erzeugnisse werden in ihrer Jahreszeit geteilt – Eingemachtes bleibt für Geschenke im Winter. | community |
 | `community.person.camille.role` | keeps the shared pantry | kümmert sich um die gemeinsame Vorratskammer | community |
 | `community.person.noa.role` | collects seed stories | sammelt Saatgutgeschichten | community |
@@ -651,6 +691,11 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `community.offer.window` | One sound window kept aside after a renovation | Ein intaktes Fenster, das nach einer Renovierung beiseitegelegt wurde | community |
 | `community.offer.bricks` | Clean bricks left after a chimney repair | Saubere Ziegel, die von einer Schornsteinreparatur übrig geblieben sind | community |
 | `community.offer.straw` | Dry straw left after the harvest fair | Trockenes Stroh vom Erntefest | community |
+| `community.gift.compost` | a bucket of finished compost | eine Ladung Fertigkompost | community |
+| `community.gift.mulch` | a share of the mulch pile | eine Portion Mulch | community |
+| `community.gift.herbs` | rooted herb cuttings | bewurzelte Kräuterstecklinge | community |
+| `community.memory.itemThanks` | thanks for your help at the village work-day | Dank für deine Hilfe beim Dorfarbeitstag | community |
+| `community.memory.itemFund` | money from the shared garden fund | Geld aus dem gemeinsamen Gartenfonds | community |
 | `winter.worm` | less active in frost-free soil and sheltered organic matter | weniger aktiv in frostfreiem Boden und geschützter organischer Substanz | winter |
 | `winter.bee` | overwintering in species-specific ways — a colony, adult, larva or pupa | überwintert je nach Art auf unterschiedliche Weise – als Volk, erwachsenes Tier, Larve oder Puppe | winter |
 | `winter.butterfly` | overwintering in a species-specific stage — egg, caterpillar, chrysalis or adult | überwintert je nach Art in einem bestimmten Stadium – als Ei, Raupe, Puppe oder erwachsener Falter | winter |
@@ -660,7 +705,7 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `winter.wineCap` | remaining as mycelium while fruiting pauses | bleibt als Myzel bestehen, während die Fruchtkörperbildung pausiert | winter |
 | `winter.fieldCap` | remaining underground as mycelium while fruiting pauses | bleibt als Myzel unter der Erde bestehen, während die Fruchtkörperbildung pausiert | winter |
 | `season.spring.name` | Spring | Frühling | season |
-| `season.spring.tip` | 🌸 Spring changes the garden — more wildlife activity may become visible, while the sharing table fills with seedlings and prunings. Wake established no-dig beds gently with a surface layer of mature compost. | 🌸 Der Frühling verändert den Garten – möglicherweise wird mehr Aktivität von Wildtieren sichtbar, während sich der Gabentisch mit Jungpflanzen und Schnittgut füllt. Behandle etablierte grabenlose Beete vorsichtig und wecke sie mit einer oberflächlichen Schicht reifen Komposts. | season |
+| `season.spring.tip` | 🌸 Spring changes the garden — more wildlife activity may become visible, while the sharing table fills with seedlings and prunings. Wake established no-dig beds gently with a surface layer of mature compost. | 🌸 Der Frühling verändert den Garten – möglicherweise wird mehr Aktivität von Wildtieren sichtbar, während sich der Gabentisch mit Jungpflanzen und Schnittgut füllt. Behandle bestehende Beete vorsichtig, ohne sie umzugraben, und wecke sie mit einer oberflächlichen Schicht reifen Komposts. | season |
 | `season.spring.passage.title` | The soil loosens its breath | Der Boden lockert seinen Atem | season |
 | `season.spring.passage.voice` | The frost has loosened its hold. New companions arrive carefully, and last year’s rain rises through the soil. | Der Frost lässt nach. Neue Begleiter zeigen sich nach und nach, und der Regen des vergangenen Jahres steigt durch den Boden. | season |
 | `season.summer.name` | Summer | Sommer | season |
@@ -676,6 +721,13 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `season.winter.passage.title` | Quiet is another kind of work | Ruhe ist eine andere Art von Arbeit | season |
 | `season.winter.passage.voice` | I have drawn my energy inward. Beneath cover and bark, many lives wait without becoming absent. | Ich habe meine Energie nach innen gezogen. Unter Bedeckung und Rinde wartet vieles Leben, ohne verschwunden zu sein. | season |
 | `guild.heading` | Design connections | Gestaltungsbeziehungen | guild |
+| `guild.relationships` | Relationships in your garden | Beziehungen in deinem Garten | guild |
+| `relationship.help.water` | water | Wasser | relationship |
+| `relationship.help.nutrients` | nutrients | Nährstoffe | relationship |
+| `relationship.help.cover` | soil cover | Bodenbedeckung | relationship |
+| `relationship.help.shelter` | shelter | Unterschlupf | relationship |
+| `relationship.help.pollination` | pollination | Bestäubung | relationship |
+| `relationship.help.learning` | shared learning | gemeinsames Lernen | relationship |
 | `guild.discovered` | Connection discovered! | Beziehung entdeckt! | guild |
 | `guild.review` | A design connection in your garden | Eine Gestaltungsbeziehung in deinem Garten | guild |
 | `guild.shareBadge` | +1 game share | +1 Mitmachpunkt | guild |
@@ -747,7 +799,7 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `pest.aphid.3.text` | There are ladybugs on the same stems now. I cannot tell you they will clear every one, and I would not want them to — a predator that finishes its prey has nowhere left to live. What you built was not a weapon. It was a place for something to stay long enough to matter. | Jetzt sitzen Marienkäfer an denselben Stängeln. Ich kann dir nicht sagen, dass sie alle beseitigen werden, und ich wollte auch nicht, dass sie das tun – ein Fressfeind, der seine Beute vollständig aufbraucht, hat keinen Ort mehr zum Leben. Was du gebaut hast, war keine Waffe. Es war ein Ort, an dem etwas lange genug bleiben kann, um eine Rolle zu spielen. | pest |
 | `pest.slug.name` | Slugs | Nacktschnecken | pest |
 | `pest.slug.reading` | the cover holds water and hides them, and nothing forages here after dark | Die Bodenbedeckung hält Wasser und versteckt sie, und nach Einbruch der Dunkelheit sucht hier nichts nach Nahrung | pest |
-| `pest.slug.relief` | Lift the boards at dusk and move them on | Hebe die Bretter in der Dämmerung an und setze sie um | pest |
+| `pest.slug.relief` | Lift the boards at dusk and move the slugs on | Hebe in der Dämmerung die Bretter an und trage die Nacktschnecken woandershin | pest |
 | `pest.slug.reliefWhy` | Collecting by hand at dusk works and harms nothing else. It also has to be done again every week the cause remains. | Das Absammeln in der Dämmerung funktioniert und schadet sonst nichts. Es muss außerdem jede Woche wiederholt werden, solange die Ursache bleibt. | pest |
 | `pest.slug.1.title` | Silver trails across the leaves | Silbrige Spuren auf den Blättern | pest |
 | `pest.slug.1.text` | By morning the young leaves had holes, and the trails were still bright across the soil. The damp cover you laid is good for much of what lives here. It is good for this, too. | Am Morgen hatten die jungen Blätter Löcher, und die Spuren glänzten noch auf dem Boden. Die feuchte Bedeckung, die du ausgelegt hast, ist gut für vieles, was hier lebt. Auch dafür ist sie gut. | pest |
@@ -757,7 +809,7 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `pest.slug.3.text` | Something works through the litter after dark. Slugs are still here — they will be, and that is not failure. Hedgehogs, birds and ground beetles eat many things, and the balance they keep is never a clean sweep. Fewer holes in the leaves is all I can honestly report. It is enough. | Nach Einbruch der Dunkelheit arbeitet sich etwas durch das Laub. Nacktschnecken gibt es hier weiterhin – das wird auch so bleiben, und das ist kein Scheitern. Igel, Vögel und Laufkäfer fressen vieles, und das Gleichgewicht, das sie bewahren, beseitigt nie alles restlos. Ich kann dir ehrlich nur von weniger Löchern in den Blättern berichten. Das genügt. | pest |
 | `pest.caterpillar.name` | Caterpillars | Raupen | pest |
 | `pest.caterpillar.reading` | nothing includes these rows in its morning | Nichts bezieht diese Reihen in seine morgendliche Nahrungssuche ein | pest |
-| `pest.caterpillar.relief` | Check the undersides and lift them off | Kontrolliere die Blattunterseiten und streife sie ab | pest |
+| `pest.caterpillar.relief` | Check the undersides and lift them off | Kontrolliere die Blattunterseiten und sammle die Raupen ab | pest |
 | `pest.caterpillar.reliefWhy` | Going leaf by leaf works on a small plot and takes only patience. It changes nothing about why they were the only ones looking. | Auf einem kleinen Beet Blatt für Blatt vorzugehen, funktioniert und braucht nur Geduld. Es ändert nichts daran, warum sie die Einzigen waren, die hier gesucht haben. | pest |
 | `pest.caterpillar.1.title` | Eaten from the inside out | Von innen nach außen aufgefressen | pest |
 | `pest.caterpillar.1.text` | White butterflies came to the brassicas, and what they left behind is feeding now. It is easy to resent this. I would rather you look at it first — the same wings you welcomed among the flowers laid these eggs. They were never two different visitors. | Weiße Schmetterlinge kamen zu den Kohlpflanzen, und was sie zurückgelassen haben, frisst jetzt. Es ist leicht, das übelzunehmen. Ich möchte lieber, dass du zuerst hinsiehst – dieselben Flügel, die du zwischen den Blüten willkommen geheißen hast, haben diese Eier gelegt. Es waren nie zwei verschiedene Besucher. | pest |
@@ -775,11 +827,36 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `book.tab.guilds.label` | Connections | Verbindungen | book |
 | `book.tab.guilds.intro` | Pairwise design connections between elements. A full plant guild usually weaves several compatible species and functions together; one nearby pair is only a beginning. | Gestaltungsbeziehungen zwischen jeweils zwei Elementen. Eine vollständige Pflanzengilde verknüpft meist mehrere kompatible Arten und Funktionen; ein einzelnes Paar in der Nähe ist erst der Anfang. | book |
 | `book.tab.principles.label` | Principles | Prinzipien | book |
-| `book.tab.principles.intro` | The lessons the garden teaches through its challenges — observation before action. | Die Lektionen, die der Garten durch seine Herausforderungen vermittelt – erst beobachten, dann handeln. | book |
+| `book.tab.principles.intro` | The lessons the garden teaches through its challenges — observation before action. | Die Lektionen, die der Garten durch seine Aufgaben vermittelt – erst beobachten, dann handeln. | book |
 | `book.tab.balance.label` | Balance | Gleichgewicht | book |
 | `book.tab.balance.intro` | When something multiplies beyond what the rest can absorb, it is describing an absence. These pages are about reading that, not about winning against it. | Wenn sich etwas stärker vermehrt, als der Rest aufnehmen kann, weist das auf etwas Fehlendes hin. Auf diesen Seiten geht es darum, das zu lesen, nicht darum, dagegen zu gewinnen. | book |
 | `book.tab.keeping.label` | Keeping | Haltbar machen | book |
 | `book.tab.keeping.intro` | A season gives more than a week can eat. These pages are about the two ways a garden carries itself forward — food kept, and seed kept. | Eine Jahreszeit schenkt mehr, als man in einer Woche essen kann. Auf diesen Seiten geht es um zwei Wege, wie ein Garten sich weiterträgt – aufbewahrte Nahrung und aufbewahrtes Saatgut. | book |
+| `book.tab.album.label` | Your garden | Dein Garten | book |
+| `book.tab.album.intro` | How your own garden changed, season by season. The pictures stay in this browser and in your garden file. | Wie sich dein eigener Garten verändert hat, Jahreszeit für Jahreszeit. Die Bilder bleiben in diesem Browser und in deiner Gartendatei. | book |
+| `album.meta` | Season album | Jahreszeitenalbum | album |
+| `album.picture` | Your garden, {season} | Dein Garten, {season} | album |
+| `album.season` | {season} · season {number} | {season} · {number}. Jahreszeit | album |
+| `album.today` | Your garden today | Dein Garten heute | album |
+| `album.empty` | When the season turns, a small picture of your garden is kept here, so you can see how it changed. | Wenn die Jahreszeit wechselt, bleibt hier ein kleines Bild deines Gartens. So siehst du, wie er sich verändert hat. | album |
+| `album.first` | The first picture in your album. | Das erste Bild in deinem Album. | album |
+| `album.bare` | A bare plot, with room for everything. | Eine kahle Fläche mit Platz für alles. | album |
+| `album.compare` | Then and now | Damals und jetzt | album |
+| `album.then` | Then · {season} | Damals · {season} | album |
+| `album.now` | Now · {season} | Jetzt · {season} | album |
+| `album.slider` | Slide between then and now | Zwischen damals und jetzt schieben | album |
+| `album.sliderValue` | Then {value}% | Damals {value} % | album |
+| `album.pick` | Compare today with | Heute vergleichen mit | album |
+| `album.count.elements#one` | {count} element | {count} Element | album |
+| `album.count.elements#other` | {count} elements | {count} Elemente | album |
+| `album.count.pairs#one` | {count} pair helping each other | {count} Paar, das sich gegenseitig hilft | album |
+| `album.count.pairs#other` | {count} pairs helping each other | {count} Paare, die sich gegenseitig helfen | album |
+| `album.count.neighbours#one` | {count} possible wild neighbour | {count} möglicher wilder Nachbar | album |
+| `album.count.neighbours#other` | {count} possible wild neighbours | {count} mögliche wilde Nachbarn | album |
+| `album.added` | New since then: {list}. | Seitdem neu: {list}. | album |
+| `album.gone` | No longer here: {list}. | Nicht mehr da: {list}. | album |
+| `album.same` | The same elements still stand here; only the season has changed. | Hier stehen noch dieselben Elemente, nur die Jahreszeit hat gewechselt. | album |
+| `album.heading` | How your garden changed | Wie sich dein Garten verändert hat | album |
 | `book.meta.wildNeighbour` | Wild neighbour | Wilder Nachbar | book |
 | `book.meta.pairwiseConnection` | Pairwise design connection | Gestaltungsbeziehung zwischen zwei Elementen | book |
 | `book.meta.principle` | Principle | Prinzip | book |
@@ -806,7 +883,7 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `book.keeping.seed.name` | Keeping seed | Saatgut aufbewahren | book |
 | `book.keeping.seed.meta` | The seed bank | Die Saatgutbank | book |
 | `book.keeping.seed.description` | The only harvest that makes next year possible. | Die einzige Ernte, die das nächste Jahr möglich macht. | book |
-| `book.keeping.seed.text` | Seed saved from your own garden is adapted a little to your own ground, and costs nothing to sow again. How easily it comes true varies enormously: lettuce mostly selfs and is forgiving, brassicas cross with every relative nearby, and biennials like carrot only flower in their second year. Seed given away is also the only seed that survives a bad year in one garden. | Saatgut aus deinem eigenen Garten ist ein wenig an deinen eigenen Boden angepasst und kostet nichts, wenn du es erneut aussäst. Wie sortenecht die Nachkommen werden, ist sehr unterschiedlich: Salat bestäubt sich meist selbst und ist unkompliziert, Kohlpflanzen kreuzen sich mit jeder verwandten Pflanze in der Nähe, und zweijährige Pflanzen wie Möhren blühen erst im zweiten Jahr. Weitergegebenes Saatgut ist außerdem das einzige Saatgut, das ein schlechtes Jahr in einem Garten überstehen kann. | book |
+| `book.keeping.seed.text` | Seed saved from your own garden is adapted a little to your own ground, and costs nothing to sow again. How easily it comes true varies enormously: lettuce mostly selfs and is forgiving, brassicas cross with every variety of their species nearby, and biennials like carrot only flower in their second year. Seed given away is also the safest seed: it survives a bad year in one garden. | Saatgut aus deinem eigenen Garten ist ein wenig an deinen eigenen Boden angepasst und kostet nichts, wenn du es erneut aussäst. Wie sortenecht die Nachkommen werden, ist sehr unterschiedlich: Salat bestäubt sich meist selbst und ist unkompliziert, Kohlpflanzen kreuzen sich mit jeder Sorte derselben Art in der Nähe, und zweijährige Pflanzen wie Karotten blühen erst im zweiten Jahr. Weitergegebenes Saatgut ist außerdem am besten abgesichert: Es übersteht auch ein schlechtes Jahr in einem Garten. | book |
 | `book.balance.reading.name` | The problem is the solution | Das Problem ist die Lösung | book |
 | `book.balance.reading.meta` | Principle | Prinzip | book |
 | `book.balance.reading.description` | An outbreak names what a garden is missing. Removing the outbreak does not supply it. | Ein Befall zeigt, was einem Garten fehlt. Ihn zu entfernen, ergänzt das Fehlende nicht. | book |
@@ -814,7 +891,7 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `book.balance.aphid.name` | Aphids and their predators | Blattläuse und ihre Fressfeinde | book |
 | `book.balance.aphid.meta` | Reading an outbreak | Einen Befall lesen | book |
 | `book.balance.aphid.description` | A sudden rise in aphid numbers is information about the garden, not only about the aphids. | Ein plötzlicher Anstieg der Blattlauszahlen sagt etwas über den Garten aus, nicht nur über die Blattläuse. | book |
-| `book.balance.aphid.text` | Aphid populations can build very quickly in warm weather. Where a long flowering season and dry overwintering cavities exist, predators such as some ladybird species, hoverfly larvae and lacewings may be present as well — although which species arrive, and how much difference they make, varies with place, weather and season. Broad pesticide treatments reduce those predators too, which is why an outbreak often returns worse after them. | Blattlauspopulationen können sich bei warmem Wetter sehr schnell aufbauen. Wo es eine lange Blütezeit und trockene Überwinterungsspalten gibt, können auch Fressfeinde wie manche Marienkäferarten, Schwebfliegenlarven und Florfliegen vorkommen – doch welche Arten eintreffen und wie viel sie bewirken, hängt von Ort, Wetter und Jahreszeit ab. Breitbandpestizide verringern auch diese Fressfeinde, weshalb ein Befall danach oft stärker zurückkehrt. | book |
+| `book.balance.aphid.text` | Aphid populations can build very quickly in warm weather. Where a long flowering season and dry overwintering cavities exist, predators such as some ladybug species, hoverfly larvae and lacewings may be present as well — although which species arrive, and how much difference they make, varies with place, weather and season. Broad pesticide treatments reduce those predators too, which is why an outbreak often returns worse after them. | Blattlauspopulationen können sich bei warmem Wetter sehr schnell aufbauen. Wo es eine lange Blütezeit und trockene Überwinterungsspalten gibt, können auch Fressfeinde wie manche Marienkäferarten, Schwebfliegenlarven und Florfliegen vorkommen – doch welche Arten eintreffen und wie viel sie bewirken, hängt von Ort, Wetter und Jahreszeit ab. Breitbandpestizide verringern auch diese Fressfeinde, weshalb ein Befall danach oft stärker zurückkehrt. | book |
 | `book.balance.slug.name` | Slugs and night foragers | Nacktschnecken und nächtliche Nahrungssucher | book |
 | `book.balance.slug.meta` | Reading an outbreak | Einen Befall lesen | book |
 | `book.balance.slug.description` | Damp cover is good for soil life. It is also good for slugs — one decision does both. | Feuchte Bedeckung ist gut für das Bodenleben. Sie ist auch gut für Nacktschnecken – eine Entscheidung bewirkt beides. | book |
@@ -933,9 +1010,9 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `livingLesson.candidate.share.why` | Fair share connects ecological abundance with people; it is an action, not just a score. | Gerechtes Teilen verbindet ökologischen Überfluss mit den Menschen; es ist eine Handlung, nicht nur eine Punktzahl. | livingLesson |
 | `livingLesson.candidate.share.success` | Complete one sharing action. | Schließe eine Handlung des Teilens ab. | livingLesson |
 | `livingLesson.candidate.guild.title` | Help good neighbours cooperate | Hilf guten Nachbarn, zusammenzuarbeiten | livingLesson |
-| `livingLesson.candidate.guild.action` | Move or add related elements beside one another until their useful relationship forms an active guild. | Verschiebe oder ergänze verwandte Elemente, bis ihre nützliche Beziehung eine aktive Gestaltungsbeziehung bildet. | livingLesson |
+| `livingLesson.candidate.guild.action` | Move or add related elements beside one another until their useful relationship forms an active design connection. | Stelle passende Elemente nebeneinander, vorhandene oder neue, bis aus ihrer nützlichen Beziehung eine aktive Gestaltungsbeziehung wird. | livingLesson |
 | `livingLesson.candidate.guild.why` | Permaculture design asks what each element gives and needs, then uses placement to connect them. | Permakultur fragt, was jedes Element gibt und braucht, und verbindet sie dann durch ihre Platzierung. | livingLesson |
-| `livingLesson.candidate.guild.success` | Discover the first active garden guild. | Entdecke die erste aktive Gestaltungsbeziehung im Garten. | livingLesson |
+| `livingLesson.candidate.guild.success` | Discover the first active design connection. | Entdecke die erste aktive Gestaltungsbeziehung im Garten. | livingLesson |
 | `livingLesson.candidate.balance.title` | Balance the living web | Bringe das lebendige Netz ins Gleichgewicht | livingLesson |
 | `livingLesson.candidate.balance.action` | Improve the weakest relationship without removing the strongest one; watch whether the gap narrows. | Verbessere die schwächste Beziehung, ohne die stärkste zu entfernen, und beobachte, ob sich die Lücke schließt. | livingLesson |
 | `livingLesson.candidate.balance.why` | A resilient garden depends on several relationships supporting one another, not one isolated maximum. | Ein widerstandsfähiger Garten hängt davon ab, dass mehrere Beziehungen einander unterstützen, nicht von einem isolierten Höchstwert. | livingLesson |
@@ -955,6 +1032,8 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `livingLesson.action.habitat.connect` | Place shelter close to food or cover so wildlife finds a connected refuge. | Platziere einen Unterschlupf nahe an Nahrung oder Bedeckung, damit Wildtiere einen vernetzten Rückzugsort finden. | livingLesson |
 | `challenge.start` | Start challenge → | Aufgabe starten → | challenge |
 | `challenge.skip` | Skip the challenge | Aufgabe überspringen | challenge |
+| `challenge.later` | Leave it for later | Für später aufheben | challenge |
+| `challenge.waiting` | Challenge waiting | Aufgabe wartet | challenge |
 | `challenge.practiceRetained` | Practice retained | Übung gefestigt | challenge |
 | `challenge.whatRemains` | What remains | Was bleibt | challenge |
 | `challenge.complete` | Challenge complete — the lesson remains | Aufgabe abgeschlossen – die Lektion bleibt | challenge |
@@ -1003,10 +1082,20 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `challenge.hugel.layer.leaves.name` | Leaves & straw | Laub und Stroh | challenge |
 | `challenge.hugel.layer.leaves.note` | add a carbon-rich layer | fügen eine kohlenstoffreiche Schicht hinzu | challenge |
 | `challenge.hugel.layer.compost.name` | Finished compost | Reifer Kompost | challenge |
-| `challenge.hugel.layer.compost.note` | place fertility near roots | bringen Nährstoffe in Wurzelnähe | challenge |
+| `challenge.hugel.layer.compost.note` | place fertility near roots | bringt Nährstoffe in Wurzelnähe | challenge |
 | `challenge.hugel.layer.soil.name` | Topsoil & plants | Oberboden und Pflanzen | challenge |
 | `challenge.hugel.layer.soil.note` | make the living growing layer | bilden die lebendige Anbauschicht | challenge |
 | `challenge.hugel.nextLayer` | next layer? | Nächste Schicht? | challenge |
+| `challenge.hugel.right.logs` | Yes — logs and trunks form the woody base. | Ja – Stämme und Scheite bilden die Basis aus Holz. | challenge |
+| `challenge.hugel.right.branches` | Yes — branches and twigs fill the larger gaps. | Ja – Äste und Zweige füllen die größeren Lücken. | challenge |
+| `challenge.hugel.right.leaves` | Yes — leaves and straw add a carbon-rich layer. | Ja – Laub und Stroh ergeben eine kohlenstoffreiche Schicht. | challenge |
+| `challenge.hugel.right.compost` | Yes — finished compost places fertility near the roots. | Ja – reifer Kompost bringt Nährstoffe in die Nähe der Wurzeln. | challenge |
+| `challenge.hugel.right.soil` | Yes — topsoil and plants make the living, growing layer. | Ja – Oberboden und Pflanzen bilden die lebendige Wachstumsschicht. | challenge |
+| `challenge.hugel.next.logs` | Not yet. Logs and trunks come first: they form the woody base. | Noch nicht. Zuerst kommen Stämme und Scheite: Sie bilden die Basis aus Holz. | challenge |
+| `challenge.hugel.next.branches` | Not yet. Branches and twigs come next: they fill the larger gaps. | Noch nicht. Als Nächstes kommen Äste und Zweige: Sie füllen die größeren Lücken. | challenge |
+| `challenge.hugel.next.leaves` | Not yet. Leaves and straw come next: they add a carbon-rich layer. | Noch nicht. Als Nächstes kommen Laub und Stroh: Sie ergeben eine kohlenstoffreiche Schicht. | challenge |
+| `challenge.hugel.next.compost` | Not yet. Finished compost comes next: it places fertility near the roots. | Noch nicht. Als Nächstes kommt reifer Kompost: Er bringt Nährstoffe in die Nähe der Wurzeln. | challenge |
+| `challenge.hugel.next.soil` | Not yet. Topsoil and plants come last: they make the living, growing layer. | Noch nicht. Zuletzt kommen Oberboden und Pflanzen: Sie bilden die lebendige Wachstumsschicht. | challenge |
 | `challenge.hugel.impact` | The woody-bed practice supports water awareness while the mound remains in the garden. | Die Übung mit dem Holzbeet unterstützt das Bewusstsein für Wasser, solange der Hügel im Garten bleibt. | challenge |
 | `challenge.rain.title` | Guide every drop | Jeden Tropfen lenken | challenge |
 | `challenge.rain.principle` | Slow, spread & sink | Bremsen, verteilen und versickern lassen | challenge |
@@ -1023,7 +1112,7 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `challenge.rain.screen.name` | Leaf screen | Laubsieb | challenge |
 | `challenge.rain.screen.note` | keep debris out | hält Schmutz zurück | challenge |
 | `challenge.rain.barrel.name` | Covered barrel | Abgedecktes Fass | challenge |
-| `challenge.rain.barrel.note` | store clean water | speichert gesammeltes Wasser | challenge |
+| `challenge.rain.barrel.note` | store the screened water | speichert gesammeltes Wasser | challenge |
 | `challenge.rain.swale.name` | Planted swale | Bepflanzte Versickerungsmulde | challenge |
 | `challenge.rain.swale.note` | soak overflow into soil | lässt den Überlauf im Boden versickern | challenge |
 | `challenge.rain.impact` | The safe rain-chain practice supports a rain-harvesting element while it remains in the garden. | Die sichere Regenwasserkette unterstützt ein Element zur Regenwassernutzung, solange es im Garten bleibt. | challenge |
@@ -1062,7 +1151,7 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `challenge.ladybug.action.observe` | Observe for a few days | Einige Tage beobachten | challenge |
 | `challenge.ladybug.action.spray` | Use broad pesticide | Breitbandpestizid verwenden | challenge |
 | `challenge.ladybug.action.strip` | Clear every wild corner | Jede wilde Ecke beseitigen | challenge |
-| `challenge.ladybug.action.bare` | Leave soil bare | Boden nackt lassen | challenge |
+| `challenge.ladybug.action.bare` | Leave soil bare | Boden unbedeckt lassen | challenge |
 | `challenge.ladybug.check` | Restore the balance | Das Gleichgewicht wiederherstellen | challenge |
 | `challenge.ladybug.checkNote` | check the three habitat actions | die drei Lebensraummaßnahmen prüfen | challenge |
 | `challenge.ladybug.feedback.count` | Choose three actions before checking the plan. | Wähle drei Maßnahmen, bevor du den Plan prüfst. | challenge |
@@ -1183,6 +1272,7 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `completion.summary.flourishing.eyebrow` | Le Jardin · Learning certificate | Le Jardin · Lernzertifikat | completion |
 | `completion.summary.closeReflection` | Close garden reflection | Gartenreflexion schließen | completion |
 | `completion.summary.closeCertificate` | Close learning certificate | Lernzertifikat schließen | completion |
+| `completion.summary.keepCaring` | Keep caring for the garden | Weiter für den Garten sorgen | completion |
 | `completion.summary.nameReflection` | Gardener name for this reflection | Name für diese Reflexion | completion |
 | `completion.summary.nameCertificate` | Gardener name on the learning certificate | Name auf dem Lernzertifikat | completion |
 | `completion.summary.first.voice` | You completed a first cycle of care. Now let time, harvest and repeated relationships test what you designed. | Du hast einen ersten Pflegezyklus abgeschlossen. Lass jetzt Zeit, Ernte und wiederkehrende Beziehungen erproben, was du gestaltet hast. | completion |
@@ -1196,12 +1286,31 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `completion.summary.remembers` | What this garden remembers | Woran sich dieser Garten erinnert | completion |
 | `completion.summary.foodThought` | Food for thought | Denkanstoß | completion |
 | `completion.summary.aboutModel` | About this learning model | Über dieses Lernmodell | completion |
-| `completion.summary.modelDetail` | This is a practice plot inspired by the real youth-run community garden in Menet — not a literal site plan or scientific assessment. Camille, Noa, Léa, Malik, Anaïs and Baptiste are fictional composite characters. | Dies ist ein Übungsbeet, das vom echten, von Jugendlichen betriebenen Gemeinschaftsgarten in Menet inspiriert ist — kein genauer Lageplan und keine wissenschaftliche Bewertung. Camille, Noa, Léa, Malik, Anaïs und Baptiste sind fiktive Figuren, die aus mehreren Vorbildern zusammengesetzt sind. | completion |
+| `completion.summary.modelDetail` | This is a practice plot inspired by the real youth-run community garden in Menet — not a literal site plan or scientific assessment. Camille, Noa, Léa, Malik, Anaïs and Baptiste are fictional composite characters. | Dies ist eine Übungsfläche, die vom echten, von Jugendlichen betriebenen Gemeinschaftsgarten in Menet inspiriert ist — kein genauer Lageplan und keine wissenschaftliche Bewertung. Camille, Noa, Léa, Malik, Anaïs und Baptiste sind fiktive Figuren, die aus mehreren Vorbildern zusammengesetzt sind. | completion |
 | `completion.summary.save` | 💾 Save offline image | 💾 Offline-Bild speichern | completion |
 | `completion.summary.preparing` | Preparing offline image… | Offline-Bild wird vorbereitet … | completion |
 | `completion.summary.print` | 🖨 Print | 🖨 Drucken | completion |
 | `completion.summary.credit` | Le Jardin | Le Jardin | completion |
 | `completion.summary.perfect` | Every learning theme is represented — keep observing the real garden. | Jedes Lernthema ist vertreten — beobachte den echten Garten weiter. | completion |
+| `finale.kicker` | Six acts, one garden | Sechs Akte, ein Garten | finale |
+| `finale.title` | This is your garden | Das ist dein Garten | finale |
+| `finale.oldest` | Standing here longest: {element} | Am längsten hier: {element} | finale |
+| `finale.soil.linked` | {pair}: a cover that protects the roots nearby. | {pair}: eine Decke, die die Wurzeln in der Nähe schützt. | finale |
+| `finale.soil.plain` | What the soil received from you: {elements}. | Was der Boden von dir bekommen hat: {elements}. | finale |
+| `finale.water.linked` | {pair}: caught rain with somewhere useful to go. | {pair}: aufgefangener Regen, der gebraucht wird. | finale |
+| `finale.water.plain` | Here the rain can pause: {elements}. | Hier kann der Regen verweilen: {elements}. | finale |
+| `finale.food.linked` | {pair}: flowers that help the harvest nearby. | {pair}: Blüten, die der Ernte in der Nähe helfen. | finale |
+| `finale.food.plain` | Food is growing here: {elements}. | Hier wächst Essbares: {elements}. | finale |
+| `finale.shelter.plain` | Room for other lives: {elements}. | Platz für andere Lebewesen: {elements}. | finale |
+| `finale.share.first` | Your first gift to the community: {gift}. | Dein erstes Geschenk an die Gemeinschaft: {gift}. | finale |
+| `finale.share.count#one` | {count} gift has gone out through your gate. | {count} Geschenk hat dein Gartentor verlassen. | finale |
+| `finale.share.count#other` | {count} gifts have gone out through your gate. | {count} Geschenke haben dein Gartentor verlassen. | finale |
+| `finale.gift.seed` | {name} (seed) | {name} (Saatgut) | finale |
+| `finale.challenge` | What the changing season asked of you: {title}. | Was der Wechsel der Jahreszeit von dir wollte: {title}. | finale |
+| `finale.toReflection` | Reflect on this cycle → | Über diesen Zyklus nachdenken → | finale |
+| `finale.backToReflection` | Back to my reflection | Zurück zur Reflexion | finale |
+| `finale.skip` | Skip the scene | Szene überspringen | finale |
+| `finale.replay` | Watch your garden come alive | Zusehen, wie dein Garten erwacht | finale |
 | `completion.status.bare` | A bare plot — ready to begin | Eine kahle Fläche – bereit für den Anfang | completion |
 | `completion.status.beginning` | A living beginning | Ein lebendiger Anfang | completion |
 | `completion.status.connections` | Connections taking shape | Beziehungen nehmen Gestalt an | completion |
@@ -1217,7 +1326,7 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `completion.reason.guilds` | Keep at least two useful design connections active in the current garden. | Halte mindestens zwei nützliche Gestaltungsbeziehungen im aktuellen Garten aktiv. | completion |
 | `completion.reason.sharing` | Let two genuine gifts circulate without expecting personal repayment. | Lass zwei echte Geschenke zirkulieren, ohne eine persönliche Gegenleistung zu erwarten. | completion |
 | `completion.reason.harvest` | Grow and harvest something from this garden. | Baue etwas in diesem Garten an und ernte es. | completion |
-| `completion.reason.challenges` | Retain learning from at least three different seasonal challenges. | Nimm Erkenntnisse aus mindestens drei verschiedenen saisonalen Herausforderungen mit. | completion |
+| `completion.reason.challenges` | Retain learning from at least three different seasonal challenges. | Nimm Erkenntnisse aus mindestens drei verschiedenen saisonalen Aufgaben mit. | completion |
 | `certificate.title` | Certificate of Learning | Lernzertifikat | certificate |
 | `certificate.brand` | LE JARDIN · PERMACULTURE GARDEN | LE JARDIN · PERMACULTURE GARDEN | certificate |
 | `certificate.resilience` | GARDEN RESILIENCE | WIDERSTANDSFÄHIGKEIT DES GARTENS | certificate |
@@ -1270,16 +1379,16 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `garden.remove` | Remove from plot | Von der Fläche entfernen | garden |
 | `garden.give` | Give to | Geben an | garden |
 | `error.dropOutside` | Drop it on the green plot to plant it. | Lass es auf die grüne Fläche fallen, um es dort zu pflanzen. | error |
-| `error.seedBankRequired` | 🌰 Plant a Seed bank first — every crop here starts as saved community seed. | 🌰 Pflanze zuerst eine Saatgutbank — jede Kulturpflanze hier beginnt mit aufbewahrtem Gemeinschaftssaatgut. | error |
+| `error.seedBankRequired` | 🌰 Plant a Seed bank first — every crop here starts as saved community seed. | 🌰 Baue zuerst eine Saatgutbank — jede Kulturpflanze hier beginnt mit aufbewahrtem Gemeinschaftssaatgut. | error |
 | `error.saveUnavailable` | This browser could not save your garden. Keep this tab open, or save the garden to a file. | Dieser Browser konnte deinen Garten nicht speichern. Lass diesen Tab offen oder speichere den Garten in einer Datei. | error |
 | `error.seedPacketUsed` | One seed packet of this crop is available per season — or sow from your own saved seed. Turn the season before sowing it again. | Pro Jahreszeit ist ein Saatgutpäckchen dieser Kulturpflanze verfügbar — oder säe aus deinem eigenen aufbewahrten Saatgut. Wechsle die Jahreszeit, bevor du erneut säst. | error |
-| `error.resources` | Not enough game shares or budget — share a genuine surplus, learn through a challenge or wait for a community offering. | Nicht genug Mitmachpunkte oder Budget — teile echten Überschuss, lerne durch eine Herausforderung oder warte auf ein Angebot der Gemeinschaft. | error |
+| `error.resources` | Not enough game shares or budget — share a genuine surplus, learn through a challenge or wait for a community offering. | Nicht genug Mitmachpunkte oder Budget — teile echten Überschuss, lerne durch eine Aufgabe oder warte auf ein Angebot der Gemeinschaft. | error |
 | `error.kitchenRequired` | 🏵 Build a Garden kitchen first — preserving needs a stove and shelves. | 🏵 Baue zuerst eine Gartenküche — zum Haltbarmachen brauchst du einen Herd und Regale. | error |
-| `error.seedStorageRequired` | 🌰 Plant a Seed bank first — saved seed needs somewhere dry to wait. | 🌰 Pflanze zuerst eine Saatgutbank — aufbewahrtes Saatgut braucht einen trockenen Ort zum Warten. | error |
+| `error.seedStorageRequired` | 🌰 Plant a Seed bank first — saved seed needs somewhere dry to wait. | 🌰 Baue zuerst eine Saatgutbank — aufbewahrtes Saatgut braucht einen trockenen Ort zum Warten. | error |
 | `error.sharingLocked` | Sharing opens in the community act, after the garden has soil, water, food and habitat. | Das Teilen wird im Gemeinschaftsakt freigeschaltet, nachdem der Garten Boden, Wasser, Nahrung und Lebensraum hat. | error |
 | `error.cherryLocked` | The cherry surplus will glow when the community act begins. First build soil, water, food and habitat. | Der Kirschüberschuss wird sichtbar, sobald der Gemeinschaftsakt beginnt. Baue zuerst Boden, Wasser, Nahrung und Lebensraum auf. | error |
 | `error.giveLocked` | The sharing table opens in the community act. Build the garden’s four living layers first. | Der Gabentisch öffnet sich im Gemeinschaftsakt. Baue zuerst die vier lebendigen Ebenen des Gartens auf. | error |
-| `error.tableContribution` | The table begins with contribution, not a vending machine. Share one real harvest or established spare, then neighbours may answer in time. | Der Tisch beginnt mit einem Beitrag, nicht mit einem Verkaufsautomaten. Teile eine echte Ernte oder einen etablierten Überschuss, dann können Nachbarn mit der Zeit antworten. | error |
+| `error.tableContribution` | The table begins with a contribution; it is not a vending machine. Share one real harvest or established spare, then neighbours may answer in time. | Der Tisch beginnt mit einem Beitrag; er ist kein Verkaufsautomat. Teile eine echte Ernte oder einen etablierten Überschuss, dann können Nachbarn mit der Zeit antworten. | error |
 | `error.tableFull` | The table is already full — take what you need first. | Der Tisch ist bereits voll – nimm zuerst, was du brauchst. | error |
 | `error.checkedAlready` | You already checked since the last gift or seasonal turn. Let the community rhythm breathe before checking again. | Du hast seit dem letzten Geschenk oder der letzten Jahreszeitenrunde bereits nachgesehen. Lass den Rhythmus der Gemeinschaft atmen, bevor du erneut nachsiehst. | error |
 | `error.noSurplus` | Nobody has surplus right now — check back after another genuine gift or the next season. | Niemand hat gerade Überschuss — schau nach einem weiteren echten Geschenk oder in der nächsten Jahreszeit wieder vorbei. | error |
@@ -1289,11 +1398,11 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `toast.payEuros` | € Paying from the project garden fund. | € Zahlung aus dem Gartenfonds des Projekts. | toast |
 | `toast.community.noSurplus` | Nobody has surplus right now — check back after another genuine gift or the next season. | Niemand hat gerade Überschuss — schau nach einem weiteren echten Geschenk oder in der nächsten Jahreszeit wieder vorbei. | toast |
 | `toast.spring.seedlings` | 🌱 Spring sowing! Your seed bank earned free seedlings on the sharing table. | 🌱 Frühjahrsaussaat! Deine Saatgutbank hat kostenlose Setzlinge für den Gabentisch eingebracht. | toast |
-| `toast.autumn.surplus` | 🍒 The cherry tree gave a seasonal surplus. The shared pool grew by 3; harvest it if you want to make a personal gift. | 🍒 Der Kirschbaum hat einen saisonalen Überschuss hervorgebracht. Der Gemeinschaftsvorrat ist um 3 gewachsen; ernte ihn, wenn du ein persönliches Geschenk machen möchtest. | toast |
+| `toast.autumn.surplus` | 🍒 The cherry tree gave a seasonal surplus. The shared pool grew by 3. The next cherries ripen in summer: pick some then for a gift of your own. | 🍒 Der Kirschbaum hat einen saisonalen Überschuss hervorgebracht. Der Gemeinschaftsvorrat ist um 3 gewachsen. Die nächsten Kirschen reifen im Sommer: Pflücke dann welche für dein eigenes Geschenk. | toast |
 | `toast.summer.thirst` | ☀️ High summer — the beds are thirsty. Add safe rain harvesting for irrigation; a bird bath supports wildlife but does not water the beds. | ☀️ Hochsommer — die Beete sind durstig. Ergänze eine sichere Regenwassernutzung zur Bewässerung; ein Vogelbad unterstützt Wildtiere, bewässert aber nicht die Beete. | toast |
 | `toast.winter.mulched` | ❄️ The garden sleeps — your mulch blanket keeps the soil life safe underneath. | ❄️ Der Garten schläft — deine Mulchdecke schützt das Bodenleben darunter. | toast |
 | `toast.winter.bare` | ❄️ Frost bites bare soil — a mulch blanket would protect the life underneath. | ❄️ Frost trifft auf kahlen Boden — eine Mulchdecke würde das Leben darunter schützen. | toast |
-| `toast.cherries.clean` | The tree is picked clean — share them fresh or preserve them as jam. | Der Baum ist vollständig abgeerntet — teile die Kirschen frisch oder mach sie als Konfitüre haltbar. | toast |
+| `toast.cherries.clean` | The tree is picked clean — share them, sell them fresh at the village stall, or preserve them once the kitchen is built. | Der Baum ist leer gepflückt – teile die Kirschen, verkaufe sie frisch am Dorfstand oder koche sie ein, sobald die Küche steht. | toast |
 | `toast.apples` | 🍎 Apples harvested (+3) — share them fresh or dry them in the kitchen. | 🍎 Äpfel geerntet (+3) — teile sie frisch oder trockne sie in der Küche. | toast |
 | `toast.forage.reward` | 🌿 You gathered wild nettles & greens for free compost tea — a gift of fertility for the community. +1 share! | 🌿 Du hast wilde Brennnesseln und Blattgrün für kostenlosen Komposttee gesammelt — ein Geschenk der Fruchtbarkeit für die Gemeinschaft. +1 Mitmachpunkt! | toast |
 | `toast.forage.repeat` | 🌿 Wild greens gathered for your compost tea — nature’s free plant food. | 🌿 Wildes Blattgrün für deinen Komposttee gesammelt — kostenlose Pflanzennahrung der Natur. | toast |
@@ -1351,7 +1460,7 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `a11y.nameInput` | your name | dein Name | a11y |
 | `header.budgetTitle` | Money is the backup — most things can be shared | Geld ist die Absicherung – vieles kann geteilt werden | header |
 | `header.communityMilestoneTitle` | This is a game milestone, not a promise of real-world repayment | Das ist ein Spielfortschritt, kein Versprechen auf Rückzahlung in der echten Welt | header |
-| `header.sharesTitle` | Shares track participation: you gain one for every design connection you discover, and more at the community sharing table below the plot. Giving something away never buys you anything back — real gifts never guarantee a reward. | Mitmachpunkte zeigen deine Beteiligung: Du erhältst einen für jede Gestaltungsbeziehung, die du entdeckst, und weitere am gemeinschaftlichen Gabentisch unter dem Beet. Wenn du etwas verschenkst, bekommst du dafür nie etwas zurück – echte Geschenke garantieren keine Belohnung. | header |
+| `header.sharesTitle` | Shares track participation: you gain one for every design connection you discover, and more at the community sharing table below the plot. Giving something away never buys you anything back — real gifts never guarantee a reward. | Mitmachpunkte zeigen deine Beteiligung: Du erhältst einen für jede Gestaltungsbeziehung, die du entdeckst, und weitere am gemeinschaftlichen Gabentisch unter der Gartenfläche. Wenn du etwas verschenkst, bekommst du dafür nie etwas zurück – echte Geschenke garantieren keine Belohnung. | header |
 | `header.replayStoryTitle` | Replay the opening story | Eröffnungsgeschichte erneut abspielen | header |
 | `header.playStoryAria` | Play the opening story | Eröffnungsgeschichte abspielen | header |
 | `header.soundOn` | Sound on | Ton an | header |
@@ -1381,21 +1490,23 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `produce.kitchenRequiredTitle` | Build a Garden kitchen to preserve this | Baue eine Gartenküche, um das haltbar zu machen | produce |
 | `visit.lost` | 🌫 They kept searching… for now. | 🌫 Sie suchen weiter … vorerst. | visit |
 | `community.giveSelection` | 🌿 Choose an established duplicate. Your garden keeps one; the spare continues through the community. (Esc cancels) | 🌿 Wähle ein etabliertes Duplikat. Dein Garten behält eines; das zusätzliche Exemplar bleibt durch die Gemeinschaft im Umlauf. (Esc bricht ab) | community |
-| `season.skipVoice` | You let the challenge pass, and the season turned all the same. It will be waiting above the plot whenever you want it. | Du hast die Herausforderung verstreichen lassen, und die Jahreszeit hat sich trotzdem gedreht. Sie wartet über dem Beet auf dich, wann immer du möchtest. | season |
+| `season.skipVoice` | You let the challenge pass, and the season turned all the same. It will be waiting above the plot whenever you want it. | Du hast die Aufgabe verstreichen lassen, und die Jahreszeit hat sich trotzdem gedreht. Sie wartet über der Gartenfläche auf dich, wann immer du möchtest. | season |
+| `season.winterMature` | Mature crops remain, but new growth pauses. | Ausgewachsene Pflanzen bleiben, aber neues Wachstum macht Pause. | season |
+| `season.winterGreenhouse` | greenhouse salads kept growing | Salate im Gewächshaus wuchsen weiter | season |
 | `guild.undiscovered` | ✦ Undiscovered — place them side by side | ✦ Noch unentdeckt – platziere sie nebeneinander | guild |
 | `systems.missing.soil` | Strengthen living soil — combine organic matter with nearby protective mulch | Stärke den lebendigen Boden – kombiniere organische Substanz mit schützendem Mulch in der Nähe | systems |
 | `systems.missing.water` | Connect caught water to a nearby growing area | Verbinde aufgefangenes Wasser mit einer nahe gelegenen Anbaufläche | systems |
 | `systems.missing.food` | Add edible layers and flowering partners that support their harvest | Füge essbare Schichten und blühende Partner hinzu, die die Ernte unterstützen | systems |
 | `systems.missing.habitat` | Connect wildlife shelter with food, water and undisturbed cover | Verbinde Schutz für Wildtiere mit Nahrung, Wasser und ungestörter Deckung | systems |
-| `systems.missing.sharing` | Let one real surplus circulate through the Menet sharing table | Lass einen echten Überschuss über den Menet-Gabentisch im Umlauf bleiben | systems |
+| `systems.missing.sharing` | Let one real surplus circulate through the Menet sharing table | Lass einen echten Überschuss über den Gabentisch in Menet weiterwandern | systems |
 | `systems.missing.wildlife` | The design could support more kinds of wildlife — dim tiles reveal habitat relationships to explore | Die Gestaltung könnte mehr Arten von Wildtieren unterstützen – abgedunkelte Kacheln zeigen Lebensraumbeziehungen, die du erkunden kannst | systems |
 | `systems.missing.guild` | Try placing related elements side by side — good neighbours can form a useful design connection | Platziere verwandte Elemente nebeneinander – gute Nachbarn können eine nützliche Gestaltungsbeziehung bilden | systems |
-| `livingLesson.strengthen.defaultWhy` | This is currently the garden's least-supported relationship. | Diese Beziehung wird derzeit vom Garten am wenigsten unterstützt. | livingLesson |
+| `livingLesson.strengthen.defaultWhy` | This is currently the garden's least-supported relationship. | Diese Beziehung ist derzeit im Garten am schwächsten unterstützt. | livingLesson |
 | `challenge.compost.feedback.contaminant.one` | One chosen item is a contaminant. Keep plastic and cooked meat out of this simple compost. | Ein ausgewählter Gegenstand ist ein Fremdstoff. Halte Plastik und gekochtes Fleisch aus diesem einfachen Kompost fern. | challenge |
 | `completion.status.firstCycle` | First learning cycle complete · keep tending toward flourishing | Erster Lernzyklus abgeschlossen · pflege den Garten weiter auf dem Weg zum Gedeihen | completion |
 | `garden.partner.move` | ✦ move us side by side! | ✦ Stell uns nebeneinander! | garden |
-| `garden.plotAria.empty` | Garden plot. Select a garden element first, or use Tab to explore placed elements and seasonal harvests. | Gartenbeet. Wähle zuerst ein Gartenelement aus oder erkunde mit der Tab-Taste platzierte Elemente und saisonale Ernten. | garden |
-| `garden.plotAria.move` | Garden plot. Move mode is active. Tap a new place, or move the marker with arrow keys and press Enter. | Gartenbeet. Der Verschiebemodus ist aktiv. Tippe auf einen neuen Platz oder verschiebe die Markierung mit den Pfeiltasten und drücke Enter. | garden |
+| `garden.plotAria.empty` | Garden plot. Select a garden element first, or use Tab to explore placed elements and seasonal harvests. | Gartenfläche. Wähle zuerst ein Gartenelement aus oder erkunde mit der Tab-Taste platzierte Elemente und saisonale Ernten. | garden |
+| `garden.plotAria.move` | Garden plot. Move mode is active. Tap a new place, or move the marker with arrow keys and press Enter. | Gartenfläche. Der Verschiebemodus ist aktiv. Tippe auf einen neuen Platz oder verschiebe die Markierung mit den Pfeiltasten und drücke Enter. | garden |
 | `garden.harvest.seedSaved` |  — and a little seed went to the seed bank. |  – und ein paar Samen gingen in die Saatgutbank. | garden |
 | `garden.harvest.biennial` |  — no seed from this one: it would have flowered next summer, and you have eaten it. |  – keine Samen von diesem Exemplar: Es hätte nächsten Sommer geblüht, aber du hast es gegessen. | garden |
 | `garden.harvest.shareOrPreserve` |  — share fresh, or preserve in the garden kitchen. |  – frisch teilen oder in der Gartenküche haltbar machen. | garden |
@@ -1410,14 +1521,14 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `audio.muteGarden` | Mute garden sounds | Gartengeräusche stummschalten | audio |
 | `garden.autumnLeavesHint` | Autumn leaves — click to rake them up | Herbstlaub – klicke, um es zusammenzuharken | garden |
 | `garden.cherriesHint` | Ripe cherries — click to pick | Reife Kirschen – klicke zum Pflücken | garden |
-| `garden.dragHint` | Click or drag onto the plot | Klicke oder ziehe etwas auf das Beet | garden |
-| `garden.tapHint` | Tap an element, then tap the plot | Tippe auf ein Element und dann auf das Beet | garden |
+| `garden.dragHint` | Click or drag onto the plot | Klicke auf die Fläche oder ziehe etwas darauf | garden |
+| `garden.tapHint` | Tap an element, then tap the plot | Tippe auf ein Element und dann auf die Fläche | garden |
 | `garden.moveHint` | Move mode — tap the new place on the garden, or use the arrow keys and press Enter. (Esc cancels) | Verschiebemodus – tippe auf den neuen Platz im Garten oder benutze die Pfeiltasten und drücke Enter. (Esc bricht ab) | garden |
 | `garden.emptyStatus` | A bare plot — ready to begin | Eine kahle Fläche – bereit für den Anfang | garden |
 | `garden.growingStatus` | Growing garden | Wachsender Garten | garden |
 | `garden.establishedStatus` | Your established garden | Dein etablierter Garten | garden |
 | `garden.relationshipChanged` | Relationship changed | Beziehung verändert | garden |
-| `garden.challengeAvailable` | Complete a seasonal challenge | Schließe eine saisonale Herausforderung ab | garden |
+| `garden.challengeAvailable` | Complete a seasonal challenge | Schließe eine saisonale Aufgabe ab | garden |
 | `garden.seasonAction` | Seasons turn — see how the garden changes | Die Jahreszeiten drehen sich – sieh, wie sich der Garten verändert | garden |
 | `garden.observePause` | Stay a moment. Notice what changed before choosing what comes next. | Bleib einen Moment. Bemerke, was sich verändert hat, bevor du auswählst, was als Nächstes kommt. | garden |
 | `garden.elementGone` | That element is no longer in the garden. | Dieses Element ist nicht mehr im Garten. | garden |
@@ -1440,7 +1551,7 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `journey.keepSoil` | Keep caring for soil | Den Boden weiter pflegen | journey |
 | `journey.nextPages` | Next pages | Nächste Seiten | journey |
 | `journey.previousPages` | Previous pages | Vorherige Seiten | journey |
-| `journey.skipPlot` | Skip to garden plot | Zum Gartenbeet springen | journey |
+| `journey.skipPlot` | Skip to garden plot | Zur Gartenfläche springen | journey |
 | `journey.chooseAnyElement` | Choose any element | Beliebiges Element auswählen | journey |
 | `journey.chooseCompostOrMulch` | Choose compost or mulch | Kompost oder Mulch auswählen | journey |
 | `journey.completeLivingLayers` | Complete the four living layers before opening the community table. | Vervollständige die vier lebendigen Ebenen, bevor du den Gemeinschaftstisch öffnest. | journey |
@@ -1451,14 +1562,15 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `journey.connectionWhy` | Connect two complementary elements close enough to form a visible relationship. | Verbinde zwei einander ergänzende Elemente nahe genug, damit eine sichtbare Beziehung entsteht. | journey |
 | `journey.shareWhy` | Contribute one genuine harvest or established spare before taking from the shared table. | Gib einen echten Überschuss oder ein etabliertes zusätzliches Exemplar weiter, bevor du etwas vom Gemeinschaftstisch nimmst. | journey |
 | `community.firstGiftHint` | Easiest first gifts: pick ripe produce in season, or let compost, mulch or herbs establish one seasonal turn — they can share a division without leaving your garden. | Die einfachsten ersten Geschenke: Pflücke reife Erzeugnisse der Saison oder lass Kompost, Mulch oder Kräuter einen Jahreszeitenwechsel lang anwachsen – sie können einen Teil abgeben, ohne deinen Garten zu verlassen. | community |
-| `community.summerGiftHint` | In summer, the ripe cherries on your tree are the easiest first gift 🍒 — click a glowing cluster, then share from the basket. | Im Sommer sind die reifen Kirschen an deinem Baum das einfachste erste Geschenk 🍒 – klicke auf eine leuchtende Traube und teile sie dann aus dem Korb. | community |
+| `community.summerGiftHint` | In summer, the ripe cherries on your tree are the easiest first gift 🍒 — click a glowing cluster, then share from the basket. | Im Sommer sind die reifen Kirschen an deinem Baum das einfachste erste Geschenk 🍒 – klicke auf eine leuchtende Kirschgruppe und teile sie dann aus dem Korb. | community |
 | `community.shareRealSurplus` | Share one genuine surplus, then notice how the shared pool and community care respond. | Teile einen echten Überschuss und beobachte dann, wie der Gemeinschaftsvorrat und die gemeinschaftliche Fürsorge darauf reagieren. | community |
 | `community.shareFreshProduce` | Share the harvested produce, not an unharvested crop. | Teile geerntete Erzeugnisse, keine ungeerntete Pflanze. | community |
 | `community.tableFull` | The table is already full — take what you need first. | Der Tisch ist bereits voll – nimm zuerst, was du brauchst. | community |
 | `community.checkedTooSoon` | You already checked since the last gift or seasonal turn. Let the community rhythm breathe before checking again. | Du hast seit dem letzten Geschenk oder der letzten Jahreszeitenrunde bereits nachgesehen. Lass den Rhythmus der Gemeinschaft atmen, bevor du erneut nachsiehst. | community |
 | `community.poolLow` | Pool low | Vorrat niedrig | community |
-| `community.poolTooLow` | The shared pool is too low for this offering. Let another genuine gift circulate first. | Der Gemeinschaftsvorrat ist für dieses Angebot zu niedrig. Lass zuerst ein weiteres echtes Geschenk im Umlauf bleiben. | community |
+| `community.poolTooLow` | The shared pool is too low for this offering. Let another genuine gift circulate first. | Der Gemeinschaftsvorrat ist für dieses Angebot zu niedrig. Lass zuerst ein weiteres echtes Geschenk in Umlauf kommen. | community |
 | `community.newElement` | Newly placed — let it establish through one seasonal turn, then it can spare | Neu platziert – lass es einen Jahreszeitenwechsel lang anwachsen, dann kann es einen Teil abgeben | community |
+| `community.gift.herbspiral` | rooted herb cuttings | bewurzelte Kräuterstecklinge | community |
 | `community.establishedSpare` | Established duplicate available as a genuine spare. | Etabliertes zusätzliches Exemplar als echtes Geschenk verfügbar. | community |
 | `community.noSpare` | No established spare yet. | Noch kein etabliertes zusätzliches Exemplar. | community |
 | `community.fillsNeed` | Fills a need | Deckt einen Bedarf | community |
@@ -1509,6 +1621,7 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `principle.rainFlow` | The next rain can pause, fill, overflow and sink instead of hurrying away. | Der nächste Regen kann innehalten, auffüllen, überlaufen und versickern, statt eilig abzufließen. | principle |
 | `principle.rainFlowPoetic` | The next rain will pause, fill, overflow and sink — instead of hurrying away. | Der nächste Regen wird innehalten, auffüllen, überlaufen und versickern – statt eilig abzufließen. | principle |
 | `principle.mulchResult` | The driest beds are now covered. Their soil can lose water more slowly in hot weather. | Die trockensten Beete sind jetzt bedeckt. Ihr Boden kann bei heißem Wetter langsamer Wasser verlieren. | principle |
+| `principle.hugelResult` | The woody bed is now treated as a moisture-holding experiment that still needs observation. | Das Holzbeet gilt jetzt als Versuch, Feuchtigkeit zu halten, den du weiter beobachten musst. | principle |
 | `principle.preserveResult` | The pantry plan keeps suitable harvests useful beyond their fresh season. | Der Vorratsplan hält geeignete Ernten über ihre frische Saison hinaus nutzbar. | principle |
 | `principle.pollinatorResult` | The planting plan reduces seasonal gaps in nectar and pollen. | Der Pflanzplan verringert saisonale Lücken bei Nektar und Pollen. | principle |
 | `principle.predatorResult` | Predators have food and shelter, while young plants receive targeted protection. | Fressfeinde haben Nahrung und Schutz, während junge Pflanzen gezielt geschützt werden. | principle |
@@ -1540,8 +1653,8 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `summary.pauseReflection` | You paused before acting. That small pause is one of the best tools you can bring me. | Du hast vor dem Handeln innegehalten. Diese kleine Pause ist eines der besten Werkzeuge, die du mir mitbringen kannst. | summary |
 | `summary.systemsReflection` | You practised decisions that account for several parts of the system at once. | Du hast Entscheidungen geübt, die mehrere Teile des Systems gleichzeitig berücksichtigen. | summary |
 | `summary.connectionReflection` | You practised reading a design connection as an exchange of needs and yields, not a collection of objects. | Du hast geübt, eine Gestaltungsbeziehung als Austausch von Bedürfnissen und Erträgen zu lesen – nicht als Sammlung von Objekten. | summary |
-| `summary.mulchReflection` | You read my driest places first. Now sunlight can reach the leaves without taking so much from the soil. | Du hast zuerst meine trockensten Stellen gelesen. Jetzt kann das Sonnenlicht die Blätter erreichen, ohne dem Boden so viel zu entziehen. | summary |
-| `summary.mulchReflectionAlt` | You read my driest places first. Now the sun reaches the leaves without stealing so much from the soil. | Du hast zuerst meine trockensten Stellen gelesen. Jetzt erreicht die Sonne die Blätter, ohne dem Boden so viel zu stehlen. | summary |
+| `summary.mulchReflection` | You read my driest places first. Now sunlight can reach the leaves without taking so much from the soil. | Du hast zuerst meine trockensten Stellen beachtet. Jetzt kann das Sonnenlicht die Blätter erreichen, ohne dem Boden so viel zu entziehen. | summary |
+| `summary.mulchReflectionAlt` | You read my driest places first. Now the sun reaches the leaves without stealing so much from the soil. | Du hast zuerst meine trockensten Stellen beachtet. Jetzt erreicht die Sonne die Blätter, ohne dem Boden so viel zu stehlen. | summary |
 | `summary.predatorReflection` | You did not silence every insect. You rebuilt the conversation between them. | Du hast nicht jedes Insekt zum Schweigen gebracht. Du hast die Verbindung zwischen ihnen wiederhergestellt. | summary |
 | `summary.allLayers` | 🌻 Every learning layer is represented — now watch how the real garden responds. | 🌻 Jede Lernebene ist vertreten – jetzt beobachte, wie der echte Garten darauf reagiert. | summary |
 | `summary.allThemes` | 🏆 Every learning theme is represented. A real garden remains an ongoing practice of observation and care. | 🏆 Jedes Lernthema ist vertreten. Ein echter Garten bleibt eine fortlaufende Übung in Beobachtung und Fürsorge. | summary |
@@ -1593,19 +1706,19 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `guild.activeBadge` | ✓ Active in your garden | ✓ Aktiv in deinem Garten | guild |
 | `guild.voiceButton` | ↻ Garden voice | ↻ Stimme des Gartens | guild |
 | `reflection.replayCue` | ↺ Replay cue | ↺ Noch einmal hören | reflection |
-| `footer.helpTitle` | Choose an element, then place it on the plot. The circular-arrows symbol means the community can help you build it; seeds are free from the seed bank. | Wähle ein Element und setze es dann auf das Beet. Das Symbol mit den Kreispfeilen bedeutet, dass die Gemeinschaft dir beim Bauen helfen kann; Saatgut gibt es kostenlos in der Saatgutbank. | footer |
+| `footer.helpTitle` | Choose an element, then place it on the plot. The circular-arrows symbol means the community can help you build it; seeds are free from the seed bank. | Wähle ein Element und setze es dann auf die Gartenfläche. Das Symbol mit den Kreispfeilen bedeutet, dass die Gemeinschaft dir beim Bauen helfen kann; Saatgut gibt es kostenlos in der Saatgutbank. | footer |
 | `season.autumnPreview` | Autumn preview · Established, well-connected apple trees and mature annual crops can be harvested; fallen leaves become a soil resource. | Herbstvorschau · Etablierte, gut vernetzte Apfelbäume und reife einjährige Kulturen können geerntet werden; Falllaub wird zu einer Ressource für den Boden. | season |
 | `winter.safeInGarden` | safe in the garden | sicher im Garten | winter |
 | `catalog.lock.needs` | 🔒 {name} needs {ways}. Both grow at the community sharing table below the plot — and every design connection you discover adds a share. | 🔒 {name} braucht {ways}. Beides wächst am gemeinschaftlichen Gabentisch unter dem Beet — und jede Gestaltungsbeziehung, die du entdeckst, bringt einen Mitmachpunkt. | catalog |
 | `catalog.lock.shares#one` | {count} share (you have {have}) | {count} Mitmachpunkt (du hast {have}) | catalog |
 | `catalog.lock.shares#other` | {count} shares (you have {have}) | {count} Mitmachpunkte (du hast {have}) | catalog |
-| `catalog.lock.money` | €{price} (you have €{have}) | €{price} (du hast €{have}) | catalog |
+| `catalog.lock.money` | €{price} (you have €{have}) | {price} € (du hast {have} €) | catalog |
 | `season.preview.winter.hardy#one` | {count} hardy young crop can wait under mulch | {count} winterharte junge Pflanze kann unter Mulch warten | season |
 | `season.preview.winter.hardy#other` | {count} hardy young crops can wait under mulch | {count} winterharte junge Pflanzen können unter Mulch warten | season |
 | `season.preview.winter.greenhouse` | leafy greens in the greenhouse can keep growing | Blattgemüse im Gewächshaus kann weiterwachsen | season |
 | `season.preview.winter.atRisk#one` | {count} other young crop remains at risk from frost | {count} weitere junge Pflanze ist durch Frost gefährdet | season |
 | `season.preview.winter.atRisk#other` | {count} other young crops remain at risk from frost | {count} weitere junge Pflanzen sind durch Frost gefährdet | season |
-| `season.preview.winter.protected` | the modeled young crops are protected for this turn | die modellierten jungen Pflanzen sind in dieser Runde geschützt | season |
+| `season.preview.winter.protected` | the modelled young crops are protected for this turn | die modellierten jungen Pflanzen sind in dieser Runde geschützt | season |
 | `community.fromPerson` |  from {person} |  (von {person}) | community |
 | `visit.deferred.unknownName` | The visitor | dieser Besuch | visit |
 | `workshop.cover.label` | Where does this group begin? | Wo beginnt diese Gruppe? | workshop |

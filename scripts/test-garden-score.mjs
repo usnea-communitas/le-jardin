@@ -32,6 +32,12 @@ for (const [, file] of source.matchAll(/<script src="(lib\/[a-z-]+\.js)"(?: defe
 sandbox.__GameComponent = await loadGameClass(root, sandbox);
 const game = new sandbox.__GameComponent({});
 
+// The Living Lesson lets through only the challenges and connections the game has
+// (lib/living-lesson.js): a new one belongs in its lists too.
+const { CHALLENGE_KEYS, GUILD_KEYS } = sandbox.PermacultureLivingLesson;
+assert.deepEqual([...CHALLENGE_KEYS].sort(), Object.keys(game.gateDefs()).sort(), "lib/living-lesson.js knows every seasonal challenge.");
+assert.deepEqual([...GUILD_KEYS].sort(), Array.from(game.guildDefs, guild => guild.key).sort(), "lib/living-lesson.js knows every design connection.");
+
 const threeConnections = {
   season: "Summer", given: 2, sharedActs: 2,
   placed: [

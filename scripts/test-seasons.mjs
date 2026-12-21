@@ -103,14 +103,36 @@ assert.deepEqual(g.placed, [
 g = grow("Spring", [{ id: "a", type: "crop_leafy", stage: 1 }, { id: "b", type: "crop_herb", stage: 1 }], ["crop_leafy"]);
 assert.deepEqual([g.placed[0].stage, g.placed[0].pestHeld, g.placed[1].stage, g.held], [1, true, 2, 1], "a pest holds the crops it feeds on");
 g = grow("Winter", [{ id: "gh", type: "greenhouse" }, { id: "m", type: "mulch" }, { id: "a", type: "crop_leafy", stage: 1 }, { id: "b", type: "crop_root", stage: 2 }, { id: "c", type: "crop_herb", stage: 1 }, { id: "d", type: "crop_potato", stage: 3 }]);
-assert.deepEqual(g.placed.map(p => [p.id, p.stage, p.winterState]), [["gh", undefined, undefined], ["m", undefined, undefined], ["a", 2, "protected"], ["b", 2, "dormant"], ["d", 3, undefined]]);
-assert.deepEqual([g.greenhouseSaved, g.dormant, g.lost, g.hasMulch], [true, 1, 1, true], "winter: the greenhouse keeps salads, mulch lets roots sleep, frost takes the rest");
+assert.deepEqual(g.placed.map(p => [p.id, p.stage, p.winterState]), [["gh", undefined, undefined], ["m", undefined, undefined], ["a", 2, "protected"], ["b", 2, "dormant"], ["c", 1, "dormant"], ["d", 3, undefined]]);
+assert.deepEqual([g.greenhouseSaved, g.dormant, g.lost, g.hasMulch], [true, 2, 0, true], "winter: the greenhouse keeps salads, mulch lets roots and herbs sleep");
+g = grow("Winter", [{ id: "m", type: "mulch" }, { id: "p", type: "crop_potato", stage: 2 }]);
+assert.deepEqual([g.placed.length, g.lost], [1, 1], "mulch does not save a young potato");
+// Every crop can be harvested: planted in the first season it may be, a mulched (salads: glazed) one is ripe in a harvest window
+for (const type of Object.keys(seasons.CROPS)) {
+  const ORDER = ["Spring", "Summer", "Autumn", "Winter"];
+  for (const start of seasons.PLANTING[type]) {
+    let placed = [{ id: "m", type: "mulch" }, { id: "gh", type: "greenhouse" }, { id: "x", type, stage: 1 }], ripe = false;
+    for (let turn = 1; turn <= 8 && !ripe; turn += 1) {
+      const season = ORDER[(ORDER.indexOf(start) + turn) % 4];
+      placed = seasons.growSeason({ seasonTurns: turn, placed }, season, []).placed;
+      const crop = placed.find(p => p.id === "x");
+      ripe = !!crop && crop.stage >= seasons.CROPS[type].readyAt && seasons.CROPS[type].window.includes(season);
+    }
+    assert.ok(ripe, `${type} planted in ${start} can be harvested`);
+  }
+}
 g = grow("Winter", [{ id: "a", type: "crop_leafy", stage: 1 }, { id: "b", type: "crop_cabbage", stage: 1 }]);
 assert.deepEqual([g.placed.length, g.lost, g.hasMulch], [0, 2, false], "bare soil loses its young crops to frost");
 g = grow("Autumn", [tree, partner, flowers, { id: "t3", type: "appletree", x: 10, y: 20, placedAtTurn: 0 }, { id: "t4", type: "appletree", x: 70, y: 80, placedAtTurn: 6 }]);
 assert.deepEqual(g.placed.filter(p => p.type === "appletree").map(p => [p.id, p.appleReady]), [["t1", true], ["t2", true], ["t3", false], ["t4", false]]);
 assert.equal(g.applesWaiting, 1, "a mature tree without a partner and flowers waits");
 assert.equal(grow("Summer", [{ ...tree, appleReady: true }]).placed[0].appleReady, false, "apples are picked in autumn");
+
+// One limit of elements: nothing more is placed, not even a gift
+const crowded = { season: "Spring", placed: Array.from({ length: seasons.MAX_ELEMENTS }, (_, i) => ({ id: "p" + i, type: "bench" })) };
+assert.deepEqual([seasons.gardenFull(crowded), seasons.plantingBlock("bench", "auto", crowded), seasons.plantingBlock("bench", "gift", crowded)], [true, "full", "full"]);
+crowded.placed.pop();
+assert.deepEqual([seasons.gardenFull(crowded), seasons.plantingBlock("bench", "gift", crowded)], [false, null]);
 
 // What each season leaves to gather
 assert.deepEqual(seasons.seasonFinds("Summer"), { cherryPicks: 3, springSprouts: 0, leafPiles: 0 });

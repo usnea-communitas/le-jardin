@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { readFile, readdir, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
@@ -99,8 +100,7 @@ html = html.replace(
     '    const i18n = window.PermacultureI18n;',
     '    return i18n && typeof i18n.t === "function" ? i18n.t(key, null, fallback) : fallback;',
     '  };',
-    '  const showError = (error) => {',
-    '    console.error("Game failed to start", error);',
+    '  const showRetry = () => {',
     '    const bootScreen = document.getElementById("pg-boot");',
     '    if (!bootScreen) return;',
     '    bootScreen.classList.add("pg-boot-error");',
@@ -120,6 +120,12 @@ html = html.replace(
     '      box.append(detail, retry);',
     '      retry.focus();',
     '    }',
+    '  };',
+    '  let stalled = 0;',
+    '  const showError = (error) => {',
+    '    clearTimeout(stalled);',
+    '    console.error("Game failed to start", error);',
+    '    showRetry();',
     '  };',
     '  // The rule modules (lib/*.js with defer) run once the page is parsed, before',
     '  // DOMContentLoaded; the game starts only after them, without blocking the first paint.',
@@ -146,6 +152,7 @@ html = html.replace(
     `    if (${JSON.stringify(ruleGlobals)}.some((name) => !window[name])) throw new Error("The rules of the game could not be loaded");`,
     '    await Promise.all([styles, logic, template, runtime]);',
     '    await lettered;',
+    '    clearTimeout(stalled);',
     '    window.PermacultureRuntime.start({ onError: showError });',
     '  };',
     '  // Playing without a connection (sw.js): a newer build downloaded in the background',
@@ -170,8 +177,16 @@ html = html.replace(
     '    window.location.reload();',
     '    return true;',
     '  };',
-    '  requestAnimationFrame(() => requestAnimationFrame(() => startWaitingBuild().catch(() => false)',
-    '    .then((reloading) => reloading || boot()).catch(showError)));',
+    '  // A request that hangs never fails: after 25 seconds without a start the retry is offered,',
+    '  // and a game that arrives after all still starts. (Counted from the first frame, so a tab',
+    '  // opened in the background does not greet the player with it.)',
+    '  requestAnimationFrame(() => requestAnimationFrame(() => {',
+    '    stalled = setTimeout(() => {',
+    '      console.warn("The game is taking long to load.");',
+    '      showRetry();',
+    '    }, 25000);',
+    '    startWaitingBuild().catch(() => false).then((reloading) => reloading || boot()).catch(showError);',
+    '  }));',
     '})();',
     '</script>',
   ].join("\n"),
@@ -190,8 +205,12 @@ if (unresolved.length > 0) {
   throw new Error(`Unresolved bundled resource IDs: ${[...new Set(unresolved)].join(", ")}`);
 }
 
-if (/assets\/[^"')]+\.png(?:["')]|$)/i.test(html)) {
-  throw new Error("Production source still references PNG assets; use WebP instead.");
+// PNG only for the icons of a home screen and an installed game (scripts/make-icons.mjs)
+const icons = new Set(["apple-touch-icon", "icon-192", "icon-512", "icon-maskable-512"].map((name) => `assets/icons/${name}.png`));
+const webManifest = await readFile(path.join(root, "manifest.webmanifest"), "utf8");
+const strayPng = [...(html + webManifest).matchAll(/assets\/[^"')]+?\.png/gi)].map(([ref]) => ref).filter((ref) => !icons.has(ref));
+if (strayPng.length) {
+  throw new Error(`Production source still references PNG assets (${[...new Set(strayPng)].join(", ")}); use WebP instead.`);
 }
 
 const gameStart = html.indexOf("<x-dc>");
@@ -301,6 +320,31 @@ if (!html.includes(COVER_LETTERS) || COVER_FAMILIES.some((family) => !html.inclu
   throw new Error("The shell should ask for each of the cover's typefaces, with the letters filled in here.");
 }
 html = html.replace(COVER_LETTERS, JSON.stringify(coverLetters));
+
+// The content security policy, first in the head: only the game's own files, and of
+// inline scripts only the shell written above, by its hash (it has no other). Styles stay
+// open to inline ones, which the game's pictures and React use. What a meta tag cannot
+// say (frame-ancestors) and what must hold for every file is in vercel.json.
+const inlineScripts = [...html.matchAll(/<script(?![^>]*\ssrc=)[^>]*>([\s\S]*?)<\/script>/g)].map(([, body]) => body);
+if (inlineScripts.length !== 1) throw new Error(`Expected the shell as the page's only inline script, found ${inlineScripts.length}.`);
+if (/\son[a-z]+="|(?:href|src)="javascript:/i.test(html)) throw new Error("The page holds an inline event handler, which its content security policy would refuse.");
+const policy = [
+  "default-src 'self'",
+  `script-src 'self' 'sha256-${createHash("sha256").update(inlineScripts[0], "utf8").digest("base64")}'`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "media-src 'self' data: blob:",
+  "connect-src 'self'",
+  "font-src 'self'",
+  "worker-src 'self'",
+  "manifest-src 'self'",
+  "form-action 'self'",
+  "base-uri 'self'",
+  "object-src 'none'",
+].join("; ");
+const charset = '<meta charset="utf-8">\n';
+if (html.split(charset).length !== 2) throw new Error("Expected one charset line at the top of the head.");
+html = html.replace(charset, () => `${charset}<meta http-equiv="Content-Security-Policy" content="${policy}">\n`);
 
 // The offline package (lib/offline.js, sw.js): every file with its size and
 // hash, and the build's version stamped into the service worker.

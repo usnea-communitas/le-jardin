@@ -11,7 +11,7 @@ import { loadGameClass } from "./game-logic.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const source = await readFile(path.join(root, "Permaculture Garden v2.dc.html"), "utf8");
-const MODULES = { economy: "PermacultureEconomy", "community-table": "PermacultureCommunityTable", seasons: "PermacultureSeasons", acts: "PermacultureActs", wildlife: "PermacultureWildlife" };
+const MODULES = { economy: "PermacultureEconomy", "community-table": "PermacultureCommunityTable", seasons: "PermacultureSeasons", acts: "PermacultureActs", wildlife: "PermacultureWildlife", album: "PermacultureAlbum", relationships: "PermacultureRelationships" };
 
 // The page loads every rule module, deferred so it does not hold up the first
 // paint, and the loading shell starts the game only after them.
@@ -37,12 +37,14 @@ vm.createContext(sandbox);
 for (const file of Object.keys(MODULES)) vm.runInContext(await readFile(path.join(root, "lib", file + ".js"), "utf8"), sandbox, { filename: `lib/${file}.js` });
 sandbox.__GameComponent = await loadGameClass(root, sandbox);
 const game = new sandbox.__GameComponent({});
-const economy = sandbox.PermacultureEconomy, table = sandbox.PermacultureCommunityTable, seasons = sandbox.PermacultureSeasons, acts = sandbox.PermacultureActs, wildlife = sandbox.PermacultureWildlife;
+const economy = sandbox.PermacultureEconomy, table = sandbox.PermacultureCommunityTable, seasons = sandbox.PermacultureSeasons, acts = sandbox.PermacultureActs, wildlife = sandbox.PermacultureWildlife, relationships = sandbox.PermacultureRelationships;
 assert.equal(game.rules.economy, economy);
 assert.equal(game.rules.table, table);
 assert.equal(game.rules.seasons, seasons);
 assert.equal(game.rules.acts, acts);
 assert.equal(game.rules.wildlife, wildlife);
+assert.equal(game.rules.album, sandbox.PermacultureAlbum);
+assert.equal(game.rules.relationships, relationships);
 
 const keys = object => Object.keys(object);
 // the game and its modules run in their own realm: compare plain copies
@@ -83,6 +85,20 @@ for (const gift of game.giftPool) {
   assert.ok(game.communityPeople[gift.person || table.DEFAULT_GIVER], `${gift.person} is a neighbour`);
 }
 for (const season of seasons.ORDER) assert.ok(table.firstOffers(game.giftPool, season).length > 0, `the table has something in ${season}`);
+
+// Gifts: every kind has its answer and what became of it, every produce a kind
+eq(keys(game.giftWords), [...table.GIFT_KINDS], "every kind of gift has its words");
+const giftTexts = keys(game.giftWords).flatMap(kind => { words(game.giftWords[kind].reply, `${kind} reply`); words(game.giftWords[kind].became, `${kind} became`); return [game.giftWords[kind].reply, game.giftWords[kind].became]; });
+assert.equal(new Set(giftTexts).size, giftTexts.length, "no two gifts are told in the same words");
+giftTexts.forEach(text => assert.ok(!/€|\b(points?|tokens?|euros?|earn|reward|score)\b/i.test(text), `a gift is never paid: ${text}`));
+eq(keys(table.PRODUCE_KINDS).sort(), keys(game.produceMeta).sort(), "every produce is a kind of gift");
+
+// Relationships: every kind, connection and help has its words
+eq(keys(game.linkLabels), relationships.CLOSE.map(rule => rule.kind));
+relationships.CLOSE.forEach(rule => { words(game.linkLabels[rule.kind], rule.kind); [...rule.from, ...rule.to].forEach(type => isType(type, `relationship ${rule.kind}`)); });
+eq(game.guildDefs.map(def => [def.key, def.types]), Object.entries(relationships.CONNECTIONS).map(([key, rule]) => [key, rule.types]), "the design connections and their rules agree");
+eq(keys(game.helpDefs), [...relationships.HELPS]);
+for (const help of relationships.HELPS) { words(game.helpDefs[help].word, `help ${help}`); assert.ok(game.uiIcon(game.helpDefs[help].icon, 16), `help ${help} has an icon`); }
 
 // Seasons: crops and planting windows
 assert.equal(game.cropDefs, seasons.CROPS);
@@ -137,6 +153,7 @@ for (const pest of game.pestPressures) {
 assert.ok(!/when:\((?:c|st)\)=>/.test(source), "story and unlock conditions live in lib/");
 assert.ok(!/TREE_MATURITY=\d|BIENNIAL=\[|cropDefs=\{|buildUses=\{/.test(source), "season and build tables live in lib/");
 assert.ok(!/price:\d+,barter:/.test(source), "prices live in lib/economy.js");
+assert.ok(!/\{kind:'(?:soil|water|food|habitat)',from:/.test(source), "who helps whom, and how close, lives in lib/relationships.js");
 assert.ok(!/needs:\[\[/.test(source), "what neighbours need lives in lib/wildlife.js");
 
 // …and asks them: the same answers through the game and from the rules
@@ -148,4 +165,33 @@ eq(game.journeyModel(st).index, acts.progress(st).index);
 assert.equal(game.offeringPoolCost({ kind: "item", type: "mulch" }, st), table.offerCost({ kind: "item", type: "mulch" }, st));
 assert.equal(game.elementGiftEligibility("b", { ...st, mode: "explore" }).mode, "division");
 
-console.log("Rules and words in step: 5 rule modules load before the game, every rule has its words, every id exists, and the game asks the rules.");
+// Every kind of produce shows in the basket, whatever a recipe makes
+assert.ok(source.includes("const basketOrder=Object.keys(this.produceMeta);"), "the basket lists what produceMeta knows");
+for (const [from, recipe] of Object.entries(game.recipes)) { assert.ok(game.produceMeta[from] && game.produceMeta[recipe.to], `${from} and ${recipe.to} are produce`); }
+// Out of season: only what the kitchen keeps is sent there
+assert.ok(/kitchen to share later/.test(game.outOfSeasonText("cabbage")) && /do not keep/.test(game.outOfSeasonText("leafy")));
+// The connection challenge never offers the same answer twice; the winter homes are not always in the order of the animals
+const gates = game.gateDefs(), everyGuild = { ...game.freshState(false), discovered: game.guildDefs.map(g => g.key) };
+const homeOrders = new Set();
+for (let i = 0; i < 40; i += 1) {
+  gates.pexeso.init(everyGuild).qs.forEach(q => assert.equal(new Set(q.opts).size, q.opts.length, `${q.g} offers different partners`));
+  homeOrders.add(gates.shelter.init().homes.map(h => h.k).join());
+}
+assert.ok(homeOrders.size > 1, "the winter homes are shuffled");
+// A second division in one season is refused with its own reason
+const shared = { ...st, mode: "explore", placed: st.placed.map(p => ({ ...p, dividedAtTurn: st.seasonTurns })) };
+eq([game.elementGiftEligibility("b", shared).eligible, game.elementGiftEligibility("b", shared).divided], [false, true]);
+// Relief done by hand lets the crops grow in the season it was meant for
+{
+  const relieved = held => {
+    game.state = { ...game.freshState(false), mode: "explore", season: "Spring", seasonTurns: 6, pestActive: "aphid", pestSeasons: { aphid: 1 }, pestRelief: held ? { aphid: 1 } : {}, placed: [{ id: "a", type: "crop_leafy", x: 40, y: 50, stage: 1 }] };
+    game.playSeason = game.playSparkle = () => {};
+    game._applySeasonNow("Summer");
+    clearTimeout(game._flashT); clearTimeout(game._seasonT);
+    return [game.state.placed[0].stage, /holding instead/.test(game.state.toast), "pestHeld" in game.state];
+  };
+  eq(relieved(false), [1, true, false], "aphids hold the salad, and the summer message says so");
+  eq(relieved(true), [2, false, false], "after the hand remedy it grows");
+}
+
+console.log(`Rules and words in step: ${Object.keys(MODULES).length} rule modules load before the game, every rule has its words, every id exists, and the game asks the rules.`);

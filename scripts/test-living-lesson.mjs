@@ -86,7 +86,7 @@ const flourishing = lesson.buildCandidates({
   ],
   journey: { done: 6, currentKey: "challenge", completedKeys: ["soil", "water", "food", "shelter", "share", "challenge"] },
   sharedActs: 3,
-  guildKeys: ["orchard-edge"]
+  guildKeys: ["foodforest"]
 });
 assert.ok(flourishing.length >= 2);
 assert.ok(flourishing.every(candidate => candidate.target !== candidate.baseline), "flourishing candidates must still require a real change");
@@ -110,17 +110,30 @@ const metricCases = [
   },
   {
     candidate: { id: "discover-first-guild", kind: "guild_gain", focus: "relationships", title: "Guild", action: "Act", why: "Why", success: "Success", baseline: 0, target: 1 },
-    next: { ...base, guildKeys: ["orchard-edge"] }
+    next: { ...base, guildKeys: ["foodforest"] }
   },
   {
     candidate: { id: "read-next-season", kind: "challenge_gain", focus: "season", title: "Season", action: "Act", why: "Why", success: "Success", baseline: 0, target: 1 },
-    next: { ...base, completedChallenges: ["autumn"] }
+    next: { ...base, completedChallenges: ["mulch"] }
   },
   {
     candidate: { id: "balance-living-web", kind: "balance_gap", focus: "relationships", title: "Balance", action: "Act", why: "Why", success: "Success", baseline: 30, target: 25 },
     next: { ...base, systems: { soil: { value: 30 }, water: { value: 30 }, food: { value: 25 }, habitat: { value: 20 } } }
   }
 ];
+
+// "One more challenge" can be met when every kind has been played: repeated ones count too
+{
+  const kinds = ["mulch", "compost", "hugel", "rain", "kitchen", "ladybug", "bee", "shelter", "pexeso", "seeds", "quiz"];
+  const everything = { ...base, completedChallenges: kinds, challengesDone: 14 };
+  const candidate = lesson.buildCandidates({ ...everything, journey: { done: 6, currentKey: "challenge", completedKeys: ["soil", "water", "food", "shelter", "share", "challenge"] },
+    systems: { soil: { value: 100 }, water: { value: 100 }, food: { value: 100 }, habitat: { value: 100 } } }).find(item => item.kind === "challenge_gain");
+  assert.deepEqual([candidate.baseline, candidate.target], [14, 15]);
+  assert.equal(lesson.checkExperiment(rawExperiment(candidate), everything).status, "active");
+  assert.equal(lesson.checkExperiment(rawExperiment(candidate), { ...everything, challengesDone: 15 }).status, "completed");
+  const many = { ...candidate, baseline: 1500, target: 1501 };
+  assert.ok(lesson.sanitizeExperiment(rawExperiment(many)), "a long game's counts are kept");
+}
 
 for (const item of metricCases) {
   const checked = lesson.checkExperiment(rawExperiment(item.candidate), item.next);

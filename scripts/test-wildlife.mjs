@@ -44,7 +44,8 @@ const candidates = (season, types, extra, away = {}) => wildlife.visitCandidates
 assert.deepEqual(candidates("Summer", ["pollinator"]), ["field", "bee", "butterfly", "ladybug"]);
 assert.deepEqual(candidates("Autumn", ["pollinator"]), ["field", "bee", "ladybug"], "a butterfly visits in spring and summer only");
 assert.deepEqual(candidates("Winter", ["pollinator"], {}, { bee: "overwintering" }), ["field", "ladybug"], "nobody visits from their winter quarters");
-assert.deepEqual(candidates("Summer", ["pollinator"], { guests: ["bee"], visitsDone: { field: true } }), ["butterfly", "ladybug"], "a guest or a past visit does not come again");
+assert.deepEqual(candidates("Summer", ["pollinator"], { guests: ["bee"], visitsDone: { field: "won" } }), ["butterfly", "ladybug"], "a guest or a visit answered well does not come again");
+assert.deepEqual(candidates("Summer", ["pollinator"], { visitsDone: { field: "lost" } }), ["field", "bee", "butterfly", "ladybug"], "a visitor whose question went wrong may come again");
 assert.deepEqual(candidates("Summer", ["pollinator", "birdbath"]), ["field", "butterfly", "bird", "ladybug"], "a resident does not visit; the bird is one need short");
 assert.deepEqual(candidates("Summer", ["bench"]), [], "two needs short is too far");
 assert.deepEqual(wildlife.visitCandidates(st("Summer"), elements(["birdbath", "birdhouse"]), new Set(), visits, {}), ["bee"], "a visitor is exactly one need short: the bird, with none short, is not one");
@@ -54,8 +55,8 @@ assert.equal(wildlife.visitPossible({ season: "Summer" }, false, 0), false, "wil
 assert.equal(wildlife.visitPossible({ season: "Summer" }, true, 1), false, "not when someone just arrived");
 assert.equal(wildlife.visitPossible({ season: "Summer", visit: { key: "bee" } }, true, 0), false);
 assert.equal(wildlife.visitPossible({ season: "Summer", gate: { key: "rain" } }, true, 0), false);
-assert.equal(wildlife.visitPossible({ season: "Summer", visitSeason: "Summer" }, true, 0), false, "one visit a season");
-assert.equal(wildlife.visitPossible({ visitSeason: "Spring" }, true, 0), true);
+assert.equal(wildlife.visitPossible({ season: "Summer", seasonTurns: 2, visitTurn: 2 }, true, 0), false, "one visit a season");
+assert.equal(wildlife.visitPossible({ season: "Summer", seasonTurns: 6, visitTurn: 2 }, true, 0), true, "a year later, summer is a new season");
 
 // Back in spring: residents who were away for the winter, three at most
 const away = { worm: "w", bee: "b", hedgehog: "h", ladybug: "l", beetle: "x" };
@@ -115,10 +116,15 @@ assert.deepEqual(wildlife.PESTS.map(p => [p.key, [...p.seasons].join("+"), [...p
 
 // The crops a pest holds, and what would bring its allies
 const aphids = wildlife.pest("aphid");
-assert.deepEqual([...wildlife.heldCrops({ pestActive: "aphid" })], [...aphids.crops]);
-assert.deepEqual(wildlife.heldCrops({ pestActive: "aphid", pestRelief: { aphid: 1 } }), [], "relief buys a season");
-assert.deepEqual(wildlife.heldCrops({ pestActive: "aphid", pestCleared: { aphid: true } }), []);
-assert.deepEqual(wildlife.heldCrops({}), []);
+const feeding = (prev, season = "Summer") => step(["crop_leafy"], season, [], { pestActive: "aphid", pestSeasons: { aphid: 1 }, ...prev });
+assert.deepEqual([...feeding({}).pestHeld], [...aphids.crops], "an active pest holds the crops it feeds on");
+const eased = feeding({ pestRelief: { aphid: 1 } });
+assert.deepEqual([eased.pestHeld, eased.pestRelief.aphid || 0], [[], 0], "relief buys the season in which it wears off");
+assert.deepEqual([...feeding({ pestRelief: eased.pestRelief }).pestHeld], [...aphids.crops], "…and only that one");
+assert.deepEqual(feeding({}, "Winter").pestHeld, [], "nothing grows in winter, so nothing is held");
+assert.deepEqual([step(["crop_leafy"], "Summer", ["ladybug"], { pestActive: "aphid" }).pestHeld, gone.pestHeld, back.pestHeld], [[], [], []], "a settled, departed or already understood pest holds nothing");
+assert.deepEqual(step(["crop_leafy"], "Summer", ["ladybug"], { pestActive: "aphid", pestRelief: { aphid: 1 } }).pestRelief, {}, "unused relief goes with the pest");
+assert.equal(wildlife.heldCrops, undefined, "the answer without the turn is not offered: relief would be lost");
 assert.deepEqual(wildlife.allyKeys(wildlife.pest("slug")), ["hedgehog", "beetle", "bird"]);
 assert.deepEqual(wildlife.allyKeys(aphids), ["ladybug"]);
 assert.deepEqual(wildlife.missingBuilds({ placed: elements(["pollinator"]) }, aphids), ["bughotel", "herbspiral"]);
