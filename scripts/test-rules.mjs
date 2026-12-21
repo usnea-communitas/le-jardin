@@ -6,4 +6,5 @@ await import("./test-community-table.mjs");
 await import("./test-seasons.mjs");
 await import("./test-acts.mjs");
 await import("./test-wildlife.mjs");
+await import("./test-album.mjs");
 await import("./test-rules-words.mjs");
