@@ -348,6 +348,76 @@ async function capture(label) {
   }
 }
 
+// Every sentence a challenge can answer with. Each control of each step is
+// pressed from the same state, so wrong and right answers are both read, and
+// the first control that moves the challenge on leads to the next step.
+async function answers(key, gate) {
+  await setState({ gate: { ...gate, status: "play" } });
+  await page.evaluate(() => { window.__AUDIT_GATE__ = window.__PERMAGARDEN_APP__.state.gate; });
+  const read = () => page.evaluate(() => {
+    const { status, d } = window.__PERMAGARDEN_APP__.state.gate || {};
+    const step = d && { ...d, feedback: null, feedbackGood: null, mist: null };
+    return { status, moved: !!(d && d.feedbackGood), step: JSON.stringify(step, (name, value) => name === "emoji" || name === "icon" ? null : value) };
+  });
+  const restore = () => page.evaluate(() => window.__PERMAGARDEN_APP__.setState({ gate: window.__AUDIT_GATE__ }));
+  const controls = '[data-pg-dialog="gate"] .pg-gate-actions button, [data-pg-dialog="gate"] [data-testid="gate-board"] [role="button"]';
+  for (let step = 0; step < 12; step += 1) {
+    const before = await read();
+    const count = await page.locator(controls).count();
+    let onward = null;
+    for (let index = 0; index < count; index += 1) {
+      await page.locator(controls).nth(index).evaluate(element => element.click());
+      await settle();
+      const after = await read();
+      await capture(`challenge:${key}:step${step + 1}:control${index + 1}`);
+      if (!onward && (after.status !== "play" || after.moved)) {
+        onward = after;
+        await page.evaluate(() => { window.__AUDIT_NEXT__ = window.__PERMAGARDEN_APP__.state.gate; });
+      }
+      await restore();
+      await settle();
+    }
+    if (!onward || onward.status !== "play" || onward.step === before.step) break;
+    await page.evaluate(() => { window.__AUDIT_GATE__ = window.__AUDIT_NEXT__; });
+    await restore();
+    await settle();
+  }
+  // Two challenges judge a whole selection: a good one, and every kind of bad one.
+  const selections = await page.evaluate(() => {
+    const { d } = window.__AUDIT_GATE__;
+    if (d.items && d.selected) {
+      const of = kind => d.items.map((item, index) => item.cat === kind ? index : -1).filter(index => index >= 0);
+      const green = of("green"), brown = of("brown"), out = of("out");
+      return [[...green.slice(0, 2), brown[0], out[0]], [green[0], brown[0], ...out.slice(0, 2)], [...green.slice(0, 3), brown[0]], [...green.slice(0, 2), ...brown.slice(0, 2)]];
+    }
+    if (d.actions && d.selected) {
+      const good = d.actions.filter(action => action.ok).map(action => action.k);
+      return [good, ...d.actions.filter(action => !action.ok).map(action => [...good.slice(0, 2), action.k])];
+    }
+    return [];
+  });
+  for (const selected of selections) {
+    await page.evaluate(picked => {
+      const gate = window.__AUDIT_GATE__;
+      window.__PERMAGARDEN_APP__.setState({ gate: { ...gate, d: { ...gate.d, selected: picked } } });
+    }, selected);
+    await settle();
+    await page.locator('[data-pg-dialog="gate"] .pg-gate-actions button').first().evaluate(element => element.click());
+    await settle();
+    await capture(`challenge:${key}:selection:${selected.join("-")}`);
+  }
+  await restore();
+  // the counter of tries, in each plural form
+  for (const mist of [1, 2, 5]) {
+    await page.evaluate(count => {
+      const app = window.__PERMAGARDEN_APP__;
+      app.setState(state => ({ gate: { ...state.gate, status: "play", d: { ...state.gate.d, mist: count } } }));
+    }, mist);
+    await settle();
+    await capture(`challenge:${key}:tries${mist}`);
+  }
+}
+
 async function scenario(label, patch) {
   activeScenario = label;
   await setState(patch);
@@ -495,6 +565,7 @@ try {
     const gate = { key, target: challengeTargets[key], status: "brief", d: "init" };
     await scenario(`challenge:${key}:brief`, { gate });
     await scenario(`challenge:${key}:play`, { gate: { ...gate, status: "play" } });
+    await answers(key, gate);
     await scenario(`challenge:${key}:won`, { gate: { ...gate, status: "won", effectNew: true } });
   }
 
