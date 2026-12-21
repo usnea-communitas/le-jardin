@@ -88,6 +88,57 @@ i18n.clearMissing();
 i18n.translateValue(localized);
 assert.deepEqual(i18n.missing, [], "text already in the player's language is not reported");
 
+// Starting with a slow or broken connection: both catalogues are asked for at once,
+// each once more when it fails, and the page never mixes two languages.
+{
+  const { default: vm } = await import("node:vm");
+  const source = await readFile(path.join(root, "lib", "i18n.js"), "utf8");
+  // what: for each locale, the answers in turn (true: the catalogue, false: a failure)
+  const start = async (lang, what) => {
+    const asked = [];
+    const waiting = [];
+    const kept = new Map();
+    const page = {
+      URL, URLSearchParams, Intl, console: { warn() {}, info() {} }, setTimeout: run => setTimeout(run, 0),
+      location: { href: `https://garden.example/?lang=${lang}`, search: `?lang=${lang}` },
+      localStorage: { getItem: key => kept.get(key) || null, setItem: (key, value) => kept.set(key, value) },
+      document: { documentElement: { dataset: {} }, readyState: "complete", querySelector: () => null },
+      fetch: url => new Promise((resolve, reject) => {
+        const locale = /catalog\.(.+)\.json$/u.exec(String(url))[1];
+        asked.push(locale);
+        waiting.push(() => what[locale].shift() ? resolve({ ok: true, json: async () => catalogs[locale] }) : reject(new TypeError("network")));
+      })
+    };
+    page.document.createTreeWalker = () => ({ nextNode: () => null });
+    vm.createContext(page);
+    vm.runInContext(source, page);
+    const started = page.PermacultureI18n.bootstrap().then(() => null, error => error);
+    const together = asked.slice();
+    let error;
+    started.then(value => { error = value; });
+    while (error === undefined) { waiting.splice(0).forEach(answer => answer()); await new Promise(resolve => setTimeout(resolve, 1)); }
+    return { asked, together, error, i18n: page.PermacultureI18n, page, kept };
+  };
+  const both = await start("cs", { en: [true], cs: [true] });
+  assert.deepEqual(both.together, ["en", "cs"], "both catalogues are asked for side by side, English first");
+  assert.equal(both.i18n.translateValue("Garden"), "Zahrada");
+  const again = await start("cs", { en: [false, true], cs: [false, true] });
+  assert.equal(again.error, null, "a catalogue that failed once is asked for again");
+  assert.equal(again.i18n.translateValue("Garden"), "Zahrada");
+  assert.deepEqual((await start("en", { en: [true] })).asked, ["en"], "an English player asks for English only");
+  const noEnglish = await start("cs", { en: [false, false], cs: [true] });
+  assert.match(String(noEnglish.error), /locale_english_missing/, "without English another language does not start half translated");
+  assert.equal(noEnglish.i18n.t("boot.error.retry", null, "Try again"), catalogs.cs.messages["boot.error.retry"], "the retry speaks the player's language when that catalogue is here");
+  const noOwn = await start("cs", { en: [true], cs: [false, false] });
+  assert.equal(noOwn.error, null);
+  assert.equal(noOwn.i18n.locale, "en", "without the player's language the visit is an English one, and says so");
+  assert.equal(noOwn.page.document.documentElement.lang, "en");
+  assert.equal(noOwn.i18n.translateValue("Garden"), "Garden");
+  assert.equal(noOwn.kept.size, 0, "the player's choice is not changed");
+  const englishAlone = await start("en", { en: [false, false] });
+  assert.equal(englishAlone.error, null, "an English game starts with the words in its own source");
+}
+
 // the loading line in lib/i18n.js says what each catalogue says, before any catalogue arrives
 {
   const { readdir } = await import("node:fs/promises");

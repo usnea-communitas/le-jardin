@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { access, readFile } from "node:fs/promises";
 import { execFile } from "node:child_process";
 import { fileURLToPath } from "node:url";
@@ -74,6 +75,17 @@ for (const match of production.matchAll(/assets\/[a-zA-Z0-9._/-]+\.(?:webp|svg|m
 // plate used to reach the browser as a silent 404.
 for (const match of production.matchAll(/img:'([a-z0-9-]+)'/g)) {
   localRefs.add(`assets/${match[1]}.webp`);
+}
+
+// the icons an installed game and a home screen ask for
+for (const icon of JSON.parse(await readFile(path.join(root, "manifest.webmanifest"), "utf8")).icons) localRefs.add(icon.src);
+
+// The content security policy lets the shell's script run by its hash, and no other
+// inline script (scripts/build.mjs); it stands before everything it governs.
+const policy = html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/);
+const shellHash = createHash("sha256").update((html.match(/<script>([\s\S]*?)<\/script>/) || ["", ""])[1], "utf8").digest("base64");
+if (!policy || !policy[1].includes(`script-src 'self' 'sha256-${shellHash}';`) || /script-src[^;]*unsafe/.test(policy[1]) || html.indexOf(policy[0]) > html.search(/<(?:link|script|style)\b/)) {
+  throw new Error("index.html should begin with a content security policy that allows its one inline script by hash.");
 }
 
 const missing = [];

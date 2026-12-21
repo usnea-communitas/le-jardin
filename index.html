@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-I41P9MYT4teL624t63uZhDqPNp9uLVuWZqd8PmEUgYs='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; font-src 'self'; worker-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Le Jardin — a permaculture garden game</title>
 <meta name="description" content="A story-led educational game about designing a living permaculture garden in Menet, France.">
 <meta name="theme-color" content="#f4efe3">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Le Jardin">
 <meta property="og:title" content="Le Jardin — a permaculture garden game">
@@ -88,8 +90,7 @@ html,body{margin:0;min-height:100%;background:#f4efe3}
     const i18n = window.PermacultureI18n;
     return i18n && typeof i18n.t === "function" ? i18n.t(key, null, fallback) : fallback;
   };
-  const showError = (error) => {
-    console.error("Game failed to start", error);
+  const showRetry = () => {
     const bootScreen = document.getElementById("pg-boot");
     if (!bootScreen) return;
     bootScreen.classList.add("pg-boot-error");
@@ -109,6 +110,12 @@ html,body{margin:0;min-height:100%;background:#f4efe3}
       box.append(detail, retry);
       retry.focus();
     }
+  };
+  let stalled = 0;
+  const showError = (error) => {
+    clearTimeout(stalled);
+    console.error("Game failed to start", error);
+    showRetry();
   };
   // The rule modules (lib/*.js with defer) run once the page is parsed, before
   // DOMContentLoaded; the game starts only after them, without blocking the first paint.
@@ -135,6 +142,7 @@ html,body{margin:0;min-height:100%;background:#f4efe3}
     if (["PermacultureEconomy","PermacultureCommunityTable","PermacultureSeasons","PermacultureActs","PermacultureWildlife"].some((name) => !window[name])) throw new Error("The rules of the game could not be loaded");
     await Promise.all([styles, logic, template, runtime]);
     await lettered;
+    clearTimeout(stalled);
     window.PermacultureRuntime.start({ onError: showError });
   };
   // Playing without a connection (sw.js): a newer build downloaded in the background
@@ -159,14 +167,22 @@ html,body{margin:0;min-height:100%;background:#f4efe3}
     window.location.reload();
     return true;
   };
-  requestAnimationFrame(() => requestAnimationFrame(() => startWaitingBuild().catch(() => false)
-    .then((reloading) => reloading || boot()).catch(showError)));
+  // A request that hangs never fails: after 25 seconds without a start the retry is offered,
+  // and a game that arrives after all still starts. (Counted from the first frame, so a tab
+  // opened in the background does not greet the player with it.)
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    stalled = setTimeout(() => {
+      console.warn("The game is taking long to load.");
+      showRetry();
+    }, 25000);
+    startWaitingBuild().catch(() => false).then((reloading) => reloading || boot()).catch(showError);
+  }));
 })();
 </script>
 
 </head>
 <body>
-<div id="pg-boot" role="status" aria-live="polite"><div class="pg-boot-card"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M13 52c0-25 15-39 43-41-3 28-18 43-43 41z" fill="#dceac7" stroke="#5e7e4a" stroke-width="4" stroke-linejoin="round"></path><path d="M13 52c7-15 17-25 31-31" stroke="#5e7e4a" stroke-width="4" stroke-linecap="round"></path></svg><strong>Le Jardin</strong><span>Preparing Le Jardin…</span></div><picture aria-hidden="true"><source media="(max-aspect-ratio: 3/5)" srcset="assets/story/phone/story-01-menet.webp" type="image/webp"><img class="pg-boot-art" src="assets/story/story-01-menet.webp" alt="" fetchpriority="high" decoding="async"></picture><div class="pg-boot-shade" aria-hidden="true"></div></div>
+<div id="pg-boot" role="status" aria-live="polite"><div class="pg-boot-card"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M13 52c0-25 15-39 43-41-3 28-18 43-43 41z" fill="#dceac7" stroke="#5e7e4a" stroke-width="4" stroke-linejoin="round"></path><path d="M13 52c7-15 17-25 31-31" stroke="#5e7e4a" stroke-width="4" stroke-linecap="round"></path></svg><strong>Le Jardin</strong><span>Preparing Le Jardin…</span><noscript><style>#pg-boot span{display:none!important}</style><p>Le Jardin is a game that needs JavaScript. Turn it on in your browser, then load the page again.</p></noscript></div><picture aria-hidden="true"><source media="(max-aspect-ratio: 3/5)" srcset="assets/story/phone/story-01-menet.webp" type="image/webp"><img class="pg-boot-art" src="assets/story/story-01-menet.webp" alt="" fetchpriority="high" decoding="async"></picture><div class="pg-boot-shade" aria-hidden="true"></div></div>
 
 
 

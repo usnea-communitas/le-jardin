@@ -1212,7 +1212,7 @@ button,input,select,textarea{font-family:inherit}
   .pg-map-viewport:before,.pg-map-viewport:after{content:"";position:absolute;inset:-14px;pointer-events:none}
   .pg-map-viewport:before{z-index:0;background:url("assets/story/story-01-menet.webp") center/cover no-repeat;filter:blur(3px) saturate(.68) brightness(.7);transform:scale(1.035);opacity:.88}
   .pg-map-panel:has(.pg-stage-bare) .pg-map-viewport:before,.pg-map-panel:has(.pg-stage-growing) .pg-map-viewport:before,.pg-map-panel:has(.pg-stage-flourishing) .pg-map-viewport:before{background-image:url("assets/story/story-01-menet.webp")}
-  @media (max-aspect-ratio: 3/5){.pg-map-viewport:before,.pg-map-panel:has(.pg-stage-growing) .pg-map-viewport:before,.pg-map-panel:has(.pg-stage-flourishing) .pg-map-viewport:before{background-image:url("assets/story/phone/story-01-menet.webp")}}
+  @media (max-aspect-ratio: 3/5){.pg-map-viewport:before,.pg-map-panel:has(.pg-stage-bare) .pg-map-viewport:before,.pg-map-panel:has(.pg-stage-growing) .pg-map-viewport:before,.pg-map-panel:has(.pg-stage-flourishing) .pg-map-viewport:before{background-image:url("assets/story/phone/story-01-menet.webp")}}
   .pg-map-viewport:after{z-index:1;inset:0;background:radial-gradient(ellipse at center,rgba(244,238,219,.02),rgba(20,34,21,.34)),linear-gradient(180deg,rgba(255,250,235,.02),rgba(18,31,19,.2))}
   .pg-map-viewport>.pg-plot{width:min(calc(100cqw - 12px),calc(140cqh - 12px))!important}
   .pg-map-viewport>.pg-plot{z-index:2;box-shadow:0 22px 50px -24px rgba(5,12,6,.95),0 0 0 1px rgba(255,247,221,.34)!important}

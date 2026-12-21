@@ -1,6 +1,6 @@
 # v78 art provenance
 
-The v78 crop thumbnails and winter entrance gate were generated in Picsart with
+The v78 crop thumbnails were generated in Picsart with
 Seedream 5 Pro, selected by visual review, and processed locally into transparent,
 web-ready assets.
 
@@ -12,7 +12,6 @@ Final runtime assets:
 - `assets/harvest-cabbage.webp`
 - `assets/harvest-herbs.webp`
 - `assets/harvest-apples.webp`
-- `assets/gate2-winter.webp`
 
 The selected source generations are retained in `art-candidates/`. The deterministic
 processing pipeline is `scripts/process-picsart-assets.mjs`; it removes only
@@ -50,8 +49,26 @@ project's media come from first:
    of 21 kB.
 
 The transparent master, cropped and scaled to 900 px wide, is kept as
-`art-candidates/winter-gate-elevenlabs-seedream-5.5.webp`. `assets/gate2-winter.webp`
-is the v78 Picsart gate, which the game no longer shows.
+`art-candidates/winter-gate-elevenlabs-seedream-5.5.webp`. The v78 Picsart gate
+(`assets/gate2-winter.webp`), which the game no longer showed, was removed on
+21 December 2026; its source is still in `art-candidates/`.
+
+## Icons
+
+`assets/icons/apple-touch-icon.png` (180 px, an iPhone's or iPad's home screen),
+`icon-192.png`, `icon-512.png` and `icon-maskable-512.png` (`manifest.webmanifest`) are
+drawn by `scripts/make-icons.mjs` from the project's own leaf, the one on the boot
+screen and in `favicon.ico`: vector shapes in the game's green and cream, with no
+generated picture in them. They were made on 21 December 2026 and are the only PNG
+files the game serves, because iOS and Android's installers do not take WebP. The
+maskable one keeps the leaf inside the circle Android may cut.
+
+## The outdoor kitchen on the plot
+
+`assets/obj-kitchen.webp` and `assets/wobj-kitchen.webp` were scaled on 21 December
+2026 from about 540 px to 300 px wide (premultiplied alpha, WebP quality 86), the size
+of the other elements: the plot draws them 52 px wide. They weigh 47 and 54 kB instead
+of 115 and 125 kB, and screenshots of the plot at double density look the same.
 
 ## Story paintings for phones
 

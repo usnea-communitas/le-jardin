@@ -78,7 +78,7 @@ export function measure(root) {
     voice: Object.fromEntries(Object.entries(manifest.groups.voice).map(([lang, files]) => [lang, size(files)])),
     music: size(manifest.groups.music),
     gameSounds: size(core.filter(file => file.endsWith(".mp3"))),
-    pictures: size(core.filter(file => /\.(webp|jpg|svg)$/.test(file) && !file.startsWith("assets/story/"))),
+    pictures: size(core.filter(file => /\.(webp|jpg|svg|png)$/.test(file) && !file.startsWith("assets/story/"))),
     fonts: size(core.filter(file => file.endsWith(".woff2"))),
     catalogs: Object.fromEntries(Object.entries(manifest.groups.catalogs).map(([lang, files]) => [lang, size(files)]))
   };

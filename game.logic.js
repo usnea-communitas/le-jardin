@@ -77,7 +77,14 @@ class Component extends DCLogic {
     keys.forEach(k=>{ m[k]=E('img',{src:'assets/wguild-'+k+'.webp',alt:'',loading:'lazy',draggable:false,style:{width:'100%',height:'100%',objectFit:'cover',objectPosition:'50% 42%',display:'block',pointerEvents:'none'}}); });
     return m;
   }
+  // an icon never changes: the same element each time lets React pass it over
+  _uiIcons=new Map();
   uiIcon(name,size=16){
+    const id=name+'|'+size;let icon=this._uiIcons.get(id);
+    if(!icon){icon=this.makeUiIcon(name,size);this._uiIcons.set(id,icon);}
+    return icon;
+  }
+  makeUiIcon(name,size){
     const E=React.createElement;
     const P=(d,key)=>E('path',{key:key,d:d});
     const C=(cx,cy,r,key)=>E('circle',{key:key,cx:cx,cy:cy,r:r});
@@ -933,7 +940,7 @@ class Component extends DCLogic {
     return {...ns,journeyMoments:[...(ns.journeyMoments||[]),key],gardenWhisper:ns.gardenWhisper||next,gardenWhisperQueue:ns.gardenWhisper?[...(ns.gardenWhisperQueue||[]),next]:(ns.gardenWhisperQueue||[])};
   }
   dismissGardenWhisper(){
-    const w=this.state.gardenWhisper;clearTimeout(this._whisperT);clearTimeout(this._replayT);
+    const w=this.state.gardenWhisper;clearTimeout(this._whisperT);this._whisperT=null;clearTimeout(this._replayT);
     if(!w){return;}this.stopGardenVoice(w.key);
     this.setState(s=>{const q=s.gardenWhisperQueue||[];return q.length?{gardenWhisper:q[0],gardenWhisperQueue:q.slice(1),gardenWhisperReplay:null}:{gardenWhisper:null,gardenWhisperQueue:[],gardenWhisperReplay:w};},()=>{
       if(!this.state.gardenWhisper){this._replayT=setTimeout(()=>{if(this.state.gardenWhisperReplay===w){this.setState({gardenWhisperReplay:null});}},12000);}
@@ -943,17 +950,23 @@ class Component extends DCLogic {
     const w=this.state.gardenWhisperReplay;if(!w){return;}clearTimeout(this._replayT);
     this.setState({gardenWhisper:w,gardenWhisperReplay:null});
   }
+  closeWhisperIn(w,delay){
+    clearTimeout(this._whisperT);this._whisperT=null;
+    if(this.pageHidden()){this._whisperLeft=delay;return;}
+    this._whisperCloseAt=Date.now()+delay;
+    this._whisperT=setTimeout(()=>{this._whisperT=null;if(this.state.gardenWhisper===w){this.dismissGardenWhisper();}},delay);
+  }
   presentGardenWhisper(w){
     if(!w){return;}clearTimeout(this._tt);clearTimeout(this._whisperT);
-    const close=delay=>{clearTimeout(this._whisperT);this._whisperT=setTimeout(()=>{if(this.state.gardenWhisper===w){this.dismissGardenWhisper();}},delay);};
+    const close=delay=>this.closeWhisperIn(w,delay);
     const words=(w.text||'').trim().split(/\s+/).filter(Boolean).length;
-    const shown=9000+Math.max(0,words-12)*220,since=Date.now();
+    const shown=9000+Math.max(0,words-12)*220;
     // The English text sets the time on screen; a recording that lasts longer (a
     // translation often does) keeps the whisper open until it has been said.
     this.speakGarden(w.key,{onPlaying:a=>{
       if(this.state.gardenWhisper!==w){return;}
       const left=isFinite(a.duration)&&a.duration>0?(a.duration-a.currentTime)*1000+900:0;
-      if(left>shown-(Date.now()-since)){close(left);}
+      if(Date.now()+left>this._whisperCloseAt){close(left);}
       a.addEventListener('ended',()=>{if(this.state.gardenWhisper===w){close(900);}},{once:true});
     }});
     close(shown);
@@ -1446,18 +1459,21 @@ class Component extends DCLogic {
     let shown=0;
     try{
       if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().catch(()=>{});}
-      await api.saveSettings(window.caches,settings,document.baseURI);
       const status=await api.download({caches:window.caches,fetch:window.fetch.bind(window),manifest,settings,base:document.baseURI,onProgress:progress=>{
         const now=Date.now();
         if(now-shown>150||progress.done>=progress.total){shown=now;if(!this._unmounted){this.setState({offlineProgress:progress});}}
       }});
+      // the choice the service worker follows for later builds: only one that is here
+      await api.saveSettings(window.caches,settings,document.baseURI);
       const registration=await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'});
       if(registration.active){registration.active.postMessage({type:'offline-changed'});}
       this._offlineChoiceTouched=false;
       if(!this._unmounted){this.setState({offlineBusy:false,offlineProgress:null,offlineStatus:status,offlineState:'choose',offlineChoice:status.settings,offlineNote:this.i18nText('offline.done','Downloaded. Le Jardin now plays on this device without a connection.')});}
     }catch(error){
       if(typeof console!=='undefined'&&console.warn){console.warn('[Le Jardin] The offline download stopped.',error);}
-      if(!this._unmounted){this.setState({offlineBusy:false,offlineProgress:null,offlineNote:this.i18nText('offline.failed','The download stopped before the end. Try again when the connection is steady.')});}
+      // what the device holds now: an earlier download stays, and its panel says so
+      let left=this.state.offlineStatus;try{left=await api.status(window.caches,document.baseURI);}catch(_){}
+      if(!this._unmounted){this.setState({offlineBusy:false,offlineProgress:null,offlineStatus:left,offlineNote:this.i18nText('offline.failed','The download stopped before the end. Try again when the connection is steady.')});}
     }
   }
   async removeOffline(){
@@ -2000,8 +2016,11 @@ class Component extends DCLogic {
     window.addEventListener('keydown',this._esc);
     this._focusTrap=(e)=>this.trapDialogFocus(e);
     window.addEventListener('keydown',this._focusTrap);
-    this._visibility=()=>this.syncAmbientVideoPlayback();
+    this._visibility=()=>{this.syncAmbientVideoPlayback();this.syncAudioVisibility();};
     document.addEventListener('visibilitychange',this._visibility);
+    this._noteInput=()=>this.noteInput();
+    ['pointerdown','pointermove','keydown','wheel'].forEach(type=>window.addEventListener(type,this._noteInput,{capture:true,passive:true}));
+    this.noteInput();
     this._resize=()=>{
       if(this._resizeFrame){cancelAnimationFrame(this._resizeFrame);}
       this._resizeFrame=requestAnimationFrame(()=>{
@@ -2204,6 +2223,8 @@ class Component extends DCLogic {
     window.removeEventListener('keydown',this._esc);
     window.removeEventListener('keydown',this._focusTrap);
     document.removeEventListener('visibilitychange',this._visibility);
+    clearTimeout(this._ambientRestT);
+    ['pointerdown','pointermove','keydown','wheel'].forEach(type=>window.removeEventListener(type,this._noteInput,{capture:true}));
     window.removeEventListener('resize',this._resize);
     window.removeEventListener('orientationchange',this._resize);
     if(this._resizeFrame){cancelAnimationFrame(this._resizeFrame);this._resizeFrame=null;}
@@ -2228,6 +2249,7 @@ class Component extends DCLogic {
     const ms=(delay!=null)?delay:(def&&def.ms);
     if(!s.story||!s.storyStarted||s.storyPaused||s.storyLeaving||s.storyScene!==scene||!def||!ms){return;}
     this._storyRemaining=ms;
+    if(this.pageHidden()){return;}
     this._storyDeadline=Date.now()+ms;
     this._storyTimer=setTimeout(()=>{
       if(this._storyPlaybackToken!==token||!this.state.story||this.state.storyPaused||this.state.storyLeaving||this.state.storyScene!==scene){return;}
@@ -2257,13 +2279,14 @@ class Component extends DCLogic {
     this.goStory(this.state.storyScene+1,false);
   }
   previousStory(){ this.goStory(this.state.storyScene-1); }
+  goOnWithStory(){
+    const voice=this._storyVoice,finished=!voice||voice.ended||!!voice.error;
+    this.resumeStoryAudio();
+    if(finished){this.armStory(this._storyRemaining||undefined);}
+  }
   toggleStoryPause(){
     if(this.state.storyPaused){
-      this.setState({storyPaused:false},()=>{
-        const voice=this._storyVoice,finished=!voice||voice.ended||!!voice.error;
-        this.resumeStoryAudio();
-        if(finished){this.armStory(this._storyRemaining||undefined);}
-      });
+      this.setState({storyPaused:false},()=>this.goOnWithStory());
     }else{
       this._storyRemaining=this._storyDeadline?Math.max(250,this._storyDeadline-Date.now()):0;
       clearTimeout(this._storyTimer);this._storyTimer=null;this._storyDeadline=0;
@@ -2665,10 +2688,24 @@ class Component extends DCLogic {
       return ns;
     });
   }
+  // The painting behind the garden rests after a minute without a touch or a key,
+  // so a garden left open does not go on decoding video; the next input wakes it.
+  noteInput(){
+    this._lastInputAt=Date.now();
+    if(this._ambientResting){this._ambientResting=false;this.syncAmbientVideoPlayback();}
+    if(this._ambientRestT){return;}
+    const check=()=>{
+      this._ambientRestT=null;
+      const left=60000-(Date.now()-this._lastInputAt);
+      if(left>0){this._ambientRestT=setTimeout(check,left);return;}
+      this._ambientResting=true;this.syncAmbientVideoPlayback();
+    };
+    this._ambientRestT=setTimeout(check,60000);
+  }
   syncAmbientVideoPlayback(){
     const video=document.querySelector('.pg-game-ambient');if(!video){return;}
     const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const shouldPause=document.hidden||reduced||!!this.activeDialogKey();
+    const shouldPause=document.hidden||reduced||this._ambientResting||!!this.activeDialogKey();
     if(shouldPause){if(!video.paused){video.pause();}return;}
     if(video.paused){const attempt=video.play();if(attempt&&attempt.catch){attempt.catch(()=>{});}}
   }
@@ -3408,7 +3445,7 @@ class Component extends DCLogic {
     this._audioCache={};this._activeSfx=new Set();this._lastSound={};
   }
   playSound(key,options={}){
-    if(this.state.muted){return null;}
+    if(this.state.muted||this.pageHidden()){return null;}
     this.preloadAudio();
     let base=this._audioCache[key];
     if(!base){const src=this.audioFiles[key];if(!src){return null;}base=new Audio(src);base.preload='none';this._audioCache[key]=base;}
@@ -3433,11 +3470,42 @@ class Component extends DCLogic {
     [this._gameMusic,this._seasonMusic,this._reflectionMusic].forEach(a=>{if(a){clearInterval(a._pgFade);a.pause();a.volume=0;}});this._musicMode=null;
   }
   musicTarget(mode){return mode==='season' ? .34 : (mode==='reflection' ? .33 : .28);}
+  // Everything heard stops while the tab is hidden or the phone is locked: the music, the
+  // Garden's voice, the story and the fire in the kitchen. Each goes on where it stopped when
+  // the player is back, unless it was closed or paused by hand; the story's scenes and a
+  // whisper's time on screen wait too.
+  pageHidden(){return typeof document!=='undefined'&&!!document.hidden;}
+  syncAudioVisibility(){
+    const s=this.state,storyRuns=s.story&&s.storyStarted&&!s.storyPaused&&!s.storyLeaving;
+    const music={garden:this._gameMusic,season:this._seasonMusic,reflection:this._reflectionMusic};
+    if(this.pageHidden()){
+      Object.keys(music).forEach(k=>{if(music[k]){music[k].pause();}});
+      if(this._hearth){this._hearth.pause();}
+      if(this._gardenVoice){this._gardenVoice.pause();}
+      if(this._whisperT){clearTimeout(this._whisperT);this._whisperT=null;this._whisperLeft=Math.max(900,this._whisperCloseAt-Date.now());}
+      if(storyRuns){
+        if(this._storyDeadline){this._storyRemaining=Math.max(250,this._storyDeadline-Date.now());}
+        this.clearStoryTimer();this.pauseStoryAudio();
+      }
+      return;
+    }
+    const active=music[this._musicMode];
+    if(active&&!s.story){this.fadeAudio(active,this.musicTarget(this._musicMode),850);}
+    if(this._hearth&&s.kitchenOpen){const p=this._hearth.play();if(p&&p.catch){p.catch(()=>{});}}
+    if(this._whisperLeft&&s.gardenWhisper){this.closeWhisperIn(s.gardenWhisper,this._whisperLeft);}
+    this._whisperLeft=0;
+    const voice=this._gardenVoice;
+    if(voice&&voice.paused&&!voice.ended){
+      this.duckMusic(isFinite(voice.duration)?Math.max(1200,(voice.duration-voice.currentTime+1)*1000):12000);
+      voice._pgPlay();
+    }
+    if(storyRuns){this.goOnWithStory();}
+  }
   fadeAudio(a,target,ms=850){
     if(!a){return;}clearInterval(a._pgFade);
     target=Math.max(0,Math.min(1,Number(target)||0));
     const from=Number(a.volume)||0,start=Date.now();
-    if(target>0){a.muted=!!this.state.muted;const p=a.play();if(p&&p.catch){p.catch(()=>{});}}
+    if(target>0){a.muted=!!this.state.muted;if(!this.pageHidden()){const p=a.play();if(p&&p.catch){p.catch(()=>{});}}}
     if(Math.abs(from-target)<.001){a.volume=target;a._pgFade=null;if(target===0){a.pause();}return;}
     a._pgFade=setInterval(()=>{const q=Math.min(1,(Date.now()-start)/ms);a.volume=Math.max(0,Math.min(1,from+(target-from)*q));if(q>=1){clearInterval(a._pgFade);a._pgFade=null;if(target===0){a.pause();}}},40);
   }
@@ -3490,7 +3558,9 @@ class Component extends DCLogic {
         finish();
       };
       a.addEventListener('playing',started,{once:true});a.addEventListener('ended',finish,{once:true});a.addEventListener('error',failed,{once:true});
-      const p=a.play();if(p&&p.then){p.then(started).catch(failed);}
+      // a voice paused before it began (the tab was hidden) has not failed
+      a._pgPlay=()=>{const p=a.play();if(p&&p.then){p.then(started).catch(e=>{if(!e||e.name!=='AbortError'){failed();}});}};
+      if(!this.pageHidden()){a._pgPlay();}
       return a;
     };
     begin(0);
@@ -3527,7 +3597,7 @@ class Component extends DCLogic {
     const token=(this._storyPlaybackToken||0)+1;this._storyPlaybackToken=token;
     this.clearStoryTimer();
     if(seekBed){const cue=this.storyCue(scene);this.seekAudio(this._storyMusic,cue);this.seekAudio(this._storyAmbience,cue%30);}
-    [this._storyMusic,this._storyAmbience].forEach(a=>{a.muted=!!this.state.muted;if(this.state.storyPaused){a.pause();return;}const p=a.play();if(p&&p.catch){p.catch(()=>{});}});
+    [this._storyMusic,this._storyAmbience].forEach(a=>{a.muted=!!this.state.muted;if(this.state.storyPaused||this.pageHidden()){a.pause();return;}const p=a.play();if(p&&p.catch){p.catch(()=>{});}});
     const sources=this.localizedVoiceSources(def.voice,'story');
     let firstVoice=null;
     const begin=(index)=>{
@@ -3555,7 +3625,7 @@ class Component extends DCLogic {
       voice.addEventListener('stalled',()=>{if(current()){this.clearStoryTimer();}});
       voice.addEventListener('ended',()=>{if(current()&&!this.state.storyPaused&&!this.state.storyLeaving&&def.ms){this.armStory(650,scene,token);}},{once:true});
       voice.addEventListener('error',onFailure,{once:true});
-      if(!this.state.storyPaused){const p=voice.play();if(p&&p.catch){p.catch(onFailure);}}
+      if(!this.state.storyPaused&&!this.pageHidden()){const p=voice.play();if(p&&p.catch){p.catch(e=>{if(!e||e.name!=='AbortError'){onFailure();}});}}
       return voice;
     };
     begin(0);
@@ -3572,7 +3642,7 @@ class Component extends DCLogic {
   }
   syncAudioMute(){
     const muted=!!this.state.muted;
-    [this._storyMusic,this._storyAmbience,this._storyVoice,this._gameMusic,this._seasonMusic,this._reflectionMusic,this._gardenVoice].forEach(a=>{if(a){a.muted=muted;}});
+    [this._storyMusic,this._storyAmbience,this._storyVoice,this._gameMusic,this._seasonMusic,this._reflectionMusic,this._gardenVoice,this._hearth].forEach(a=>{if(a){a.muted=muted;}});
     if(this._activeSfx){this._activeSfx.forEach(a=>{a.muted=muted;});}
     if(!muted&&!this.state.story){this.setMusicMode(this._musicMode||'garden');if(this._gardenVoice){const remaining=isFinite(this._gardenVoice.duration)?Math.max(1200,(this._gardenVoice.duration-this._gardenVoice.currentTime+1)*1000):5000;this.duckMusic(remaining);}}
   }
@@ -3629,6 +3699,10 @@ class Component extends DCLogic {
   }
 
   shuf(a){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=b[i];b[i]=b[j];b[j]=t;}return b;}
+  // a reader who asked for less motion, or to save data, gets the still picture instead of the loop
+  prefersStill(){
+    return (typeof window!=='undefined'&&!!window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)||(typeof navigator!=='undefined'&&!!(navigator.connection&&navigator.connection.saveData));
+  }
   gimg(f){return React.createElement('img',{src:'assets/'+f+'.webp',alt:'',loading:'lazy',draggable:false,style:{width:'100%',height:'100%',objectFit:'contain',display:'block',pointerEvents:'none'}});}
   GATE_PRESERVE={cherries:'jam',apples:'dry',cabbage:'ferment',herbs:'dry',leafy:'fresh',potatoes:'cellar',roots:'cellar'};
   gateDefs(){
@@ -4096,7 +4170,7 @@ class Component extends DCLogic {
     const seasonPreview=g.target==='Winter'?(youngCrops?this.winterPreviewText({hardy:hasMulch&&hardyYoung?hardyYoung:0,greenhouse:!!(hasGreenhouse&&leafyYoung),atRisk:winterAtRisk}):'Winter preview · Soil cover and shelter still shape what survives, even when no young crops are present.'):(g.target==='Spring'?'Spring preview · Dormant growth resumes, seed allowances renew and suitable wildlife may return.':(g.target==='Autumn'?'Autumn preview · Established, well-connected apple trees and mature annual crops can be harvested; fallen leaves become a soil resource.':'Summer preview · Water storage and mulch become most valuable while fresh cherries can be harvested and shared.'));
     const sceneImage=React.createElement('img',{className:'pg-gate-scene',src:'assets/minigames/'+g.key+'.webp',alt:def.title+' — a scene from the garden at Menet',loading:'lazy',draggable:false,onError:(e)=>{const n=e.currentTarget;if(n&&n.parentNode){n.parentNode.removeChild(n);}}});
     const passageAlt=g.target+' in the community garden at Menet';
-    const stillPassage=!passage.loop||(this.state.gateMotionFailed||{})[g.target]||(typeof window!=='undefined'&&window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const stillPassage=!passage.loop||(this.state.gateMotionFailed||{})[g.target]||this.prefersStill();
     const passageImage=stillPassage
       ?React.createElement('img',{src:passage.image||'',alt:passageAlt,loading:'eager',draggable:false})
       :React.createElement('video',{src:passage.loop,poster:passage.image||'',autoPlay:true,muted:true,loop:true,playsInline:true,preload:'auto',draggable:false,role:'img','aria-label':passageAlt,onError:()=>this.setState(s=>({gateMotionFailed:{...(s.gateMotionFailed||{}),[g.target]:true}}))});
@@ -4996,8 +5070,10 @@ class Component extends DCLogic {
       placementTitle:st.movingPlacedId?'Choose a new place':(st.plantType?('Place '+this.catalog[st.plantType].name):''),
       placementHint:st.movingPlacedId?'Tap anywhere inside the garden plot.':'Tap a clear place inside the garden plot.',
       onCancelPlacement:()=>this.cancelPlacement(),
-      ambientVideoVisible:!st.story&&!reducedMotion&&!saveData,
-      ambientVideoPoster:'assets/story/story-01-menet.webp',
+      // on a phone the panels cover all but the edges: the painting behind them stays still
+      ambientVideoVisible:!st.story&&!reducedMotion&&!saveData&&st.viewportMode!=='phone',
+      // tall narrow screens already have the phone crop of this painting (storySrc)
+      ambientVideoPoster:this.storySrc({src:'assets/story/story-01-menet.webp'},st),
       ambientVideoWebm:'assets/video/garden-ambient-loop.webm',
       ambientVideoMp4:'assets/video/garden-ambient-loop.mp4',
       storyVisible:!!st.story,gardenVisible:gardenVisible,
@@ -5101,12 +5177,12 @@ class Component extends DCLogic {
       springSproutsView:(season==='Spring'&&(st.springSprouts||0)>0)?this.sproutSpots.slice(0,st.springSprouts).map((p,i)=>({
         onForage:(e)=>{e.stopPropagation();this.forageSprouts();},
         onKeyDown:(e)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();this.forageSprouts();}},
-        art:React.createElement('img',{src:'assets/pk2-s'+((i% 6)+1)+'.webp',alt:'',loading:'lazy',draggable:false,style:{width:'100%',display:'block',pointerEvents:'none'}}),
+        art:React.createElement('img',{src:'assets/pk2-s'+((i%3)+1)+'.webp',alt:'',loading:'lazy',draggable:false,style:{width:'100%',display:'block',pointerEvents:'none'}}),
         style:{position:'absolute',left:p.x+'%',top:p.y+'%',transform:'translate(-50%,-50%)',width:'52px',cursor:'pointer',zIndex:5,filter:'drop-shadow(0 3px 3px rgba(40,30,10,.3))',animation:'floatIn .4s ease,pickup-hover 4.2s ease-in-out infinite'}})):[],
       leafPilesView:(season==='Autumn'&&(st.leafPiles||0)>0)?this.pileSpots.slice(0,st.leafPiles).map((p,i)=>({
         onRake:(e)=>{e.stopPropagation();this.rakeLeaves();},
         onKeyDown:(e)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();this.rakeLeaves();}},
-        art:React.createElement('img',{src:'assets/pk2-a'+((i% 8)+1)+'.webp',alt:'',loading:'lazy',draggable:false,style:{width:'100%',display:'block',pointerEvents:'none'}}),
+        art:React.createElement('img',{src:'assets/pk2-a'+((i%3)+1)+'.webp',alt:'',loading:'lazy',draggable:false,style:{width:'100%',display:'block',pointerEvents:'none'}}),
         style:{position:'absolute',left:p.x+'%',top:p.y+'%',transform:'translate(-50%,-50%)',width:'62px',cursor:'pointer',zIndex:5,filter:'drop-shadow(0 3px 3px rgba(40,30,10,.3))',animation:'floatIn .4s ease,pickup-hover 4.6s ease-in-out infinite'}})):[],
       treeEl:React.createElement('img',{src:'assets/tree-'+season.toLowerCase()+'.webp',alt:'Cherry tree',draggable:false,style:{width:'100%',display:'block'}}),
       gateEl:React.createElement('img',{src:(this.gates[season]||this.gates.Summer),alt:'Garden gate',draggable:false,style:{width:'100%',display:'block'}}),
@@ -5166,7 +5242,7 @@ class Component extends DCLogic {
       gateVisible:!!st.gate,
       gateView:this.buildGateView(),
       gardenReflectionVisible:!!st.gardenReflection,gardenReflectionText:st.gardenReflection?st.gardenReflection.text:'',gardenReflectionBackgroundSrc:'assets/reflections/'+this.reflectionArtBase(st)+'-background.webp',gardenReflectionMotifSrc:'assets/reflections/'+this.reflectionArtBase(st)+'-motif.webp',gardenReflectionNote:st.gardenReflection?st.gardenReflection.note:'',onDismissGardenReflection:()=>this.dismissGardenReflection(),onReplayGardenReflection:()=>this.replayGardenReflection(),
-      gardenCinematicVisible:!!st.gardenCinematic,gardenCinematicSeason:st.gardenCinematic?st.gardenCinematic.season:'',gardenCinematicKicker:st.gardenCinematic?('The garden speaks · '+st.gardenCinematic.season):'',gardenCinematicEnter:st.gardenCinematic?('Enter '+st.gardenCinematic.season+' →'):'',gardenCinematicTitle:st.gardenCinematic?st.gardenCinematic.title:'',gardenCinematicText:st.gardenCinematic?st.gardenCinematic.text:'',gardenCinematicImageEl:st.gardenCinematic?((st.gardenCinematic.loop&&!(typeof window!=='undefined'&&window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches))?E('video',{className:'pg-cinematic-image pg-cinematic-motion',src:st.gardenCinematic.loop,poster:st.gardenCinematic.image,autoPlay:true,muted:true,loop:true,playsInline:true,preload:'auto',draggable:false,role:'img','aria-label':'The community garden at Menet in '+st.gardenCinematic.season,onError:()=>this.setState(s=>s.gardenCinematic?{gardenCinematic:{...s.gardenCinematic,loop:''}}:null)}):E('img',{className:'pg-cinematic-image',src:st.gardenCinematic.image,alt:'The community garden at Menet in '+st.gardenCinematic.season,loading:'eager',draggable:false})):null,onReplayGardenCinematic:()=>{if(st.gardenCinematic){this.setMusicMode('season');this.speakGarden('cinematic-'+st.gardenCinematic.season.toLowerCase());}},onDismissGardenCinematic:()=>this.dismissGardenCinematic(),
+      gardenCinematicVisible:!!st.gardenCinematic,gardenCinematicSeason:st.gardenCinematic?st.gardenCinematic.season:'',gardenCinematicKicker:st.gardenCinematic?('The garden speaks · '+st.gardenCinematic.season):'',gardenCinematicEnter:st.gardenCinematic?('Enter '+st.gardenCinematic.season+' →'):'',gardenCinematicTitle:st.gardenCinematic?st.gardenCinematic.title:'',gardenCinematicText:st.gardenCinematic?st.gardenCinematic.text:'',gardenCinematicImageEl:st.gardenCinematic?((st.gardenCinematic.loop&&!this.prefersStill())?E('video',{className:'pg-cinematic-image pg-cinematic-motion',src:st.gardenCinematic.loop,poster:st.gardenCinematic.image,autoPlay:true,muted:true,loop:true,playsInline:true,preload:'auto',draggable:false,role:'img','aria-label':'The community garden at Menet in '+st.gardenCinematic.season,onError:()=>this.setState(s=>s.gardenCinematic?{gardenCinematic:{...s.gardenCinematic,loop:''}}:null)}):E('img',{className:'pg-cinematic-image',src:st.gardenCinematic.image,alt:'The community garden at Menet in '+st.gardenCinematic.season,loading:'eager',draggable:false})):null,onReplayGardenCinematic:()=>{if(st.gardenCinematic){this.setMusicMode('season');this.speakGarden('cinematic-'+st.gardenCinematic.season.toLowerCase());}},onDismissGardenCinematic:()=>this.dismissGardenCinematic(),
       visitVisible:!!st.visit,
       visitView:this.buildVisitView(),
       onDismissArrival:()=>this.setState(s=>{
@@ -5236,14 +5312,14 @@ class Component extends DCLogic {
       kitchenIsDragging:!!st.kitchenDragging,
       kitchenStageFire:!!this.kitchenStageDef(st).fire,
       kitchenStageSteam:!!this.kitchenStageDef(st).steam,
-      kitchenStageArtEl:(st.kitchenMotionFailed||{})[st.kitchenStage||'simmer']
+      kitchenStageArtEl:((st.kitchenMotionFailed||{})[st.kitchenStage||'simmer']||this.prefersStill())
         ?E('img',{className:'pg-kit-stage-art',key:'kstage-still-'+(st.kitchenStage||'simmer'),src:this.kitchenStageDef(st).art,alt:this.kitchenStageDef(st).name,draggable:false})
         :E('video',{className:'pg-kit-stage-art',key:'kstage-'+(st.kitchenStage||'simmer'),
           poster:this.kitchenStageDef(st).art,autoPlay:true,muted:true,loop:true,playsInline:true,preload:'auto',draggable:false,
           role:'img','aria-label':this.kitchenStageDef(st).name,
           onError:()=>this.setState(s=>({kitchenMotionFailed:{...(s.kitchenMotionFailed||{}),[s.kitchenStage||'simmer']:true}}))},
-          E('source',{src:'assets/kitchen/station-'+(st.kitchenStage||'simmer')+'-loop.webm',type:'video/webm'}),
-          E('source',{src:'assets/kitchen/station-'+(st.kitchenStage||'simmer')+'-loop.mp4',type:'video/mp4'})),
+          E('source',{src:'assets/kitchen/station-'+(st.kitchenStage||'simmer')+'-loop.mp4',type:'video/mp4'}),
+          E('source',{src:'assets/kitchen/station-'+(st.kitchenStage||'simmer')+'-loop.webm',type:'video/webm'})),
       kitchenActLabel:(st.kitchenPick&&this.produceMeta[st.kitchenPick])?(this.kitchenStageDef(st).act+' — '+this.produceMeta[st.kitchenPick].name):'Take something from the shelf first',
       kitchenActIdle:!(st.kitchenPick&&this.produceMeta[st.kitchenPick]),
       onKitchenAct:()=>{
@@ -5280,7 +5356,7 @@ class Component extends DCLogic {
       onUnlockGo:()=>this.dismissUnlock(true),
       onUnlockLater:()=>this.dismissUnlock(false),
       seedbankVisible:!!st.seedbankOpen,
-      seedbankArtEl:st.seedbankMotionFailed
+      seedbankArtEl:(st.seedbankMotionFailed||this.prefersStill())
         ?E('img',{className:'pg-kit-stage-art pg-seed-breathe',src:'assets/seedbank/scene.webp',alt:'The seed bank',draggable:false})
         :E('video',{className:'pg-kit-stage-art',src:'assets/seedbank/scene-loop.mp4',poster:'assets/seedbank/scene.webp',
           autoPlay:true,muted:true,loop:true,playsInline:true,preload:'auto',draggable:false,role:'img','aria-label':'The seed bank',

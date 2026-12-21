@@ -35,6 +35,8 @@ export function groupOf(file) {
   if (/^assets\/audio\/story\/narration-[^/]+\.mp3$/.test(file) || /^assets\/audio\/garden-voice\/[^/]+\.mp3$/.test(file)) return "voice:en";
   if (/^assets\/audio\/music\/[^/]+\.mp3$/.test(file) || /^assets\/audio\/story\/(intro-music|garden-ambience)\.mp3$/.test(file)) return "music";
   if (/^assets\/audio\/game(-v2)?\/[^/]+\.mp3$/.test(file)) return "core";
+  // the home screen's icons, the only PNG files (scripts/make-icons.mjs)
+  if (/^assets\/icons\/(apple-touch-icon|icon-192|icon-512|icon-maskable-512)\.png$/.test(file)) return "core";
   if (/^assets\/fonts\/[^/]+\.woff2$/.test(file) || /^assets\/.+\.(webp|jpg|svg)$/.test(file)) return "core";
   return null;
 }

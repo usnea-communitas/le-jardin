@@ -221,6 +221,94 @@ try {
     await context.close();
   }
 
+  // A request that hangs is no failure the browser reports: after 25 seconds the shell
+  // offers the retry, and the game still starts when the file arrives after all.
+  {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    const page = await context.newPage();
+    const errors = [];
+    page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+    page.on('pageerror', error => errors.push(error.message));
+    await page.clock.install();
+    let release;
+    const held = new Promise(resolve => { release = resolve; });
+    await page.route('**/game.logic.js*', async route => { await held; await route.continue(); });
+    await page.goto(baseUrl, { waitUntil: 'commit' });
+    await page.locator('#pg-boot').waitFor({ state: 'visible' });
+    await page.clock.runFor(20000);
+    const early = await page.getByRole('button', { name: 'Try again' }).count();
+    await page.clock.runFor(8000);
+    const retry = page.getByRole('button', { name: 'Try again' });
+    await retry.waitFor({ state: 'visible', timeout: 5000 });
+    check(early === 0 && !(await page.evaluate(() => !!window.__PERMAGARDEN_APP__)), 'a start that hangs offers the retry after 25 seconds, not before', { early });
+    release();
+    await page.clock.resume();
+    await page.waitForFunction(() => window.__PERMAGARDEN_APP__, null, { timeout: 15000 });
+    check(await page.locator('#pg-boot').count() === 0 && errors.length === 0, 'a file that arrives after all still starts the game', errors);
+    await context.close();
+  }
+
+  // The catalogues: a player of another language gets all of it, English, or the retry; never a mix.
+  for (const [what, refused, outcome] of [
+    ['the English catalogue', 'en', 'retry'],
+    ['the Czech catalogue', 'cs', 'english']
+  ]) {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    const page = await context.newPage();
+    let asked = 0;
+    await page.route(`**/assets/i18n/catalog.${refused}.json*`, route => { asked += 1; return route.fulfill({ status: 503, contentType: 'text/plain', body: 'temporary test outage' }); });
+    await page.goto(new URL('?lang=cs', baseUrl).href, { waitUntil: 'domcontentloaded' });
+    if (outcome === 'retry') {
+      const button = page.locator('[data-testid="boot-retry"]');
+      await button.waitFor({ state: 'visible', timeout: 10000 });
+      const card = { text: await page.getByRole('alert').innerText(), started: await page.evaluate(() => !!window.__PERMAGARDEN_APP__), asked };
+      check(!card.started && asked === 2 && /Zkus/.test(card.text), `without ${what} a Czech player is offered the retry, in Czech`, card);
+    } else {
+      await page.waitForFunction(() => window.__PERMAGARDEN_APP__, null, { timeout: 15000 });
+      const start = await page.evaluate(() => ({ lang: document.documentElement.lang, locale: window.PermacultureI18n.locale, cover: document.body.innerText.slice(0, 600) }));
+      check(asked === 2 && start.lang === 'en' && start.locale === 'en' && !/[ěščřžů]/.test(start.cover.replace(/Čeština/g, '')), `without ${what} the game is in English and says so`, start);
+    }
+    await context.close();
+  }
+
+  // The content security policy (scripts/build.mjs): the certificate still saves
+  // with its pictures, and a script or a request it does not name does not run.
+  {
+    const { context, page } = await openState(savedState({ placed: [{ id: 'p1', type: 'compost', x: 45, y: 55 }], playerName: 'Ada' }));
+    await page.evaluate(() => {
+      window.__violations = [];
+      document.addEventListener('securitypolicyviolation', event => window.__violations.push(event.violatedDirective + ' ' + event.blockedURI));
+      window.print = () => { window.__printed = document.querySelectorAll('img').length; };
+      window.__PERMAGARDEN_APP__.setState({ showSummary: true });
+    });
+    await page.waitForTimeout(500);
+    const [download] = await Promise.all([page.waitForEvent('download', { timeout: 15000 }), page.evaluate(() => { window.__PERMAGARDEN_APP__.downloadCertificate(); })]);
+    const svg = await readFile(await download.path(), 'utf8');
+    // the saved picture opens on its own, as a player would see it
+    const drawn = await page.evaluate(text => new Promise(resolve => {
+      const image = new Image();
+      image.onload = () => resolve(image.naturalWidth);
+      image.onerror = () => resolve(0);
+      image.src = URL.createObjectURL(new Blob([text], { type: 'image/svg+xml' }));
+    }), svg);
+    const quiet = await page.evaluate(() => window.__violations.slice());
+    check(/^<(\?xml|svg)/.test(svg) && /data:image\/webp;base64,/.test(svg) && drawn > 0 && quiet.length === 0, 'under the content security policy the certificate is saved with its pictures', { name: download.suggestedFilename(), drawn, quiet });
+    const errorsBefore = runtimeErrors.length;
+    const refused = await page.evaluate(async () => {
+      const script = document.createElement('script');
+      script.textContent = 'window.__injected = true';
+      document.head.appendChild(script);
+      let fetched = true;
+      try { await fetch('https://elsewhere.example/'); } catch (_) { fetched = false; }
+      await new Promise(resolve => setTimeout(resolve, 50));
+      return { injected: !!window.__injected, fetched, violations: window.__violations };
+    });
+    await page.waitForTimeout(250);
+    runtimeErrors.length = errorsBefore; // the refusals just asked for
+    check(!refused.injected && !refused.fetched && refused.violations.some(text => /script-src/.test(text)) && refused.violations.some(text => /connect-src/.test(text)), 'the policy refuses an injected script and a request to another site', refused);
+    await context.close();
+  }
+
   // The first real action after restoring state must still run all discovery effects.
   {
     const { context, page } = await openState(savedState({
