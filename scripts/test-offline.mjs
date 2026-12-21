@@ -82,6 +82,9 @@ const fakeFetch = async (url, init) => {
   assert.equal(init.headers[offline.DOWNLOAD_HEADER], "download", "a download's requests are marked for the service worker");
   return bodies[url] === undefined ? new Response("", { status: 404 }) : new Response(bodies[url], { headers: { "content-type": "text/plain" } });
 };
+const { createHash } = await import("node:crypto");
+const digest = text => createHash("sha256").update(text).digest("hex").slice(0, 16);
+for (const [file, entry] of Object.entries(manifest.files)) entry[1] = digest(bodies[base + file]);
 const caches = new Caches();
 const progress = [];
 const first = await offline.download({ caches, fetch: fakeFetch, manifest, settings: { locale: "cs", voice: true }, base, onProgress: p => progress.push(p.done) });
@@ -95,15 +98,36 @@ assert.equal(await offline.isComplete(caches, manifest.version, base, { locale: 
 // a newer build where one file changed: the rest is copied from the older download
 const next = JSON.parse(JSON.stringify(manifest));
 next.version = "bbbbbbbbbbbbbbbb";
-next.files["game.template.js"] = [8, "h-tpl-2"];
+next.files["game.template.js"] = [8, digest("y".repeat(8))];
 bodies[base + "game.template.js"] = "y".repeat(8);
 fetched.length = 0;
 await offline.download({ caches, fetch: fakeFetch, manifest: next, settings: { locale: "cs", voice: true }, base });
 assert.deepEqual(fetched, [base + "game.template.js"], "an update fetches only what changed");
 const nextCache = await caches.open(offline.cacheName(next.version));
 assert.equal(await (await nextCache.match(base + "game.template.js")).text(), "yyyyyyyy");
-assert.equal((await nextCache.match(base + "assets/i18n/catalog.cs.json")).headers.get(offline.HASH_HEADER), "h-cs");
+assert.equal((await nextCache.match(base + "assets/i18n/catalog.cs.json")).headers.get(offline.HASH_HEADER), digest("xxxx"));
 assert.ok(await nextCache.match(base + offline.MANIFEST), "the manifest is kept for the sizes without a connection");
+
+// a change that stops half way (music ticked, then the connection drops) leaves the
+// download that was here complete, with its own choices, and the next try finishes it
+const musicFile = base + "assets/audio/music/a.mp3";
+const dropped = async (url, init) => { if (url === musicFile) throw new TypeError("network"); return fakeFetch(url, init); };
+await assert.rejects(offline.download({ caches, fetch: dropped, manifest: next, settings: { locale: "de", voice: true, music: true }, base }), /network/);
+assert.equal(await offline.isComplete(caches, next.version, base, { locale: "cs", voice: true }), true, "a failed change keeps the working download");
+assert.deepEqual((await offline.status(caches, base)).settings, { locale: "cs", voice: true, music: false }, "the panel reads the choices that are really here");
+for (const file of offline.filesFor(next, { locale: "cs", voice: true })) assert.ok(await nextCache.match(base + file), `a failed change keeps ${file}`);
+await offline.download({ caches, fetch: fakeFetch, manifest: next, settings: { locale: "cs", voice: true, music: true }, base });
+assert.equal(await offline.isComplete(caches, next.version, base, { locale: "cs", voice: true, music: true }), true);
+
+// the final status is written before what is no longer needed is deleted: a tab
+// closed in between never leaves a download that says it holds what is gone
+const steps = [];
+const recordPut = nextCache.put, recordDelete = nextCache.delete;
+nextCache.put = async function (request, response) { steps.push("put " + (typeof request === "string" ? request : request.url)); return recordPut.call(this, request, response); };
+nextCache.delete = async function (request) { steps.push("delete"); return recordDelete.call(this, request); };
+await offline.download({ caches, fetch: fakeFetch, manifest: next, settings: { locale: "cs", voice: true }, base });
+nextCache.put = recordPut; nextCache.delete = recordDelete;
+assert.ok(steps.includes("delete") && steps.indexOf("delete") > steps.findIndex(step => step.endsWith("__offline/status.json")), "the status comes before the deletions");
 
 // switching the voice off removes it from the download
 await offline.download({ caches, fetch: fakeFetch, manifest: next, settings: { locale: "cs", voice: false }, base });
@@ -115,6 +139,20 @@ broken.version = "cccccccccccccccc";
 broken.files["assets/a.webp"] = [99, "h-a-2"];
 await assert.rejects(offline.download({ caches, fetch: fakeFetch, manifest: broken, settings: { locale: "en" }, base }), /offline_size/);
 assert.equal(await offline.isComplete(caches, broken.version, base), false);
+
+// so does one with other content of the same size; without crypto.subtle (an old
+// browser) the size alone decides
+const swapped = JSON.parse(JSON.stringify(next));
+swapped.version = "eeeeeeeeeeeeeeee";
+swapped.files["assets/a.webp"] = [3, digest("zzz")];
+await assert.rejects(offline.download({ caches, fetch: fakeFetch, manifest: swapped, settings: { locale: "en" }, base }), /offline_hash/);
+assert.equal(await offline.isComplete(caches, swapped.version, base), false);
+{
+  const crypto = Object.getOwnPropertyDescriptor(globalThis, "crypto");
+  Object.defineProperty(globalThis, "crypto", { configurable: true, value: {} });
+  await offline.download({ caches: new Caches(), fetch: fakeFetch, manifest: swapped, settings: { locale: "en" }, base });
+  Object.defineProperty(globalThis, "crypto", crypto);
+}
 
 // the newest complete download, and dropping the older ones after an update
 assert.equal((await offline.status(caches, base)).version, next.version);
