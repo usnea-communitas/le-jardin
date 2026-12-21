@@ -448,6 +448,83 @@ try {
     await context.close();
   }
 
+  // A challenge left for later waits above the plot, survives a reload, is played by
+  // keyboard in the season that is here and turns nothing when it closes.
+  {
+    const { context, page } = await openState(savedState({ mode: 'explore', season: 'Spring', seasonTurns: 2, placed: [{ id: 'p1', type: 'mulch', x: 60, y: 40 }] }));
+    await page.evaluate(() => window.__PERMAGARDEN_APP__.startGate('mulch', 'Summer'));
+    await page.getByRole('button', { name: /Skip the challenge/ }).click();
+    await page.locator('[data-pg-dialog="garden-cinematic"] button').last().click();
+    await page.waitForFunction(() => JSON.parse(localStorage.getItem('permagarden_v2')).postponedGate === 'mulch');
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    const waiting = page.getByTestId('postponed-challenge');
+    await waiting.waitFor({ state: 'visible' });
+    await waiting.focus();
+    await page.keyboard.press('Enter');
+    const start = page.getByRole('button', { name: /Start challenge/ });
+    await start.waitFor();
+    await start.focus();
+    await page.keyboard.press('Enter');
+    const onBoard = await page.evaluate(() => !!document.activeElement.closest('[data-testid="gate-board"]'));
+    await page.evaluate(() => { const app = window.__PERMAGARDEN_APP__; app.gateResolve({ ...app.state.gate.d }, 'won'); });
+    await page.waitForFunction(() => document.activeElement.hasAttribute('data-pg-focus-result'));
+    await page.getByRole('button', { name: 'Back to garden' }).click();
+    await page.waitForFunction(() => !window.__PERMAGARDEN_APP__.state.gate);
+    const done = await page.evaluate(() => { const s = window.__PERMAGARDEN_APP__.state; return { season: s.season, turns: s.seasonTurns, postponed: s.postponedGate, cinematic: s.gardenCinematic, body: document.activeElement === document.body }; });
+    check(onBoard, 'starting a challenge by keyboard moves focus to its board');
+    check(done.season === 'Summer' && done.turns === 3 && done.postponed === null && !done.cinematic && !done.body && await waiting.count() === 0,
+      'a postponed challenge can be finished later without turning the season again', done);
+    await context.close();
+  }
+
+  // Picking the last ripe cluster by keyboard keeps focus on the plot.
+  {
+    const { context, page } = await openState(savedState({ mode: 'explore', season: 'Summer', cherryPicks: 3, placed: [{ id: 'p1', type: 'mulch', x: 60, y: 40 }] }));
+    await page.getByRole('button', { name: 'Pick ripe cherries' }).first().focus();
+    const places = [];
+    for (let i = 0; i < 3; i += 1) {
+      await page.keyboard.press('Enter');
+      await page.waitForFunction(left => window.__PERMAGARDEN_APP__.state.cherryPicks === left, 2 - i);
+      places.push(await page.evaluate(() => !!document.activeElement.closest('[data-plot]')));
+    }
+    check(places.every(Boolean), 'keyboard focus stays on the plot while cherries are picked', places);
+    await context.close();
+  }
+
+  // On the guided journey a resident's story that cannot be told yet does not hold up the unlock cards.
+  {
+    const { context, page } = await openState(savedState({ season: 'Summer', seasonTurns: 2, placed: ['compost', 'mulch', 'rain', 'herbspiral', 'pollinator'].map((type, i) => ({ id: 'p' + (i + 1), type, x: 15 + i * 17, y: 40 })),
+      seenWildlife: ['worm', 'bee', 'hedgehog', 'butterfly', 'field'], acknowledgedGardenReflectionsV2: ['three-layers', 'fair-share'] }));
+    const state = await page.evaluate(() => { const app = window.__PERMAGARDEN_APP__; return { due: app.pendingResidentBeats(app.state).length, ready: app.journeyModel().ready, next: app.pendingUnlock(app.state).key }; });
+    await page.locator('[data-pg-dialog="unlock"]').waitFor({ timeout: 12000 });
+    check(state.due > 0 && !state.ready, 'an unlock card is shown although a story waits for the end of the journey', state);
+    await context.close();
+  }
+
+  // On a phone a neighbour who comes with an offer from the table is met on the garden's pane.
+  {
+    const { context, page } = await openState(savedState({ mode: 'explore', season: 'Summer', given: 3, sharedActs: 3, journeyMoments: ['share'], placed: [{ id: 'p1', type: 'bench', x: 60, y: 40 }],
+      market: [{ id: 'g1', kind: 'item', type: 'pollinator', person: 'Noa', text: 'Seedlings' }, { id: 'g2', kind: 'item', type: 'birdbath', person: 'Noa', text: 'A bowl' }] }));
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.waitForFunction(() => window.__PERMAGARDEN_APP__.state.viewportMode === 'phone');
+    await setAppState(page, { phonePane: 'community' });
+    await page.evaluate(() => { window.__PERMAGARDEN_APP__.takeOffering('g1'); });
+    await page.waitForFunction(() => window.__PERMAGARDEN_APP__.state.placed.length === 2);
+    await page.evaluate(() => { const app = window.__PERMAGARDEN_APP__; app.setState({ phonePane: 'community', visit: { key: 'bird', status: 'ask', picked: [] } }); });
+    await page.locator('[data-pg-dialog="visit"]').waitFor({ state: 'visible' });
+    check(await page.evaluate(() => window.__PERMAGARDEN_APP__.state.phonePane) === 'garden', 'a visitor is never hidden behind another pane of the phone');
+    await context.close();
+  }
+
+  // A damaged save: names every object has, a challenge without questions, foreign turns.
+  {
+    const { context, page } = await openState(savedState({ season: 'constructor', seasonTurns: 4, placed: [{ id: 'p1', type: 'constructor' }, { id: 'p2', type: 'compost', x: 30, y: 30, placedAtTurn: 1, dividedAtTurn: 9 }],
+      market: [{ id: 'g1', kind: 'item', type: 'toString' }], pendingGate: { key: 'pexeso', target: 'Summer', status: 'won' }, postponedGate: 'pexeso', visitTurn: 99, pendingVisit: { key: 'constructor', status: 'ask' } }));
+    const loaded = await page.evaluate(() => { const s = window.__PERMAGARDEN_APP__.state; return { types: s.placed.map(p => p.type), divided: 'dividedAtTurn' in s.placed[0], market: s.market.length, gate: s.gate, postponed: s.postponedGate, visit: s.visit, visitTurn: s.visitTurn, season: s.season }; });
+    check(JSON.stringify(loaded) === JSON.stringify({ types: ['compost'], divided: false, market: 0, gate: null, postponed: null, visit: null, visitTurn: null, season: 'Summer' }), 'a damaged save loads what is valid and nothing else', loaded);
+    await context.close();
+  }
+
   check(browserErrors.length === 0, 'no browser console or runtime errors were recorded', browserErrors);
   console.log('EDGE REGRESSION COMPLETE');
 } finally {

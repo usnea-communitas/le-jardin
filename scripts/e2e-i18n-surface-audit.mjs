@@ -188,7 +188,7 @@ const savedState = {
   gatesPlayed: Object.fromEntries(challenges.map(key => [key, 1])),
   guests: wildlife,
   visitsDone: Object.fromEntries(wildlife.map(key => [key, "won"])),
-  visitSeason: "Summer",
+  visitTurn: 0,
   pendingVisit: null,
   lastSystemChange: null,
   payWith: "shares",
@@ -478,11 +478,11 @@ try {
   for (const key of wildlife) {
     await scenario(`visit:${key}:ask`, {
       visit: { key, status: "ask", picked: [] },
-      visitSeason: "Summer"
+      visitTurn: 0
     });
     await scenario(`visit:${key}:won`, {
       visit: { key, status: "won", picked: [0, 1, 2] },
-      visitSeason: "Summer"
+      visitTurn: 0
     });
     await scenario(`arrival:${key}`, { inspectCritter: key });
   }

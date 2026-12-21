@@ -140,7 +140,7 @@ try {
   // -----------------------------------------------------------------------
   // Bird multi-select: real disabled state until exactly three choices.
   // -----------------------------------------------------------------------
-  await setAppState({ visit: { key: 'bird', status: 'ask', picked: [] }, visitSeason: 'Summer' });
+  await setAppState({ visit: { key: 'bird', status: 'ask', picked: [] }, visitTurn: 0 });
   const confirmMenu = page.getByRole('button', { name: /Offer the menu/i });
   const initialConfirm = {
     disabled: await confirmMenu.isDisabled(),

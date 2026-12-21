@@ -500,7 +500,8 @@ try {
     await context.close();
   }
 
-  // A full or unavailable storage area must warn once and stop retrying on every render.
+  // A full or unavailable storage area must warn once, not retry on
+  // every render, try again with the next change and say so when a save works.
   {
     const { context, page } = await openState(savedState({}));
     const failure = await page.evaluate(async key => {
@@ -520,12 +521,20 @@ try {
         const firstAttempts = attempts;
         await new Promise(resolve => app.setState(state => ({ budget: state.budget + 1 }), resolve));
         await new Promise(resolve => setTimeout(resolve, 80));
-        return { firstAttempts, attempts, unavailable: app._storageUnavailable, notice: app.state.saveNotice };
+        const later = attempts, unavailable = app._storageUnavailable, notice = app.state.saveNotice;
+        await new Promise(resolve => app.setState({ toast: 'only on screen' }, resolve));
+        await new Promise(resolve => setTimeout(resolve, 80));
+        const idle = attempts - later;
+        Storage.prototype.setItem = original;
+        await new Promise(resolve => app.setState(state => ({ budget: state.budget + 1 }), resolve));
+        await new Promise(resolve => setTimeout(resolve, 80));
+        return { firstAttempts, attempts: later, idle, unavailable, notice, recovered: app._storageUnavailable === false && app.state.saveNotice === null, saved: JSON.parse(localStorage.getItem(key)).budget === app.state.budget };
       } finally {
         Storage.prototype.setItem = original;
       }
     }, storeKey);
-    check(failure.firstAttempts === 1 && failure.attempts === 1 && failure.unavailable === true && failure.notice === 'full', 'storage failure is announced once without a render-by-render retry loop', failure);
+    check(failure.firstAttempts === 1 && failure.attempts === 2 && failure.idle === 0 && failure.unavailable === true && failure.notice === 'full', 'storage failure is announced once and tried again only with the next change', failure);
+    check(failure.recovered && failure.saved, 'the garden is saved again as soon as the browser allows it, and the notice goes away', failure);
     await context.close();
   }
 

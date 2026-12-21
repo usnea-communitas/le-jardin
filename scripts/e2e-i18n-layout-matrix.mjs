@@ -304,7 +304,7 @@ try {
         await setState(page, { gate });
         await inspect(page, locale, viewport, "challenge");
 
-        await setState(page, { visit: { key: "bird", status: "ask", picked: [] }, visitSeason: "Summer" });
+        await setState(page, { visit: { key: "bird", status: "ask", picked: [] }, visitTurn: 0 });
         await inspect(page, locale, viewport, "visitor");
 
         await setState(page, { showSummary: true, endingSeen: true });

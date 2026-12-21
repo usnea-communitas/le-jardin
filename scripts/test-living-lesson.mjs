@@ -122,6 +122,19 @@ const metricCases = [
   }
 ];
 
+// "One more challenge" can be met when every kind has been played: repeated ones count too
+{
+  const kinds = ["mulch", "compost", "hugel", "rain", "kitchen", "ladybug", "bee", "shelter", "pexeso", "seeds", "quiz"];
+  const everything = { ...base, completedChallenges: kinds, challengesDone: 14 };
+  const candidate = lesson.buildCandidates({ ...everything, journey: { done: 6, currentKey: "challenge", completedKeys: ["soil", "water", "food", "shelter", "share", "challenge"] },
+    systems: { soil: { value: 100 }, water: { value: 100 }, food: { value: 100 }, habitat: { value: 100 } } }).find(item => item.kind === "challenge_gain");
+  assert.deepEqual([candidate.baseline, candidate.target], [14, 15]);
+  assert.equal(lesson.checkExperiment(rawExperiment(candidate), everything).status, "active");
+  assert.equal(lesson.checkExperiment(rawExperiment(candidate), { ...everything, challengesDone: 15 }).status, "completed");
+  const many = { ...candidate, baseline: 1500, target: 1501 };
+  assert.ok(lesson.sanitizeExperiment(rawExperiment(many)), "a long game's counts are kept");
+}
+
 for (const item of metricCases) {
   const checked = lesson.checkExperiment(rawExperiment(item.candidate), item.next);
   assert.equal(checked.status, "completed", item.candidate.kind + " should complete deterministically");
