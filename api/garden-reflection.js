@@ -1,4 +1,5 @@
 const crypto = require("node:crypto");
+const net = require("node:net");
 const LivingLesson = require("../lib/living-lesson.js");
 
 // Claude Haiku 5.5 through the Claude API, paid from the Claude Console workspace
@@ -23,6 +24,16 @@ const cache = globalThis.__PG_LIVING_LESSON_CACHE__ || new Map();
 const limits = globalThis.__PG_LIVING_LESSON_LIMITS__ || new Map();
 globalThis.__PG_LIVING_LESSON_CACHE__ = cache;
 globalThis.__PG_LIVING_LESSON_LIMITS__ = limits;
+const DAY_MS = 24 * 60 * 60 * 1000;
+const LIMIT_ENTRIES = 2000;
+// All lessons together: a counter of its own, so nothing sent by a client can push it out.
+const GLOBAL_DAILY = 240;
+// A whole workshop, class or household may share one address, so its daily limit is
+// well above one browser's (CLIENT_DAILY; the game itself asks at most three times a
+// day). Past it the garden still answers, with the reviewed offline lesson.
+const IP_MINUTE = 6;
+const IP_DAILY = 40;
+const CLIENT_DAILY = 12;
 
 // A deliberately conservative guard against a model returning a correctly tagged
 // response in the wrong language. Uncertain output is safer as a reviewed,
@@ -85,13 +96,36 @@ function allowedOrigin(req) {
   try { return new URL(origin).host === host; } catch (_) { return false; }
 }
 
+// The address a limit belongs to. An IPv6 network hands every device (and every
+// request, if someone likes) an address of its own, so its /64 counts as one.
+function addressKey(value) {
+  const ip = String(value || "").trim().toLowerCase().replace(/%.*$/, "");
+  if (!net.isIPv6(ip)) return ip;
+  const plain = ip.replace(/(\d+)\.(\d+)\.(\d+)\.(\d+)$/, (_, a, b, c, d) => (a * 256 + +b).toString(16) + ":" + (c * 256 + +d).toString(16));
+  const [head, tail] = plain.split("::").map(half => half.split(":").filter(Boolean));
+  const groups = (tail ? [...head, ...Array(8 - head.length - tail.length).fill("0"), ...tail] : head).map(group => parseInt(group, 16));
+  if (groups.slice(0, 5).every(group => group === 0) && groups[5] === 0xffff) {
+    return [groups[6] >> 8, groups[6] & 255, groups[7] >> 8, groups[7] & 255].join(".");
+  }
+  return groups.slice(0, 4).map(group => group.toString(16)).join(":") + "::/64";
+}
+
+function takeGlobal() {
+  const now = Date.now();
+  let total = globalThis.__PG_LIVING_LESSON_TOTAL__;
+  if (!total || total.until <= now) total = globalThis.__PG_LIVING_LESSON_TOTAL__ = { count: 0, until: now + DAY_MS };
+  if (total.count >= GLOBAL_DAILY) return false;
+  total.count += 1;
+  return true;
+}
+
 function takeLimit(key, max, windowMs) {
   const now = Date.now();
-  if (limits.size > 2000) {
-    for (const [storedKey, stored] of limits) {
-      if (!stored || stored.until <= now || limits.size > 1800) limits.delete(storedKey);
-      if (limits.size <= 1800) break;
-    }
+  // Only a finished window makes room. A live counter is never dropped, or a crowd of
+  // made-up names would reset everybody's; while the list is full, a new name waits.
+  if (!limits.has(key) && limits.size >= LIMIT_ENTRIES) {
+    for (const [storedKey, stored] of limits) if (!stored || stored.until <= now) limits.delete(storedKey);
+    if (limits.size >= LIMIT_ENTRIES) return false;
   }
   const current = limits.get(key);
   if (!current || current.until <= now) {
@@ -152,15 +186,21 @@ module.exports = async function handler(req, res) {
   const snapshot = LivingLesson.sanitizeSnapshot(body.snapshot);
   const responseLanguage = LANGUAGE_NAMES[snapshot.locale] || LANGUAGE_NAMES.en;
   const candidates = LivingLesson.buildCandidates(snapshot);
-  const fingerprint = LivingLesson.fingerprint(snapshot);
-  const cached = cache.get(fingerprint);
+  // Lessons are shared between players, so the key is a full digest of everything the
+  // model is shown (the language too), not the game's short fingerprint: nobody can
+  // make another garden that lands on the same key.
+  const cacheKey = crypto.createHash("sha256").update(JSON.stringify([LivingLesson.PROMPT_VERSION, MODEL, snapshot.locale, snapshot])).digest("hex");
+  const cached = cache.get(cacheKey);
   if (cached && cached.expires > Date.now()) return send(res, 200, Object.assign({}, cached.payload, { cached: true }));
 
-  const ip = hashId(header(req, "x-forwarded-for").split(",")[0] || header(req, "x-real-ip"));
+  const ip = hashId(addressKey(header(req, "x-forwarded-for").split(",")[0] || header(req, "x-real-ip")));
   const client = hashId(body.clientId);
-  const allowed = takeLimit("minute:" + ip, 6, 60 * 1000)
-    && takeLimit("day:" + client, 12, 24 * 60 * 60 * 1000)
-    && takeLimit("global", 240, 24 * 60 * 60 * 1000);
+  // the address before the client id, which a script can make up: past its own
+  // limit an address adds no more names to the list
+  const allowed = takeLimit("minute:" + ip, IP_MINUTE, 60 * 1000)
+    && takeLimit("day-ip:" + ip, IP_DAILY, DAY_MS)
+    && takeLimit("day:" + client, CLIENT_DAILY, DAY_MS)
+    && takeGlobal();
   if (!allowed) return send(res, 200, fallback(snapshot, candidates, "rate_limit"));
 
   if (process.env.LIVING_LESSON_FORCE_FALLBACK === "1") {
@@ -206,6 +246,8 @@ module.exports = async function handler(req, res) {
       // Claude counts Czech, Russian and Chinese in more tokens than English; 500
       // leaves room for the longest valid answer (the schema caps its length).
       maxOutputTokens: 500,
+      // one more try after a hiccup; both have to fit in the 12 seconds
+      maxRetries: 1,
       abortSignal: requestAbort.signal,
       timeout: { totalMs: 12000 },
       providerOptions: {
@@ -219,14 +261,16 @@ module.exports = async function handler(req, res) {
     }
     const lesson = LivingLesson.normalizeLesson(result.output, snapshot, candidates, { source: "ai", model: MODEL });
     const payload = { ok: true, lesson, mode: "ai", model: MODEL, cached: false };
-    cache.set(fingerprint, { payload, expires: Date.now() + CACHE_TTL_MS });
+    cache.set(cacheKey, { payload, expires: Date.now() + CACHE_TTL_MS });
     if (cache.size > 120) {
       const oldest = cache.keys().next().value;
       cache.delete(oldest);
     }
     return send(res, 200, payload);
-  } catch (error) {
+  } catch (caught) {
     if (requestAbort.signal.aborted || res.destroyed) return;
+    // after a retry the SDK wraps what Claude answered in an error of its own
+    const error = (caught && caught.lastError) || caught;
     const status = Number(error && (error.statusCode || error.status));
     const message = String((error && error.message) || "");
     // The Claude API answers 400 when the credit or a spend limit is used up

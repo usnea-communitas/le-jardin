@@ -86,7 +86,7 @@ const flourishing = lesson.buildCandidates({
   ],
   journey: { done: 6, currentKey: "challenge", completedKeys: ["soil", "water", "food", "shelter", "share", "challenge"] },
   sharedActs: 3,
-  guildKeys: ["orchard-edge"]
+  guildKeys: ["foodforest"]
 });
 assert.ok(flourishing.length >= 2);
 assert.ok(flourishing.every(candidate => candidate.target !== candidate.baseline), "flourishing candidates must still require a real change");
@@ -110,11 +110,11 @@ const metricCases = [
   },
   {
     candidate: { id: "discover-first-guild", kind: "guild_gain", focus: "relationships", title: "Guild", action: "Act", why: "Why", success: "Success", baseline: 0, target: 1 },
-    next: { ...base, guildKeys: ["orchard-edge"] }
+    next: { ...base, guildKeys: ["foodforest"] }
   },
   {
     candidate: { id: "read-next-season", kind: "challenge_gain", focus: "season", title: "Season", action: "Act", why: "Why", success: "Success", baseline: 0, target: 1 },
-    next: { ...base, completedChallenges: ["autumn"] }
+    next: { ...base, completedChallenges: ["mulch"] }
   },
   {
     candidate: { id: "balance-living-web", kind: "balance_gap", focus: "relationships", title: "Balance", action: "Act", why: "Why", success: "Success", baseline: 30, target: 25 },

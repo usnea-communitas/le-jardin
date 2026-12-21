@@ -122,8 +122,8 @@ for (const systems of scoreProfiles) {
             });
             const state = snapshot({
               systems, placedTypes, journey, sharedActs, links,
-              guildKeys: guildCount ? ["guild-test"] : [],
-              completedChallenges: journey.done >= 5 ? ["challenge-test"] : []
+              guildKeys: guildCount ? ["foodforest"] : [],
+              completedChallenges: journey.done >= 5 ? ["mulch"] : []
             });
             for (const candidate of engine.buildCandidates(state)) {
               const signature = fields.map(field => candidate[field]).join("\u241f");
