@@ -92,7 +92,7 @@ const savedState = {
   gatesPlayed: {},
   guests: [],
   visitsDone: {},
-  visitSeason: null,
+  visitTurn: null,
   pendingVisit: null,
   lastSystemChange: null,
   payWith: 'shares',

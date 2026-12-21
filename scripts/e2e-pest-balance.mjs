@@ -112,11 +112,12 @@ async function openGame(viewport, state = savedState) {
 
   const held = await page.evaluate(() => {
     const app = window.__PERMAGARDEN_APP__;
+    const held = previous => app.stepPests({ seasonTurns: 6, placed: [{ id: 'c', type: 'crop_leafy' }], ...previous }, 'Summer', new Set(), true).pestHeld.length;
     return {
-      active: app.pestHeldTypes({ pestActive: 'aphid', pestRelief: {} }).length,
-      relieved: app.pestHeldTypes({ pestActive: 'aphid', pestRelief: { aphid: 1 } }).length,
-      learned: app.pestHeldTypes({ pestActive: 'aphid', pestRelief: {}, pestCleared: { aphid: true } }).length,
-      clear: app.pestHeldTypes({ pestActive: null, pestRelief: {} }).length
+      active: held({ pestActive: 'aphid', pestRelief: {} }),
+      relieved: held({ pestActive: 'aphid', pestRelief: { aphid: 1 } }),
+      learned: held({ pestActive: 'aphid', pestRelief: {}, pestCleared: { aphid: true } }),
+      clear: held({ pestActive: null, pestRelief: {}, pestLastSettled: 6 })
     };
   });
   check(held.active > 0 && held.relieved === 0 && held.learned === 0 && held.clear === 0,

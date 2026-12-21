@@ -276,12 +276,12 @@ const kitchenState = { ...base, placed: [{ id: 'k1', type: 'kitchen', x: 50, y: 
     };
   });
   const byId = Object.fromEntries(winter.crops.map(p => [p.id, p]));
-  check(byId.root?.winterState === 'dormant' && byId.cabbage?.winterState === 'dormant',
-    'mulch lets the modeled hardy roots and cabbage wait through winter', winter);
+  check(byId.root?.winterState === 'dormant' && byId.cabbage?.winterState === 'dormant' && byId.herb?.winterState === 'dormant',
+    'mulch lets the modeled hardy roots, cabbage and perennial herbs wait through winter', winter);
   check(byId.leafy?.winterState === 'protected' && byId.leafy.stage === 2,
     'the greenhouse protects the modeled leafy crop and lets it keep growing', winter);
-  check(!byId.potato && !byId.herb,
-    'mulch alone no longer makes frost-sensitive young potatoes and herbs winter-proof', winter);
+  check(!byId.potato,
+    'mulch alone does not make frost-sensitive young potatoes winter-proof', winter);
   await context.close();
 }
 
