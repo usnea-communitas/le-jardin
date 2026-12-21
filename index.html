@@ -48,6 +48,7 @@ html,body{margin:0;min-height:100%;background:#f4efe3}
 <script src="lib/seasons.js" defer></script>
 <script src="lib/acts.js" defer></script>
 <script src="lib/wildlife.js" defer></script>
+<script src="lib/relationships.js" defer></script>
 <link rel="preload" href="vendor/react.production.min.js" as="script">
 <link rel="preload" href="vendor/react-dom.production.min.js" as="script">
 <script>
@@ -132,7 +133,7 @@ html,body{margin:0;min-height:100%;background:#f4efe3}
     if (i18n && typeof i18n.installReact === "function") i18n.installReact(window.React);
     await load("vendor/react-dom.production.min.js");
     await parsed;
-    if (["PermacultureEconomy","PermacultureCommunityTable","PermacultureSeasons","PermacultureActs","PermacultureWildlife"].some((name) => !window[name])) throw new Error("The rules of the game could not be loaded");
+    if (["PermacultureEconomy","PermacultureCommunityTable","PermacultureSeasons","PermacultureActs","PermacultureWildlife","PermacultureRelationships"].some((name) => !window[name])) throw new Error("The rules of the game could not be loaded");
     await Promise.all([styles, logic, template, runtime]);
     await lettered;
     window.PermacultureRuntime.start({ onError: showError });

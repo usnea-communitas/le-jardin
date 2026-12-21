@@ -39,6 +39,7 @@ const FIRST_VISIT_SHARED = [
   "lib/living-lesson.js",
   "lib/runtime.js",
   "lib/seasons.js",
+  "lib/relationships.js",
   "lib/wildlife.js",
   "lib/workshop.js",
   "vendor/react-dom.production.min.js",

@@ -484,8 +484,43 @@ html,body{margin:0;padding:0}
 .pg-living-lesson-trigger[aria-disabled='true']:after{display:none}
 .pg-living-lesson-attrib{display:block;margin-top:6px;font-size:11px;color:#655D4B;font-style:normal}
 @keyframes pgNudgeGlow{0%,100%{box-shadow:0 12px 26px -18px rgba(60,50,20,.8),0 0 0 0 rgba(201,154,60,.42)}55%{box-shadow:0 12px 26px -18px rgba(60,50,20,.8),0 0 0 9px rgba(201,154,60,0)}}
-.pg-nudge-bar{display:flex;align-items:center;gap:11px;margin:0 0 9px;padding:11px 14px;border:1px solid #D9BE7C;border-left:4px solid #C99A3C;border-radius:14px;background:linear-gradient(150deg,#FDF6E2,#F4E7C6);animation:pgNudgeGlow 2.6s ease-in-out infinite}
-.pg-nudge-mark{font-size:22px;line-height:1;flex:none}
+.pg-nudge-bar{flex:none;margin:0 14px 9px;border:1px solid #D9BE7C;border-radius:14px;background:linear-gradient(150deg,#FDF6E2,#F4E7C6);animation:pgNudgeGlow 2.6s ease-in-out 2}
+.pg-nudge-go{display:flex;align-items:center;gap:11px;width:100%;min-height:44px;padding:6px 14px 6px 10px;border:0;border-radius:13px;background:transparent;font:inherit;text-align:left;cursor:pointer}
+.pg-nudge-go:hover{background:rgba(255,253,246,.7)}
+.pg-nudge-go:focus-visible{outline:3px solid #5E7E4A;outline-offset:2px}
+.pg-nudge-mark{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:#FFFBEF;color:#7A5D18;box-shadow:inset 0 0 0 1px rgba(201,154,60,.4)}
+.pg-nudge-arrow{flex:none;margin-left:auto;color:#7A5D18}
+/* a relationship as it forms: a line grows between two neighbours, the help travels along it, a chip names the pair */
+.pg-relation{--rel:#5E7E4A}
+.pg-relation-water{--rel:#2F6F96}.pg-relation-nutrients{--rel:#85522A}.pg-relation-cover{--rel:#7C631B}.pg-relation-shelter{--rel:#456E33}.pg-relation-pollination{--rel:#A5456F}.pg-relation-learning{--rel:#66529A}
+.pg-relation-art{position:absolute;inset:0;z-index:4;pointer-events:none;animation:pgRelationFade 6.6s linear both}
+.pg-relation-art svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pg-relation-glow{fill:none;stroke:rgba(255,236,186,.92);stroke-width:8;stroke-linecap:round;stroke-dasharray:1;animation:pgRelationGrow .9s cubic-bezier(.3,.7,.3,1) both}
+.pg-relation-line{fill:none;stroke:var(--rel);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:1;animation:pgRelationGrow .9s cubic-bezier(.3,.7,.3,1) both}
+.pg-relation-tip{fill:var(--rel);stroke:#FFECBA;stroke-width:1.5;stroke-linejoin:round;animation:pgRelationFade 6.6s .6s linear both,pgRelationIn .3s .75s ease both}
+.pg-relation-help{position:absolute;left:0;top:0;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:2px solid #FFF3D2;background:var(--rel);color:#FFFDF6;box-shadow:0 3px 9px -3px rgba(20,25,10,.8);offset-rotate:0deg;offset-distance:0%;opacity:0;animation:pgRelationTravel 1.6s .7s ease-in-out 3}
+.pg-relation-chips{position:absolute;z-index:46;display:flex;flex-direction:column;align-items:flex-start;gap:5px;max-width:min(270px,calc(100% - 16px));pointer-events:none;animation:pgRelationFade 6.6s linear both}
+.pg-relation-chip{display:flex;align-items:center;gap:7px;padding:5px 11px 5px 5px;border:1px solid var(--rel);border-radius:15px;background:#FFFBF0;color:#33402B;font:700 12px/1.3 'Hanken Grotesk',sans-serif;box-shadow:0 10px 22px -14px rgba(15,25,10,.95);animation:pgRelationIn .35s .35s ease both}
+.pg-relation-chip>span:first-child{display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:var(--rel);color:#FFFDF6}
+@keyframes pgRelationGrow{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes pgRelationIn{from{opacity:0}to{opacity:1}}
+@keyframes pgRelationFade{0%,90%{opacity:1}100%{opacity:0}}
+@keyframes pgRelationTravel{0%{offset-distance:4%;opacity:0}14%,84%{opacity:1}100%{offset-distance:96%;opacity:0}}
+.pg-viewport-phone .pg-map-viewport:has(.pg-relation-chips) .pg-impact-pulse{display:none}
+@media (prefers-reduced-motion:reduce){.pg-relation-art,.pg-relation-glow,.pg-relation-line,.pg-relation-tip,.pg-relation-chips,.pg-relation-chip,.pg-relation-help{animation:none!important}.pg-relation-help{offset-distance:50%;opacity:1}}
+/* a gift on its way to the table, and the answer of whoever received it */
+.pg-gift-flight{position:fixed;left:0;top:0;z-index:640;width:46px;height:46px;pointer-events:none;filter:drop-shadow(0 8px 9px rgba(40,30,10,.45))}
+.pg-gift-flight img{display:block;width:100%;height:100%;object-fit:contain}
+.pg-community-memory{flex:0 0 auto;max-width:250px;display:flex;align-items:flex-start;gap:8px;background:#F7F2E7;border-radius:10px;padding:8px 10px}
+.pg-memory-words{display:flex;flex-direction:column;gap:2px;min-width:0;font-size:12px;line-height:1.4;color:#5C5444}
+.pg-memory-words strong{font-size:12px;color:#3F4A35}
+.pg-memory-kicker{font-size:11px;font-weight:800;color:#6E5316}
+.pg-memory-gift{display:block;flex:none;width:38px;height:38px}
+.pg-memory-gift img{width:100%;height:100%;object-fit:contain}
+.pg-community-memory.is-fresh{max-width:min(430px,100%);gap:10px;padding:11px 14px;border:1px solid #D9BE7C!important;background:linear-gradient(150deg,#FFFBEF,#F6EACB)!important;animation:pgMemoryIn .5s cubic-bezier(.2,.8,.3,1) both}
+.pg-community-memory.is-fresh .pg-memory-words{font-size:13px;color:#4A422F}
+@keyframes pgMemoryIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.pg-community-memory.is-fresh{animation:none}}
 @keyframes pgUnlockIn{0%{opacity:0;transform:translateY(16px) scale(.96)}100%{opacity:1;transform:none}}
 .pg-unlock{position:relative;width:min(560px,94vw);max-height:92vh;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;border:1px solid rgba(113,88,52,.32);border-radius:26px;background-image:url('assets/ui/paper-grain.webp'),linear-gradient(158deg,#FFFAF0,#EFE5D0);background-size:230px auto,auto;background-repeat:repeat,no-repeat;background-blend-mode:multiply,normal;box-shadow:0 34px 82px -26px rgba(14,25,13,.92);animation:pgUnlockIn .48s cubic-bezier(.2,.9,.3,1)}
 .pg-unlock-frame{position:relative;height:clamp(160px,28vh,232px);overflow:hidden;background:#E7EDD6}
@@ -508,8 +543,8 @@ html,body{margin:0;padding:0}
 .pg-unlock-later:hover{border-color:#B5934A;color:#4A422F}
 @media (prefers-reduced-motion:reduce){.pg-unlock,.pg-unlock-art,.pg-unlock-ray{animation:none}.pg-unlock-ray{opacity:0}}
 .pg-nudge-text{display:flex;flex-direction:column;gap:2px;min-width:0}
-.pg-nudge-text strong{font:800 13.5px 'Hanken Grotesk',sans-serif;color:#5E4A16}
-.pg-nudge-text small{font:600 12px/1.45 'Hanken Grotesk',sans-serif;color:#655D4B}
+.pg-nudge-text strong{font:750 13.5px/1.3 'Hanken Grotesk',sans-serif;color:#5E4A16}
+.pg-nudge-text small{font:800 11px/1.2 'Hanken Grotesk',sans-serif;color:#7A5D18}
 @keyframes pgCherryCall{0%,100%{filter:drop-shadow(0 3px 4px rgba(40,30,10,.35)) drop-shadow(0 0 6px rgba(201,154,60,.85));transform:translate(-50%,-50%) scale(1)}50%{filter:drop-shadow(0 3px 6px rgba(40,30,10,.4)) drop-shadow(0 0 16px rgba(255,196,64,1));transform:translate(-50%,-50%) scale(1.16)}}
 .pg-cherry-cluster{isolation:isolate;border-radius:50%;outline:none}
 .pg-cherry-cluster:before{content:"";position:absolute;inset:-9px;z-index:-1;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,239,140,.9) 0%,rgba(255,207,63,.52) 38%,rgba(255,190,45,.16) 62%,transparent 74%);box-shadow:0 0 9px 3px rgba(255,213,77,.64),0 0 23px 8px rgba(255,194,45,.28);animation:pgRipeAura 2.7s ease-in-out infinite}
@@ -1220,6 +1255,8 @@ button,input,select,textarea{font-family:inherit}
   .pg-placement-bar .pg-placement-mark{width:28px;height:28px}
   .pg-placement-bar small{display:none}
   .pg-mobile-move{display:inline-flex;align-items:center;gap:6px;margin:0 6px 7px 0;min-height:44px}
+  .pg-nudge-bar{margin:0 7px 6px}
+  .pg-nudge-go{gap:9px;padding:5px 11px 5px 8px}
   .pg-community-pane .pg-community-panel{flex:0 0 auto!important;min-height:0;overflow:visible}
   .pg-community-panel>div:nth-child(2){min-height:96px!important}
   .pg-community-locked{display:flex;flex:1;min-height:100%}
@@ -1297,6 +1334,11 @@ button,input,select,textarea{font-family:inherit}
   .pg-game-shell[data-phone-pane="community"] [data-adaptive-pane="community"]{inset:6px calc(80px + env(safe-area-inset-right)) 6px 6px!important}
   .pg-map-toolbar{min-height:40px!important;padding:3px 8px!important}
   .pg-placement-bar{position:absolute;left:7px;right:7px;top:43px;z-index:70;background:rgba(251,243,220,.94)}
+  /* a low window has no row to spare: the strip takes the place of the plot's heading */
+  .pg-map-panel:has(.pg-nudge-bar) .pg-map-heading{visibility:hidden}
+  .pg-map-panel:has(.pg-nudge-bar) .pg-map-toolbar{min-height:50px!important}
+  .pg-nudge-bar{position:absolute;left:6px;top:3px;width:min(520px,calc(100% - 150px));margin:0;z-index:6}
+  .pg-nudge-text small{display:none}
   .pg-map-panel:has(.pg-placement-bar) .pg-map-viewport{padding-top:48px}
   .pg-gate-hero{height:84px}
   .pg-gate-hero-copy{bottom:7px}

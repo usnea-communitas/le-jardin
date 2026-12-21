@@ -101,6 +101,16 @@ class Component extends DCLogic {
     }else if(name==='seed'){
       children=[P('M12 20v-8','stem'),P('M12 13c-4.1 0-6.5-2.3-6.5-6.2 4.1 0 6.5 2.3 6.5 6.2Z','left'),
         P('M12 11.5c0-3.9 2.4-6.2 6.5-6.2 0 3.9-2.4 6.2-6.5 6.2Z','right'),P('M8.2 21h7.6','ground')];
+    }else if(name==='drop'){
+      children=[P('M12 3c3.6 4.3 5.9 7.4 5.9 10.8a5.9 5.9 0 0 1-11.8 0C6.1 10.4 8.4 7.3 12 3Z','drop'),P('M9.3 14.3a2.8 2.8 0 0 0 2.4 2.6','shine')];
+    }else if(name==='cover'){
+      children=[P('M3.5 9.5c3-2.6 5.6-2.6 8.5 0s5.5 2.6 8.5 0','a'),P('M3.5 14c3-2.6 5.6-2.6 8.5 0s5.5 2.6 8.5 0','b'),P('M4 18.5h16','c')];
+    }else if(name==='shelter'){
+      children=[P('M4 11.5 12 4.5l8 7','roof'),P('M6.5 10v9.5h11V10','walls'),C(12,14,1.9,'door')];
+    }else if(name==='book'){
+      children=[P('M12 6.5C9.8 5 7 4.6 4 5v13c3-.4 5.8 0 8 1.5 2.2-1.5 5-1.9 8-1.5V5c-3-.4-5.8 0-8 1.5Z','pages'),P('M12 6.5v13','spine')];
+    }else if(name==='link'){
+      children=[C(6.5,12,3,'a'),C(17.5,12,3,'b'),L(9.5,12,14.5,12,'bond')];
     }else if(name==='idea'){
       children=[P('M8.3 14.7a6 6 0 1 1 7.4 0c-1.1.9-1.6 1.8-1.7 3.1h-4c-.1-1.3-.6-2.2-1.7-3.1Z','bulb'),
         L(10,20,14,20,'base1'),L(10.8,22,13.2,22,'base2'),L(12,1.2,12,3,'ray1'),
@@ -216,7 +226,7 @@ class Component extends DCLogic {
   // The rules of the game live in lib/ (docs/ARCHITECTURE.md): economy.js,
   // community-table.js, seasons.js, acts.js and wildlife.js decide; this class
   // keeps the words, pictures and sounds, and asks them.
-  rules={economy:window.PermacultureEconomy,table:window.PermacultureCommunityTable,seasons:window.PermacultureSeasons,acts:window.PermacultureActs,wildlife:window.PermacultureWildlife};
+  rules={economy:window.PermacultureEconomy,table:window.PermacultureCommunityTable,seasons:window.PermacultureSeasons,acts:window.PermacultureActs,wildlife:window.PermacultureWildlife,relationships:window.PermacultureRelationships};
   // A rule table and the words for it, keyed by the same ids, joined into the
   // table the game reads. rulesBy turns {id: value} into {id: {field: value}}.
   withRules(rules,words){const out={};Object.keys(rules).forEach(k=>{out[k]={...rules[k],...(words[k]||{})};});return out;}
@@ -538,10 +548,20 @@ class Component extends DCLogic {
     const preferred={cherries:'Camille',apples:'Camille',jamCherry:'Camille',driedApples:'Camille',sauerkraut:'Camille',seedbank:'Noa',seeds:'Noa',potatoes:'Noa',roots:'Noa',crop_potato:'Noa',crop_root:'Noa',crop_leafy:'Noa',crop_cabbage:'Noa',bughotel:'Léa',birdhouse:'Léa',birdbath:'Léa',rain:'Malik',mulch:'Malik',pollinator:'Anaïs',herbs:'Anaïs',driedHerbs:'Anaïs',herbspiral:'Anaïs',hugel:'Baptiste',arch:'Baptiste',greenhouse:'Baptiste',kitchen:'Baptiste',bench:'Baptiste',sign:'Baptiste'};
     return preferred[gift]||this.communityRecipient(n);
   }
-  communityReply(person,item){
-    const replies={Camille:'Camille will add '+item+' to the pantry plan and note what remains for others.',Noa:'Noa will label '+item+' with its source and season so its story is not lost.',Léa:'Léa will use '+item+' where the garden’s habitat work needs it most.',Malik:'Malik will watch how '+item+' fits the village’s water and weather patterns.',Anaïs:'Anaïs will connect '+item+' with the flowering calendar.',Baptiste:'Baptiste will repair, reuse or rebuild with '+item+' before buying new.'};
-    return replies[person]||person+' will find a useful next life for '+item+'.';
-  }
+  // What a villager says when a gift arrives, and what became of it in a later
+  // season. The kinds are rules (GIFT_KINDS in lib/community-table.js).
+  giftWords={
+    cherries:{reply:'These go into a clafoutis for everyone who helps in the garden today.',became:'The clafoutis fed the whole work-day, and three neighbours asked for the recipe.'},
+    apples:{reply:'A basket by the school gate, so that everyone can take one on the way home.',became:'The children still ask whose apples those were. The pips are saved for sowing.'},
+    roots:{reply:'Tonight they go into the soup that simmers for the whole lane.',became:'That soup lasted two evenings, and the peelings are already feeding the compost.'},
+    greens:{reply:'Fresh leaves for the shared lunch, straight from your bed.',became:'The shared lunch has become a habit. Everyone brings one thing from their own garden.'},
+    herbs:{reply:'One bunch will hang by the stove, the rest goes from door to door.',became:'Your herbs went into the bread from the village oven. The scent filled the whole square.'},
+    jar:{reply:'This jar will wait for a day when the beds have nothing to give.',became:'Your jar was opened on a grey evening and went round the whole table.'},
+    dried:{reply:'Light to carry and slow to spoil. Some of it will travel on to the farms up the hill.',became:'What you dried travelled as far as the next village.'},
+    seed:{reply:'It gets a label with the place and the season, so its story stays with it.',became:'Your seed now waits in two other gardens. If one has a bad year, the other still keeps it.'},
+    division:{reply:'There is a bare corner by the school waiting for exactly this.',became:'The bare corner by the school is cared for now, and it began with your share.'},
+    element:{reply:'A new garden is just starting nearby. This will stand well there.',became:'It found its place in the new garden, and the neighbours there already look after it.'}
+  };
   giftPool=[
     {kind:'item',type:'hugel',person:'Baptiste',seasons:['Winter','Spring'],text:'Pruned apple branches — enough to begin a hügel bed'},
     {kind:'item',type:'bughotel',person:'Léa',seasons:['Autumn','Winter'],text:'Offcuts and hollow canes saved for a bug hotel'},
@@ -622,19 +642,9 @@ class Component extends DCLogic {
     nectarcover:'Hoverflies, solitary bees and ground beetles may use the two together, at different points in their year.',
     pestpatrol:'Some birds may nest or forage nearby; their diets and effects vary by species and season.'
   };
+  // Which design connections are active is a rule (lib/relationships.js).
   activeGuilds(placed){
-    const out=[];
-    this.guildDefs.forEach(d=>{
-      const as=placed.filter(p=>p.type===d.types[0]);
-      const bs=placed.filter(p=>p.type===d.types[1]);
-      let best=null,bd=1e9;
-      as.forEach(a=>bs.forEach(b=>{
-        const dx=(a.x-b.x)*1.4, dy=a.y-b.y, dist=Math.hypot(dx,dy);
-        if(dist<bd){bd=dist;best={a:a,b:b};}
-      }));
-      if(best&&bd<=22){ out.push({key:d.key,def:d,a:best.a,b:best.b}); }
-    });
-    return out;
+    return this.rules.relationships.connections(placed).map(c=>({key:c.key,def:this.guildDefs.find(d=>d.key===c.key),a:c.a,b:c.b}));
   }
   freshState(intro){
     const season=this.state?(this.state.season||'Summer'):'Summer';
@@ -1158,7 +1168,7 @@ class Component extends DCLogic {
   clearTransientWork(){
     if(this._dragCleanup){this._dragCleanup();}
     clearInterval(this._gateIv);this._gateIv=null;
-    ['_tt','_pulseT','_whisperT','_whisperStartT','_replayT','_reflectionT','_residentStoryT','_pestStoryT','_unlockT','_guildVoiceT','_cinematicVoiceT','_duckT','_storyTimer','_storyExitTimer','_flashT','_seasonT'].forEach(k=>{clearTimeout(this[k]);this[k]=null;});
+    ['_tt','_pulseT','_whisperT','_whisperStartT','_replayT','_reflectionT','_residentStoryT','_pestStoryT','_unlockT','_guildVoiceT','_cinematicVoiceT','_duckT','_storyTimer','_storyExitTimer','_flashT','_seasonT','_linkFxT','_giftFxT'].forEach(k=>{clearTimeout(this[k]);this[k]=null;});
     clearTimeout(this._reflectionPersistT);this._reflectionPersistT=null;
     if(this._delayedWork){this._delayedWork.forEach(id=>clearTimeout(id));this._delayedWork.clear();}
     this._lessonRequest=(this._lessonRequest||0)+1;
@@ -1228,7 +1238,7 @@ class Component extends DCLogic {
     const resetMessage=this.i18n()?this.i18n().translateValue(resetSource):resetSource;
     if(meaningful&&!window.confirm(resetMessage)){return;}
     this.clearTransientWork();this.stopAllAudio();this.dragData=null;this._dragActive=false;this._gateOpening=false;this._seasonChanging=false;this._n=0;this._g=0;this._gaveJust=false;this._suppressFx=true;
-    const ns=this.freshState(false);ns.season='Summer';ns.market=this.freshMarket('Summer');ns.cherryPicks=3;ns.springSprouts=0;ns.leafPiles=0;
+    const ns=this.freshState(false);ns.season='Summer';ns.market=this.freshMarket('Summer');ns.cherryPicks=3;ns.springSprouts=0;ns.leafPiles=0;ns.linkFx=null;ns.giftFx=null;ns.calmDoneId=null;
     this.setState(ns,()=>{this.capturePreviousState();this._suppressFx=false;this.setMusicMode('garden');});
   }
   // Measured, because the words decide: English fits a laptop window, German or Polish may not.
@@ -1660,7 +1670,9 @@ class Component extends DCLogic {
       else{this.scheduleUnlock(4000);}
     });
   }
+  // One sentence of what to do now, and where it leads (followNudge).
   journeyNudge(st=this.state){
+    const t=(key,fallback,vars)=>this.i18nText(key,fallback,vars);
     // what to suggest is a rule (lib/acts.js); what can be shared now depends on the produce
     const basket=st.basket||{};
     const season=st.season||'Summer';
@@ -1668,28 +1680,209 @@ class Component extends DCLogic {
       const m=this.produceMeta[k];
       return (basket[k]||0)>0&&m&&(!m.seasons||m.seasons.indexOf(season)>=0);
     });
-    const nudge=this.rules.acts.nudge(st,shareable);
-    if(nudge==='share'){return {key:'share',mark:'\u{1F381}',title:'Now give one away',
-      text:'Your basket has something to spare \u2014 find it beside the community sharing table. Press Share next to it; this act asks for a gift, not a bigger harvest.'};}
-    if(nudge==='pick'){return {key:'pick',mark:'\u{1F352}',title:'Pick the glowing cherries',
-      text:'Tap a glowing cherry cluster on the plot. Your basket then appears beside the community sharing table, ready to give one away.'};}
-    if(nudge==='grow'){return {key:'grow',mark:'\u{1F331}',title:'Grow something worth giving',
-      text:'The garden is asking for a gift. Harvest a crop or pick ripe fruit first, then share one.'};}
-    if(nudge==='season'){return {key:'season',mark:'\u{1F343}',title:'Turn to the next season',
-      text:'Press Next season above the plot. A challenge will meet you there \u2014 that is where the garden teaches.'};}
-    return null;
+    const placed=st.placed||[];
+    let facts={},systems=null;
+    if((st.mode||'guided')==='guided'&&this.rules.acts.progress(st).ready){
+      systems=this.gardenSystems(st);
+      facts={links:systems.links.length,values:systems.values,connections:this.activeGuilds(placed).length,ripe:!!this.ripeElement(st)};
+    }
+    const key=this.rules.acts.nudge(st,shareable,facts);
+    if(!key){return null;}
+    if(st.plantType||st.movingPlacedId){return {key:'place',icon:'link',text:t('journey.now.place','Now choose a place for it on the plot.')};}
+    if(key==='relationship'){
+      const pair=this.rules.relationships.fittingPair(placed);
+      if(pair){return {key:key,icon:'link',pair:[pair.from.id,pair.to.id],text:t('journey.now.relationship','Just one thing left: bring {first} and {second} close together.',{first:this.shortName(pair.from.type),second:this.shortName(pair.to.type)})};}
+      return {key:key,icon:'link',text:t('journey.ready.label','Just one thing left: bring two elements together')};
+    }
+    if(key==='connections'){
+      const def=this.pendingConnection(st);
+      if(def){return {key:key,icon:'link',pair:def.types.map(type=>placed.find(p=>p.type===type).id),text:t('guild.pending','{first} and {second} could form a design connection — move them side by side! ✦',{first:this.i18nValue(this.catalog[def.types[0]].name),second:this.i18nValue(this.catalog[def.types[1]].name)})};}
+      return {key:key,icon:'link',text:t('journey.now.connections','Discover a design connection: two partners, side by side.')};
+    }
+    if(key==='resilience'){
+      const weakest=systems.view.slice().sort((a,b)=>a.value-b.value)[0];
+      return {key:key,icon:'idea',text:t('journey.now.resilience','Strengthen the layer that needs it most: {name}.',{name:this.i18nValue(weakest.name)})};
+    }
+    const words={
+      soil:['cover',()=>t('journey.now.soil','Choose compost or mulch and lay it on the bare ground.')],
+      water:['drop',()=>t('journey.now.water','Add rain harvesting where a growing bed can stand close by.')],
+      food:['seed',()=>t('journey.now.food','Plant something edible: a bed, a fruit tree, a herb spiral or an arch.')],
+      shelter:['shelter',()=>t('journey.now.shelter','Make room for wildlife: flowers, a bug hotel or a bird house.')],
+      pick:['seed',()=>t('journey.now.pick','Pick a glowing cherry cluster from the tree.')],
+      share:['gift',()=>t('journey.now.share','Give one thing from your basket to the community table.')],
+      grow:['seed',()=>t('journey.now.grow','Grow and harvest something, then give one piece away.')],
+      season:[season==='Summer'?'autumn':(season==='Autumn'?'winter':(season==='Winter'?'spring':'summer')),()=>t('journey.now.season','Turn to the next season and meet its challenge.')],
+      reflect:['idea',()=>t('journey.now.reflect','Look back at your first garden cycle.')],
+      gifts:['gift',()=>t('journey.now.gifts','Let another gift travel to the community table.')],
+      harvest:['seed',()=>t('journey.now.harvest','Something is ripe. Harvest it.')],
+      challenges:['summer',()=>t('journey.now.challenges','Turn the season and learn from another challenge.')],
+      seasons:['summer',()=>t('journey.now.seasons','Keep turning the seasons and watch the garden through a full year.')],
+      certificate:['idea',()=>t('journey.now.certificate','Your garden flourishes. Open your learning certificate.')]
+    }[key];
+    return {key:key,icon:words[0],text:words[1]()};
+  }
+  // "Mulch / no-dig" and "Hügelbeet (Hügelkultur)" are too long inside a sentence.
+  shortName(type){return String(this.i18nValue((this.catalog[type]||{}).name||'')).replace(/\s*[(（][^)）]*[)）]/u,'').split(' / ')[0].trim();}
+  ripeElement(st=this.state){
+    const season=st.season||'Summer';
+    return (st.placed||[]).find(p=>this.cropDefs[p.type]?this.rules.seasons.readyToHarvest(p,season):(p.type==='appletree'&&!!p.appleReady&&season==='Autumn'))||null;
+  }
+  // A design connection whose two partners stand in the garden, but too far apart.
+  pendingConnection(st=this.state){
+    const active=this.activeGuilds(st.placed||[]).map(g=>g.key);
+    return this.guildDefs.find(d=>active.indexOf(d.key)<0&&(st.discovered||[]).indexOf(d.key)<0&&d.types.every(type=>(st.placed||[]).some(p=>p.type===type)))||null;
+  }
+  // Takes the player where the sentence in the strip points.
+  followNudge(){
+    const nudge=this.journeyNudge();if(!nudge){return;}
+    const key=nudge.key,acts=this.rules.acts.ACT_ELEMENTS;
+    const show=(pane,selector)=>{this.setAdaptivePane(pane,false);this.later(()=>this.pointAt(selector),60);};
+    if(nudge.pair){
+      const id=nudge.pair[0],item=this.state.placed.find(p=>p.id===id);
+      this.setState({selectedPlacedId:id,selectedType:item.type},()=>this.beginMoveSelected());
+      return;
+    }
+    if(key==='place'){this.pointAt('[data-plot]');return;}
+    if(key==='pick'){show('garden','.pg-cherry-cluster');return;}
+    if(key==='share'||key==='gifts'){show('community','.pg-share-call,.pg-give-zone');return;}
+    if(key==='season'||key==='challenges'||key==='seasons'){show('garden','.pg-next-season');return;}
+    if(key==='harvest'){const ripe=this.ripeElement();show('garden',ripe?'[data-drag-id="'+ripe.id+'"]':'[data-plot]');return;}
+    if(key==='reflect'||key==='certificate'){const open=document.querySelector('[data-testid="reflection-button"]');if(open){open.click();}return;}
+    if(key==='connections'){this.setState({showGuilds:true});return;}
+    if(key==='resilience'){this.setState({insightsExpanded:true},()=>show('learn','.pg-systems-list'));return;}
+    show('build',(acts[key]||[]).map(type=>'[data-drag-type="'+type+'"]').join(',')||'.pg-element-chip');
+  }
+  reducedMotion(){return typeof window!=='undefined'&&!!window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;}
+  pointAt(selector){
+    const el=Array.from(document.querySelectorAll(selector)).find(node=>node.offsetParent!==null);if(!el){return;}
+    const still=this.reducedMotion();
+    try{el.scrollIntoView({block:'center',inline:'nearest',behavior:still?'auto':'smooth'});}catch(_){}
+    if(!el.matches('button,[tabindex],[role="button"]')){el.setAttribute('tabindex','-1');}
+    try{el.focus({preventScroll:true});}catch(_){}
+    if(el.animate&&!still){el.animate([{boxShadow:'0 0 0 0 rgba(201,154,60,.9)'},{boxShadow:'0 0 0 12px rgba(201,154,60,0)'}],{duration:900,iterations:2});}
+  }
+  // ---- relationships as they form (which ones: lib/relationships.js) ----
+  helpDefs={
+    water:{icon:'drop',word:'water'},nutrients:{icon:'seed',word:'nutrients'},cover:{icon:'cover',word:'soil cover'},
+    shelter:{icon:'shelter',word:'shelter'},pollination:{icon:'spring',word:'pollination'},learning:{icon:'book',word:'shared learning'}
+  };
+  relationText(link){return this.i18nText('relationship.pair','{from} → {to}: {help}',{from:this.shortName(link.from.type),to:this.shortName(link.to.type),help:this.i18nText('relationship.help.'+link.help,this.helpDefs[link.help].word)});}
+  noticeRelations(before,after){
+    const formed=this.rules.relationships.formed(before,after);
+    if(!formed.length){return;}
+    clearTimeout(this._linkFxT);
+    let tries=0;
+    // A dialog covers the plot (a new layer or the first design connection opens
+    // one, sometimes a moment later): wait until it closes, and start again if it
+    // opens before the relationship could be seen.
+    const covered=()=>!!this.activeDialogKey()||(this.state.gardenReflectionQueue||[]).length>0||(this.state.guildCardQueue||[]).length>0;
+    const show=()=>{
+      if(covered()){if(++tries<120){this._linkFxT=setTimeout(show,500);}return;}
+      const plot=document.querySelector('[data-plot]'),ids=new Set((this.state.placed||[]).map(p=>p.id));
+      const links=formed.filter(l=>ids.has(l.from.id)&&ids.has(l.to.id));
+      if(!links.length){return;}
+      this.setState({linkFx:{links:links,w:plot?plot.offsetWidth:0,h:plot?plot.offsetHeight:0}});
+      const since=Date.now(),step=()=>{
+        const seen=Date.now()-since;
+        if(seen>=6600){this.setState({linkFx:null});return;}
+        if(seen<3000&&covered()){this.setState({linkFx:null});this._linkFxT=setTimeout(show,500);return;}
+        this._linkFxT=setTimeout(step,Math.min(300,Math.max(20,6600-seen)));
+      };
+      this._linkFxT=setTimeout(step,300);
+    };
+    this._linkFxT=setTimeout(show,350);
+  }
+  // An arc from the helper to its neighbour that bows out from behind the two
+  // pictures, in the plot's own pixels.
+  relationPath(link,w,h){
+    const a={x:link.from.x/100*w,y:link.from.y/100*h+3},b={x:link.to.x/100*w,y:link.to.y/100*h+3};
+    const dx=b.x-a.x,dy=b.y-a.y,len=Math.max(1,Math.hypot(dx,dy)),steep=Math.abs(dy)/len;
+    let nx=-dy/len,ny=dx/len;
+    // downwards, in front of the pictures; for a steep pair to the side with more room
+    if(steep<.75?ny<0:((a.x+b.x)/2+nx<w/2)!==(nx>0)){nx=-nx;ny=-ny;}
+    const bow=48+64*steep,clamp=(v,max)=>Math.max(12,Math.min(max-12,v));
+    const c={x:clamp((a.x+b.x)/2+nx*bow,w),y:clamp((a.y+b.y)/2+ny*bow,h)};
+    const angle=Math.atan2(b.y-c.y,b.x-c.x);
+    return {d:'M'+[a.x,a.y].map(v=>v.toFixed(1)).join(' ')+' Q'+[c.x,c.y,b.x,b.y].map(v=>v.toFixed(1)).join(' '),x:b.x,y:b.y,points:[.3,.5,.7].map(t=>({x:(1-t)*(1-t)*a.x+2*t*(1-t)*c.x+t*t*b.x,y:(1-t)*(1-t)*a.y+2*t*(1-t)*c.y+t*t*b.y})),angle:angle*180/Math.PI};
+  }
+  // The chips stand near the pair, but never on the two elements, their line, the
+  // garden's bubble or a toast: of a grid of places the freest and nearest wins.
+  placeRelationChips(){
+    const chips=document.querySelector('.pg-relation-chips'),plot=document.querySelector('[data-plot]'),fx=this.state.linkFx;
+    if(!chips||!plot||!fx){return;}
+    const box=plot.getBoundingClientRect(),w=chips.offsetWidth,h=chips.offsetHeight;
+    if(!box.width||!w){return;}
+    const pair=new Set(fx.links.flatMap(l=>[l.from.id,l.to.id])),blocks=[];
+    const add=(selector,weight)=>plot.querySelectorAll(selector).forEach(el=>{const q=el.getBoundingClientRect();if(q.width){blocks.push({l:q.left-box.left-4,t:q.top-box.top-4,r:q.right-box.left+4,b:q.bottom-box.top+4,k:typeof weight==='function'?weight(el):weight});}});
+    add('[data-drag-id]',el=>pair.has(el.getAttribute('data-drag-id'))?40:8);
+    add('.pg-garden-whisper,.pg-toast,.pg-impact-pulse,.pg-whisper-replay',30);add('.pg-guild-label,.pg-cherry-cluster',8);
+    fx.links.forEach(l=>this.relationPath(l,box.width,box.height).points.forEach(q=>blocks.push({l:q.x-14,t:q.y-14,r:q.x+14,b:q.y+14,k:30})));
+    const link=fx.links[0],mx=(link.from.x+link.to.x)/200*box.width,my=(link.from.y+link.to.y)/200*box.height;
+    let best=null;
+    for(let i=0;i<=10;i++){for(let j=0;j<=14;j++){
+      const x=8+(box.width-w-16)*i/10,y=8+(box.height-h-16)*j/14;
+      let cost=Math.hypot(x+w/2-mx,y+h/2-my);
+      blocks.forEach(q=>{cost+=Math.max(0,Math.min(x+w,q.r)-Math.max(x,q.l))*Math.max(0,Math.min(y+h,q.b)-Math.max(y,q.t))*q.k/10;});
+      if(!best||cost<best.cost){best={x:x,y:y,cost:cost};}
+    }}
+    chips.style.left=best.x+'px';chips.style.top=best.y+'px';
+  }
+  // ---- a gift on its way ----
+  giftNote(gift,mode,person,st){
+    const kind=this.rules.table.giftKind(gift,mode);
+    return {id:'cm'+Date.now(),person:person,text:this.giftWords[kind].reply,gift:gift,kind:kind,turn:st.seasonTurns||0};
+  }
+  giftArt(gift,kind){
+    if(kind==='seed'&&this.cropDefs[gift]){return 'assets/'+this.produceMeta[this.cropDefs[gift].produce].img+'.webp';}
+    if(this.produceMeta[gift]){return 'assets/'+this.produceMeta[gift].img+'.webp';}
+    const art=this.sprites[gift];return art&&art.props?art.props.src:'';
+  }
+  giftName(gift){return ((this.produceMeta[gift]||this.catalog[gift])||{}).name||'';}
+  giftRect(el){if(!el||!el.getBoundingClientRect){return null;}const q=el.getBoundingClientRect();return q.width?{x:q.left+q.width/2,y:q.top+q.height/2}:null;}
+  // After a gift: the item travels to the table when both are on screen, and the
+  // villager's answer is brought into view and said aloud.
+  sendGift(from){
+    const note=(this.state.communityMemory||[])[0];if(!note||!note.gift){return;}
+    this.showGiftNote(note.id);
+    const src=this.giftArt(note.gift,note.kind);
+    this.later(()=>{
+      const table=Array.from(document.querySelectorAll('[data-give-target]')).find(el=>el.offsetParent!==null),to=this.giftRect(table);
+      if(!from||!to||!src||this.reducedMotion()||this.activeDialogKey()||to.y<0||to.y>window.innerHeight){return;}
+      const el=document.createElement('div'),img=document.createElement('img');
+      el.className='pg-gift-flight';el.setAttribute('aria-hidden','true');img.src=src;img.alt='';el.appendChild(img);
+      if(!el.animate){return;}
+      document.body.appendChild(el);
+      const at=(x,y,k)=>'translate('+(x-23).toFixed(1)+'px,'+(y-23).toFixed(1)+'px) scale('+k+')';
+      const lift=Math.min(from.y,to.y)-46,flight=el.animate([
+        {transform:at(from.x,from.y,.7),opacity:.4,offset:0},{transform:at(from.x+(to.x-from.x)*.12,from.y-26,1.15),opacity:1,offset:.2},
+        {transform:at(from.x+(to.x-from.x)*.6,Math.max(30,lift),1.1),opacity:1,offset:.62},{transform:at(to.x,to.y-6,.85),opacity:1,offset:.94},{transform:at(to.x,to.y,.6),opacity:0,offset:1}
+      ],{duration:1050,easing:'cubic-bezier(.4,.1,.3,1)'});
+      const done=()=>{el.remove();if(table.isConnected&&table.animate){table.animate([{transform:'scale(1)'},{transform:'scale(1.05)'},{transform:'scale(1)'}],{duration:360});}};
+      flight.onfinish=done;flight.oncancel=()=>el.remove();
+    },40);
+  }
+  showGiftNote(id){
+    clearTimeout(this._giftFxT);
+    this.setState({giftFx:id},()=>this.later(()=>{
+      const note=document.querySelector('.pg-community-memory.is-fresh');
+      if(note&&note.offsetParent!==null){try{note.scrollIntoView({block:'nearest',inline:'nearest',behavior:this.reducedMotion()?'auto':'smooth'});}catch(_){}}
+    },60));
+    this._giftFxT=setTimeout(()=>this.setState({giftFx:null}),14000);
+  }
+  giftQuote(note){return this.i18nText('community.giftNote','{person}: {text}',{person:note.person,text:this.i18nValue(note.text)});}
+  // Once the new season has settled, the village tells what an earlier gift became.
+  tellGiftNews(id,tries=0){
+    const note=(this.state.communityMemory||[]).find(m=>m.id===id);if(!note){return;}
+    if(this.activeDialogKey()||this.state.toast||this.state.gardenWhisper){if(tries<60){this.later(()=>this.tellGiftNews(id,tries+1),1500);}return;}
+    this.showGiftNote(id);
+    this.setState({toast:'💌 '+this.giftQuote(note)});
   }
   sharingUnlocked(st=this.state){return this.rules.acts.sharingOpen(st);}
-  LINK_CROPS=['hugel','arch','herbspiral','greenhouse','appletree','crop_potato','crop_root','crop_leafy','crop_cabbage','crop_herb'];
-  systemLinks(){
-    const crops=this.LINK_CROPS;
-    return [
-      {kind:'soil',label:'Mulch protects nearby roots',from:['mulch'],to:crops,limit:24},
-      {kind:'water',label:'Stored rain feeds a nearby growing area',from:['rain'],to:crops.concat(['pollinator']),limit:26},
-      {kind:'food',label:'Flowers support nearby food crops',from:['pollinator','herbspiral'],to:crops.concat(['seedbank']),limit:25},
-      {kind:'habitat',label:'Shelter connects with a feeding area',from:['bughotel','birdhouse'],to:['pollinator','mulch','hugel','compost'],limit:25}
-    ];
-  }
+  // Which elements help each other, and how close they must stand, are rules
+  // (lib/relationships.js); what each relationship means is said here.
+  LINK_CROPS=this.rules.relationships.CROPS;
+  linkLabels={soil:'Mulch protects nearby roots',water:'Stored rain feeds a nearby growing area',food:'Flowers support nearby food crops',habitat:'Shelter connects with a feeding area'};
+  systemLinks(){return this.rules.relationships.CLOSE.map(rule=>({...rule,label:this.linkLabels[rule.kind]}));}
   // Ktere uz polozene prvky by se s timhle typem spojily, a jak blizko to musi byt.
   linkPreview(type,st=this.state){
     const ids=new Set(); let limit=0;
@@ -1705,25 +1898,16 @@ class Component extends DCLogic {
   gardenSystems(st=this.state){
     const placed=st.placed||[], types=new Set(placed.map(p=>p.type)), fx=st.gardenEffects||{};
     const effect=(key)=>Math.min(1,Math.max(0,Number(fx[key])||0));
-    const dist=(a,b)=>Math.hypot((a.x-b.x)*1.4,a.y-b.y);
     const links=[];
-    const link=(kind,label,fromTypes,toTypes,limit)=>{
-      const seen=new Set(),matches=[];
-      placed.filter(p=>fromTypes.indexOf(p.type)>=0).forEach(a=>{
-        let best=null,bd=1e9;
-        placed.filter(p=>toTypes.indexOf(p.type)>=0&&p.id!==a.id).forEach(b=>{const d=dist(a,b);if(d<bd){bd=d;best=b;}});
-        if(best&&bd<=limit){
-          const pair=[a.id,best.id].sort().join('|');
-          if(!seen.has(pair)){seen.add(pair);matches.push({kind:kind,label:label,a:a,b:best,distance:bd});}
-        }
-      });
+    const link=(rule)=>{
+      const matches=this.rules.relationships.matches(placed,rule).map(m=>({...m,label:rule.label}));
       matches.forEach(m=>links.push(m));
       return matches.length?Math.min(1.75,1+(matches.length-1)*.25):0;
     };
     const crops=this.LINK_CROPS;
     const rules=this.systemLinks();
     const byKind={};
-    rules.forEach(r=>{byKind[r.kind]=link(r.kind,r.label,r.from,r.to,r.limit);});
+    rules.forEach(r=>{byKind[r.kind]=link(r);});
     const mulchLink=byKind.soil, waterLink=byKind.water, pollinatorLink=byKind.food, habitatLink=byKind.habitat;
     const soilCount=['compost','mulch','hugel'].filter(k=>types.has(k)).length;
     const hasRain=types.has('rain'), hasBirdbath=types.has('birdbath');
@@ -2151,7 +2335,7 @@ class Component extends DCLogic {
           const gateDefinitions=this.gateDefs(),gateKeys=new Set(Object.keys(gateDefinitions)),visitKeys=new Set(Object.keys(this.visitDefs));
           const restoredAwarded=Array.from(new Set((Array.isArray(s.awarded)?s.awarded:[]).filter(v=>typeof v==='number'&&isFinite(v)&&v>=0&&v<=10000)));
           const restoredJourneyMoments=Array.from(new Set((Array.isArray(s.journeyMoments)?s.journeyMoments:[]).filter(v=>typeof v==='string'&&v.length<=80)));
-          const restoredCommunityMemory=(Array.isArray(s.communityMemory)?s.communityMemory:[]).filter(v=>v&&typeof v==='object'&&!Array.isArray(v)&&typeof v.text==='string').slice(0,4).map((v,index)=>({id:typeof v.id==='string'?v.id.slice(0,80):('restored-'+index),person:typeof v.person==='string'?v.person.slice(0,80):'',text:v.text.slice(0,600)}));
+          const restoredCommunityMemory=(Array.isArray(s.communityMemory)?s.communityMemory:[]).filter(v=>v&&typeof v==='object'&&!Array.isArray(v)&&typeof v.text==='string').slice(0,4).map((v,index)=>({id:typeof v.id==='string'?v.id.slice(0,80):('restored-'+index),person:typeof v.person==='string'?v.person.slice(0,80):'',text:v.text.slice(0,600),...((typeof v.gift==='string'&&(produceKeys.has(v.gift)||Object.keys(this.catalog).includes(v.gift))&&this.rules.table.GIFT_KINDS.includes(v.kind))?{gift:v.gift,kind:v.kind,turn:Math.max(0,num(v.turn,0)),became:!!v.became}:{})}));
           const restoredDiscovered=Array.from(new Set((Array.isArray(s.discovered)?s.discovered:[]).filter(key=>guildKeys.has(key))));
           const restoredGuests=Array.from(new Set((Array.isArray(s.guests)?s.guests:[]).filter(key=>wildlifeKeys.has(key))));
           const restoredSeenWildlife=Array.isArray(s.seenWildlife)?Array.from(new Set(s.seenWildlife.filter(key=>wildlifeKeys.has(key)))):Array.from(restoredActiveWildlife);
@@ -2528,7 +2712,11 @@ class Component extends DCLogic {
     if(!st.residentStory&&!this._residentStoryT&&this.pendingResidentBeats(st).length){this.scheduleResidentStory();}
     if(!st.pestStory&&!this._pestStoryT&&this.pendingPestBeats(st).length){this.schedulePestStory();}
     if(!st.unlockCard&&!this._unlockT&&this.pendingUnlock(st)){this.scheduleUnlock();}
+    if(st.linkFx){this.placeRelationChips();}
+    if(st.showSummary&&(st.unlocksSeen||[]).indexOf(this.rules.acts.CYCLE_SEEN)<0&&this.completionModel(st).firstCycleReady){this.setState(s=>({unlocksSeen:Array.from(new Set([...(s.unlocksSeen||[]),this.rules.acts.CYCLE_SEEN]))}));}
     if(journeyCount>prevJourneyCount){
+      // the next act begins with choosing again, whatever still is selected
+      this.setState({calmDoneId:st.selectedPlacedId});
       const seen=st.gardenReflectionsSeen||[];
       [3,5].filter(n=>prevJourneyCount<n&&journeyCount>=n).map(n=>this.reflectionForCount(n)).filter(ref=>ref&&seen.indexOf(ref.id)<0).forEach(ref=>this.queueGardenReflection(ref));
     }
@@ -2543,6 +2731,7 @@ class Component extends DCLogic {
       this._pulseT=setTimeout(()=>{if(this.state.gardenPulse&&this.state.gardenPulse.n===pulseN){this.setState({gardenPulse:null});}},5200);
     }
     if(st.placed!==prevPlaced){
+      this.noticeRelations(prevPlaced,st.placed);
       const beforeResidents=this.activeOf(prevPlaced||[]),afterResidents=this.activeOf(st.placed||[]);
       const vanishedResidents=this.residentStories.map(r=>r.key).filter(key=>beforeResidents.has(key)&&!afterResidents.has(key));
       if(vanishedResidents.length){
@@ -2971,12 +3160,14 @@ class Component extends DCLogic {
       return;
     }
     const name=this.catalog[k].name;
-    this.setState(s=>({
+    this.setState(s=>{
+      const note=this.giftNote(k,'seed',this.communityRecipientFor('seeds',s.sharedActs||0),s);
+      return {communityMemory:[note,...(s.communityMemory||[])].slice(0,4),
       seedStock:{...(s.seedStock||{}),[k]:Math.max(0,((s.seedStock||{})[k]||0)-1)},
       ...this.rules.economy.afterGift(s,'seed'),
-      seedNote:{tone:'done',title:'A packet went to the table',
+      seedNote:{tone:'done',title:'A packet went to the table',reply:this.giftQuote(note),
         text:name+' seed is on the community table now. Seed given away is the only kind that survives a bad year in one garden — someone else is holding a copy for you.'}
-    }));
+    };},()=>this.sendGift(null));
     this.playSparkle();
   }
   pickKitchenItem(k){
@@ -3027,7 +3218,7 @@ class Component extends DCLogic {
     });
     this.playSparkle();
   }
-  shareProduce(k){
+  shareProduce(k,e){
     if(!this.sharingUnlocked(this.state)){this.flash('Sharing opens in the community act, after the garden has soil, water, food and habitat.');return;}
     const meta=this.produceMeta[k];
     const b=this.state.basket||{};
@@ -3038,16 +3229,19 @@ class Component extends DCLogic {
       return;
     }
     this._gaveJust=true;
+    const from=this.giftRect(e&&e.currentTarget);
     this.setState(st=>{
       const bb={...(st.basket||{})}; bb[k]=bb[k]-1;
       const person=this.communityRecipientFor(k,st.sharedActs||0);
+      const note=this.giftNote(k,'produce',person,st);
       let ns={...st,basket:bb,...this.rules.economy.afterGift(st,'produce'),
-        communityMemory:[{id:'cm'+Date.now(),person:person,text:this.communityReply(person,meta.name.toLowerCase())},...(st.communityMemory||[])].slice(0,4),
+        communityMemory:[note,...(st.communityMemory||[])].slice(0,4),
+        ...(st.kitchenOpen?{kitchenNote:{tone:'done',title:this.i18nText('community.gift.arrived','On the table: {name}',{name:this.i18nValue(meta.name)}),text:this.giftQuote(note)}}:{}),
         toast:'🎁 '+meta.name+' reached the shared table. The community pool grew; a gift is not a purchase or personal repayment.'};
       ns=this.applyMilestones(ns);
       ns=this.addJourneyMoment(ns,'share','What leaves my gate is not lost. It becomes someone else’s beginning.');
       return ns;
-    });
+    },()=>this.sendGift(from));
     this.playGive();
   }
   sellPreserve(k){
@@ -3311,17 +3505,20 @@ class Component extends DCLogic {
     const reward=this.elementGiftReward(type,this.state);
     const division=eligibility.mode==='division';
     this._gaveJust=true;
+    const from=this.giftRect(document.querySelector('[data-drag-id="'+id+'"]'));
     this.setState(s=>{
       const person=this.communityRecipientFor(type,s.sharedActs||0);
       const placed=division?s.placed:s.placed.filter(p=>p.id!==id);
       let ns={...s, placed:placed, giveMode:false, selectedPlacedId:null,
         ...this.rules.economy.afterGift(s,'element'), shares:s.shares+reward,rewardedGiftTypes:Array.from(new Set([...(s.rewardedGiftTypes||[]),type])),
-        communityMemory:[{id:'cm'+Date.now(),person:person,text:this.communityReply(person,c.name.toLowerCase())},...(s.communityMemory||[])].slice(0,4),
+        communityMemory:[this.giftNote(type,division?'division':'element',person,s),...(s.communityMemory||[])].slice(0,4),
+        // on a phone the table is a tab of its own: go and see the gift arrive
+        ...(s.viewportMode==='phone'?{phonePane:'community'}:{}),
         toast:division?('🌿 You shared '+this.PROPAGABLE[type]+' — your '+c.name.toLowerCase()+' stays and keeps giving. The community pool grew.'):('🌿 Your established spare '+c.name.toLowerCase()+' reached the shared table. The community pool grew; your personal shares did not.')};
       ns=this.applyMilestones(ns);
       ns=this.addJourneyMoment(ns,'share','What leaves my gate is not lost. It becomes someone else’s beginning.');
       return ns;
-    });
+    },()=>this.sendGift(from));
   }
   forageSprouts(){
     this.setState(s=>{
@@ -4142,6 +4339,12 @@ class Component extends DCLogic {
       const returnedPest=pestStep.pestReturned;
       delete pestStep.pestReturned;
       Object.assign(ns,pestStep);
+      const newsAt=T.giftNews(s.communityMemory,ns.seasonTurns);
+      if(newsAt>=0){
+        const told=s.communityMemory[newsAt],news={...told,id:'cm'+Date.now(),text:this.giftWords[told.kind].became,became:true};
+        ns.communityMemory=[news,...s.communityMemory.filter((m,i)=>i!==newsAt)];
+        this._giftNewsId=news.id;
+      }
       const growth=S.growSeason(ns,k,k==='Winter'?[]:this.pestHeldTypes(ns));
       const heldCrops=growth.held,appleWaiting=growth.applesWaiting;
       ns.placed=growth.placed;
@@ -4184,7 +4387,7 @@ class Component extends DCLogic {
         if(!hasStoredRain){ ns.toast='☀️ High summer — the beds are thirsty. Add safe rain harvesting for irrigation; a bird bath supports wildlife but does not water the beds.'; }
       }
       return ns;
-    },()=>{this._seasonChanging=false;this.playSeason(k);if(rewardSparkle){this.later(()=>this.playSparkle(),250);}});
+    },()=>{this._seasonChanging=false;this.playSeason(k);if(this._giftNewsId){const id=this._giftNewsId;this._giftNewsId=null;this.later(()=>this.tellGiftNews(id),5200);}if(rewardSparkle){this.later(()=>this.playSparkle(),250);}});
     clearTimeout(this._flashT); this._flashT=setTimeout(()=>{ if(this.state.seasonFlash&&this.state.seasonFlash.k===k) this.setState({seasonFlash:null}); },1150);
     clearTimeout(this._seasonT);
     // a sparse table may get one more offer a few seconds into the season
@@ -4307,12 +4510,9 @@ class Component extends DCLogic {
 
     const sel=st.selectedPlacedId;
     const links=this.activeGuilds(st.placed);
-    const activeGuildKeys=links.map(g=>g.key);
-    const pendingGuild=this.guildDefs.find(d=>
-      activeGuildKeys.indexOf(d.key)<0 &&
-      (st.discovered||[]).indexOf(d.key)<0 &&
-      d.types.every(tt=>st.placed.some(p=>p.type===tt))
-    );
+    const pendingGuild=this.pendingConnection(st);
+    const nudgeNow=this.journeyNudge(st);
+    const nudgePair=(nudgeNow&&nudgeNow.pair)||[];
     const sel2=st.plantType||st.dragType;
     const pendPair=(!sel2&&pendingGuild)?pendingGuild.types:null;
     const RcE=React.createElement;
@@ -4331,8 +4531,10 @@ class Component extends DCLogic {
     const seasonArtStyle={position:'absolute',top:'0',left:'50%',transform:'translateX(-50%)',width:'62px',height:'62px',pointerEvents:'none',zIndex:3,animation:seasonOv==='Autumn'?'pg-leaf-sway 5s ease-in-out infinite':'none'};
     // Blizkost pohani vsechny ctyri ukazatele, ale pri rozhodovani nebyla videt.
     // Kdyz hrac neco drzi, ukaz na kterych prvcich mu zalezi a jak daleko dosahnou.
-    const linkPrev=this.linkPreview(sel2,st);
-    const linkReachView=(sel2&&linkPrev.limit)?(st.placed||[]).filter(p=>linkPrev.ids.has(p.id)).map(p=>({
+    // The same for an element on the move.
+    const movingItem=st.movingPlacedId?st.placed.find(p=>p.id===st.movingPlacedId):null;
+    const linkPrev=this.linkPreview(sel2||(movingItem&&movingItem.type),st);
+    const linkReachView=(linkPrev.limit)?(st.placed||[]).filter(p=>linkPrev.ids.has(p.id)).map(p=>({
       key:p.id,
       style:{position:'absolute',left:(Number(p.x)||50)+'%',top:(Number(p.y)||50)+'%',
         width:(2*linkPrev.limit/1.4)+'%',height:(2*linkPrev.limit)+'%',transform:'translate(-50%,-50%)',
@@ -4346,7 +4548,7 @@ class Component extends DCLogic {
       const linkHot=!!sel2 && linkPrev.ids.has(p.id);
       // dist() vazi osu x koeficientem 1.4, takze dosah je elipsa, ne kruh
       const partnerHot=!!sel2 && this.guildDefs.some(d=>d.types.indexOf(sel2)>=0 && d.types.indexOf(p.type)>=0 && p.type!==sel2 && (st.discovered||[]).indexOf(d.key)<0);
-      const pendHot=!partnerHot && !!pendPair && pendPair.indexOf(p.type)>=0;
+      const pendHot=!partnerHot && ((!!pendPair && pendPair.indexOf(p.type)>=0) || nudgePair.indexOf(p.id)>=0), named=pendHot&&nudgePair.indexOf(p.id)>=0;
       const cdP=this.cropDefs[p.type];
       const cropReady=!!cdP && (p.stage||1)>=cdP.readyAt && cdP.window.indexOf(seasonOv)>=0;
       const appleReady=p.type==='appletree' && !!p.appleReady && seasonOv==='Autumn';
@@ -4383,9 +4585,9 @@ class Component extends DCLogic {
             onPlant:plantSeed,onKeyDown:(e)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();plantSeed(e);}}};
         }):[],
         tokenStyle:{position:'absolute',left:p.x+'%',top:p.y+'%',transform:'translate(-50%,-86%)',display:'flex',flexDirection:'column',alignItems:'center',gap:'0',cursor:harvestable?'pointer':'grab',touchAction:'none',zIndex:menuOpen?85:(selected?60:Math.round(5+p.y/4))},
-        artStyle:{width:artSize,height:artSize,animation:hot?'bob 1.4s ease-in-out infinite':'pop .4s cubic-bezier(.2,.9,.3,1.4)',filter:selected?(shadow+' drop-shadow(0 0 4px rgba(201,154,60,.95))'):(hot?(shadow+' drop-shadow(0 0 7px rgba(201,154,60,.95))'):shadow),transition:'transform .15s'},
+        artStyle:{width:artSize,height:artSize,animation:hot&&!named?'bob 1.4s ease-in-out infinite':'pop .4s cubic-bezier(.2,.9,.3,1.4)',filter:selected?(shadow+' drop-shadow(0 0 4px rgba(201,154,60,.95))'):(hot?(shadow+' drop-shadow(0 0 7px rgba(201,154,60,.95))'):shadow),transition:'transform .15s'},
         linkHot:linkHot,
-        ringStyle:{position:'absolute',bottom:'2px',left:'50%',transform:'translateX(-50%)',width:'56px',height:'15px',borderRadius:'50%',background:'radial-gradient(circle,rgba(201,154,60,.55),rgba(201,154,60,0) 70%)',display:(selected||hot)?'block':'none',pointerEvents:'none',animation:hot?'shimmer 1.4s ease-in-out infinite':'none'},
+        ringStyle:{position:'absolute',bottom:named?'-5px':'2px',left:'50%',transform:'translateX(-50%)',width:named?'74px':'56px',height:named?'26px':'15px',borderRadius:'50%',border:named?'2.5px solid #FFE3A3':'none',boxShadow:named?'0 0 0 1.5px rgba(40,45,20,.6),0 0 14px rgba(255,220,140,.75)':'none',background:'radial-gradient(circle,rgba(201,154,60,.55),rgba(201,154,60,0) 70%)',display:(selected||hot)?'block':'none',pointerEvents:'none',animation:hot&&!named?'shimmer 1.4s ease-in-out infinite':'none'},
         captionStyle:{marginTop:'1px',background:hot?'#FBF3DC':'rgba(255,253,248,.95)',padding:'1px 8px',borderRadius:'7px',fontSize:'10px',fontWeight:'700',color:hot?'#7A5D18':'#4A4334',whiteSpace:'nowrap',boxShadow:'0 2px 5px -2px rgba(0,0,0,.3)',display:(selected||partnerHot||harvestable)?'block':'none'},
         partnerLabel:harvestable?'🧺 ripe — click to harvest!':(partnerHot?('✦ plant '+((this.catalog[sel2]||{}).name||'')+' next to me!'):(pendHot?'✦ move us side by side!':c.name)),
         onSelect:harvestable?((e)=>{ if(this._justDragged){return;} if(cropReady){ this.harvestCrop(p.id,e); } else { this.harvestApples(p.id,e); } }):this.selectPlaced(p.id,p.type),
@@ -4556,7 +4758,6 @@ class Component extends DCLogic {
 
     const kitchenPlaced=types.has('kitchen');
     const basketObj=st.basket||{};
-    const nudgeNow=this.journeyNudge(st);
     const basketOrder=['cherries','apples','potatoes','roots','leafy','cabbage','herbs','jamCherry','driedApples','sauerkraut','driedHerbs','crockRoots','clampPotatoes'];
     const prodImg=(f)=>E('img',{src:'assets/'+f+'.webp',alt:'',loading:'lazy',draggable:false,style:{width:'100%',height:'100%',objectFit:'contain'}});
     const basketView=basketOrder.filter(k=>(basketObj[k]||0)>0).map(k=>{
@@ -4567,8 +4768,8 @@ class Component extends DCLogic {
       const freshSaleTitle=localText('economy.freshStall.buttonTitle','Sell one fresh cherry cluster at the Menet village stall for €15');
       return {key:k,name:meta.name,count:basketObj[k]||0,art:prodImg(meta.img),isPreserve:!!meta.preserve,
         shareTitle:inSeason?('Give '+meta.name+' to the community table (grows the shared pool)'):('🍽️ '+meta.name+' are out of season — preserve them in the kitchen to share later.'),
-        onShare:()=>this.shareProduce(k),
-        shareCls:(nudgeNow&&nudgeNow.key==='share'&&inSeason)?'pg-share-call':'',
+        onShare:(e)=>this.shareProduce(k,e),
+        shareCls:(nudgeNow&&(nudgeNow.key==='share'||nudgeNow.key==='gifts')&&inSeason)?'pg-share-call':'',
         shareDisabled:inSeason?'false':'true',
         shareStyle:{background:inSeason?'#5E7E4A':'#EDE6D6',color:inSeason?'#fff':'#8A8069',cursor:inSeason?'pointer':'not-allowed',border:'none',borderRadius:'9px',padding:'6px 12px',minHeight:'44px',fontSize:'12px',fontWeight:'700',fontFamily:'inherit',transition:'background .15s'},
         showFreshSale:showFreshSale,
@@ -4599,9 +4800,18 @@ class Component extends DCLogic {
 
     const guildLinksArt=E('svg',{viewBox:'0 0 100 100',preserveAspectRatio:'none',style:{position:'absolute',inset:0,width:'100%',height:'100%',pointerEvents:'none',zIndex:2}},
       links.map(g=>E('line',{key:g.key,x1:g.a.x,y1:g.a.y,x2:g.b.x,y2:g.b.y,stroke:'#C99A3C',strokeWidth:2.5,strokeDasharray:'5 4',strokeLinecap:'round',opacity:.85,vectorEffect:'non-scaling-stroke'})));
-    const systemLinkColors={soil:'#6F5530',water:'#6288A3',food:'#C78F42',habitat:'#6E924F'};
+    const systemLinkColors={soil:'#D9AE72',water:'#93C4E4',food:'#F0C36C',habitat:'#ABD184'};
     const systemLinksArt=E('svg',{viewBox:'0 0 100 100',preserveAspectRatio:'none',ariaHidden:true,style:{position:'absolute',inset:0,width:'100%',height:'100%',pointerEvents:'none',zIndex:2}},
-      systems.links.map((g,i)=>E('line',{key:'sys'+i,x1:g.a.x,y1:g.a.y,x2:g.b.x,y2:g.b.y,stroke:systemLinkColors[g.kind]||'#6E924F',strokeWidth:1.6,strokeDasharray:'2 4',strokeLinecap:'round',opacity:.62,vectorEffect:'non-scaling-stroke'})));
+      systems.links.map((g,i)=>E('line',{key:'sys'+i,x1:g.a.x,y1:g.a.y,x2:g.b.x,y2:g.b.y,stroke:systemLinkColors[g.kind]||'#6E924F',strokeWidth:2.4,strokeDasharray:'2 5',strokeLinecap:'round',opacity:.85,vectorEffect:'non-scaling-stroke'})));
+    const linkFx=st.linkFx,relationItems=(linkFx&&linkFx.w)?linkFx.links.map((l,i)=>({key:'rel'+i,help:l.help,path:this.relationPath(l,linkFx.w,linkFx.h)})):[];
+    const relationArt=relationItems.length?[
+      E('svg',{key:'lines',viewBox:'0 0 '+linkFx.w+' '+linkFx.h,preserveAspectRatio:'none'},relationItems.map(l=>E('g',{key:l.key,className:'pg-relation pg-relation-'+l.help},[
+        E('path',{key:'g',className:'pg-relation-glow',d:l.path.d,pathLength:1}),E('path',{key:'l',className:'pg-relation-line',d:l.path.d,pathLength:1}),
+        E('path',{key:'t',className:'pg-relation-tip',d:'M7 0 -7 -7 -3 0 -7 7Z',transform:'translate('+l.path.x.toFixed(1)+' '+l.path.y.toFixed(1)+') rotate('+l.path.angle.toFixed(1)+')'})
+      ]))),
+      ...relationItems.map((l,i)=>E('span',{key:l.key+'h',className:'pg-relation pg-relation-help pg-relation-'+l.help,style:{offsetPath:"path('"+l.path.d+"')",animationDelay:(.7+i*.35)+'s'}},this.uiIcon(this.helpDefs[l.help].icon,14)))
+    ]:null;
+    const relationChips=linkFx?linkFx.links.map((l,i)=>({key:'chip'+i,cls:'pg-relation pg-relation-chip pg-relation-'+l.help,icon:this.uiIcon(this.helpDefs[l.help].icon,14),text:this.relationText(l)})):[];
     const guildLabels=links.map(g=>({
       key:g.key,text:g.def.emoji+' '+g.def.name,
       style:{position:'absolute',left:((g.a.x+g.b.x)/2)+'%',top:((g.a.y+g.b.y)/2)+'%',transform:'translate(-50%,-50%)',background:'rgba(255,251,240,.95)',border:'1px solid #E0C583',color:'#7A5D18',fontSize:'9.5px',fontWeight:'700',padding:'2px 8px',borderRadius:'12px',whiteSpace:'nowrap',boxShadow:'0 3px 8px -3px rgba(120,90,20,.4)',pointerEvents:'none',zIndex:5,animation:'floatIn .35s ease'}
@@ -4770,10 +4980,18 @@ class Component extends DCLogic {
     const storyDots=this.storyScenes.map((d,i)=>({className:'pg-story-dot'+(i===storyIndex?' is-current':''),label:this.i18nText('story.chapterAria','Chapter {number}: {title}',{number:i+1,title:this.i18nValue(d.title)}),onClick:()=>this.goStory(i)}));
     const particleSeeds=[[12,24,0,5.8],[23,71,1.2,7.1],[38,19,2.4,6.4],[51,62,.6,7.6],[64,28,3.1,6.1],[76,74,1.8,7.3],[88,35,.3,6.8],[17,48,3.8,7.8],[58,83,2.1,6.6],[82,57,4.2,7.4]];
     const storyParticles=particleSeeds.map((p,i)=>({style:{left:p[0]+'%',top:p[1]+'%',animationDelay:p[2]+'s',animationDuration:p[3]+'s',opacity:storyIndex<3?.32:.64,width:(3+(i%3))+'px',height:(3+(i%3))+'px'}}));
-    const communityMemoryView=(st.communityMemory||[]).slice(0,2).map(m=>{const p=this.communityPerson(m.person);return {...m,personInitial:p.initial,personStyle:{width:'21px',height:'21px',borderRadius:'50%',display:'grid',placeItems:'center',background:p.color,color:'#fff',fontSize:'10px',fontWeight:'800',flex:'none'}};});
+    const communityMemoryView=(st.communityMemory||[]).slice(0,2).map(m=>{
+      const p=this.communityPerson(m.person),fresh=!!m.gift&&st.giftFx===m.id;
+      return {...m,name:p.name,gift:!!m.gift,fresh:fresh,cls:'pg-community-memory'+(fresh?' is-fresh':''),art:fresh?E('img',{src:this.giftArt(m.gift,m.kind),alt:'',draggable:false}):null,
+        kicker:m.became?this.i18nText('community.gift.became','What became of your gift: {name}',{name:this.i18nValue(this.giftName(m.gift))}):(fresh?this.i18nText('community.gift.arrived','On the table: {name}',{name:this.i18nValue(this.giftName(m.gift))}):''),
+        personInitial:p.initial,personStyle:{width:'21px',height:'21px',borderRadius:'50%',display:'grid',placeItems:'center',background:p.color,color:'#fff',fontSize:'10px',fontWeight:'800',flex:'none'}};
+    });
+    const freshMemory=communityMemoryView.find(m=>m.fresh);
+    const relationAnnouncement=linkFx?linkFx.links.map(l=>l.connection?this.i18nText('relationship.new.connection','New design connection. {pair}',{pair:this.relationText(l)}):this.i18nText('relationship.new.close','New close relationship. {pair}',{pair:this.relationText(l)})).join(' · ')
+      :(freshMemory&&!freshMemory.became?freshMemory.kicker+'. '+this.giftQuote(freshMemory):'');
     const summaryImprove=Array.from(new Set([...(completion.reasons||[]),...missing])).slice(0,4);
     if(!firstCycleReady&&summaryImprove.indexOf(readinessWhy)<0){summaryImprove.unshift(readinessWhy);}
-    const completionButtonStyle={marginTop:'11px',width:'100%',display:'flex',alignItems:'center',justifyContent:'center',gap:'7px',background:flourishingReady?'linear-gradient(150deg,#B8872E,#84611F)':(firstCycleReady?'linear-gradient(150deg,#688A50,#4A6B3B)':'linear-gradient(150deg,#766B56,#596851)'),border:'none',color:'#FFF9EB',fontWeight:'800',fontSize:'13px',padding:'11px',borderRadius:'11px',cursor:'pointer',fontFamily:"'Bricolage Grotesque',sans-serif",boxShadow:'0 8px 18px -9px rgba(63,92,51,.7)',transition:'transform .15s'};
+    const completionButtonStyle={marginTop:'11px',width:'100%',display:'flex',alignItems:'center',justifyContent:'center',gap:'7px',background:flourishingReady?'linear-gradient(150deg,#B8872E,#84611F)':(firstCycleReady?'linear-gradient(150deg,#688A50,#4A6B3B)':'transparent'),border:firstCycleReady?'none':'1px solid #CDBF9E',color:firstCycleReady?'#FFF9EB':'#5A5240',fontWeight:firstCycleReady?'800':'700',fontSize:'13px',padding:'11px',borderRadius:'11px',cursor:'pointer',fontFamily:"'Bricolage Grotesque',sans-serif",boxShadow:firstCycleReady?'0 8px 18px -9px rgba(63,92,51,.7)':'none',transition:'transform .15s'};
     const mapStage=st.placed.length===0?'bare':((flourishingReady||score>=70)?'flourishing':'growing');
     // The summary mini-map reuses the plot's stage image, so it is usually already cached.
     const phoneArt=typeof window!=='undefined'&&typeof window.matchMedia==='function'&&window.matchMedia(this.phoneArtQuery).matches;
@@ -4834,8 +5052,9 @@ class Component extends DCLogic {
       {key:'focus',label:localText('viewSize.focus','Focus'),hint:localText('viewSize.focusHint','plot only')}
     ].map(option=>({...option,active:gardenSize===option.key,className:'pg-view-size-option'+(gardenSize===option.key?' is-active':''),onPick:()=>this.setGardenSize(option.key)}));
     const insightsExpanded=!!st.insightsExpanded;
-    const calmPhase=(st.plantType||st.movingPlacedId)?'place':(st.selectedPlacedId?'notice':'choose');
-    const calmFocusTitle=guided?(guidedEndingReady?'The garden is ready to reflect':journey.current.label):nextStep.label;
+    const nudgeVisible=!!nudgeNow&&!(nudgeNow.key==='place'&&st.viewportMode!=='desktop');
+    const calmPhase=(st.plantType||st.movingPlacedId)?'place':((st.selectedPlacedId&&st.selectedPlacedId!==st.calmDoneId)?'notice':'choose');
+    const calmFocusTitle=guided?(guidedEndingReady?'The garden is ready to reflect':(journey.ready?'Just one thing left: bring two elements together':journey.current.label)):nextStep.label;
     const calmFocusWhy=guided?readinessWhy:nextStep.why;
     // Workshop mode (lib/workshop.js): the start choice on the story cover and the facilitator's panel.
     const workshopApi=this.workshopApi(),workshopOn=!!this.WORKSHOP.enabled&&!!workshopApi;
@@ -5038,8 +5257,10 @@ class Component extends DCLogic {
       onChooseExplore:()=>this.closeIntro('explore'),
       guidedJourneyVisible:guided,freeExplore:!guided,
       journeyEyebrow:guidedEndingReady?'Six acts woven together':(journey.ready?'One last relationship':journey.current.eyebrow),
-      journeyLabel:guidedEndingReady?'The garden is ready to reflect':(journey.ready?'Connect what you have built':journey.current.label),
-      journeyWhy:guidedEndingReady?'You have cared for soil, water, food, habitat, community and a changing season — and connected at least one useful relationship. The ending is now yours to open.':readinessWhy,
+      journeyLabel:guidedEndingReady?'The garden is ready to reflect':(journey.ready?'Just one thing left: bring two elements together':journey.current.label),
+      journeyWhy:guidedEndingReady?'You have cared for soil, water, food, habitat, community and a changing season, and at least two neighbours stand in a close relationship. The ending is now yours to open. Design connections, counted above the plot, are special pairs you can keep discovering.':readinessWhy,
+      // on a desktop and a tablet the strip above the plot says what to do; the card keeps the act
+      journeyWhyVisible:st.viewportMode==='phone'||!nudgeNow||guidedEndingReady,
       journeyIcon:designIcon(guidedEndingReady?designIcons.voice:(journey.ready?designIcons.guild:journeyIconSrc)),
       journeyDone:journey.done,journeyTotal:journey.total,journeyProgressLabel:localText('journey.progress',journey.done+'/'+journey.total+' acts done',{done:journey.done,total:journey.total,unit:localText('common.unit.acts','acts')}),
       journeyBarStyle:{height:'100%',width:Math.round(journey.done/journey.total*100)+'%',borderRadius:'5px',background:'linear-gradient(90deg,#8FB565,#5E7E4A)',transition:'width .55s ease'},
@@ -5053,7 +5274,7 @@ class Component extends DCLogic {
       worldToolsVisible:!guided||journey.index>=1||journey.ready,
       communityVisible:communityAvailable,
       wildlifeVisible:!guided||journey.index>=1||journey.ready,
-      hasPendingGuild:!!pendingGuild&&!st.plantType&&(!guided||journey.index>=5||journey.ready),
+      hasPendingGuild:!!pendingGuild&&!nudgePair.length&&!st.plantType&&(!guided||journey.index>=5||journey.ready),
       pendingGuildText:pendingGuild?(this.catalog[pendingGuild.types[0]].name+' and '+this.catalog[pendingGuild.types[1]].name+' could form a design connection — move them side by side! ✦'):'',
       plotClass:(st.story?'pg-plot-suspended':'pg-plot')+' pg-stage-'+mapStage+' pg-season-'+season.toLowerCase()+((st.plantType||st.movingPlacedId)?' plot-drop-hot':''),
       onOpenIntro:()=>this.openIntro(),
@@ -5113,15 +5334,18 @@ class Component extends DCLogic {
       decor:this._decorV2,
       placedView:placedView,linkReachView:linkReachView,critterView:critterView,
       systemLinksArt:systemLinksArt,guildLinksArt:guildLinksArt,guildLabels:guildLabels,guildCount:discCount,guildTotal:this.guildDefs.length,guildCountLine:discCount+'/'+this.guildDefs.length+' discovered · each pair is one useful connection, not a complete plant guild by itself',
-      nudgeVisible:!!nudgeNow,nudgeMark:nudgeNow?nudgeNow.mark:'',nudgeTitle:nudgeNow?nudgeNow.title:'',nudgeText:nudgeNow?nudgeNow.text:'',nudgeCls:'pg-nudge-bar pg-nudge-'+(nudgeNow?nudgeNow.key:'none'),
+      // beside the plot of a phone or tablet the placement bar already says the second step
+      nudgeVisible:nudgeVisible,nudgeKicker:localText('journey.now.kicker','Now'),nudgeMark:nudgeNow?this.uiIcon(nudgeNow.icon,18):null,nudgeText:nudgeNow?nudgeNow.text:'',nudgeArrow:this.uiIcon('next',16),onFollowNudge:()=>this.followNudge(),
+      relationVisible:!!linkFx,relationArt:relationArt,relationChips:relationChips,relationAnnouncement:relationAnnouncement,
+      nudgeCls:'pg-nudge-bar pg-nudge-'+(nudgeNow?nudgeNow.key:'none'),
       guildCardVisible:!!cardDef,guildCard:guildCardData,guildCardFresh:!!cardDef&&!st.guildReview,
       onDismissGuild:()=>this.dismissGuild(),
       onReplayGuildVoice:()=>this.playGuildVoice(),
       guildListView:guildListView,showGuildList:!!st.showGuilds,
       onToggleGuildList:()=>this.setState(s=>({showGuilds:!s.showGuilds})),
       isEmpty:st.placed.length===0,
-      // guided start on desktop/tablet: the journey card beside the plot already says this
-      emptyOverlayVisible:st.placed.length===0&&!(guided&&st.viewportMode!=='phone'),
+      // in the guided journey the strip above the plot already says this
+      emptyOverlayVisible:st.placed.length===0&&!guided,
       emptyTitle:guided?'Begin with my soil':'Start shaping your garden',
       emptyText:(()=>{const kde=(st.viewportMode==='phone'||st.viewportMode==='tablet')?'under Build':'on the left';return guided?('Choose compost or mulch '+kde+', then place it on the bare plot. One meaningful action is enough to begin.'):('Choose any element '+kde+', then place it on the plot. Related neighbours become stronger when they are close.');})(),
       gardenWhisperVisible:!!st.gardenWhisper,gardenWhisperText:st.gardenWhisper?st.gardenWhisper.text:'',gardenWhisperHasArt:!!(st.gardenWhisper&&this.milestoneArt[st.gardenWhisper.key]),gardenWhisperNoArt:!(st.gardenWhisper&&this.milestoneArt[st.gardenWhisper.key]),gardenWhisperArtEl:(st.gardenWhisper&&this.milestoneArt[st.gardenWhisper.key])?E('img',{className:'pg-whisper-art',src:this.milestoneArt[st.gardenWhisper.key],alt:'',draggable:false,onError:(e)=>{const n=e.currentTarget;if(n&&n.parentNode){n.parentNode.removeChild(n);}}}):null,onDismissGardenWhisper:()=>this.dismissGardenWhisper(),
@@ -5137,7 +5361,7 @@ class Component extends DCLogic {
       scoreVisual:scoreVisual,statusText:statusText,pillars:pillars,systemView:systemView,nextStep:nextStep,basketView:basketView,basketVisible:basketVisible,basketHasFreshSale:basketHasFreshSale,
       freshStallDescription:localText('economy.freshStall.description','Fresh cherries can go straight to the Menet stall for €15. A kitchen is only needed to preserve them; a jar later earns €25. Selling supports the project fund but does not count as a fair-share gift.'),
       materialsView:materialsView,materialsVisible:materialsVisible,cherrySpots:cherrySpots,
-      insightsExpanded:insightsExpanded,insightsCollapsed:!insightsExpanded,
+      insightsExpanded:insightsExpanded,calmFocusVisible:!insightsExpanded&&!(nudgeNow&&st.viewportMode!=='desktop'),
       insightsToggleLabel:insightsExpanded?localText('insights.hide','Hide the detailed garden model'):localText('insights.show','Show how the garden works'),
       insightsToggleIcon:insightsExpanded?'−':'＋',onToggleInsights:()=>this.toggleInsights(),
       nextStepVisible:!guided&&insightsExpanded,
@@ -5257,6 +5481,7 @@ class Component extends DCLogic {
       kitchenHasNote:!!st.kitchenNote,
       kitchenNoteTitle:st.kitchenNote?st.kitchenNote.title:'',
       kitchenNoteText:st.kitchenNote?st.kitchenNote.text:'',
+      kitchenNoteReply:st.kitchenNote?st.kitchenNote.reply||'':'',seedNoteReply:st.seedNote?st.seedNote.reply||'':'',
       kitchenNoteCls:'pg-kit-note pg-kit-note-'+(st.kitchenNote?st.kitchenNote.tone:'hint'),
       kitchenSharingOpen:this.sharingUnlocked(st),
       kitchenPreservedCount:st.preservedCount||0,
@@ -5328,6 +5553,7 @@ class Component extends DCLogic {
       onOpenLivingLesson:()=>this.openLivingLesson(),onCloseLivingLesson:()=>this.closeLivingLesson(),onAcceptLivingLesson:()=>this.acceptLivingLesson(),
       livingLessonLocked:!lessonUnlocked||lessonActive,livingLessonButtonLabel:livingLessonButtonLabel,livingLessonButtonHint:livingLessonButtonHint,
       livingLessonExperimentVisible:!!lessonExperiment,livingLessonNoExperiment:!lessonExperiment,livingLessonExperimentTitle:activeLessonCandidate?activeLessonCandidate.title:'',livingLessonExperimentAction:activeLessonCandidate?activeLessonCandidate.action:'',livingLessonExperimentProgress:lessonExperiment?this.i18nValue(lessonExperiment.progress):'',
+      completionButtonClass:(firstCycleReady?'pg-primary-action ':'')+'pg-completion-action',
       completionButtonLabel:flourishingReady?'🌻 Open my learning certificate':(firstCycleReady?'🌿 Reflect on my first garden cycle':('◌ Reflect on my garden · '+(guided?(journey.done+'/'+journey.total+' acts'):(nextStep.done+'/'+nextStep.total+' milestones')))),
       completionAriaLabel:flourishingReady?'Open the flourishing garden learning certificate':(firstCycleReady?'Reflect on the completed first learning cycle':'Reflect on the garden and see what remains to learn'),
       completionButtonStyle:completionButtonStyle,
