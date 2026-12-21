@@ -148,4 +148,33 @@ eq(game.journeyModel(st).index, acts.progress(st).index);
 assert.equal(game.offeringPoolCost({ kind: "item", type: "mulch" }, st), table.offerCost({ kind: "item", type: "mulch" }, st));
 assert.equal(game.elementGiftEligibility("b", { ...st, mode: "explore" }).mode, "division");
 
+// Every kind of produce shows in the basket, whatever a recipe makes
+assert.ok(source.includes("const basketOrder=Object.keys(this.produceMeta);"), "the basket lists what produceMeta knows");
+for (const [from, recipe] of Object.entries(game.recipes)) { assert.ok(game.produceMeta[from] && game.produceMeta[recipe.to], `${from} and ${recipe.to} are produce`); }
+// Out of season: only what the kitchen keeps is sent there
+assert.ok(/kitchen to share later/.test(game.outOfSeasonText("cabbage")) && /do not keep/.test(game.outOfSeasonText("leafy")));
+// The connection challenge never offers the same answer twice; the winter homes are not always in the order of the animals
+const gates = game.gateDefs(), everyGuild = { ...game.freshState(false), discovered: game.guildDefs.map(g => g.key) };
+const homeOrders = new Set();
+for (let i = 0; i < 40; i += 1) {
+  gates.pexeso.init(everyGuild).qs.forEach(q => assert.equal(new Set(q.opts).size, q.opts.length, `${q.g} offers different partners`));
+  homeOrders.add(gates.shelter.init().homes.map(h => h.k).join());
+}
+assert.ok(homeOrders.size > 1, "the winter homes are shuffled");
+// A second division in one season is refused with its own reason
+const shared = { ...st, mode: "explore", placed: st.placed.map(p => ({ ...p, dividedAtTurn: st.seasonTurns })) };
+eq([game.elementGiftEligibility("b", shared).eligible, game.elementGiftEligibility("b", shared).divided], [false, true]);
+// Relief done by hand lets the crops grow in the season it was meant for
+{
+  const relieved = held => {
+    game.state = { ...game.freshState(false), mode: "explore", season: "Spring", seasonTurns: 6, pestActive: "aphid", pestSeasons: { aphid: 1 }, pestRelief: held ? { aphid: 1 } : {}, placed: [{ id: "a", type: "crop_leafy", x: 40, y: 50, stage: 1 }] };
+    game.playSeason = game.playSparkle = () => {};
+    game._applySeasonNow("Summer");
+    clearTimeout(game._flashT); clearTimeout(game._seasonT);
+    return [game.state.placed[0].stage, /holding instead/.test(game.state.toast), "pestHeld" in game.state];
+  };
+  eq(relieved(false), [1, true, false], "aphids hold the salad, and the summer message says so");
+  eq(relieved(true), [2, false, false], "after the hand remedy it grows");
+}
+
 console.log("Rules and words in step: 5 rule modules load before the game, every rule has its words, every id exists, and the game asks the rules.");

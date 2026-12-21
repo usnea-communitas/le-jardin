@@ -1090,6 +1090,12 @@ button,input,select,textarea{font-family:inherit}
 .pg-community-locked p{max-width:34ch;margin:0 0 17px;font-size:12px;line-height:1.55;color:#6B6253}
 .pg-community-locked button{border:0;border-radius:11px;background:#4E6B3D;color:#FFF9EA;font:800 12px 'Hanken Grotesk',sans-serif;padding:11px 15px;cursor:pointer}
 
+/* a challenge left for later waits quietly above the plot */
+.pg-postponed{display:inline-flex;align-items:center;gap:5px;font-family:inherit;font-size:11px;font-weight:700;color:#4E5B3D;background:#F7F1E3;border:1px dashed #A9A07F;border-radius:20px;padding:5px 11px;cursor:pointer;white-space:nowrap}
+@media (min-width:1180px){
+  /* the row of tools is full here: the button hangs under it, over the top edge of the plot */
+  .pg-postponed{position:absolute;top:calc(100% + 17px);right:8px;box-shadow:0 5px 14px -8px rgba(30,40,20,.8)}
+}
 @media (max-width:1179px){
   .pg-game-shell{height:100vh!important;height:100svh!important;height:100dvh!important;min-height:100svh;min-height:100dvh;padding:0!important}
   .pg-game-header,.pg-game-main{width:100%!important;max-width:none!important;border-radius:0!important}
@@ -1106,7 +1112,7 @@ button,input,select,textarea{font-family:inherit}
   .pg-mobile-move{display:inline-flex;align-items:center;gap:6px;margin:0 6px 7px 0;min-height:44px}
   .pg-adaptive-nav button,.pg-header-tool,.pg-header-story,.pg-header-more,.pg-header-menu button,.pg-placement-bar button,.pg-book-tab,.pg-book-arrow,.pg-gate-dialog button,.pg-gate-dialog [role="button"]{min-height:44px}
   .pg-book-arrow{min-width:44px;width:44px;height:44px}
-  .pg-next-season,.pg-guild-toggle,.pg-return-guided,[data-testid="pay-shares-toggle"],[data-testid="pay-euro-toggle"]{min-height:44px}
+  .pg-next-season,.pg-guild-toggle,.pg-return-guided,.pg-postponed,[data-testid="pay-shares-toggle"],[data-testid="pay-euro-toggle"]{min-height:44px}
   .pg-guild-close{min-width:44px;min-height:44px}
   .pg-season-selector button{min-width:44px;min-height:44px}
   .pg-pest-relief,.pg-primary-action{min-height:44px}
@@ -1208,6 +1214,8 @@ button,input,select,textarea{font-family:inherit}
   .pg-map-tools{gap:4px!important}
   .pg-next-season{width:48px!important;min-height:44px!important;justify-content:center!important;padding:4px!important;font-size:0!important}
   .pg-next-season span{font-size:15px!important}
+  .pg-postponed{width:44px;justify-content:center;padding:4px;font-size:15px}
+  .pg-postponed-text{display:none}
   .pg-map-viewport{position:relative;padding:6px;background:#66715B;isolation:isolate}
   .pg-map-viewport:before,.pg-map-viewport:after{content:"";position:absolute;inset:-14px;pointer-events:none}
   .pg-map-viewport:before{z-index:0;background:url("assets/story/story-01-menet.webp") center/cover no-repeat;filter:blur(3px) saturate(.68) brightness(.7);transform:scale(1.035);opacity:.88}
@@ -1372,16 +1380,17 @@ html:lang(zh-CN) .pg-game-shell [style*="text-transform:uppercase"]{letter-spaci
 .pg-hover-0:hover{border-color:#5E7E4A;color:#5E7E4A}
 .pg-hover-1:hover{border-color:#B5613A;color:#B5613A}
 .pg-hover-2:hover{transform:translateY(-2px);box-shadow:0 9px 18px -10px rgba(60,50,30,.6)}
-.pg-hover-3:hover{background:#688A52;transform:translateY(-1px)}
-.pg-hover-4:hover{background:#F6E9C4}
-.pg-hover-5:hover{transform:translateY(-3px) scale(1.06)}
-.pg-hover-6:hover{background:#F3F6E8}
-.pg-hover-7:hover{background:#4E6B3D}
-.pg-hover-8:hover{border-color:#C99A3C}
-.pg-hover-9:hover{border-color:#7A5D18;background:#FBF3DC}
-.pg-hover-10:hover{background:#7A5D18}
-.pg-hover-11:hover{transform:translateY(-2px)}
-.pg-hover-12:hover{background:#B5613A;color:#fff;border-color:#B5613A}
-.pg-hover-13:hover{transform:translateY(-1px)}
-.pg-hover-14:hover{filter:brightness(.97)}
-.pg-hover-15:hover{background:#F2F6E9;border-color:#9BAE7E}
+.pg-hover-3:hover{background:#FFFDF6}
+.pg-hover-4:hover{background:#688A52;transform:translateY(-1px)}
+.pg-hover-5:hover{background:#F6E9C4}
+.pg-hover-6:hover{transform:translateY(-3px) scale(1.06)}
+.pg-hover-7:hover{background:#F3F6E8}
+.pg-hover-8:hover{background:#4E6B3D}
+.pg-hover-9:hover{border-color:#C99A3C}
+.pg-hover-10:hover{border-color:#7A5D18;background:#FBF3DC}
+.pg-hover-11:hover{background:#7A5D18}
+.pg-hover-12:hover{transform:translateY(-2px)}
+.pg-hover-13:hover{background:#B5613A;color:#fff;border-color:#B5613A}
+.pg-hover-14:hover{transform:translateY(-1px)}
+.pg-hover-15:hover{filter:brightness(.97)}
+.pg-hover-16:hover{background:#F2F6E9;border-color:#9BAE7E}

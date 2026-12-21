@@ -72,6 +72,11 @@ assert.equal(acts.nudge(garden(["compost"]), true), null, "the first acts need n
 assert.equal(acts.nudge({ ...atShare, mode: "explore" }, true), null);
 assert.equal(acts.nudge(all, true), null);
 
+// Whatever was given keeps the table open; stories wait for the whole journey
+assert.equal(acts.sharingOpen(garden(["compost"])), false);
+assert.equal(acts.sharingOpen({ ...garden(["compost"]), sharedActs: 1 }), true, "a seed packet given counts as a gift");
+assert.deepEqual([acts.storiesAllowed({ ...garden(["compost"]), mode: "guided" }), acts.storiesAllowed({ ...garden(["compost"]), mode: "explore" }), acts.storiesAllowed(all)], [false, true, true]);
+
 // The first cycle and a flourishing garden
 const strong = { soil: 60, water: 50, food: 45, habitat: 70 };
 const flourishing = { ...all, seasonTurns: 4, sharedActs: 2, harvestEver: true, gardenEffects: { compost: 1, rain: 0.5, bee: 1, mulch: 0 } };

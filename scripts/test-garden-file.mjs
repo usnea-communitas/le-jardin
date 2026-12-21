@@ -6,6 +6,7 @@ import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
 const file = require("../lib/garden-file.js");
+assert.equal(file.MAX_PLACED, require("../lib/seasons.js").MAX_ELEMENTS, "a garden file holds as many elements as a garden");
 
 const stored = JSON.stringify({
   placed: [{ id: "p1", type: "compost", x: 22, y: 34, paidMethod: "barter" }, { id: "p2", type: "rain", x: 61, y: 40 }],
