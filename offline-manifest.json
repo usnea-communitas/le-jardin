@@ -1,10 +1,10 @@
 {
-  "version": "4bc08aa1ddfbb416",
+  "version": "668598905b8a67f4",
   "files": {
     "index.html": [11738,"88e9a000947a3c37"],
-    "game.template.js": [240139,"e235a8fceaad5ef8"],
-    "game.logic.js": [468385,"969f331cc4d5f028"],
-    "game.css": [126427,"1935d23a21b51f09"],
+    "game.template.js": [240660,"bde62aa70d85da62"],
+    "game.logic.js": [468527,"ced59c8a14f6b557"],
+    "game.css": [129361,"9c49464424c5e717"],
     "manifest.webmanifest": [489,"ca679c347afe18b7"],
     "favicon.ico": [6345,"0338650c17f90aad"],
     "lib/acts.js": [7474,"2e9f19f43c6ae257"],

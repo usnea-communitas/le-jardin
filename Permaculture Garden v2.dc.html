@@ -511,9 +511,9 @@ html,body{margin:0;padding:0}
 .pg-journey-card:after{content:"";position:absolute;width:94px;height:94px;border-radius:50%;right:-36px;top:-48px;background:rgba(255,255,255,.55);pointer-events:none}
 .pg-system-row{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:5px 9px;align-items:center}
 .pg-system-track{grid-column:1 / -1;height:5px;border-radius:5px;background:#e9e0cf;overflow:hidden}
-.pg-garden-whisper{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:48;width:min(520px,82%);display:flex;align-items:flex-start;gap:11px;background:rgba(251,248,241,.94);border:1px solid rgba(207,224,172,.95);border-radius:17px;padding:12px 13px;box-shadow:0 18px 38px -22px rgba(30,45,20,.8);backdrop-filter:blur(8px);animation:floatIn .4s ease}
+.pg-garden-whisper{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:70;width:min(520px,82%);display:flex;align-items:flex-start;gap:11px;background:rgba(251,248,241,.94);border:1px solid rgba(207,224,172,.95);border-radius:17px;padding:12px 13px;box-shadow:0 18px 38px -22px rgba(30,45,20,.8);backdrop-filter:blur(8px);animation:floatIn .4s ease}
 .pg-garden-whisper-mark{width:31px;height:31px;border-radius:10px;background:linear-gradient(150deg,#688a50,#3f5c33);color:#eef4df;display:grid;place-items:center;flex:none;font-family:Georgia,serif;font-size:18px}
-.pg-impact-pulse{position:absolute;right:24px;top:18px;z-index:47;max-width:240px;background:rgba(255,253,246,.93);border:1px solid #e0c583;border-radius:14px;padding:9px 11px;box-shadow:0 12px 26px -20px rgba(65,45,15,.7);animation:floatIn .35s ease;pointer-events:none}
+.pg-impact-pulse{position:absolute;right:24px;top:18px;z-index:69;max-width:240px;background:rgba(255,253,246,.93);border:1px solid #e0c583;border-radius:14px;padding:9px 11px;box-shadow:0 12px 26px -20px rgba(65,45,15,.7);animation:floatIn .35s ease;pointer-events:none}
 .pg-mode-choice{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:17px 0 13px}
 .pg-mode-button{text-align:left;border-radius:16px;padding:15px;border:1.5px solid #ded4c1;background:#fffdf8;color:#3d4434;cursor:pointer;font-family:inherit;transition:transform .15s,border-color .15s,box-shadow .15s}
 .pg-mode-button:hover{transform:translateY(-2px);border-color:#8cab6c;box-shadow:0 12px 24px -20px rgba(40,65,25,.7)}
@@ -577,7 +577,7 @@ html,body{margin:0;padding:0}
 .pg-map-title{font-family:Georgia,'Times New Roman',serif!important;font-size:18px!important;font-weight:700!important;color:var(--pg-ink)!important}
 .pg-map-heading{min-width:max-content;flex:0 0 auto}
 .pg-map-title{white-space:nowrap}
-.pg-pending-guild{min-width:0;flex:0 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg-pending-guild{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:66;width:max-content;pointer-events:none;box-shadow:0 10px 24px -18px rgba(50,40,15,.8)}
 .pg-plot{border-radius:15px!important;border:1px solid rgba(69,88,51,.46)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 0 26px 58px -32px rgba(25,48,18,.58),0 18px 31px -24px rgba(25,34,19,.8)!important}
 .pg-soft-card{background:rgba(249,242,225,.8)!important;border-color:rgba(111,88,54,.18)!important;border-radius:13px!important}
 .pg-primary-action{background:linear-gradient(145deg,#607b51,#334d31)!important;border-color:#3e5a38!important;color:#fff8e9!important}
@@ -600,7 +600,7 @@ html,body{margin:0;padding:0}
 .pg-garden-whisper-dismiss{width:28px!important;height:28px!important;min-width:28px;min-height:28px;display:grid;place-items:center;padding:0}
 .pg-whisper-art{width:52px;height:52px;flex:none;border-radius:14px;object-fit:cover;box-shadow:0 8px 18px -12px rgba(40,60,25,.8),inset 0 0 0 1px rgba(120,145,95,.35);animation:pgReflectionBreathe 9s ease-in-out infinite}
 @media (prefers-reduced-motion: reduce){.pg-whisper-art{animation:none}}
-.pg-whisper-replay{position:absolute;left:50%;bottom:17px;transform:translateX(-50%);z-index:47;border:1px solid rgba(112,133,94,.34);background:rgba(251,247,235,.94);color:#516347;border-radius:999px;padding:6px 11px;font:700 10.5px 'Hanken Grotesk',sans-serif;cursor:pointer;box-shadow:0 8px 20px -15px rgba(27,44,23,.8)}
+.pg-whisper-replay{position:absolute;left:50%;bottom:17px;transform:translateX(-50%);z-index:68;border:1px solid rgba(112,133,94,.34);background:rgba(251,247,235,.94);color:#516347;border-radius:999px;padding:6px 11px;font:700 10.5px 'Hanken Grotesk',sans-serif;cursor:pointer;box-shadow:0 8px 20px -15px rgba(27,44,23,.8)}
 .pg-garden-dialog-backdrop{position:absolute;inset:0;z-index:66;background:rgba(28,38,27,.48);display:grid;place-items:center;padding:18px}
 .pg-garden-reflection{position:relative;width:min(520px,94vw);padding:28px 30px 24px;border:1px solid rgba(113,88,52,.3);border-radius:24px;background:linear-gradient(155deg,#fffaf0,#eee3cd);box-shadow:0 34px 82px -28px rgba(14,25,13,.86);overflow:hidden;animation:floatIn .42s ease}
 .pg-garden-reflection:after{content:"";position:absolute;right:-18px;top:-18px;width:160px;height:160px;background:url("assets/ui/ornaments/corner-canopy.svg") center/contain no-repeat;opacity:.1;pointer-events:none}
@@ -1066,7 +1066,10 @@ html[data-pg-header="tighter"] .pg-header-progress,html[data-pg-header="tighter"
 .pg-footer-note{padding-left:11px!important}
 
 /* ===== v81 · calm controls, an adjustable desktop garden and cleaner progression ===== */
-.pg-map-tools{position:relative;z-index:3}
+.pg-map-tools{position:relative;z-index:80}
+/* the plot keeps its own layers, so a picked element never covers what is laid over the plot */
+.pg-plot{isolation:isolate}
+.pg-band{display:contents}
 .pg-view-size{position:relative;flex:none}
 .pg-view-size-toggle{height:34px;display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(92,116,74,.32);border-radius:18px;background:linear-gradient(145deg,#F8F5EA,#EAF1DC);color:#47613C;padding:0 10px;font:800 11px 'Hanken Grotesk',sans-serif;cursor:pointer;white-space:nowrap;box-shadow:0 7px 17px -15px rgba(39,58,31,.9)}
 .pg-view-size-toggle:hover,.pg-view-size-toggle[aria-expanded="true"]{border-color:#6F8E5B;background:#E5EED5;color:#354E2E}
@@ -1100,8 +1103,20 @@ html[data-pg-header="tighter"] .pg-header-progress,html[data-pg-header="tighter"
 @media (min-width:1180px){
   .pg-game-shell:not([data-garden-size="focus"]) .pg-game-main{grid-template-columns:var(--pg-left-column,clamp(244px,19vw,300px)) minmax(0,1fr) var(--pg-right-column,clamp(300px,23vw,352px))!important;gap:var(--pg-main-gap,10px)!important;padding:var(--pg-main-pad,10px)!important}
   .pg-game-shell:not([data-garden-size="focus"]) .pg-game-center{gap:var(--pg-center-gap,10px)!important}
+  /* the plot keeps a working height; what lies under it scrolls instead of squeezing it */
+  .pg-map-panel{min-height:min-content!important}
+  .pg-map-viewport{min-height:min(380px,48vh)!important}
+  .pg-map-panel:has(.pg-view-size-panel){overflow:visible!important;z-index:5}
+  .pg-game-center>.pg-community-pane{display:block;flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;border-radius:16px;scrollbar-width:thin}
+  .pg-community-pane:has(>.pg-community-panel):has(>.pg-right-panel){display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:10px;align-items:start}
+  .pg-map-toolbar{container:pg-toolbar/inline-size;gap:12px}
+  .pg-map-heading{min-width:0!important;flex:1 1 auto!important}
+  .pg-map-title,.pg-map-subtitle{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pg-map-tools{flex:none}
+  @container pg-toolbar (max-width:780px){.pg-view-size-toggle{width:34px;padding:0;justify-content:center}.pg-view-size-toggle>span:last-child{display:none}}
+  @container pg-toolbar (max-width:640px){.pg-season-selector button:not([aria-pressed="true"]){display:none!important}.pg-map-subtitle{display:none}.pg-map-tools{gap:5px!important}}
   .pg-game-shell[data-garden-height="adjusted"] .pg-community-pane .pg-community-panel{max-height:var(--pg-community-max,160px);overflow-y:auto}
-  .pg-game-shell[data-garden-height="adjusted"] .pg-game-center>.pg-right-panel{max-height:var(--pg-basket-max,150px);overflow-y:auto}
+  .pg-game-shell[data-garden-height="adjusted"] .pg-community-pane>.pg-right-panel{max-height:var(--pg-basket-max,150px);overflow-y:auto}
   .pg-game-shell .pg-header-inner{padding-top:var(--pg-header-y,10px)!important;padding-bottom:var(--pg-header-y,10px)!important}
   .pg-game-shell .pg-map-toolbar{min-height:var(--pg-toolbar-height,50px)!important;padding-top:var(--pg-toolbar-top,10px)!important;padding-bottom:var(--pg-toolbar-bottom,8px)!important}
   .pg-game-shell[data-garden-size="focus"] .pg-game-main{grid-template-columns:minmax(0,1fr)!important}
@@ -1151,7 +1166,7 @@ button,input,select,textarea{font-family:inherit}
   .pg-map-heading{min-width:0;flex:none}
   .pg-map-title{white-space:nowrap}
   .pg-map-subtitle{display:none}
-  .pg-season-selector,.pg-pending-guild{display:none!important}
+  .pg-season-selector{display:none!important}
 }
 /* v70 · progression art, calm motion and readable operational text */
 .pg-plot.pg-stage-bare{
@@ -1244,6 +1259,14 @@ button,input,select,textarea{font-family:inherit}
   .pg-map-viewport:after{z-index:1;inset:0;background:radial-gradient(ellipse at center,rgba(244,238,219,.02),rgba(20,34,21,.34)),linear-gradient(180deg,rgba(255,250,235,.02),rgba(18,31,19,.2))}
   .pg-map-viewport>.pg-plot{position:relative!important;inset:auto!important;width:min(calc(100cqw - 16px),calc(140cqh - 16px))!important;height:auto!important;max-width:none!important;aspect-ratio:7/5;flex:none}
   .pg-map-viewport>.pg-plot{z-index:2;box-shadow:0 22px 50px -24px rgba(5,12,6,.95),0 0 0 1px rgba(255,247,221,.34)!important}
+  /* the plot is a 7:5 picture in the middle; words go to the bands it leaves free */
+  .pg-map-viewport>.pg-band{position:absolute;left:8px;right:8px;z-index:3;display:flex;flex-direction:column;align-items:center;gap:7px;pointer-events:none}
+  .pg-band-top{top:8px}
+  .pg-band-bottom{bottom:8px}
+  .pg-band>*{position:static!important;transform:none!important;max-width:100%!important;pointer-events:none}
+  .pg-band>.pg-garden-whisper,.pg-band>.pg-whisper-replay{pointer-events:auto}
+  .pg-band>.pg-garden-whisper{width:min(600px,100%);border-radius:22px}
+  .pg-band>.pg-whisper-replay{min-height:44px;padding:6px 16px}
   .pg-placement-bar{display:flex}
   .pg-footer-desktop{display:none}
   .pg-footer-touch{display:inline}
@@ -1304,7 +1327,7 @@ button,input,select,textarea{font-family:inherit}
 }
 
 @media (max-width:767px), (max-height:599px) and (max-width:999px){
-  .pg-game-header{position:relative!important;flex:none;z-index:120!important;overflow:visible!important}
+  .pg-game-header{position:relative!important;flex:none;z-index:20!important;overflow:visible!important}
   .pg-header-inner{min-height:56px;padding:6px max(8px,env(safe-area-inset-right)) 6px max(8px,env(safe-area-inset-left))!important;gap:5px!important}
   .pg-header-inner>div:first-child{gap:7px!important}
   .pg-brand-mark{width:34px!important;height:34px!important;border-radius:10px!important}
@@ -1348,7 +1371,7 @@ button,input,select,textarea{font-family:inherit}
   .pg-map-panel{border-radius:16px!important}
   .pg-map-toolbar{min-height:46px!important;padding:6px 9px!important;gap:5px!important}
   .pg-map-title{font-size:14px!important}
-  .pg-map-subtitle,.pg-pending-guild,.pg-season-selector,.pg-guild-toggle{display:none!important}
+  .pg-map-subtitle,.pg-season-selector,.pg-guild-toggle{display:none!important}
   .pg-map-tools{gap:4px!important}
   .pg-next-season{width:48px!important;min-height:44px!important;justify-content:center!important;padding:4px!important;font-size:0!important}
   .pg-next-season span{font-size:15px!important}
@@ -1440,8 +1463,18 @@ button,input,select,textarea{font-family:inherit}
   .pg-game-shell[data-phone-pane="learn"] [data-adaptive-pane="learn"],
   .pg-game-shell[data-phone-pane="community"] [data-adaptive-pane="community"]{inset:6px calc(80px + env(safe-area-inset-right)) 6px 6px!important}
   .pg-map-toolbar{min-height:40px!important;padding:3px 8px!important}
+  .pg-map-viewport>.pg-band{--pg-band-w:clamp(150px,calc((100cqw - 140cqh)/2 - 6px),260px);top:6px;bottom:6px;width:var(--pg-band-w);gap:6px}
+  .pg-map-viewport>.pg-band-top{left:6px;right:auto;justify-content:flex-start}
+  .pg-map-viewport>.pg-band-bottom{right:6px;left:auto;justify-content:flex-end}
+  .pg-band>.pg-garden-whisper{position:relative!important;left:auto;bottom:auto;width:100%;max-height:100%;overflow-y:auto;padding:9px 11px;border-radius:16px}
+  .pg-band .pg-garden-whisper-mark,.pg-band .pg-whisper-art{display:none}
+  .pg-band .pg-garden-whisper-dismiss{position:absolute;right:0;top:0;background:transparent!important;border-color:transparent!important}
+  .pg-band .pg-garden-whisper-text{font-size:12.5px;line-height:1.36}
+  .pg-band .pg-garden-whisper>div>div:first-child{padding-right:34px}
+  .pg-band>.pg-empty-garden{padding:0!important}
   .pg-placement-bar{position:absolute;left:7px;right:7px;top:43px;z-index:70;background:rgba(251,243,220,.94)}
   .pg-map-panel:has(.pg-placement-bar) .pg-map-viewport{padding-top:48px}
+  .pg-arrival-art{width:104px!important;height:104px!important}
   .pg-gate-hero{height:84px}
   .pg-gate-hero-copy{bottom:7px}
   .pg-gate-hero-copy>div{display:none!important}
@@ -1702,14 +1735,9 @@ html:lang(zh-CN) .pg-game-shell [style*="text-transform:uppercase"]{letter-spaci
             <h2 id="pg-plot-title" class="pg-map-title" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:15px;margin:0">Your garden plot</h2>
             <div class="pg-map-subtitle" style="font-size:12px;color:#9A8F77;margin-top:1px">Training plot · Le Jardin, France</div>
           </div>
-          <sc-if value="{{ hasPendingGuild }}" hint-placeholder-val="{{ false }}">
-            <div class="pg-pending-guild" style="display:flex;align-items:center;gap:7px;background:#FBF3DC;border:1px solid #E0C583;border-radius:20px;padding:5px 13px;font-size:12px;font-weight:600;color:#7A5D18;animation:floatIn .3s ease;max-width:46%;line-height:1.3">
-              <span style="flex:none">{{ ideaIconHint }}</span><span style="overflow:hidden;text-overflow:ellipsis">{{ pendingGuildText }}</span>
-            </div>
-          </sc-if>
           <div class="pg-map-tools" style="display:flex;align-items:center;gap:7px">
             <div class="pg-view-size">
-              <button class="pg-view-size-toggle" data-testid="garden-view-size-toggle" sc-camel-on-click="{{ onToggleGardenSize }}" aria-expanded="{{ gardenSizeOpen }}" aria-haspopup="true" title="{{ gardenViewTooltip }}">
+              <button class="pg-view-size-toggle" data-testid="garden-view-size-toggle" sc-camel-on-click="{{ onToggleGardenSize }}" aria-expanded="{{ gardenSizeOpen }}" aria-haspopup="true" aria-label="{{ gardenViewLabel }}" title="{{ gardenViewTooltip }}">
                 <span aria-hidden="true">⤢</span><span>{{ gardenViewLabel }}</span>
               </button>
               <sc-if value="{{ gardenSizeOpen }}" hint-placeholder-val="{{ false }}">
@@ -1909,6 +1937,14 @@ html:lang(zh-CN) .pg-game-shell [style*="text-transform:uppercase"]{letter-spaci
               <div title="{{ cr.name }}" style="{{ cr.posStyle }}"><div style="{{ cr.animStyle }}">{{ cr.art }}</div><span style="position:absolute;top:-9px;right:-7px;font-size:10px;pointer-events:none">{{ cr.zzz }}</span></div>
             </sc-for>
 
+          </div>
+          <!-- Outside the plot: over its edge on a desktop, in the empty bands around it on a phone or a tablet -->
+          <div class="pg-band pg-band-top">
+          <sc-if value="{{ hasPendingGuild }}" hint-placeholder-val="{{ false }}">
+            <div class="pg-pending-guild" style="display:flex;align-items:center;gap:7px;background:#FBF3DC;border:1px solid #E0C583;border-radius:20px;padding:5px 13px;font-size:12px;font-weight:600;color:#7A5D18;animation:riseIn .3s ease;max-width:min(560px,88%);line-height:1.3">
+              <span style="flex:none">{{ ideaIconHint }}</span><span style="overflow:hidden;text-overflow:ellipsis">{{ pendingGuildText }}</span>
+            </div>
+          </sc-if>
             <sc-if value="{{ emptyOverlayVisible }}" hint-placeholder-val="{{ true }}">
               <div class="pg-empty-garden" style="position:absolute;left:0;right:0;bottom:16%;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;text-align:center;padding:0 24px">
                 <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:600;color:#3E5233;background:rgba(245,242,230,.8);padding:4px 14px;border-radius:12px">{{ emptyTitle }}</div>
@@ -1924,6 +1960,11 @@ html:lang(zh-CN) .pg-game-shell [style*="text-transform:uppercase"]{letter-spaci
               </div>
             </sc-if>
 
+            <sc-if value="{{ toastVisible }}" hint-placeholder-val="{{ false }}">
+              <div class="pg-toast" role="status" style="position:absolute;top:12px;left:50%;width:max-content;max-width:min(520px,calc(100% - 24px));background:#2C3A24;color:#F2E9D2;padding:10px 16px;border-radius:13px;font-size:12px;font-weight:600;box-shadow:0 12px 28px -10px rgba(0,0,0,.55);z-index:1200;pointer-events:none;animation:riseIn .35s ease;text-align:center;line-height:1.4;transform:translateX(-50%)">{{ toastText }}</div>
+            </sc-if>
+          </div>
+          <div class="pg-band pg-band-bottom">
             <sc-if value="{{ gardenWhisperVisible }}" hint-placeholder-val="{{ false }}">
               <div class="pg-garden-whisper" role="status" aria-live="polite">
                 <sc-if value="{{ gardenWhisperHasArt }}" hint-placeholder-val="{{ false }}">{{ gardenWhisperArtEl }}</sc-if>
@@ -1940,93 +1981,6 @@ html:lang(zh-CN) .pg-game-shell [style*="text-transform:uppercase"]{letter-spaci
 
             <sc-if value="{{ gardenWhisperReplayVisible }}" hint-placeholder-val="{{ false }}">
               <button class="pg-whisper-replay" sc-camel-on-click="{{ onReplayGardenWhisper }}" aria-label="Replay the garden's last message">↺ Hear the garden again</button>
-            </sc-if>
-
-            <sc-if value="{{ arrivalVisible }}" hint-placeholder-val="{{ false }}">
-              <div class="pg-modal-backdrop" style="position:absolute;inset:0;z-index:44;display:grid;place-items:center;background:rgba(44,53,37,.34);backdrop-filter:blur(2px)">
-                <div data-pg-dialog="wildlife" role="dialog" aria-modal="true" aria-label="{{ arrival.aria }}" tabindex="-1" style="position:relative;width:min(380px,88%);max-height:96%;overflow-y:auto;background:#FBF8F1;border:2px solid #CFE0AC;border-radius:24px;padding:22px 22px 18px;box-shadow:0 34px 80px -24px rgba(20,35,10,.75);text-align:center;animation:pop .5s cubic-bezier(.2,.9,.3,1.4)">
-                  <span style="position:absolute;left:16%;top:12%;font-size:15px;color:#C99A3C;animation:confetti 2.6s ease-in infinite">✦</span>
-                  <span style="position:absolute;left:78%;top:10%;font-size:12px;color:#D98BA6;animation:confetti 3.1s .5s ease-in infinite">❀</span>
-                  <span style="position:absolute;left:7%;top:38%;font-size:11px;color:#6E924F;animation:confetti 2.9s 1.1s ease-in infinite">✿</span>
-                  <span style="position:absolute;left:89%;top:36%;font-size:14px;color:#C99A3C;animation:confetti 3.4s .8s ease-in infinite">✦</span>
-                  <div style="position:relative;width:178px;height:178px;margin:0 auto 12px;border-radius:50%;background:radial-gradient(circle,#F4F7EA,#E2ECCC);box-shadow:inset 0 0 0 3px #CFE0AC,0 0 0 8px #FBF8F1,0 0 0 9.5px #E7DECB,0 14px 30px -14px rgba(60,80,30,.4);display:grid;place-items:center;animation:arriveGlow 2.4s ease-in-out infinite">
-                    <span style="width:146px;height:146px;display:block;animation:arriveFloat 3s ease-in-out infinite">{{ arrival.art }}</span>
-                  </div>
-                  <div style="position:relative;font-size:9.5px;font-weight:700;color:#5E7E4A;letter-spacing:.14em;text-transform:uppercase;margin-bottom:2px">{{ arrival.label }}</div>
-                  <div style="position:relative;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:26px;color:#2C3525;line-height:1.08;margin-bottom:8px">{{ arrival.name }}</div>
-                  <p style="position:relative;font-size:12px;line-height:1.55;color:#4A4334;margin:0 0 14px">{{ arrival.why }}</p>
-                  <button sc-camel-on-click="{{ onDismissArrival }}" style="position:relative;width:100%;background:#5E7E4A;border:none;color:#F2E9D2;font-weight:700;font-size:13px;padding:11px;border-radius:12px;cursor:pointer;font-family:inherit;transition:background .15s" style-hover="background:#4E6B3D">Keep observing 🌿</button>
-                </div>
-              </div>
-            </sc-if>
-
-
-
-            <sc-if value="{{ visitVisible }}" hint-placeholder-val="{{ false }}">
-              <div class="pg-modal-backdrop" style="position:absolute;inset:0;z-index:62;background:rgba(44,53,37,.46);backdrop-filter:blur(2px);display:grid;place-items:center">
-                <div data-pg-dialog="visit" role="dialog" aria-modal="true" aria-label="Wildlife visitor" tabindex="-1" style="width:min(400px,92%);max-height:96%;overflow-y:auto;background:#FBF8F1;border:2px solid #E3D4A8;border-radius:22px;padding:19px 20px 17px;box-shadow:0 34px 80px -24px rgba(20,35,10,.75);text-align:center;animation:pop .45s cubic-bezier(.2,.9,.3,1.4)">
-                  <div style="font-size:9.5px;font-weight:700;color:#7A5D18;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px">🌿 A possible visitor</div>
-                  <div style="width:132px;height:132px;margin:0 auto 8px;border-radius:50%;background:radial-gradient(circle,#F2F0E2,#E4E2CC);box-shadow:inset 0 0 0 3px #E3D4A8;display:grid;place-items:center;overflow:hidden">
-                    <sc-if value="{{ visitView.ask }}" hint-placeholder-val="{{ false }}">
-                      <span style="width:118px;height:118px;display:block;filter:brightness(.22) saturate(.35) opacity(.8)">{{ visitView.art }}</span>
-                    </sc-if>
-                    <sc-if value="{{ visitView.showResult }}" hint-placeholder-val="{{ false }}">
-                      <span style="width:118px;height:118px;display:block;animation:pop .6s cubic-bezier(.2,.9,.3,1.4)">{{ visitView.art }}</span>
-                    </sc-if>
-                  </div>
-                  <p style="font-size:12px;line-height:1.5;color:#4A4334;margin:0 0 11px">{{ visitView.intro }}</p>
-                  <sc-if value="{{ visitView.ask }}" hint-placeholder-val="{{ false }}">
-                    <sc-if value="{{ visitView.hasQArt }}" hint-placeholder-val="{{ false }}">
-                      <span style="width:86px;height:66px;display:block;margin:0 auto 7px">{{ visitView.qArt }}</span>
-                    </sc-if>
-                    <div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:14.5px;color:#2C3525;line-height:1.3;margin-bottom:10px">{{ visitView.q }}</div>
-                    <div style="display:flex;flex-direction:column;gap:7px">
-                      <sc-for list="{{ visitView.opts }}" as="vo" hint-placeholder-count="0">
-                        <button sc-camel-on-click="{{ vo.onClick }}" style="{{ vo.style }}" style-hover="border-color:#C99A3C">
-                          <sc-if value="{{ vo.hasArt }}" hint-placeholder-val="{{ false }}"><span style="width:38px;height:34px;display:block;flex:none">{{ vo.art }}</span></sc-if>
-                          <span style="flex:1;min-width:0">{{ vo.label }}</span>
-                        </button>
-                      </sc-for>
-                    </div>
-                    <sc-if value="{{ visitView.isPick }}" hint-placeholder-val="{{ false }}">
-                      <button sc-camel-on-click="{{ visitView.onConfirm }}" disabled="{{ visitView.confirmDisabled }}" aria-disabled="{{ visitView.confirmDisabled }}" style="{{ visitView.confirmStyle }}">Offer the menu 🍽️</button>
-                    </sc-if>
-                    <button sc-camel-on-click="{{ visitView.onDefer }}" aria-label="Not now; let this visitor return another season" style="margin-top:7px;background:transparent;border:none;color:#655D4B;font-size:12px;font-weight:700;padding:7px 10px;cursor:pointer;font-family:inherit;text-decoration:underline;text-underline-offset:3px">Not now — let them visit later</button>
-                  </sc-if>
-                  <sc-if value="{{ visitView.showResult }}" hint-placeholder-val="{{ false }}">
-                    <div style="{{ visitView.resultStyle }}">
-                      <div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:15px;margin-bottom:4px">{{ visitView.resultTitle }}</div>
-                      <div style="font-size:12px;line-height:1.5">{{ visitView.fact }}</div>
-                    </div>
-                    <button sc-camel-on-click="{{ visitView.onClose }}" style="margin-top:11px;width:100%;background:#5E7E4A;border:none;color:#F2E9D2;font-weight:700;font-size:13px;padding:10px;border-radius:11px;cursor:pointer;font-family:inherit" style-hover="background:#4E6B3D">{{ visitView.closeLabel }}</button>
-                  </sc-if>
-                </div>
-              </div>
-            </sc-if>
-
-            <sc-if value="{{ arrivalBatchVisible }}" hint-placeholder-val="{{ false }}">
-              <div data-pg-dialog="wildlife" role="dialog" aria-modal="true" aria-label="{{ arrivalBatch.label }}" tabindex="-1" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(360px,90%);max-height:86%;overflow-y:auto;background:#FBF8F1;border:2px solid #CFE0AC;border-radius:18px;padding:17px 18px;box-shadow:0 24px 55px -20px rgba(30,50,15,.55);z-index:44;animation:floatIn .4s ease">
-                <div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:19px;color:#2C3525;line-height:1.15;margin-bottom:13px">{{ arrivalBatch.label }}</div>
-                <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:14px">
-                  <sc-for list="{{ arrivalBatch.items }}" as="it" hint-placeholder-count="2">
-                    <div style="display:flex;align-items:flex-start;gap:11px">
-                      <div style="width:46px;height:46px;flex:none;border-radius:13px;background:linear-gradient(160deg,#EFF4E2,#DDEAC4);display:grid;place-items:center;box-shadow:inset 0 0 0 2px #CFE0AC;animation:arriveGlow 2.4s ease-in-out infinite">
-                        <span style="width:32px;height:32px;display:block;animation:arriveFloat 3s ease-in-out infinite">{{ it.art }}</span>
-                      </div>
-                      <div style="min-width:0">
-                        <div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:14px;color:#2C3525;line-height:1.1">{{ it.name }}</div>
-                        <div style="font-size:11px;line-height:1.4;color:#6A6047;margin-top:2px">{{ it.why }}</div>
-                      </div>
-                    </div>
-                  </sc-for>
-                </div>
-                <button sc-camel-on-click="{{ arrivalBatch.onWelcomeAll }}" style="width:100%;background:#5E7E4A;border:none;color:#F2E9D2;font-weight:700;font-size:12px;padding:10px;border-radius:10px;cursor:pointer;font-family:inherit;transition:background .15s" style-hover="background:#4E6B3D">Continue observing 🌿</button>
-              </div>
-            </sc-if>
-
-
-            <sc-if value="{{ toastVisible }}" hint-placeholder-val="{{ false }}">
-              <div class="pg-toast" role="status" style="position:absolute;top:12px;left:50%;width:max-content;max-width:min(520px,calc(100% - 24px));background:#2C3A24;color:#F2E9D2;padding:10px 16px;border-radius:13px;font-size:12px;font-weight:600;box-shadow:0 12px 28px -10px rgba(0,0,0,.55);z-index:1200;pointer-events:none;animation:riseIn .35s ease;text-align:center;line-height:1.4;transform:translateX(-50%)">{{ toastText }}</div>
             </sc-if>
           </div>
         </div>
@@ -2109,9 +2063,9 @@ html:lang(zh-CN) .pg-game-shell [style*="text-transform:uppercase"]{letter-spaci
           </sc-if>
           <div style="display:flex;flex-direction:column;gap:7px">
             <sc-for list="{{ basketView }}" as="b" hint-placeholder-count="0">
-              <div class="pg-inventory-row" style="display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #EBE2D0;border-radius:11px;padding:5px 8px">
+              <div class="pg-inventory-row" style="display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:7px;background:#fff;border:1px solid #EBE2D0;border-radius:11px;padding:5px 8px">
                 <span style="width:30px;height:30px;display:block;flex:none">{{ b.art }}</span>
-                <span style="flex:1;min-width:0;font-size:12px;font-weight:700;color:#3A3527">{{ b.name }} × {{ b.count }}</span>
+                <span style="flex:1 1 92px;min-width:84px;font-size:12px;font-weight:700;color:#3A3527">{{ b.name }} × {{ b.count }}</span>
                 <sc-if value="{{ b.showFreshSale }}" hint-placeholder-val="{{ false }}">
                   <button data-testid="{{ b.freshSaleTestId }}" sc-camel-on-click="{{ b.onSellFresh }}" title="{{ b.freshSaleTitle }}" aria-label="{{ b.freshSaleTitle }}" style="{{ b.freshSaleStyle }}">{{ b.freshSaleLabel }}</button>
                 </sc-if>
@@ -2406,6 +2360,87 @@ html:lang(zh-CN) .pg-game-shell [style*="text-transform:uppercase"]{letter-spaci
                   </sc-if>
                   </div>
                 </div>
+              </div>
+            </sc-if>
+
+  <!-- Wildlife: top-level like the gate, so nothing on the plot can stand in front of them -->
+            <sc-if value="{{ arrivalVisible }}" hint-placeholder-val="{{ false }}">
+              <div class="pg-modal-backdrop" style="position:fixed;inset:0;z-index:52;display:grid;place-items:center;background:rgba(44,53,37,.34);backdrop-filter:blur(2px)">
+                <div data-pg-dialog="wildlife" role="dialog" aria-modal="true" aria-label="{{ arrival.aria }}" tabindex="-1" style="position:relative;width:min(380px,88%);max-height:96%;overflow-y:auto;background:#FBF8F1;border:2px solid #CFE0AC;border-radius:24px;padding:22px 22px 18px;box-shadow:0 34px 80px -24px rgba(20,35,10,.75);text-align:center;animation:pop .5s cubic-bezier(.2,.9,.3,1.4)">
+                  <span style="position:absolute;left:16%;top:12%;font-size:15px;color:#C99A3C;animation:confetti 2.6s ease-in infinite">✦</span>
+                  <span style="position:absolute;left:78%;top:10%;font-size:12px;color:#D98BA6;animation:confetti 3.1s .5s ease-in infinite">❀</span>
+                  <span style="position:absolute;left:7%;top:38%;font-size:11px;color:#6E924F;animation:confetti 2.9s 1.1s ease-in infinite">✿</span>
+                  <span style="position:absolute;left:89%;top:36%;font-size:14px;color:#C99A3C;animation:confetti 3.4s .8s ease-in infinite">✦</span>
+                  <div class="pg-arrival-art" style="position:relative;width:178px;height:178px;margin:0 auto 12px;border-radius:50%;background:radial-gradient(circle,#F4F7EA,#E2ECCC);box-shadow:inset 0 0 0 3px #CFE0AC,0 0 0 8px #FBF8F1,0 0 0 9.5px #E7DECB,0 14px 30px -14px rgba(60,80,30,.4);display:grid;place-items:center;animation:arriveGlow 2.4s ease-in-out infinite">
+                    <span style="width:82%;height:82%;display:block;animation:arriveFloat 3s ease-in-out infinite">{{ arrival.art }}</span>
+                  </div>
+                  <div style="position:relative;font-size:9.5px;font-weight:700;color:#5E7E4A;letter-spacing:.14em;text-transform:uppercase;margin-bottom:2px">{{ arrival.label }}</div>
+                  <div style="position:relative;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:26px;color:#2C3525;line-height:1.08;margin-bottom:8px">{{ arrival.name }}</div>
+                  <p style="position:relative;font-size:12px;line-height:1.55;color:#4A4334;margin:0 0 14px">{{ arrival.why }}</p>
+                  <button sc-camel-on-click="{{ onDismissArrival }}" style="position:relative;width:100%;background:#5E7E4A;border:none;color:#F2E9D2;font-weight:700;font-size:13px;padding:11px;border-radius:12px;cursor:pointer;font-family:inherit;transition:background .15s" style-hover="background:#4E6B3D">Keep observing 🌿</button>
+                </div>
+              </div>
+            </sc-if>
+            <sc-if value="{{ visitVisible }}" hint-placeholder-val="{{ false }}">
+              <div class="pg-modal-backdrop" style="position:fixed;inset:0;z-index:54;background:rgba(44,53,37,.46);backdrop-filter:blur(2px);display:grid;place-items:center">
+                <div data-pg-dialog="visit" role="dialog" aria-modal="true" aria-label="Wildlife visitor" tabindex="-1" style="width:min(400px,92%);max-height:96%;overflow-y:auto;background:#FBF8F1;border:2px solid #E3D4A8;border-radius:22px;padding:19px 20px 17px;box-shadow:0 34px 80px -24px rgba(20,35,10,.75);text-align:center;animation:pop .45s cubic-bezier(.2,.9,.3,1.4)">
+                  <div style="font-size:9.5px;font-weight:700;color:#7A5D18;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px">🌿 A possible visitor</div>
+                  <div style="width:132px;height:132px;margin:0 auto 8px;border-radius:50%;background:radial-gradient(circle,#F2F0E2,#E4E2CC);box-shadow:inset 0 0 0 3px #E3D4A8;display:grid;place-items:center;overflow:hidden">
+                    <sc-if value="{{ visitView.ask }}" hint-placeholder-val="{{ false }}">
+                      <span style="width:118px;height:118px;display:block;filter:brightness(.22) saturate(.35) opacity(.8)">{{ visitView.art }}</span>
+                    </sc-if>
+                    <sc-if value="{{ visitView.showResult }}" hint-placeholder-val="{{ false }}">
+                      <span style="width:118px;height:118px;display:block;animation:pop .6s cubic-bezier(.2,.9,.3,1.4)">{{ visitView.art }}</span>
+                    </sc-if>
+                  </div>
+                  <p style="font-size:12px;line-height:1.5;color:#4A4334;margin:0 0 11px">{{ visitView.intro }}</p>
+                  <sc-if value="{{ visitView.ask }}" hint-placeholder-val="{{ false }}">
+                    <sc-if value="{{ visitView.hasQArt }}" hint-placeholder-val="{{ false }}">
+                      <span style="width:86px;height:66px;display:block;margin:0 auto 7px">{{ visitView.qArt }}</span>
+                    </sc-if>
+                    <div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:14.5px;color:#2C3525;line-height:1.3;margin-bottom:10px">{{ visitView.q }}</div>
+                    <div style="display:flex;flex-direction:column;gap:7px">
+                      <sc-for list="{{ visitView.opts }}" as="vo" hint-placeholder-count="0">
+                        <button sc-camel-on-click="{{ vo.onClick }}" style="{{ vo.style }}" style-hover="border-color:#C99A3C">
+                          <sc-if value="{{ vo.hasArt }}" hint-placeholder-val="{{ false }}"><span style="width:38px;height:34px;display:block;flex:none">{{ vo.art }}</span></sc-if>
+                          <span style="flex:1;min-width:0">{{ vo.label }}</span>
+                        </button>
+                      </sc-for>
+                    </div>
+                    <sc-if value="{{ visitView.isPick }}" hint-placeholder-val="{{ false }}">
+                      <button sc-camel-on-click="{{ visitView.onConfirm }}" disabled="{{ visitView.confirmDisabled }}" aria-disabled="{{ visitView.confirmDisabled }}" style="{{ visitView.confirmStyle }}">Offer the menu 🍽️</button>
+                    </sc-if>
+                    <button sc-camel-on-click="{{ visitView.onDefer }}" aria-label="Not now; let this visitor return another season" style="margin-top:7px;background:transparent;border:none;color:#655D4B;font-size:12px;font-weight:700;padding:7px 10px;cursor:pointer;font-family:inherit;text-decoration:underline;text-underline-offset:3px">Not now — let them visit later</button>
+                  </sc-if>
+                  <sc-if value="{{ visitView.showResult }}" hint-placeholder-val="{{ false }}">
+                    <div style="{{ visitView.resultStyle }}">
+                      <div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:15px;margin-bottom:4px">{{ visitView.resultTitle }}</div>
+                      <div style="font-size:12px;line-height:1.5">{{ visitView.fact }}</div>
+                    </div>
+                    <button sc-camel-on-click="{{ visitView.onClose }}" style="margin-top:11px;width:100%;background:#5E7E4A;border:none;color:#F2E9D2;font-weight:700;font-size:13px;padding:10px;border-radius:11px;cursor:pointer;font-family:inherit" style-hover="background:#4E6B3D">{{ visitView.closeLabel }}</button>
+                  </sc-if>
+                </div>
+              </div>
+            </sc-if>
+            <sc-if value="{{ arrivalBatchVisible }}" hint-placeholder-val="{{ false }}">
+              <div class="pg-modal-backdrop" style="position:fixed;inset:0;z-index:52;display:grid;place-items:center;background:rgba(44,53,37,.34)">
+              <div data-pg-dialog="wildlife" role="dialog" aria-modal="true" aria-label="{{ arrivalBatch.label }}" tabindex="-1" style="position:relative;width:min(360px,90%);max-height:86%;overflow-y:auto;background:#FBF8F1;border:2px solid #CFE0AC;border-radius:18px;padding:17px 18px;box-shadow:0 24px 55px -20px rgba(30,50,15,.55);animation:floatIn .4s ease">
+                <div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:19px;color:#2C3525;line-height:1.15;margin-bottom:13px">{{ arrivalBatch.label }}</div>
+                <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:14px">
+                  <sc-for list="{{ arrivalBatch.items }}" as="it" hint-placeholder-count="2">
+                    <div style="display:flex;align-items:flex-start;gap:11px">
+                      <div style="width:46px;height:46px;flex:none;border-radius:13px;background:linear-gradient(160deg,#EFF4E2,#DDEAC4);display:grid;place-items:center;box-shadow:inset 0 0 0 2px #CFE0AC;animation:arriveGlow 2.4s ease-in-out infinite">
+                        <span style="width:32px;height:32px;display:block;animation:arriveFloat 3s ease-in-out infinite">{{ it.art }}</span>
+                      </div>
+                      <div style="min-width:0">
+                        <div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:14px;color:#2C3525;line-height:1.1">{{ it.name }}</div>
+                        <div style="font-size:11px;line-height:1.4;color:#6A6047;margin-top:2px">{{ it.why }}</div>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+                <button sc-camel-on-click="{{ arrivalBatch.onWelcomeAll }}" style="width:100%;background:#5E7E4A;border:none;color:#F2E9D2;font-weight:700;font-size:12px;padding:10px;border-radius:10px;cursor:pointer;font-family:inherit;transition:background .15s" style-hover="background:#4E6B3D">Continue observing 🌿</button>
+              </div>
               </div>
             </sc-if>
 
@@ -7797,7 +7832,7 @@ class Component extends DCLogic {
 
     const kitchenPlaced=types.has('kitchen');
     const basketObj=st.basket||{};
-    const nudgeNow=this.journeyNudge(st);
+    const nudgeNow=this.journeyNudge(st),openDialog=this.activeDialogKey(st);
     const basketOrder=['cherries','apples','potatoes','roots','leafy','cabbage','herbs','jamCherry','driedApples','sauerkraut','driedHerbs','crockRoots','clampPotatoes'];
     const prodImg=(f)=>E('img',{src:'assets/'+f+'.webp',alt:'',loading:'lazy',draggable:false,style:{width:'100%',height:'100%',objectFit:'contain'}});
     const basketView=basketOrder.filter(k=>(basketObj[k]||0)>0).map(k=>{
@@ -8294,7 +8329,7 @@ class Component extends DCLogic {
       worldToolsVisible:!guided||journey.index>=1||journey.ready,
       communityVisible:communityAvailable,
       wildlifeVisible:!guided||journey.index>=1||journey.ready,
-      hasPendingGuild:!!pendingGuild&&!st.plantType&&(!guided||journey.index>=5||journey.ready),
+      hasPendingGuild:!!pendingGuild&&!st.plantType&&!st.toast&&!st.gardenPulse&&!nudgeNow&&!openDialog&&(!guided||journey.index>=5||journey.ready),
       pendingGuildText:pendingGuild?(this.catalog[pendingGuild.types[0]].name+' and '+this.catalog[pendingGuild.types[1]].name+' could form a design connection — move them side by side! ✦'):'',
       plotClass:(st.story?'pg-plot-suspended':'pg-plot')+' pg-stage-'+mapStage+' pg-season-'+season.toLowerCase()+((st.plantType||st.movingPlacedId)?' plot-drop-hot':''),
       onOpenIntro:()=>this.openIntro(),
@@ -8362,12 +8397,12 @@ class Component extends DCLogic {
       onToggleGuildList:()=>this.setState(s=>({showGuilds:!s.showGuilds})),
       isEmpty:st.placed.length===0,
       // guided start on desktop/tablet: the journey card beside the plot already says this
-      emptyOverlayVisible:st.placed.length===0&&!(guided&&st.viewportMode!=='phone'),
+      emptyOverlayVisible:st.placed.length===0&&!st.plantType&&!(guided&&st.viewportMode!=='phone'),
       emptyTitle:guided?'Begin with my soil':'Start shaping your garden',
       emptyText:(()=>{const kde=(st.viewportMode==='phone'||st.viewportMode==='tablet')?'under Build':'on the left';return guided?('Choose compost or mulch '+kde+', then place it on the bare plot. One meaningful action is enough to begin.'):('Choose any element '+kde+', then place it on the plot. Related neighbours become stronger when they are close.');})(),
-      gardenWhisperVisible:!!st.gardenWhisper,gardenWhisperText:st.gardenWhisper?st.gardenWhisper.text:'',gardenWhisperHasArt:!!(st.gardenWhisper&&this.milestoneArt[st.gardenWhisper.key]),gardenWhisperNoArt:!(st.gardenWhisper&&this.milestoneArt[st.gardenWhisper.key]),gardenWhisperArtEl:(st.gardenWhisper&&this.milestoneArt[st.gardenWhisper.key])?E('img',{className:'pg-whisper-art',src:this.milestoneArt[st.gardenWhisper.key],alt:'',draggable:false,onError:(e)=>{const n=e.currentTarget;if(n&&n.parentNode){n.parentNode.removeChild(n);}}}):null,onDismissGardenWhisper:()=>this.dismissGardenWhisper(),
-      gardenWhisperReplayVisible:!!st.gardenWhisperReplay&&!st.gardenWhisper,onReplayGardenWhisper:()=>this.replayGardenWhisper(),
-      gardenPulseVisible:!!st.gardenPulse,gardenPulseName:st.gardenPulse?st.gardenPulse.name:'',gardenPulseDelta:st.gardenPulse?st.gardenPulse.delta:0,gardenPulseReason:st.gardenPulse?st.gardenPulse.reason:'',
+      gardenWhisperVisible:!!st.gardenWhisper&&!openDialog,gardenWhisperText:st.gardenWhisper?st.gardenWhisper.text:'',gardenWhisperHasArt:!!(st.gardenWhisper&&this.milestoneArt[st.gardenWhisper.key]),gardenWhisperNoArt:!(st.gardenWhisper&&this.milestoneArt[st.gardenWhisper.key]),gardenWhisperArtEl:(st.gardenWhisper&&this.milestoneArt[st.gardenWhisper.key])?E('img',{className:'pg-whisper-art',src:this.milestoneArt[st.gardenWhisper.key],alt:'',draggable:false,onError:(e)=>{const n=e.currentTarget;if(n&&n.parentNode){n.parentNode.removeChild(n);}}}):null,onDismissGardenWhisper:()=>this.dismissGardenWhisper(),
+      gardenWhisperReplayVisible:!!st.gardenWhisperReplay&&!st.gardenWhisper&&!openDialog,onReplayGardenWhisper:()=>this.replayGardenWhisper(),
+      gardenPulseVisible:!!st.gardenPulse&&!openDialog,gardenPulseName:st.gardenPulse?st.gardenPulse.name:'',gardenPulseDelta:st.gardenPulse?st.gardenPulse.delta:0,gardenPulseReason:st.gardenPulse?st.gardenPulse.reason:'',
       sharesWord:(st.shares===1?'share':'shares'),toastVisible:!!st.toast&&!st.gardenWhisper,toastText:st.toast||'',liveAnnouncement:st.toast||'',
       poolBarStyle:{width:st.pool+'%',height:'100%',background:(st.pool<25?'#C2703D':st.pool<55?'#D2A24C':'#4E6A43'),borderRadius:'5px',transition:'width .4s,background .4s'},poolValue:st.pool,poolImpact:st.pool<25?'low flow; few offers expected':(st.pool<55?'steady flow; some offers likely':'strong flow; several offers likely'),
       marketView:marketView,marketEmpty:st.market.length===0,

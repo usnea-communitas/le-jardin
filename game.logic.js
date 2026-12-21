@@ -4556,7 +4556,7 @@ class Component extends DCLogic {
 
     const kitchenPlaced=types.has('kitchen');
     const basketObj=st.basket||{};
-    const nudgeNow=this.journeyNudge(st);
+    const nudgeNow=this.journeyNudge(st),openDialog=this.activeDialogKey(st);
     const basketOrder=['cherries','apples','potatoes','roots','leafy','cabbage','herbs','jamCherry','driedApples','sauerkraut','driedHerbs','crockRoots','clampPotatoes'];
     const prodImg=(f)=>E('img',{src:'assets/'+f+'.webp',alt:'',loading:'lazy',draggable:false,style:{width:'100%',height:'100%',objectFit:'contain'}});
     const basketView=basketOrder.filter(k=>(basketObj[k]||0)>0).map(k=>{
@@ -5053,7 +5053,7 @@ class Component extends DCLogic {
       worldToolsVisible:!guided||journey.index>=1||journey.ready,
       communityVisible:communityAvailable,
       wildlifeVisible:!guided||journey.index>=1||journey.ready,
-      hasPendingGuild:!!pendingGuild&&!st.plantType&&(!guided||journey.index>=5||journey.ready),
+      hasPendingGuild:!!pendingGuild&&!st.plantType&&!st.toast&&!st.gardenPulse&&!nudgeNow&&!openDialog&&(!guided||journey.index>=5||journey.ready),
       pendingGuildText:pendingGuild?(this.catalog[pendingGuild.types[0]].name+' and '+this.catalog[pendingGuild.types[1]].name+' could form a design connection — move them side by side! ✦'):'',
       plotClass:(st.story?'pg-plot-suspended':'pg-plot')+' pg-stage-'+mapStage+' pg-season-'+season.toLowerCase()+((st.plantType||st.movingPlacedId)?' plot-drop-hot':''),
       onOpenIntro:()=>this.openIntro(),
@@ -5121,12 +5121,12 @@ class Component extends DCLogic {
       onToggleGuildList:()=>this.setState(s=>({showGuilds:!s.showGuilds})),
       isEmpty:st.placed.length===0,
       // guided start on desktop/tablet: the journey card beside the plot already says this
-      emptyOverlayVisible:st.placed.length===0&&!(guided&&st.viewportMode!=='phone'),
+      emptyOverlayVisible:st.placed.length===0&&!st.plantType&&!(guided&&st.viewportMode!=='phone'),
       emptyTitle:guided?'Begin with my soil':'Start shaping your garden',
       emptyText:(()=>{const kde=(st.viewportMode==='phone'||st.viewportMode==='tablet')?'under Build':'on the left';return guided?('Choose compost or mulch '+kde+', then place it on the bare plot. One meaningful action is enough to begin.'):('Choose any element '+kde+', then place it on the plot. Related neighbours become stronger when they are close.');})(),
-      gardenWhisperVisible:!!st.gardenWhisper,gardenWhisperText:st.gardenWhisper?st.gardenWhisper.text:'',gardenWhisperHasArt:!!(st.gardenWhisper&&this.milestoneArt[st.gardenWhisper.key]),gardenWhisperNoArt:!(st.gardenWhisper&&this.milestoneArt[st.gardenWhisper.key]),gardenWhisperArtEl:(st.gardenWhisper&&this.milestoneArt[st.gardenWhisper.key])?E('img',{className:'pg-whisper-art',src:this.milestoneArt[st.gardenWhisper.key],alt:'',draggable:false,onError:(e)=>{const n=e.currentTarget;if(n&&n.parentNode){n.parentNode.removeChild(n);}}}):null,onDismissGardenWhisper:()=>this.dismissGardenWhisper(),
-      gardenWhisperReplayVisible:!!st.gardenWhisperReplay&&!st.gardenWhisper,onReplayGardenWhisper:()=>this.replayGardenWhisper(),
-      gardenPulseVisible:!!st.gardenPulse,gardenPulseName:st.gardenPulse?st.gardenPulse.name:'',gardenPulseDelta:st.gardenPulse?st.gardenPulse.delta:0,gardenPulseReason:st.gardenPulse?st.gardenPulse.reason:'',
+      gardenWhisperVisible:!!st.gardenWhisper&&!openDialog,gardenWhisperText:st.gardenWhisper?st.gardenWhisper.text:'',gardenWhisperHasArt:!!(st.gardenWhisper&&this.milestoneArt[st.gardenWhisper.key]),gardenWhisperNoArt:!(st.gardenWhisper&&this.milestoneArt[st.gardenWhisper.key]),gardenWhisperArtEl:(st.gardenWhisper&&this.milestoneArt[st.gardenWhisper.key])?E('img',{className:'pg-whisper-art',src:this.milestoneArt[st.gardenWhisper.key],alt:'',draggable:false,onError:(e)=>{const n=e.currentTarget;if(n&&n.parentNode){n.parentNode.removeChild(n);}}}):null,onDismissGardenWhisper:()=>this.dismissGardenWhisper(),
+      gardenWhisperReplayVisible:!!st.gardenWhisperReplay&&!st.gardenWhisper&&!openDialog,onReplayGardenWhisper:()=>this.replayGardenWhisper(),
+      gardenPulseVisible:!!st.gardenPulse&&!openDialog,gardenPulseName:st.gardenPulse?st.gardenPulse.name:'',gardenPulseDelta:st.gardenPulse?st.gardenPulse.delta:0,gardenPulseReason:st.gardenPulse?st.gardenPulse.reason:'',
       sharesWord:(st.shares===1?'share':'shares'),toastVisible:!!st.toast&&!st.gardenWhisper,toastText:st.toast||'',liveAnnouncement:st.toast||'',
       poolBarStyle:{width:st.pool+'%',height:'100%',background:(st.pool<25?'#C2703D':st.pool<55?'#D2A24C':'#4E6A43'),borderRadius:'5px',transition:'width .4s,background .4s'},poolValue:st.pool,poolImpact:st.pool<25?'low flow; few offers expected':(st.pool<55?'steady flow; some offers likely':'strong flow; several offers likely'),
       marketView:marketView,marketEmpty:st.market.length===0,
