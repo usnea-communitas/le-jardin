@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-o509PFP5fTeIhILg7BupWLSX7zzVpmRI4rZwxqZtr4A='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; font-src 'self'; worker-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8aWImyZ1ee0DtVfQbOkm2islVO8vAInFKe81y28mFBA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; font-src 'self'; worker-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Le Jardin — a permaculture garden game</title>
 <meta name="description" content="A story-led educational game about designing a living permaculture garden in Menet, France.">
@@ -51,6 +51,7 @@ html,body{margin:0;min-height:100%;background:#f4efe3}
 <script src="lib/acts.js" defer></script>
 <script src="lib/wildlife.js" defer></script>
 <script src="lib/album.js" defer></script>
+<script src="lib/relationships.js" defer></script>
 <link rel="preload" href="vendor/react.production.min.js" as="script">
 <link rel="preload" href="vendor/react-dom.production.min.js" as="script">
 <script>
@@ -140,7 +141,7 @@ html,body{margin:0;min-height:100%;background:#f4efe3}
     if (i18n && typeof i18n.installReact === "function") i18n.installReact(window.React);
     await load("vendor/react-dom.production.min.js");
     await parsed;
-    if (["PermacultureEconomy","PermacultureCommunityTable","PermacultureSeasons","PermacultureActs","PermacultureWildlife","PermacultureAlbum"].some((name) => !window[name])) throw new Error("The rules of the game could not be loaded");
+    if (["PermacultureEconomy","PermacultureCommunityTable","PermacultureSeasons","PermacultureActs","PermacultureWildlife","PermacultureAlbum","PermacultureRelationships"].some((name) => !window[name])) throw new Error("The rules of the game could not be loaded");
     await Promise.all([styles, logic, template, runtime]);
     await lettered;
     clearTimeout(stalled);

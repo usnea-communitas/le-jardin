@@ -637,6 +637,86 @@ try {
     await scenario(`whisper:${key}`, { gardenWhisper: { key, text } });
   }
 
+  // The strip that says what to do now, in every state of the journey: each act,
+  // a chosen element, a missing relationship with and without a pair to name,
+  // looking back, and every step towards a flourishing garden.
+  const journey = savedState.journeyMoments;
+  const thing = (type, x = 20, y = 40, stage = 1) => ({ id: `now-${type}`, type, x, y, stage, placedAtTurn: 0 });
+  const near = [thing("compost"), thing("rain", 40, 60), thing("crop_leafy", 50, 60), thing("bughotel", 88, 80)];
+  const now = {
+    mode: "guided", season: "Summer", seasonTurns: 1, discovered: [], placed: near, basket: {}, cherryPicks: 0, sharedActs: 1, harvestEver: true,
+    journeyMoments: journey, gardenEffects: { mulch: 1 }, endingSeen: false, unlocksSeen: savedState.unlocksSeen
+  };
+  const looked = [...savedState.unlocksSeen, "firstcycle"];
+  const early = { ...now, journeyMoments: [], sharedActs: 0 };
+  const connected = [thing("rain", 40, 60), thing("herbspiral", 50, 60), thing("bughotel", 80, 70), thing("pollinator", 88, 70)];
+  const states = {
+    soil: { ...early, placed: [] },
+    place: { ...early, placed: [], plantType: "compost" },
+    water: { ...early, placed: near.slice(0, 1) },
+    food: { ...early, placed: near.slice(0, 2) },
+    shelter: { ...early, placed: near.slice(0, 3) },
+    pick: { ...early, cherryPicks: 3 },
+    share: { ...early, basket: { cherries: 1 } },
+    grow: early,
+    season: { ...early, sharedActs: 1 },
+    pair: { ...now, placed: [near[0], thing("rain", 10, 80), thing("crop_leafy", 90, 30), near[3]] },
+    "no-pair": { ...now, placed: [thing("sign"), thing("bench", 80, 80), thing("compost")] },
+    reflect: now,
+    "connection-pair": { ...now, unlocksSeen: looked, placed: [...near, thing("herbspiral", 90, 20)] },
+    connections: { ...now, unlocksSeen: looked },
+    gifts: { ...now, unlocksSeen: looked, placed: [near[0], ...connected], basket: { cherries: 1 } },
+    harvest: { ...now, unlocksSeen: looked, placed: [near[0], ...connected, thing("crop_leafy", 20, 70, 3)], harvestEver: false, sharedActs: 2 },
+    challenges: { ...now, unlocksSeen: looked, placed: [near[0], ...connected], sharedActs: 2 },
+    seasons: { ...now, unlocksSeen: looked, placed: [near[0], ...connected], sharedActs: 2, gardenEffects: savedState.gardenEffects },
+    resilience: { ...now, unlocksSeen: looked, placed: [near[0], ...connected], sharedActs: 2, seasonTurns: 8, gardenEffects: { mulch: 1, compost: 1, rain: 1 } },
+    certificate: { ...now, placed: [...placed, ...connected], seasonTurns: 8, sharedActs: 2, gardenEffects: savedState.gardenEffects }
+  };
+  const strips = {};
+  for (const [name, state] of Object.entries(states)) {
+    await scenario(`now:${name}`, { plantType: null, ...state });
+    strips[name] = await page.evaluate(() => {
+      const strip = document.querySelector('[data-testid="now-strip"]');
+      return { text: strip?.innerText || "", key: window.__PERMAGARDEN_APP__.journeyNudge()?.key };
+    });
+  }
+  const expected = { pair: "relationship", "no-pair": null, "connection-pair": "connections" };
+  for (const [name, { text, key }] of Object.entries(strips)) {
+    const want = name in expected ? expected[name] : name;
+    if (!text || (want && key !== want)) browserErrors.push(`now strip ${name}: ${JSON.stringify({ text, key })}`);
+  }
+
+  // Relationships as they form: every kind of help, close and as a design connection
+  await setState({ ...now, plantType: null, placed });
+  const formed = await page.evaluate(() => {
+    const app = window.__PERMAGARDEN_APP__, rules = app.rules.relationships, of = type => app.state.placed.find(p => p.type === type);
+    return [
+      ...rules.CLOSE.map(rule => ({ connection: null, help: rule.help, from: of(rule.from[0]), to: of(rule.to[0]) })),
+      ...Object.entries(rules.CONNECTIONS).map(([key, rule]) => ({ connection: key, help: rule.help, from: of(rule.from), to: of(rule.types.find(type => type !== rule.from)) }))
+    ];
+  });
+  for (const link of formed) {
+    await scenario(`relationship:${link.connection || "close"}:${link.help}`, { linkFx: { links: [link], w: 740, h: 640 } });
+  }
+  await setState({ linkFx: null });
+
+  // Gifts: the villager's answer, and what became of it, for every kind
+  const gifts = { cherries: "cherries", apples: "apples", roots: "roots", greens: "leafy", herbs: "herbs", jar: "jamCherry", dried: "driedApples", seed: "crop_leafy", division: "herbspiral", element: "bench" };
+  const giftWords = await page.evaluate(() => window.__PERMAGARDEN_APP__.giftWords);
+  for (const [kind, words] of Object.entries(giftWords)) {
+    for (const when of ["reply", "became"]) {
+      const note = { id: `audit-gift-${kind}-${when}`, person: "Anaïs", text: words[when], gift: gifts[kind], kind, turn: 1, became: when === "became" };
+      const quote = await page.evaluate(value => window.__PERMAGARDEN_APP__.giftQuote(value), note);
+      await scenario(`gift:${kind}:${when}`, { communityMemory: [note], giftFx: note.id, toast: when === "became" ? `💌 ${quote}` : null });
+    }
+  }
+  const jar = await page.evaluate(text => window.__PERMAGARDEN_APP__.giftQuote({ person: "Noa", text }), giftWords.jar.reply);
+  const packet = await page.evaluate(text => window.__PERMAGARDEN_APP__.giftQuote({ person: "Noa", text }), giftWords.seed.reply);
+  await scenario("gift:kitchen", { kitchenOpen: true, kitchenNote: { tone: "done", title: "", text: jar } });
+  await scenario("gift:seedbank", { seedbankOpen: true, seedNote: { tone: "done", title: "A packet went to the table", text: "", reply: packet } });
+  const { placed: allPlaced, basket, communityMemory, discovered, gardenEffects, unlocksSeen, sharedActs, harvestEver, seasonTurns } = savedState;
+  await setState({ placed: allPlaced, basket, communityMemory, discovered, gardenEffects, unlocksSeen, sharedActs, harvestEver, seasonTurns, giftFx: null, kitchenNote: null, seedNote: null });
+
   // the offline lesson the game itself shows: built by the Living Lesson engine
   // from this garden, in the page, not hand-written English
   const lesson = await page.evaluate(() => {

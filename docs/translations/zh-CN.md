@@ -268,17 +268,26 @@ A second reading on 13 November 2026 compared the Chinese (Simplified) texts wit
 | `journey.challenge.voice` | Turn the season. Read what changed, then act with the whole system in mind. | 让季节向前转。读懂发生了什么变化，再从整个系统出发行动。 | journey |
 | `journey.complete.eyebrow` | Six acts woven together | 六个步骤交织成整体 | journey |
 | `journey.complete.label` | The garden is ready to reflect | 花园已经准备好回应你 | journey |
-| `journey.complete.why` | You have cared for soil, water, food, habitat, community and a changing season — and connected at least one useful relationship. The ending is now yours to open. | 你已经照料了土壤、水、收成、栖息地和社区，也经历了季节变化，并建立了至少一种有用的关联。现在，可以由你开启这段故事的结尾。 | journey |
+| `journey.complete.why` | You have cared for soil, water, food, habitat, community and a changing season, and at least two neighbours stand in a close relationship. The ending is now yours to open. Design connections, counted above the plot, are special pairs you can keep discovering. | 你已经照料了土壤、水、收成、栖息地和社区，也经历了季节变化，并且至少有两个元素建立了近邻关系。现在，可以由你开启结尾。地块上方计数的“设计关联”是一些特别的组合，你可以继续发现它们。 | journey |
 | `journey.ready.eyebrow` | One last relationship | 最后一种关系 | journey |
-| `journey.ready.label` | Connect what you have built | 连接你已经建成的一切 | journey |
-| `journey.nudge.share.title` | Now give one away | 现在，赠出一份 | journey |
-| `journey.nudge.share.text` | Your basket has something to spare — find it beside the community sharing table. Press Share next to it; this act asks for a gift, not a bigger harvest. | 你的篮子里有东西可以分享——就在社区分享桌旁找到它。按下旁边的“分享”；这个行动需要一份赠予，而不是更多收成。 | journey |
-| `journey.nudge.pick.title` | Pick the glowing cherries | 采下发光的樱桃 | journey |
-| `journey.nudge.pick.text` | Tap a glowing cherry cluster on the plot. Your basket then appears beside the community sharing table, ready to give one away. | 点击地块上发光的樱桃簇。之后，你的篮子会出现在社区分享桌旁，准备赠出一份。 | journey |
-| `journey.nudge.grow.title` | Grow something worth giving | 种出值得赠予的东西 | journey |
-| `journey.nudge.grow.text` | The garden is asking for a gift. Harvest a crop or pick ripe fruit first, then share one. | 花园正在请求一份赠予。先收获一株作物或采摘成熟的果实，再分享出一份。 | journey |
-| `journey.nudge.season.title` | Turn to the next season | 进入下一季 | journey |
-| `journey.nudge.season.text` | Press Next season above the plot. A challenge will meet you there — that is where the garden teaches. | 按下地块上方的“下一季”。那里会有一个挑战等着你——花园正是在那里教学的。 | journey |
+| `journey.ready.label` | Just one thing left: bring two elements together | 只剩一件事：让两个元素靠在一起 | journey |
+| `journey.now.kicker` | Now | 现在 | journey |
+| `journey.now.place` | Now choose a place for it on the plot. | 在地块上为它选一个位置。 | journey |
+| `journey.now.soil` | Choose compost or mulch and lay it on the bare ground. | 选择堆肥或覆盖物，铺在裸露的土地上。 | journey |
+| `journey.now.water` | Add rain harvesting where a growing bed can stand close by. | 添加雨水收集设施，并在附近留出种植床的位置。 | journey |
+| `journey.now.food` | Plant something edible: a bed, a fruit tree, a herb spiral or an arch. | 种下可以吃的：种植床、果树、香草螺旋花坛或拱架。 | journey |
+| `journey.now.shelter` | Make room for wildlife: flowers, a bug hotel or a bird house. | 为野生生物留出空间：花丛、昆虫旅馆或鸟类巢箱。 | journey |
+| `journey.now.pick` | Pick a glowing cherry cluster from the tree. | 从树上摘下一簇发光的樱桃。 | journey |
+| `journey.now.share` | Give one thing from your basket to the community table. | 把篮子里的一样东西送到社区分享桌上。 | journey |
+| `journey.now.grow` | Grow and harvest something, then give one piece away. | 种出并收获一些作物，再送出一份。 | journey |
+| `journey.now.season` | Turn to the next season and meet its challenge. | 进入下一季，迎接它的挑战。 | journey |
+| `journey.now.reflect` | Look back at your first garden cycle. | 回顾你的第一个花园周期。 | journey |
+| `journey.now.connections` | Discover a design connection: two partners, side by side. | 发现一种设计关联：把两个伙伴并排放在一起。 | journey |
+| `journey.now.gifts` | Let another gift travel to the community table. | 再送一份礼物到社区分享桌。 | journey |
+| `journey.now.harvest` | Something is ripe. Harvest it. | 有作物成熟了，去收获吧。 | journey |
+| `journey.now.challenges` | Turn the season and learn from another challenge. | 进入新的季节，从另一个挑战中学习。 | journey |
+| `journey.now.seasons` | Keep turning the seasons and watch the garden through a full year. | 继续推进季节，看花园走过完整的一年。 | journey |
+| `journey.now.certificate` | Your garden flourishes. Open your learning certificate. | 你的花园生机勃勃。打开你的学习证书吧。 | journey |
 | `unlock.sharing.title` | The community table is open | 社区分享桌已开放 | unlock |
 | `unlock.sharing.text` | Whatever your garden can spare can now go to the table. Giving is not losing here — the shared pool is what carries this place through a bad year. | 你的花园现在可以把真正多余的东西送上分享桌。在这里，赠予并不意味着失去——社区共享储备会帮助这个地方度过糟糕的年份。 | unlock |
 | `unlock.sharing.cta` | Show me the table | 带我去分享桌 | unlock |
@@ -634,6 +643,26 @@ A second reading on 13 November 2026 compared the Chinese (Simplified) texts wit
 | `community.disclaimer` | “Shares” are game tokens for participation. A real fair share may be time, care, knowledge, access or surplus, without expecting equal repayment. | “参与点数”是用于参与游戏的点数。真正的公平分享可以是时间、照料、知识、使用机会或盈余，而不必期待等值回报。 | community |
 | `community.pool.explanation` | A transparent learning-game estimate: giving grows the shared pool; taking uses it. | 这是学习游戏中的透明估算：分享会增加社区共享储备；取用会消耗它。 | community |
 | `community.fairShare` | share later · no personal payout | 以后再分享·不向个人发放回报 | community |
+| `community.gift.cherries.reply` | These go into a clafoutis for everyone who helps in the garden today. | 这些会做成樱桃克拉芙缇，分给今天在花园帮忙的每个人。 | community |
+| `community.gift.cherries.became` | The clafoutis fed the whole work-day, and three neighbours asked for the recipe. | 那份克拉芙缇让整个劳动日的人都吃饱了，还有三位邻居来要食谱。 | community |
+| `community.gift.apples.reply` | A basket by the school gate, so that everyone can take one on the way home. | 放一篮在校门口，让大家回家路上都能拿一个。 | community |
+| `community.gift.apples.became` | The children still ask whose apples those were. The pips are saved for sowing. | 孩子们还在问那些苹果是谁送的。果核里的种子已经留好，等着播种。 | community |
+| `community.gift.roots.reply` | Tonight they go into the soup that simmers for the whole lane. | 今晚它们会放进为整条巷子熬的汤里。 | community |
+| `community.gift.roots.became` | That soup lasted two evenings, and the peelings are already feeding the compost. | 那锅汤喝了两个晚上，削下的皮已经在滋养堆肥了。 | community |
+| `community.gift.greens.reply` | Fresh leaves for the shared lunch, straight from your bed. | 新鲜的叶菜直接从你的种植床来到共享午餐上。 | community |
+| `community.gift.greens.became` | The shared lunch has become a habit. Everyone brings one thing from their own garden. | 共享午餐已经成了习惯，每个人都会从自己的花园带来一样东西。 | community |
+| `community.gift.herbs.reply` | One bunch will hang by the stove, the rest goes from door to door. | 一束会挂在炉边，其余的挨家挨户送去。 | community |
+| `community.gift.herbs.became` | Your herbs went into the bread from the village oven. The scent filled the whole square. | 你的香草揉进了村里烤炉的面包，香气飘满了整个广场。 | community |
+| `community.gift.jar.reply` | This jar will wait for a day when the beds have nothing to give. | 这一罐会留到种植床什么也给不出的那一天。 | community |
+| `community.gift.jar.became` | Your jar was opened on a grey evening and went round the whole table. | 你的那一罐在一个阴沉的傍晚打开，传遍了整张桌子。 | community |
+| `community.gift.dried.reply` | Light to carry and slow to spoil. Some of it will travel on to the farms up the hill. | 带着轻便，又放得久。其中一些会继续送到山坡上的农场。 | community |
+| `community.gift.dried.became` | What you dried travelled as far as the next village. | 你晒干的东西一路去到了邻村。 | community |
+| `community.gift.seed.reply` | It gets a label with the place and the season, so its story stays with it. | 它会贴上写着地点和季节的标签，让它的故事一直相随。 | community |
+| `community.gift.seed.became` | Your seed now waits in two other gardens. If one has a bad year, the other still keeps it. | 你的种子现在还保存在另外两座花园里。哪怕其中一座年景不好，另一座仍会留着它。 | community |
+| `community.gift.division.reply` | There is a bare corner by the school waiting for exactly this. | 学校旁有一个光秃秃的角落，正等着它。 | community |
+| `community.gift.division.became` | The bare corner by the school is cared for now, and it began with your share. | 学校旁那个光秃秃的角落如今有人照料，而这一切始于你的分享。 | community |
+| `community.gift.element.reply` | A new garden is just starting nearby. This will stand well there. | 附近正好有一座新花园刚起步，它放在那里很合适。 | community |
+| `community.gift.element.became` | It found its place in the new garden, and the neighbours there already look after it. | 它在新花园里找到了位置，那里的邻居已经在照料它了。 | community |
 | `community.freshRule` | Fresh produce is shared in its season — preserves keep for winter gifts. | 新鲜农产品在当季分享——加工保存品则留到冬季赠予。 | community |
 | `community.person.camille.role` | keeps the shared pantry | 照看共享储藏室 | community |
 | `community.person.noa.role` | collects seed stories | 收集种子的故事 | community |
@@ -691,6 +720,13 @@ A second reading on 13 November 2026 compared the Chinese (Simplified) texts wit
 | `season.winter.passage.title` | Quiet is another kind of work | 安静也是另一种工作 | season |
 | `season.winter.passage.voice` | I have drawn my energy inward. Beneath cover and bark, many lives wait without becoming absent. | 我已将能量收回体内。在覆盖物和树皮之下，许多生命正在等待，却并没有消失。 | season |
 | `guild.heading` | Design connections | 设计关联 | guild |
+| `guild.relationships` | Relationships in your garden | 你花园里的关系 | guild |
+| `relationship.help.water` | water | 水 | relationship |
+| `relationship.help.nutrients` | nutrients | 养分 | relationship |
+| `relationship.help.cover` | soil cover | 土壤覆盖 | relationship |
+| `relationship.help.shelter` | shelter | 庇护 | relationship |
+| `relationship.help.pollination` | pollination | 授粉 | relationship |
+| `relationship.help.learning` | shared learning | 共同学习 | relationship |
 | `guild.discovered` | Connection discovered! | 发现关联！ | guild |
 | `guild.review` | A design connection in your garden | 花园中的一项设计关联 | guild |
 | `guild.shareBadge` | +1 game share | +1游戏参与点 | guild |

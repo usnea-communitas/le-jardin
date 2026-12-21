@@ -11,7 +11,7 @@ import { loadGameClass } from "./game-logic.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const source = await readFile(path.join(root, "Permaculture Garden v2.dc.html"), "utf8");
-const MODULES = { economy: "PermacultureEconomy", "community-table": "PermacultureCommunityTable", seasons: "PermacultureSeasons", acts: "PermacultureActs", wildlife: "PermacultureWildlife", album: "PermacultureAlbum" };
+const MODULES = { economy: "PermacultureEconomy", "community-table": "PermacultureCommunityTable", seasons: "PermacultureSeasons", acts: "PermacultureActs", wildlife: "PermacultureWildlife", album: "PermacultureAlbum", relationships: "PermacultureRelationships" };
 
 // The page loads every rule module, deferred so it does not hold up the first
 // paint, and the loading shell starts the game only after them.
@@ -37,13 +37,14 @@ vm.createContext(sandbox);
 for (const file of Object.keys(MODULES)) vm.runInContext(await readFile(path.join(root, "lib", file + ".js"), "utf8"), sandbox, { filename: `lib/${file}.js` });
 sandbox.__GameComponent = await loadGameClass(root, sandbox);
 const game = new sandbox.__GameComponent({});
-const economy = sandbox.PermacultureEconomy, table = sandbox.PermacultureCommunityTable, seasons = sandbox.PermacultureSeasons, acts = sandbox.PermacultureActs, wildlife = sandbox.PermacultureWildlife;
+const economy = sandbox.PermacultureEconomy, table = sandbox.PermacultureCommunityTable, seasons = sandbox.PermacultureSeasons, acts = sandbox.PermacultureActs, wildlife = sandbox.PermacultureWildlife, relationships = sandbox.PermacultureRelationships;
 assert.equal(game.rules.economy, economy);
 assert.equal(game.rules.table, table);
 assert.equal(game.rules.seasons, seasons);
 assert.equal(game.rules.acts, acts);
 assert.equal(game.rules.wildlife, wildlife);
 assert.equal(game.rules.album, sandbox.PermacultureAlbum);
+assert.equal(game.rules.relationships, relationships);
 
 const keys = object => Object.keys(object);
 // the game and its modules run in their own realm: compare plain copies
@@ -84,6 +85,20 @@ for (const gift of game.giftPool) {
   assert.ok(game.communityPeople[gift.person || table.DEFAULT_GIVER], `${gift.person} is a neighbour`);
 }
 for (const season of seasons.ORDER) assert.ok(table.firstOffers(game.giftPool, season).length > 0, `the table has something in ${season}`);
+
+// Gifts: every kind has its answer and what became of it, every produce a kind
+eq(keys(game.giftWords), [...table.GIFT_KINDS], "every kind of gift has its words");
+const giftTexts = keys(game.giftWords).flatMap(kind => { words(game.giftWords[kind].reply, `${kind} reply`); words(game.giftWords[kind].became, `${kind} became`); return [game.giftWords[kind].reply, game.giftWords[kind].became]; });
+assert.equal(new Set(giftTexts).size, giftTexts.length, "no two gifts are told in the same words");
+giftTexts.forEach(text => assert.ok(!/€|\b(points?|tokens?|euros?|earn|reward|score)\b/i.test(text), `a gift is never paid: ${text}`));
+eq(keys(table.PRODUCE_KINDS).sort(), keys(game.produceMeta).sort(), "every produce is a kind of gift");
+
+// Relationships: every kind, connection and help has its words
+eq(keys(game.linkLabels), relationships.CLOSE.map(rule => rule.kind));
+relationships.CLOSE.forEach(rule => { words(game.linkLabels[rule.kind], rule.kind); [...rule.from, ...rule.to].forEach(type => isType(type, `relationship ${rule.kind}`)); });
+eq(game.guildDefs.map(def => [def.key, def.types]), Object.entries(relationships.CONNECTIONS).map(([key, rule]) => [key, rule.types]), "the design connections and their rules agree");
+eq(keys(game.helpDefs), [...relationships.HELPS]);
+for (const help of relationships.HELPS) { words(game.helpDefs[help].word, `help ${help}`); assert.ok(game.uiIcon(game.helpDefs[help].icon, 16), `help ${help} has an icon`); }
 
 // Seasons: crops and planting windows
 assert.equal(game.cropDefs, seasons.CROPS);
@@ -138,6 +153,7 @@ for (const pest of game.pestPressures) {
 assert.ok(!/when:\((?:c|st)\)=>/.test(source), "story and unlock conditions live in lib/");
 assert.ok(!/TREE_MATURITY=\d|BIENNIAL=\[|cropDefs=\{|buildUses=\{/.test(source), "season and build tables live in lib/");
 assert.ok(!/price:\d+,barter:/.test(source), "prices live in lib/economy.js");
+assert.ok(!/\{kind:'(?:soil|water|food|habitat)',from:/.test(source), "who helps whom, and how close, lives in lib/relationships.js");
 assert.ok(!/needs:\[\[/.test(source), "what neighbours need lives in lib/wildlife.js");
 
 // …and asks them: the same answers through the game and from the rules

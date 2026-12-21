@@ -108,11 +108,11 @@ try {
   await page.waitForTimeout(220);
   await dismissGarden();
   check(await textVisible('Turn to the next season'), 'sharing a genuine harvest surplus advances the journey');
-  check(await textVisible('Camille will add cherries'), 'the gift reaches a fitting community character with a distinct response');
+  check(await textVisible('These go into a clafoutis for everyone who helps in the garden today.'), 'the gift reaches a fitting community character with a distinct response');
   await dismissGardenReflections();
 
   await page.getByRole('button', { name: /^(Next season|Advance to)/i }).click();
-  check(await textVisible('Garden challenge'), 'a seasonal transition opens a contextual garden challenge');
+  check(await page.getByRole('dialog', { name: /Garden challenge/ }).isVisible(), 'a seasonal transition opens a contextual garden challenge');
   check(await page.locator('.pg-gate-hero img').isVisible(), 'the seasonal challenge opens with its Menet passage artwork');
   await page.evaluate(() => {
     const app = window.__PERMAGARDEN_APP__;

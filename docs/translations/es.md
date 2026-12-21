@@ -280,17 +280,26 @@ A second reading on 13 November 2026 compared the Spanish texts with the English
 | `journey.challenge.voice` | Turn the season. Read what changed, then act with the whole system in mind. | Haz avanzar la estación. Observa qué ha cambiado y actúa teniendo en cuenta todo el sistema. | journey |
 | `journey.complete.eyebrow` | Six acts woven together | Seis acciones entrelazadas | journey |
 | `journey.complete.label` | The garden is ready to reflect | El jardín está listo para reflexionar | journey |
-| `journey.complete.why` | You have cared for soil, water, food, habitat, community and a changing season — and connected at least one useful relationship. The ending is now yours to open. | Has cuidado el suelo, el agua, los alimentos, el hábitat, la comunidad y una estación cambiante, y has conectado al menos una relación útil. Ahora puedes abrir el final que tú elijas. | journey |
+| `journey.complete.why` | You have cared for soil, water, food, habitat, community and a changing season, and at least two neighbours stand in a close relationship. The ending is now yours to open. Design connections, counted above the plot, are special pairs you can keep discovering. | Has cuidado el suelo, el agua, los alimentos, el hábitat, la comunidad y una estación cambiante, y al menos dos elementos tienen una relación de vecindad. Ahora puedes abrir el final. Las conexiones de diseño, que se cuentan sobre la parcela, son parejas especiales que puedes seguir descubriendo. | journey |
 | `journey.ready.eyebrow` | One last relationship | Una última relación | journey |
-| `journey.ready.label` | Connect what you have built | Conecta lo que has construido | journey |
-| `journey.nudge.share.title` | Now give one away | Ahora regala uno | journey |
-| `journey.nudge.share.text` | Your basket has something to spare — find it beside the community sharing table. Press Share next to it; this act asks for a gift, not a bigger harvest. | A tu cesta le sobra algo; encuéntralo junto a la mesa comunitaria para compartir. Pulsa Compartir a su lado: esta acción pide un regalo, no una cosecha mayor. | journey |
-| `journey.nudge.pick.title` | Pick the glowing cherries | Recoge las cerezas resplandecientes | journey |
-| `journey.nudge.pick.text` | Tap a glowing cherry cluster on the plot. Your basket then appears beside the community sharing table, ready to give one away. | Toca un racimo de cerezas resplandeciente en la parcela. Tu cesta aparecerá junto a la mesa comunitaria para compartir, lista para regalar una. | journey |
-| `journey.nudge.grow.title` | Grow something worth giving | Cultiva algo que merezca ser regalado | journey |
-| `journey.nudge.grow.text` | The garden is asking for a gift. Harvest a crop or pick ripe fruit first, then share one. | El jardín te pide un regalo. Primero cosecha un cultivo o recoge fruta madura y después comparte una parte. | journey |
-| `journey.nudge.season.title` | Turn to the next season | Pasar a la siguiente estación | journey |
-| `journey.nudge.season.text` | Press Next season above the plot. A challenge will meet you there — that is where the garden teaches. | Pulsa Siguiente estación sobre la parcela. Allí te espera un desafío: ahí es donde el jardín enseña. | journey |
+| `journey.ready.label` | Just one thing left: bring two elements together | Solo queda una cosa: acerca dos elementos | journey |
+| `journey.now.kicker` | Now | Ahora | journey |
+| `journey.now.place` | Now choose a place for it on the plot. | Elige un lugar para colocarlo en la parcela. | journey |
+| `journey.now.soil` | Choose compost or mulch and lay it on the bare ground. | Elige compost o acolchado y extiéndelo sobre el suelo desnudo. | journey |
+| `journey.now.water` | Add rain harvesting where a growing bed can stand close by. | Añade la recogida de lluvia donde quepa un bancal cerca. | journey |
+| `journey.now.food` | Plant something edible: a bed, a fruit tree, a herb spiral or an arch. | Planta algo comestible: un bancal, un frutal, una espiral de hierbas o un arco. | journey |
+| `journey.now.shelter` | Make room for wildlife: flowers, a bug hotel or a bird house. | Haz sitio a la fauna silvestre: flores, un hotel de insectos o una caja nido. | journey |
+| `journey.now.pick` | Pick a glowing cherry cluster from the tree. | Recoge del árbol un racimo de cerezas resplandeciente. | journey |
+| `journey.now.share` | Give one thing from your basket to the community table. | Lleva algo de tu cesta a la mesa comunitaria. | journey |
+| `journey.now.grow` | Grow and harvest something, then give one piece away. | Cultiva y cosecha algo, y luego regala una parte. | journey |
+| `journey.now.season` | Turn to the next season and meet its challenge. | Pasa a la siguiente estación y afronta su desafío. | journey |
+| `journey.now.reflect` | Look back at your first garden cycle. | Echa la vista atrás a tu primer ciclo del jardín. | journey |
+| `journey.now.connections` | Discover a design connection: two partners, side by side. | Descubre una conexión de diseño: dos elementos aliados, uno junto al otro. | journey |
+| `journey.now.gifts` | Let another gift travel to the community table. | Envía otro regalo a la mesa comunitaria. | journey |
+| `journey.now.harvest` | Something is ripe. Harvest it. | Hay algo maduro. Coséchalo. | journey |
+| `journey.now.challenges` | Turn the season and learn from another challenge. | Cambia de estación y aprende de otro desafío. | journey |
+| `journey.now.seasons` | Keep turning the seasons and watch the garden through a full year. | Sigue pasando estaciones y observa el jardín durante un año entero. | journey |
+| `journey.now.certificate` | Your garden flourishes. Open your learning certificate. | Tu jardín prospera. Abre tu certificado de aprendizaje. | journey |
 | `unlock.sharing.title` | The community table is open | La mesa comunitaria está abierta | unlock |
 | `unlock.sharing.text` | Whatever your garden can spare can now go to the table. Giving is not losing here — the shared pool is what carries this place through a bad year. | Todo lo que a tu jardín le sobre puede ir ahora a la mesa. Aquí dar no significa perder: la reserva compartida es lo que sostiene este lugar durante un mal año. | unlock |
 | `unlock.sharing.cta` | Show me the table | Enséñame la mesa | unlock |
@@ -646,6 +655,26 @@ A second reading on 13 November 2026 compared the Spanish texts with the English
 | `community.disclaimer` | “Shares” are game tokens for participation. A real fair share may be time, care, knowledge, access or surplus, without expecting equal repayment. | Las «fichas de participación» son fichas del juego por participar. Un reparto justo de verdad puede consistir en tiempo, cuidados, conocimientos, acceso o excedentes, sin esperar una devolución equivalente. | community |
 | `community.pool.explanation` | A transparent learning-game estimate: giving grows the shared pool; taking uses it. | Una estimación transparente del juego de aprendizaje: dar hace crecer la reserva comunitaria; tomar la utiliza. | community |
 | `community.fairShare` | share later · no personal payout | compartir más adelante · sin pago personal | community |
+| `community.gift.cherries.reply` | These go into a clafoutis for everyone who helps in the garden today. | Con estas haremos un clafoutis para quienes ayudan hoy en el jardín. | community |
+| `community.gift.cherries.became` | The clafoutis fed the whole work-day, and three neighbours asked for the recipe. | El clafoutis dio de comer a toda la jornada de trabajo, y tres vecinos pidieron la receta. | community |
+| `community.gift.apples.reply` | A basket by the school gate, so that everyone can take one on the way home. | Una cesta junto a la puerta de la escuela, para que cada cual tome una de camino a casa. | community |
+| `community.gift.apples.became` | The children still ask whose apples those were. The pips are saved for sowing. | La clase todavía pregunta de quién eran esas manzanas. Las pepitas están guardadas para sembrar. | community |
+| `community.gift.roots.reply` | Tonight they go into the soup that simmers for the whole lane. | Esta noche irán a la sopa que se cuece para toda la calle. | community |
+| `community.gift.roots.became` | That soup lasted two evenings, and the peelings are already feeding the compost. | Aquella sopa duró dos noches, y las peladuras ya alimentan el compost. | community |
+| `community.gift.greens.reply` | Fresh leaves for the shared lunch, straight from your bed. | Hojas frescas para la comida compartida, directas de tu bancal. | community |
+| `community.gift.greens.became` | The shared lunch has become a habit. Everyone brings one thing from their own garden. | La comida compartida ya es costumbre. Cada cual trae algo de su propio jardín. | community |
+| `community.gift.herbs.reply` | One bunch will hang by the stove, the rest goes from door to door. | Un manojo colgará junto al fogón; el resto irá de puerta en puerta. | community |
+| `community.gift.herbs.became` | Your herbs went into the bread from the village oven. The scent filled the whole square. | Tus hierbas acabaron en el pan del horno del pueblo. El aroma llenó toda la plaza. | community |
+| `community.gift.jar.reply` | This jar will wait for a day when the beds have nothing to give. | Este tarro esperará un día en que los bancales no tengan nada que dar. | community |
+| `community.gift.jar.became` | Your jar was opened on a grey evening and went round the whole table. | Tu tarro se abrió una tarde gris y dio la vuelta a toda la mesa. | community |
+| `community.gift.dried.reply` | Light to carry and slow to spoil. Some of it will travel on to the farms up the hill. | Pesa poco y dura mucho. Una parte seguirá camino hasta las granjas de la colina. | community |
+| `community.gift.dried.became` | What you dried travelled as far as the next village. | Lo que secaste viajó hasta el pueblo de al lado. | community |
+| `community.gift.seed.reply` | It gets a label with the place and the season, so its story stays with it. | Llevará una etiqueta con el lugar y la estación, para que su historia la acompañe. | community |
+| `community.gift.seed.became` | Your seed now waits in two other gardens. If one has a bad year, the other still keeps it. | Tu semilla espera ahora en otros dos jardines. Si uno tiene un mal año, el otro la conserva. | community |
+| `community.gift.division.reply` | There is a bare corner by the school waiting for exactly this. | Hay un rincón desnudo junto a la escuela que espera justo esto. | community |
+| `community.gift.division.became` | The bare corner by the school is cared for now, and it began with your share. | El rincón desnudo junto a la escuela ya tiene quien lo cuide, y empezó con lo que compartiste. | community |
+| `community.gift.element.reply` | A new garden is just starting nearby. This will stand well there. | Cerca de aquí empieza un jardín nuevo. Allí estará muy bien. | community |
+| `community.gift.element.became` | It found its place in the new garden, and the neighbours there already look after it. | Encontró su sitio en el jardín nuevo, y el vecindario ya lo cuida. | community |
 | `community.freshRule` | Fresh produce is shared in its season — preserves keep for winter gifts. | Los productos frescos se comparten en su temporada; las conservas se guardan para los regalos de invierno. | community |
 | `community.person.camille.role` | keeps the shared pantry | cuida la despensa compartida | community |
 | `community.person.noa.role` | collects seed stories | recopila historias de semillas | community |
@@ -703,6 +732,13 @@ A second reading on 13 November 2026 compared the Spanish texts with the English
 | `season.winter.passage.title` | Quiet is another kind of work | La quietud también es una forma de trabajo | season |
 | `season.winter.passage.voice` | I have drawn my energy inward. Beneath cover and bark, many lives wait without becoming absent. | He llevado mi energía hacia dentro. Bajo la cobertura y la corteza, muchas vidas esperan sin desaparecer. | season |
 | `guild.heading` | Design connections | Conexiones de diseño | guild |
+| `guild.relationships` | Relationships in your garden | Relaciones en tu jardín | guild |
+| `relationship.help.water` | water | agua | relationship |
+| `relationship.help.nutrients` | nutrients | nutrientes | relationship |
+| `relationship.help.cover` | soil cover | cobertura del suelo | relationship |
+| `relationship.help.shelter` | shelter | refugio | relationship |
+| `relationship.help.pollination` | pollination | polinización | relationship |
+| `relationship.help.learning` | shared learning | aprendizaje compartido | relationship |
 | `guild.discovered` | Connection discovered! | ¡Conexión descubierta! | guild |
 | `guild.review` | A design connection in your garden | Una conexión de diseño en tu jardín | guild |
 | `guild.shareBadge` | +1 game share | +1 ficha de participación | guild |

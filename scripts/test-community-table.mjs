@@ -83,4 +83,16 @@ for (const offer of [...st.market, { id: "z", kind: "budget", value: 80 }]) {
   assert.ok(!("given" in after) && !("goodwill" in after), "taking is help received, never counted as a gift");
 }
 
+// A gift, told apart by what it is, and what the village tells about it later
+assert.deepEqual(["cherries", "clampPotatoes", "cabbage", "sauerkraut", "driedHerbs", "bench"].map(gift => table.giftKind(gift)), ["cherries", "roots", "greens", "jar", "dried", "element"]);
+assert.equal(table.giftKind("crop_leafy", "seed"), "seed");
+assert.equal(table.giftKind("arch", "division"), "division");
+Object.values(table.PRODUCE_KINDS).forEach(kind => assert.ok(table.GIFT_KINDS.includes(kind), kind));
+const memory = [{ id: "new", gift: "apples", turn: 3 }, { id: "told", gift: "roots", turn: 1, became: true }, { id: "older", gift: "herbs", turn: 2 }, { id: "restored" }];
+assert.equal(table.giftNews(memory, 3), 2, "the latest gift of an earlier season");
+assert.equal(table.giftNews(memory, 4), 0);
+assert.equal(table.giftNews(memory.slice(1, 2), 9), -1, "each gift is told about once");
+assert.equal(table.giftNews([{ id: "restored" }], 9), -1, "a note without a gift is left alone");
+assert.equal(table.giftNews(undefined, 9), -1);
+
 console.log("Community table rules OK: reciprocity, chances, which offer, the table by season, costs and taking.");

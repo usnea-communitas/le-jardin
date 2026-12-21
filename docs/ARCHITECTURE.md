@@ -36,6 +36,7 @@ The rules of the game live in six modules:
 | [`lib/acts.js`](../lib/acts.js) | `PermacultureActs` | The six acts of the guided journey, what opens when (the community table, asking the garden, wild neighbours, pests), the unlock cards, the journey's suggestions, the first cycle, a flourishing garden, when the closing scene is due and what it can truly tell of each act. |
 | [`lib/wildlife.js`](../lib/wildlife.js) | `PermacultureWildlife` | What each wild neighbour needs, who arrives and who may visit, how the residents' stories advance, and when a pest breaks out, holds the crops and settles. |
 | [`lib/album.js`](../lib/album.js) | `PermacultureAlbum` | The small pictures of the garden kept at each season change: what one holds, which twelve stay, how a saved album is checked on load, and what changed between two of them. |
+| [`lib/relationships.js`](../lib/relationships.js) | `PermacultureRelationships` | Which elements help each other and how close they must stand, the design connections, which relationships a placement has just formed, and which pair is easiest to bring together. |
 
 What every rule module promises:
 
@@ -50,7 +51,7 @@ The other helpers in `lib/` follow the same idea for their own area: `i18n.js` (
 
 ## Tests
 
-- `npm test` runs the unit tests of each rule module through `npm run test:rules`: [`scripts/test-economy.mjs`](../scripts/test-economy.mjs), [`test-community-table.mjs`](../scripts/test-community-table.mjs), [`test-seasons.mjs`](../scripts/test-seasons.mjs), [`test-acts.mjs`](../scripts/test-acts.mjs) and [`test-wildlife.mjs`](../scripts/test-wildlife.mjs). They read like the rules: *a greenhouse costs €220, or €130 with an old window and planks*; *a closed rain barrel is not a drinking place for birds*.
+- `npm test` runs the unit tests of each rule module through `npm run test:rules`: [`scripts/test-economy.mjs`](../scripts/test-economy.mjs), [`test-community-table.mjs`](../scripts/test-community-table.mjs), [`test-seasons.mjs`](../scripts/test-seasons.mjs), [`test-acts.mjs`](../scripts/test-acts.mjs), [`test-wildlife.mjs`](../scripts/test-wildlife.mjs) and [`test-relationships.mjs`](../scripts/test-relationships.mjs). They read like the rules: *a greenhouse costs €220, or €130 with an old window and planks*; *a closed rain barrel is not a drinking place for birds*.
 - [`scripts/test-rules-words.mjs`](../scripts/test-rules-words.mjs) keeps the two sides in step: the page loads every rule module before the game, every rule has its words and every word its rule, every id a rule names exists in the game, the source keeps no copy of a rule table, and the game gives the same answers as the rules.
 - The browser journeys (`npm run test:e2e:core` and the others listed in the README) play the game in Chromium, so they show that the game still asks the rules and shows their answers.
 

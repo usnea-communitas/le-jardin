@@ -82,9 +82,9 @@ assert.equal(acts.nudge(atShare, true), "share");
 assert.equal(acts.nudge({ ...atShare, cherryPicks: 2 }, false), "pick");
 assert.equal(acts.nudge(atShare, false), "grow");
 assert.equal(acts.nudge({ ...atShare, sharedActs: 1 }, false), "season", "after the gift, turn the season");
-assert.equal(acts.nudge(garden(["compost"]), true), null, "the first acts need no suggestion");
-assert.equal(acts.nudge({ ...atShare, mode: "explore" }, true), null);
-assert.equal(acts.nudge(all, true), null);
+assert.deepEqual([[], ["compost"], ["compost", "rain"], ["compost", "rain", "crop_leafy"]].map(types => acts.nudge(garden(types), true)), ["soil", "water", "food", "shelter"], "an act that asks for an element suggests itself");
+assert.equal(acts.nudge({ ...atShare, mode: "explore" }, true), null, "free play is never told what to do");
+assert.equal(acts.nudge(all, true), "relationship", "six acts done, but no two elements stand close");
 
 // Whatever was given keeps the table open; stories wait for the whole journey
 assert.equal(acts.sharingOpen(garden(["compost"])), false);
@@ -126,3 +126,21 @@ assert.deepEqual(acts.firstGift({ sharedActs: 4, firstGift: { kind: "element", k
 assert.equal(acts.firstGift({ sharedActs: 4 }, "seed", "crop_leafy"), null, "a later gift is not the first");
 
 console.log("Act rules OK: six acts, progress, what opens, unlock cards, suggestions, first cycle, finale and flourishing.");
+// …and what it suggests after the six acts
+const facts = { links: 1, values: strong, connections: 2 };
+const looked = { ...flourishing, unlocksSeen: [acts.CYCLE_SEEN] };
+assert.equal(acts.nudge(all, true, facts), "reflect", "the first cycle is complete: look back on it");
+assert.equal(acts.nudge(flourishing, true, facts), "certificate", "a flourishing garden opens its certificate");
+assert.equal(acts.nudge({ ...flourishing, endingSeen: true }, true, facts), null, "and then nothing is asked any more");
+assert.equal(acts.nudge(looked, true, { ...facts, links: 0 }), "relationship", "whatever else is done, a missing relationship comes first");
+assert.equal(acts.nudge(looked, true, { ...facts, connections: 1 }), "connections");
+assert.equal(acts.nudge({ ...looked, sharedActs: 1 }, true, facts), "gifts");
+assert.equal(acts.nudge({ ...looked, sharedActs: 1, cherryPicks: 2 }, false, facts), "pick", "nothing to give yet, but cherries hang on the tree");
+assert.equal(acts.nudge({ ...looked, sharedActs: 1 }, false, facts), "grow", "nothing to give, nothing to pick");
+assert.equal(acts.nudge({ ...looked, harvestEver: false }, false, { ...facts, ripe: true }), "harvest");
+assert.equal(acts.nudge({ ...looked, gardenEffects: { compost: 1 } }, false, facts), "challenges");
+assert.equal(acts.nudge({ ...looked, seasonTurns: 3 }, false, facts), "seasons");
+assert.equal(acts.nudge(looked, false, { ...facts, values: { ...strong, food: 44 } }), "resilience");
+assert.ok(!acts.UNLOCKS.includes(acts.CYCLE_SEEN), "looking back is not an unlock card");
+
+console.log("Act rules OK: six acts, progress, what opens, unlock cards, suggestions, first cycle and flourishing.");
