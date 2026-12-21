@@ -51,8 +51,9 @@ const FIRST_VISIT_SHARED = [
   "assets/i18n/catalog.en.json"
 ];
 // Fetched by some browsers only (Safari reads the web app manifest at once,
-// Chromium when it needs it): counted in the sum, allowed to be absent.
-export const FIRST_VISIT_SOMETIMES = ["manifest.webmanifest"];
+// Chromium when it needs it; Firefox shows the home-screen icon on the tab):
+// counted in the sum, allowed to be absent.
+export const FIRST_VISIT_SOMETIMES = ["manifest.webmanifest", "assets/icons/apple-touch-icon.png"];
 export const FIRST_VISIT = {
   phone: [...FIRST_VISIT_SHARED, "assets/story/phone/story-01-menet.webp"].sort(),
   desktop: [...FIRST_VISIT_SHARED, "assets/story/story-01-menet.webp"].sort()
