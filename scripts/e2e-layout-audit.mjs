@@ -184,7 +184,7 @@ const auditLayout = async viewport => {
 
   const plot = page.locator('#pg-garden-plot');
   const fixedGate = plot.locator('.pg-fixed-gate');
-  const emptyPrompt = page.locator('.pg-map-viewport .pg-empty-garden');
+  const emptyPrompt = page.locator('.pg-map-viewport .pg-empty-garden > div').first();
   check(await fixedGate.count() === 1, `${viewportLabel}: the fixed entrance gate has a stable selector`);
   check(await emptyPrompt.count() === 1, `${viewportLabel}: the empty-garden prompt is present`);
   const [plotRect, gateRect, promptRect] = await Promise.all([
