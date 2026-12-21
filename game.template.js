@@ -439,7 +439,7 @@ function f18(v) {
         "\n      ",
         (v.guidedJourneyVisible ? h(F, {key: 3}, f20(v)) : null),
         "\n      ",
-        h("div", {key: 5, className: "pg-panel", title: "Both choices build the same element. Shares represent contributed time and knowledge; euros the project fund. Elements with only one option ignore this switch.", style: {background: "#FBF8F1", border: "1px solid #E7DECB", borderRadius: "13px", padding: "6px 7px", display: "flex", alignItems: "center", gap: "6px", flex: "none"}},
+        h("div", {key: 5, className: "pg-panel", title: "Both choices build the same element. Shares represent contributed time and knowledge; euros the project fund. Elements with only one option ignore this switch.", style: {background: "#FBF8F1", border: "1px solid #E7DECB", borderRadius: "13px", padding: "6px 7px", display: "flex", alignItems: "center", gap: "6px", flexWrap: "wrap", flex: "none"}},
           "\n        ",
           h("span", {key: 1, style: {fontSize: "10px", fontWeight: "800", letterSpacing: ".1em", textTransform: "uppercase", color: "#655D4B", paddingLeft: "4px", flex: "none"}},
             "Pay with"),

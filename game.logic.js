@@ -3959,7 +3959,7 @@ class Component extends DCLogic {
       tiles=d.items.map((it,i)=>{const sel=selected.indexOf(i)>=0;const click=!play?null:((e)=>{e.stopPropagation();this.gateAct(d2=>{const on=(d2.selected||[]).indexOf(i)>=0;d2.selected=on?d2.selected.filter(x=>x!==i):(d2.selected.length<4?[...d2.selected,i]:d2.selected);d2.feedback=null;});});return {
         onClick:click,title:(sel?'Remove ':'Choose ')+it.t,
         style:{...abs(pos[i][0],pos[i][1],116,104),border:'2px solid '+(sel?'#6E924F':'#E1D5BE'),borderRadius:'15px',cursor:click?'pointer':'default',background:sel?'#EDF4DE':'#FFFDF6',boxShadow:sel?'0 0 0 3px rgba(110,146,79,.13)':'0 8px 17px -15px rgba(50,40,25,.6)',display:'grid',placeItems:'center'},
-        art:this.gimg(it.img),artStyle:{position:'absolute',top:'9px',left:'calc(50% - 27px)',width:'54px',height:'54px',display:'block'},
+        art:this.gimg(it.img),artStyle:{position:'absolute',top:'9px',left:'calc(50% - 27px)',width:'54px',height:'54px',display:'block',clipPath:it.img==='mg-leaves'?'inset(0 0 12% 0)':it.img==='mg-grass'?'inset(0 6% 0 0)':'none'},
         label:it.t,labelStyle:{position:'absolute',left:'7px',right:'7px',bottom:'9px',textAlign:'center',fontSize:'12px',lineHeight:'1.2',fontWeight:'800',color:'#4A4337'},
         note:sel?'✓':null,noteStyle:{position:'absolute',right:'6px',top:'5px',width:'18px',height:'18px',borderRadius:'50%',background:'#6E924F',color:'#fff',display:'grid',placeItems:'center',fontSize:'11px',fontWeight:'900'}};});
       buttons=[{label:'Build this compost pile',note:'2 greens + 2 browns',style:btn('#5E7E4A',true),onClick:()=>this.gateAct(d2=>{
@@ -4425,7 +4425,7 @@ class Component extends DCLogic {
         seedBtnStyle:{marginTop:'2px',background:menuOpen?'#5E7E4A':'#6F5530',border:'none',color:'#F7F1E3',fontSize:'10px',fontWeight:'700',padding:'2px 8px',borderRadius:'8px',cursor:'pointer',fontFamily:'inherit',boxShadow:'0 2px 6px -2px rgba(0,0,0,.4)',whiteSpace:'nowrap',display:'inline-flex',alignItems:'center',gap:'3px'},
         onSeedMenu:(e)=>{if(e&&e.stopPropagation){e.stopPropagation();}this.setState(s=>({seedMenuId:s.seedMenuId===p.id?null:p.id}));},
         seedMenuOpen:menuOpen,
-        seedMenuStyle:{position:'absolute',[p.y<38?'top':'bottom']:'calc(100% + 5px)',left:p.x>72?'auto':(p.x<20?'0':'50%'),right:p.x>72?'0':'auto',transform:p.x>72||p.x<20?'none':'translateX(-50%)',background:'#FBF8F1',border:'1.5px solid #CFE0AC',borderRadius:'14px',padding:'7px',boxShadow:'0 18px 40px -16px rgba(20,35,10,.6)',display:'flex',flexDirection:'column',gap:'4px',zIndex:90,width:'196px',animation:'pop .25s ease'},
+        seedMenuStyle:{position:'absolute',[p.y<50?'top':'bottom']:'calc(100% + 5px)',maxHeight:Math.max(120,Math.round((menuOpen?(document.querySelector('.pg-plot')||{}).clientHeight||360:360)*Math.max(p.y,100-p.y)/100-36))+'px',overflowY:'auto',left:p.x>72?'auto':(p.x<20?'0':'50%'),right:p.x>72?'0':'auto',transform:p.x>72||p.x<20?'none':'translateX(-50%)',background:'#FBF8F1',border:'1.5px solid #CFE0AC',borderRadius:'14px',padding:'7px',boxShadow:'0 18px 40px -16px rgba(20,35,10,.6)',display:'flex',flexDirection:'column',gap:'4px',zIndex:90,width:'196px',animation:'pop .25s ease'},
         seedMenu:menuOpen?['crop_potato','crop_root','crop_leafy','crop_cabbage','crop_herb'].map(ct=>{
           const wp=this.plantWindows[ct];
           const off=!!wp&&wp.s.indexOf(seasonOv)<0;
@@ -4437,7 +4437,7 @@ class Component extends DCLogic {
           return {type:ct,name:this.catalog[ct].name,art:this.sprites[ct],
             badge:wp?seasonIconSet(wp.s,10):null,
             title:off?(this.catalog[ct].name+' — '+wp.why+' Plantable: '+this.seasonList(wp.s)+'.'):('Plant '+this.catalog[ct].name+' next to the seed bank — free seed'),
-            style:{display:'flex',alignItems:'center',gap:'8px',width:'100%',padding:'4px 7px',borderRadius:'9px',background:'#fff',border:'1px solid #EBE2D0',fontFamily:'inherit',fontSize:'12px',fontWeight:'600',textAlign:'left',color:'#3A3527',cursor:off?'not-allowed':'pointer',opacity:off?.45:1,userSelect:'none'},
+            style:{display:'flex',alignItems:'center',gap:'8px',width:'100%',padding:'4px 7px',borderRadius:'9px',background:off?'#F1EADB':'#fff',border:off?'1px dashed #D8CDB6':'1px solid #EBE2D0',fontFamily:'inherit',fontSize:'12px',fontWeight:'600',textAlign:'left',color:off?'#655D4B':'#3A3527',cursor:off?'not-allowed':'pointer',userSelect:'none'},
             onPlant:plantSeed,onKeyDown:(e)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();plantSeed(e);}}};
         }):[],
         tokenStyle:{position:'absolute',left:p.x+'%',top:p.y+'%',transform:'translate(-50%,-86%)',display:'flex',flexDirection:'column',alignItems:'center',gap:'0',cursor:harvestable?'pointer':'grab',touchAction:'none',zIndex:menuOpen?85:(selected?60:Math.round(5+p.y/4))},
@@ -4601,7 +4601,7 @@ class Component extends DCLogic {
       if(isItem){ art=this.sprites[o.type];
         if(have){ badge='You have this'; badgeStyle={background:'#F6EAD6',color:'#7A5D18',fontSize:'10px',fontWeight:'700',padding:'2px 7px',borderRadius:'6px',maxWidth:'100%'}; }
         else { badge='Fills a need'; badgeStyle={background:'#EAF1DC',color:'#48653A',fontSize:'10px',fontWeight:'700',padding:'2px 7px',borderRadius:'6px',maxWidth:'100%'}; } }
-      else if(o.kind==='shares'){ art=giftEmblem('+'+o.value,'#5E7E4A'); }
+      else if(o.kind==='shares'){ art=giftEmblem('+'+o.value,'#4E6E3C'); }
       else if(mat){ art=E('img',{src:'assets/'+mat.img+'.webp',alt:'',loading:'lazy',draggable:false,style:{width:'100%',height:'100%',objectFit:'contain'}}); badge='Building material'; badgeStyle={background:'#EFE9D8',color:'#6F5530',fontSize:'10px',fontWeight:'700',padding:'2px 7px',borderRadius:'6px',maxWidth:'100%'}; }
       else { art=giftEmblem('€','#B5613A'); }
       const seasonTag=((isItem||o.kind==='material')&&o.seasons&&o.seasons.length<4)?seasonIconSet(o.seasons,10):null;
