@@ -143,4 +143,3 @@ assert.equal(acts.nudge({ ...looked, seasonTurns: 3 }, false, facts), "seasons")
 assert.equal(acts.nudge(looked, false, { ...facts, values: { ...strong, food: 44 } }), "resilience");
 assert.ok(!acts.UNLOCKS.includes(acts.CYCLE_SEEN), "looking back is not an unlock card");
 
-console.log("Act rules OK: six acts, progress, what opens, unlock cards, suggestions, first cycle and flourishing.");

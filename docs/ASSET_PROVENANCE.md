@@ -53,6 +53,14 @@ The transparent master, cropped and scaled to 900 px wide, is kept as
 (`assets/gate2-winter.webp`), which the game no longer showed, was removed on
 21 December 2026; its source is still in `art-candidates/`.
 
+### The hedgehog quiz (21 December 2026)
+
+`assets/qz-kibble.webp` (crushed dry cat biscuits) replaces the chopped nuts, which
+wildlife carers do not recommend for hedgehogs. It was painted in ElevenLabs with
+Seedream 5.5 from a text prompt (generation `AOPgipv5RUp7cWM2kRdl`), its ground made
+white, and cropped and scaled to 310 px wide. On the same day slivers of neighbouring
+pictures were removed from the edges of 20 other quiz pictures (`assets/qz-*.webp`).
+
 ## Icons
 
 `assets/icons/apple-touch-icon.png` (180 px, an iPhone's or iPad's home screen),

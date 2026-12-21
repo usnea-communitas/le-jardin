@@ -36,7 +36,7 @@ Un défi attend le groupe à chaque changement de saison. Le jeu en choisit un q
 
 **Solution.** Du sol vers le haut : *Rondins et troncs* → *Branches et brindilles* → *Feuilles et paille* → *Compost mûr* → *Terre végétale et plantes*.
 
-**Pourquoi.** Les rondins, les branches, la matière organique, le compost et le sol forment une seule séquence — pas une recette universelle éprouvée. Évite le bois traité, malade ou invasif, attends-toi à un tassement et observe si la butte aide réellement dans tes conditions.
+**Pourquoi.** Les rondins, les branches, la matière organique, le compost et la terre forment une séquence possible — pas une recette universelle éprouvée. Évite le bois traité, malade ou invasif, attends-toi à un tassement et observe si la butte aide réellement dans tes conditions.
 
 **Demandez au groupe.** Qu’observeriez-vous sur une vraie butte en bois pendant son premier été sec ?
 
@@ -91,7 +91,7 @@ Un défi attend le groupe à chaque changement de saison. Le jeu en choisit un q
 
 **Solution.** Printemps : *Chatons de saule* · Été : *Fleurs de bourrache* · Automne : *Fleurs de lierre*.
 
-**Pourquoi.** Les chatons de saule nourrissent les premiers pollinisateurs, la bourrache les accompagne pendant l’été et les fleurs de lierre leur offrent un nectar essentiel en fin d’automne.
+**Pourquoi.** Les chatons de saule nourrissent les premiers pollinisateurs, la bourrache les accompagne pendant l’été et les fleurs de lierre leur offrent un nectar tardif précieux en automne.
 
 **Demandez au groupe.** Que deviennent les pollinisateurs quand tout fleurit le même mois ?
 
@@ -140,11 +140,11 @@ Pour chaque élément, son partenaire dans un lien que le groupe a trouvé (le j
 
 - *Têtes porte-graines d’herbes sèches* → *Ranger dans la grainothèque*
 - *Têtes porte-graines de laitue encore vertes* → *Attendre et faire sécher*
-- *Gousses après la pluie du matin* → *Attendre et faire sécher*
+- *Siliques après la pluie du matin* → *Attendre et faire sécher*
 - *Lot de graines moisi* → *Écarter ce lot*
-- *Gousses de chou propres* → *Ranger dans la grainothèque*
+- *Siliques de chou propres* → *Ranger dans la grainothèque*
 
-**Pourquoi.** Conserve des graines pleinement sèches et mûres provenant de plantes adaptées à la pollinisation libre. La descendance des hybrides peut ne pas ressembler au plant parent, et les plantes à pollinisation croisée ont besoin d’un nombre suffisant de plants et d’un isolement adapté. Le risque de maladie dépend de la culture et de l’agent pathogène : des graines visiblement moisies ne doivent pas être stockées, tandis qu’un symptôme sur le plant parent ne signifie pas automatiquement que toutes les graines sont impropres.
+**Pourquoi.** Conserve des graines pleinement sèches et mûres provenant de plantes à pollinisation libre qui conviennent. La descendance des hybrides peut ne pas ressembler au plant parent, et les plantes à pollinisation croisée ont besoin d’un nombre suffisant de plants et d’un isolement adapté. Le risque de maladie dépend de la culture et de l’agent pathogène : des graines visiblement moisies ne doivent pas être stockées, tandis qu’un symptôme sur le plant parent ne signifie pas automatiquement que toutes les graines sont impropres.
 
 **Demandez au groupe.** Pourquoi la plus grosse poignée n’est-elle pas toujours la meilleure graine à garder ?
 

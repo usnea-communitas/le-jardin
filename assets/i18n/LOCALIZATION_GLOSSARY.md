@@ -141,7 +141,7 @@ Season names are lowercase in Czech, French, Spanish, Portuguese and Russian pro
 | Compost | kompost | Kompost | compost | compost | composto | компост | 堆肥 |
 | Hügelkultur bed | dřevem vyplněný vyvýšený záhon *(hügelkultur)* | Hügelbeet *(Hügelkultur)* | butte de culture sur bois *(hügelkultur)* | bancal elevado con madera *(hügelkultur)* | canteiro elevado com madeira *(hügelkultur)* | древесная холмистая грядка *(хюгелькультура)* | 木芯高畦（hügelkultur） |
 | Rain harvesting | zachytávání dešťové vody | Regenwassernutzung | récupération d’eau de pluie | captación de agua de lluvia | captação de água da chuva | сбор дождевой воды | 雨水收集 |
-| Mulch / no-dig | mulč / pěstování bez rytí | Mulch / grabenloser Anbau | paillis / culture sans bêchage | acolchado / cultivo sin labranza | cobertura morta / cultivo sem revolvimento do solo | мульча / огород без перекопки | 覆盖物／免耕种植 |
+| Mulch / no-dig | mulč / pěstování bez rytí | Mulch / Gärtnern ohne Umgraben | paillis / culture sans bêchage | acolchado / cultivo sin labranza | cobertura morta / cultivo sem revolvimento do solo | мульча / огород без перекопки | 覆盖物／免耕种植 |
 | Bug hotel | hmyzí hotel | Insektenhotel | hôtel à insectes | hotel de insectos | hotel de insetos | домик для насекомых | 昆虫旅馆 |
 | Growing arch | oblouk pro popínavé rostliny | Rankbogen | arche pour plantes grimpantes | arco para trepadoras | arco para trepadeiras | арка для вьющихся растений | 攀援植物拱架 |
 | Herb spiral | bylinková spirála | Kräuterspirale | spirale d’aromatiques | espiral de hierbas aromáticas | espiral de ervas | спиральная грядка для пряных трав | 香草螺旋花坛 |

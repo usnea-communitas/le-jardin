@@ -136,20 +136,27 @@ const kitchenState = { ...base, placed: [{ id: 'k1', type: 'kitchen', x: 50, y: 
   const { context, page } = await open(kitchenState);
   await page.evaluate(() => window.__PERMAGARDEN_APP__.openKitchen());
   await page.waitForSelector('[data-pg-dialog="kitchen"]', { timeout: 8000 });
+  const stills = [];
   const stages = [];
-  for (const key of ['simmer', 'dry', 'ferment', 'store']) {
+  const look = async key => {
     await page.evaluate(k => window.__PERMAGARDEN_APP__.selectStation(k), key);
     await page.waitForTimeout(400);
-    stages.push(await page.evaluate(async () => {
+    return page.evaluate(async () => {
       const el = document.querySelector('.pg-kit-stage-art');
       if (!el) return { tag: 'none' };
+      if (el.tagName !== 'VIDEO') return { tag: el.tagName, src: (el.currentSrc || el.src || '').split('/').pop(), shown: el.complete && el.naturalWidth > 0 };
       for (let i = 0; i < 40 && (el.paused || el.currentTime === 0); i++) {
         if (el.paused && el.play) { try { await el.play(); } catch (_) {} }
         await new Promise(r => setTimeout(r, 150));
       }
       return { tag: el.tagName, src: (el.currentSrc || el.src || '').split('/').pop(), playing: el.paused === false && el.currentTime > 0 };
-    }));
-  }
+    });
+  };
+  const keys = ['simmer', 'dry', 'ferment', 'store'];
+  for (const key of keys) stills.push(await look(key));
+  check(stills.every(s => s.tag === 'IMG' && s.shown) && new Set(stills.map(s => s.src)).size === 4, 'with reduced motion each tool is a still picture of its own', stills);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  for (const key of keys) stages.push(await look(key));
   check(stages.every(s => s.tag === 'VIDEO'), 'each tool is shown as a moving scene', stages);
   check(stages.every(s => s.playing), 'each scene actually plays', stages);
   check(new Set(stages.map(s => s.src)).size === 4, 'each tool has its own loop', stages.map(s => s.src));

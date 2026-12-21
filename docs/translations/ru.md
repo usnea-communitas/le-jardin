@@ -37,13 +37,13 @@ A second reading on 13 November 2026 compared the Russian texts with the English
 | `termHelp.pollinator` | a long-season strip of flowering habitat | полоса цветущих растений, которая служит опылителям средой обитания на протяжении долгого сезона | termHelp |
 | `termHelp.seedbank` | shared, labelled storage for locally useful seed | общее маркированное хранилище семян, подходящих для местных условий | termHelp |
 | `pillars.soil.name` | Soil | Почва | pillars |
-| `pillars.soil.tip` | Living soil {value}% — organic matter, cover and proximity all matter | Живая почва: {value}% — важны и органика, и покров, и соседство элементов | pillars |
+| `pillars.soil.tip` | Living soil {value}% — organic matter, cover and proximity all matter | Живая почва: {value} % — важны и органика, и покров, и соседство элементов | pillars |
 | `pillars.water.name` | Water | Вода | pillars |
-| `pillars.water.tip` | Water security {value}% — catch it, then connect it to plants | Обеспеченность водой: {value}% — собери её, а затем направь к растениям | pillars |
+| `pillars.water.tip` | Water security {value}% — catch it, then connect it to plants | Обеспеченность водой: {value} % — собери её, а затем направь к растениям | pillars |
 | `pillars.food.name` | Food | Пища | pillars |
-| `pillars.food.tip` | Food web {value}% — edible layers benefit from flowers and seed | Пищевая сеть: {value}% — съедобным ярусам помогают цветы и семена | pillars |
+| `pillars.food.tip` | Food web {value}% — edible layers benefit from flowers and seed | Пищевая сеть: {value} % — съедобным ярусам помогают цветы и семена | pillars |
 | `pillars.habitat.name` | Habitat | Среда обитания | pillars |
-| `pillars.habitat.tip` | Habitat {value}% — shelter works best beside food and water | Среда обитания: {value}% — укрытие лучше всего работает рядом с пищей и водой | pillars |
+| `pillars.habitat.tip` | Habitat {value}% — shelter works best beside food and water | Среда обитания: {value} % — укрытие лучше всего работает рядом с пищей и водой | pillars |
 | `pillars.sharing.name` | Sharing | Справедливое распределение | pillars |
 | `pillars.sharing.tip.one` | Fair share — {count} gift action completed | Справедливое распределение — выполнено {count} действие дарения | pillars |
 | `pillars.sharing.tip.other` | Fair share — {count} gift actions completed | Справедливое распределение — число выполненных действий дарения: {count} | pillars |
@@ -67,9 +67,9 @@ A second reading on 13 November 2026 compared the Russian texts with the English
 | `common.stayLonger` | Stay a moment longer 🌿 | Остаться ещё ненадолго 🌿 | common |
 | `common.start` | Start | Начать | common |
 | `viewSize.button` | Garden view | Вид сада | viewSize |
-| `viewSize.tooltip` | Choose how much space the garden plot uses | Выберите, сколько места занимает участок сада | viewSize |
+| `viewSize.tooltip` | Choose how much space the garden plot uses | Выбери, сколько места занимает участок сада | viewSize |
 | `viewSize.aria` | Garden view size | Размер вида сада | viewSize |
-| `viewSize.description` | Use a preset or tune the plot’s width and height. Focus gives the garden the full workspace. | Выберите готовый режим или настройте ширину и высоту участка. Режим «Фокус» отдаёт саду всё рабочее пространство. | viewSize |
+| `viewSize.description` | Use a preset or tune the plot’s width and height. Focus gives the garden the full workspace. | Выбери готовый режим или настрой ширину и высоту участка. Режим «Фокус» отдаёт саду всё рабочее пространство. | viewSize |
 | `viewSize.close` | Close garden view choices | Закрыть выбор вида сада | viewSize |
 | `viewSize.balanced` | Balanced | Сбалансированный | viewSize |
 | `viewSize.balancedHint` | tools + plot | инструменты + участок | viewSize |
@@ -81,13 +81,13 @@ A second reading on 13 November 2026 compared the Russian texts with the English
 | `viewSize.height` | Height | Высота | viewSize |
 | `viewSize.widthAria` | Adjust garden plot width | Настроить ширину садового участка | viewSize |
 | `viewSize.heightAria` | Adjust garden plot height | Настроить высоту садового участка | viewSize |
-| `viewSize.customNote` | Drag either slider. The surrounding panels stay available and become scrollable when the garden needs more room. | Передвиньте любой ползунок. Соседние панели останутся доступны, а при увеличении сада их можно будет прокручивать. | viewSize |
-| `economy.freshStall.button` | Stall · €15 | Прилавок · €15 | economy |
-| `economy.freshStall.buttonTitle` | Sell one fresh cherry cluster at the Menet village stall for €15 | Продать одну порцию свежей вишни на прилавке в деревне Menet за €15 | economy |
-| `economy.freshStall.description` | Fresh cherries can go straight to the Menet stall for €15. A kitchen is only needed to preserve them; a jar later earns €25. Selling supports the project fund but does not count as a fair-share gift. | Свежую вишню можно сразу продать на прилавке в деревне Menet за €15. Кухня нужна только для заготовок; банка позже принесёт €25. Продажа поддерживает фонд проекта, но не считается даром в рамках справедливого распределения. | economy |
+| `viewSize.customNote` | Drag either slider. The surrounding panels stay available and become scrollable when the garden needs more room. | Передвинь любой ползунок. Соседние панели останутся доступны, а при увеличении сада их можно будет прокручивать. | viewSize |
+| `economy.freshStall.button` | Stall · €15 | Прилавок · 15 € | economy |
+| `economy.freshStall.buttonTitle` | Sell one fresh cherry cluster at the Menet village stall for €15 | Продать одну порцию свежей вишни на прилавке в деревне Menet за 15 € | economy |
+| `economy.freshStall.description` | Fresh cherries can go straight to the Menet stall for €15. A kitchen is only needed to preserve them; a jar later earns €25. Selling supports the project fund but does not count as a fair-share gift. | Свежую вишню можно сразу продать на прилавке в деревне Menet за 15 €. Кухня нужна только для заготовок; банка позже принесёт 25 €. Продажа поддерживает фонд проекта, но не считается даром в рамках справедливого распределения. | economy |
 | `economy.freshStall.title` | Fresh cherries went to the village stall | Свежая вишня отправилась на деревенский прилавок | economy |
-| `economy.freshStall.note` | {name} sold fresh for €{amount}. The money supports the garden project; this sale is not a fair-share gift. | {name} продали свежими за €{amount}. Деньги поддерживают садовый проект; эта продажа не считается даром в рамках справедливого распределения. | economy |
-| `economy.freshStall.toast` | 🍒 €{amount} returned to the garden fund from fresh cherries. | 🍒 €{amount} от свежей вишни вернулись в фонд сада. | economy |
+| `economy.freshStall.note` | {name} sold fresh for €{amount}. The money supports the garden project; this sale is not a fair-share gift. | {name} продали свежими за {amount} €. Деньги поддерживают садовый проект; эта продажа не считается даром в рамках справедливого распределения. | economy |
+| `economy.freshStall.toast` | 🍒 €{amount} returned to the garden fund from fresh cherries. | 🍒 {amount} € от свежей вишни вернулись в фонд сада. | economy |
 | `insights.onlyNow` | Only this matters now | Сейчас важно только это | insights |
 | `insights.stepsAria` | Choose, place, notice | Выбрать, разместить, заметить | insights |
 | `insights.choose` | 1 · Choose | 1 · Выбрать | insights |
@@ -96,14 +96,14 @@ A second reading on 13 November 2026 compared the Russian texts with the English
 | `insights.show` | Show how the garden works | Показать, как работает сад | insights |
 | `insights.hide` | Hide the detailed garden model | Скрыть подробную модель сада | insights |
 | `economy.stall.title` | A jar went to the village stall | Банка отправилась на деревенский прилавок | economy |
-| `economy.stall.note` | {name} sold locally. €{amount} returned to the shared project fund; this is income for the garden, not a fair-share gift. | {name} продали на месте. €{amount} вернулись в общий фонд проекта; это доход сада, а не дар в рамках справедливого распределения. | economy |
-| `economy.stall.toast` | €{amount} returned to the project garden fund through the village stall. | Деревенский прилавок вернул €{amount} в фонд сада. | economy |
+| `economy.stall.note` | {name} sold locally. €{amount} returned to the shared project fund; this is income for the garden, not a fair-share gift. | {name} продали на месте. {amount} € вернулись в общий фонд проекта; это доход сада, а не дар в рамках справедливого распределения. | economy |
+| `economy.stall.toast` | €{amount} returned to the project garden fund through the village stall. | Деревенский прилавок вернул {amount} € в фонд сада. | economy |
 | `economy.stall.give` | Give | Подарить | economy |
-| `economy.stall.buttonTitle` | Sell one jar at the village stall and return €25 to the project garden fund | Продать одну банку на деревенском прилавке и вернуть €25 в фонд сада | economy |
-| `economy.stall.button` | Village stall · €25 | Деревенский прилавок · €25 | economy |
+| `economy.stall.buttonTitle` | Sell one jar at the village stall and return €25 to the project garden fund | Продать одну банку на деревенском прилавке и вернуть 25 € в фонд сада | economy |
+| `economy.stall.button` | Village stall · €25 | Деревенский прилавок · 25 € | economy |
 | `economy.stall.label` | Village stall | Деревенский прилавок | economy |
-| `economy.stall.description` | A jar can be gifted, or sold at the small village stall. A sale returns €25 to the shared project fund so the garden can keep investing. | Банку можно подарить или продать на небольшом деревенском прилавке. Продажа возвращает €25 в общий фонд проекта, чтобы сад мог продолжать развиваться. | economy |
-| `economy.stall.income` | €{amount} returned | Возвращено €{amount} | economy |
+| `economy.stall.description` | A jar can be gifted, or sold at the small village stall. A sale returns €25 to the shared project fund so the garden can keep investing. | Банку можно подарить или продать на небольшом деревенском прилавке. Продажа возвращает 25 € в общий фонд проекта, чтобы сад мог продолжать развиваться. | economy |
+| `economy.stall.income` | €{amount} returned | Возвращено {amount} € | economy |
 | `economy.stall.sales#one` | {count} jar sold | Продана {count} банка | economy |
 | `economy.stall.sales#few` | {count} jars sold | Продано {count} банки | economy |
 | `economy.stall.sales#many` | {count} jars sold | Продано {count} банок | economy |
@@ -130,7 +130,7 @@ A second reading on 13 November 2026 compared the Russian texts with the English
 | `common.spread` | Spread | Разворот | common |
 | `common.of` | of | из | common |
 | `common.given` | given | отдано | common |
-| `common.putBy` | put by | размещено | common |
+| `common.putBy` | put by | запасено | common |
 | `common.connections` | connections | связи | common |
 | `score.dialLabel` | Resilience | Устойчивость | score |
 | `score.explain` | Resilience (0–100) mostly reflects the four living layers below, plus wild neighbours, active design connections and genuine gifts. It describes this practice plot — it is not a grade for you. | Устойчивость (0–100) в основном отражает четыре живых слоя ниже, а также диких соседей, активные проектные связи и настоящие дары. Она описывает этот учебный участок — это не оценка тебе. | score |
@@ -273,7 +273,7 @@ A second reading on 13 November 2026 compared the Russian texts with the English
 | `journey.share.voice` | What leaves my gate is not lost. It becomes someone else’s beginning. | То, что покидает мои ворота, не пропадает. Оно становится чьим-то началом. | journey |
 | `journey.challenge.eyebrow` | Sixth act · Learn through change | Шестое действие · Учиться на переменах | journey |
 | `journey.challenge.label` | Turn to the next season | Перейди к следующему сезону | journey |
-| `journey.challenge.why` | Advance the season and solve one garden challenge. Your answer will leave a lasting effect. | Перейди к следующему сезону и реши одну садовую задачу. Твоё решение надолго повлияет на сад. | journey |
+| `journey.challenge.why` | Advance the season and solve one garden challenge. Your answer will leave a lasting effect. | Перейди к следующему сезону и пройди одно садовое испытание. Твоё решение надолго повлияет на сад. | journey |
 | `journey.challenge.voice` | Turn the season. Read what changed, then act with the whole system in mind. | Смени сезон. Посмотри, что изменилось, и действуй, учитывая всю систему. | journey |
 | `journey.complete.eyebrow` | Six acts woven together | Шесть действий сплелись воедино | journey |
 | `journey.complete.label` | The garden is ready to reflect | Сад готов ответить | journey |
@@ -307,7 +307,7 @@ A second reading on 13 November 2026 compared the Russian texts with the English
 | `unlock.kitchen.text` | The garden kitchen is built. Simmer, dry, ferment or simply store — press the Kitchen button in the header and decide how each harvest should last. | Садовая кухня готова. Варианты просты: медленно приготовить, высушить, заквасить или просто убрать на хранение — нажми кнопку «Кухня» вверху и реши, как сохранить каждый урожай. | unlock |
 | `unlock.kitchen.cta` | Step into the kitchen | Зайти на кухню | unlock |
 | `unlock.askGarden.title` | The garden can be asked now | Теперь сад можно спросить | unlock |
-| `unlock.askGarden.text` | You have made enough for the garden to have something of yours to look at. Press ✦ Ask the garden for help — it will read your plot and offer one thing worth trying. | Ты сделал достаточно, чтобы саду было на что посмотреть. Нажми ✦ «Попросить сад о помощи»: сад посмотрит на твой участок и предложит одну вещь, которую стоит попробовать. | unlock |
+| `unlock.askGarden.text` | You have made enough for the garden to have something of yours to look at. Press ✦ Ask the garden for help — it will read your plot and offer one thing worth trying. | Ты сделал достаточно, чтобы саду было на что посмотреть. Нажми ✦ «Попроси сад о помощи»: сад посмотрит на твой участок и предложит одну вещь, которую стоит попробовать. | unlock |
 | `unlock.askGarden.cta` | Ask the garden | Спроси сад | unlock |
 | `unlock.seedSaved.title` | A harvest of your own seed | Урожай собственных семян | unlock |
 | `unlock.seedSaved.text` | Some of what you just picked went back into the seed bank. Seed you saved yourself sows for free, ignores the season’s single packet, and can be given away. | Часть того, что ты только что собрал, вернулась в банк семян. Семена, которые ты сохранил сам, можно сеять бесплатно, они не расходуют единственный пакет на сезон, и ими можно делиться. | unlock |
@@ -315,7 +315,7 @@ A second reading on 13 November 2026 compared the Russian texts with the English
 | `unlock.kicker` | Something new is possible | Возможен новый шаг | unlock |
 | `catalog.compost.name` | Compost | Компост | catalog |
 | `catalog.compost.category` | Soil & nutrient cycling | Почва и круговорот питательных веществ | catalog |
-| `catalog.compost.description` | A three-stage bin system that turns kitchen scraps and garden waste into dark, living soil. | Система из трёх ящиков, превращающая кухонные очистки и садовые отходы в тёмную живую почву. | catalog |
+| `catalog.compost.description` | A three-stage bin system that turns kitchen scraps and garden waste into dark, crumbly compost. | Система из трёх ящиков, превращающая кухонные очистки и садовые отходы в тёмный рассыпчатый компост. | catalog |
 | `catalog.compost.why` | It keeps many local organic materials in the nutrient cycle, returning them to the soil instead of treating them as waste. Compost heaps can shelter wildlife, including hedgehogs, so check carefully before turning or forking one. | Она возвращает многие местные органические материалы в круговорот питательных веществ, отправляя их обратно в почву, а не считая отходами. В компостных кучах могут укрываться дикие животные, в том числе ежи, поэтому перед ворошением или перелопачиванием внимательно проверь кучу. | catalog |
 | `catalog.hugel.name` | Hügelkultur bed | Древесная холмистая грядка (хюгелькультура) | catalog |
 | `catalog.hugel.category` | Soil & nutrient cycling | Почва и круговорот питательных веществ | catalog |
@@ -480,7 +480,7 @@ A second reading on 13 November 2026 compared the Russian texts with the English
 | `seedLore.root.note` | A root left in the ground over winter will flower the following summer and set seed then. Both cross readily with relatives nearby, so saved seed does not always come true to the parent. | Если оставить корнеплод в земле на зиму, следующим летом он зацветёт и даст семена. Оба растения легко скрещиваются с близкими родственниками поблизости, поэтому сохранённые семена не всегда сохраняют признаки родительского растения. | seedLore |
 | `seedLore.leafy.keeps` | Lettuce runs to seed in heat, and the seed is easy to catch. | Латук стрелкуется в жару, и его семена легко собрать. | seedLore |
 | `seedLore.leafy.note` | Let one good plant bolt, let the heads dry, and the seed can be rubbed out by hand. Lettuce mostly self-pollinates, which is part of why it is a forgiving place to start saving seed. | Оставь одно хорошее растение, чтобы оно пошло в цвет, дай соцветиям высохнуть — и семена можно будет вытереть рукой. Латук в основном самоопыляется, поэтому с него удобно начинать сохранять семена. | seedLore |
-| `seedLore.cabbage.keeps` | Brassicas flower in their second year and cross with almost every relative. | Капустные цветут на второй год и скрещиваются почти со всеми родственниками. | seedLore |
+| `seedLore.cabbage.keeps` | Brassicas flower in their second year and cross with every variety of the same species. | Капустные цветут на второй год и скрещиваются со всеми сортами своего вида. | seedLore |
 | `seedLore.cabbage.note` | Kale, cabbage, broccoli, cauliflower and kohlrabi are one species and cross freely with each other — turnip is a different one and does not. Isolation follows the species, not the name on the packet, and the distance you need varies with wind, insects and what your neighbours grow — a reason seed libraries and hand pollination exist at all. | Кале, кочанная капуста, брокколи, цветная капуста и кольраби относятся к одному виду и свободно скрещиваются друг с другом, а репа — к другому и не скрещивается с ними. Изоляция зависит от вида, а не от названия на пакетике; необходимое расстояние меняется в зависимости от ветра, насекомых и того, что выращивают соседи, — поэтому вообще существуют семенные библиотеки и ручное опыление. | seedLore |
 | `seedLore.herb.keeps` | Most culinary herbs give seed generously at the end of summer. | Большинство кулинарных трав щедро дают семена в конце лета. | seedLore |
 | `seedLore.herb.note` | Dill, coriander and chervil set seed within one season and are among the simplest to save. Perennial herbs are more often divided or struck from cuttings than grown from seed. | Укроп, кориандр и кервель дают семена за один сезон и относятся к самым простым культурам для их сохранения. Многолетние травы чаще делят или размножают черенками, чем выращивают из семян. | seedLore |
@@ -551,7 +551,7 @@ A second reading on 13 November 2026 compared the Russian texts with the English
 | `wildlife.bee.why` | A long flowering season and safe shallow water may support visiting bees. A closed rain barrel is not a drinking source, and pollination varies with crop, weather and the insects present. | Долгий сезон цветения и безопасная мелкая вода могут поддержать визиты пчёл. Закрытая бочка для дождевой воды не является источником питья, а опыление зависит от культуры, погоды и присутствующих насекомых. | wildlife |
 | `wildlife.butterfly.name` | Butterflies | Бабочки | wildlife |
 | `wildlife.butterfly.tip` | Adults need nectar; caterpillars need the right host plant for their species | Взрослым бабочкам нужен нектар, а гусеницам — подходящее кормовое растение их вида | wildlife |
-| `wildlife.butterfly.why` | Nectar flowers may feed adults, but each butterfly species also needs particular larval host plants — such as nettles for peacocks and many tortoiseshells. A generic “wild corner” cannot meet every species’ needs. | Цветы с нектаром могут кормить взрослых бабочек, но каждому виду также нужны определённые кормовые растения для личинок — например, крапива для павлиньего глаза и многих видов многоцветниц. Один общий «дикий уголок» не может удовлетворить потребности всех видов. | wildlife |
+| `wildlife.butterfly.why` | Nectar flowers may feed adults, but each butterfly species also needs particular larval host plants — such as nettles for peacocks and many tortoiseshells. A generic “wild corner” cannot meet every species’ needs. | Цветы с нектаром могут кормить взрослых бабочек, но каждому виду также нужны определённые кормовые растения для личинок — например, крапива для павлиньего глаза и крапивницы. Один общий «дикий уголок» не может удовлетворить потребности всех видов. | wildlife |
 | `wildlife.bird.name` | Birds | Птицы | wildlife |
 | `wildlife.bird.tip` | Clean shallow water and a safe nest box may suit some bird species | Чистая мелкая вода и безопасный гнездовой ящик могут подойти некоторым видам птиц | wildlife |
 | `wildlife.bird.why` | Some cavity-nesting birds may use a correctly designed box and clean shallow water. A closed rain barrel is not a drinking place, and every species has different food, territory and nesting needs. | Некоторые птицы, гнездящиеся в дуплах, могут использовать правильно спроектированный ящик и чистую мелкую воду. Закрытая бочка для дождевой воды не является местом для питья, а у каждого вида свои потребности в пище, территории и гнездовании. | wildlife |
@@ -573,7 +573,7 @@ A second reading on 13 November 2026 compared the Russian texts with the English
 | `visit.hedgehog.option.0` | Milk and bread | Молока и хлеба | visit |
 | `visit.hedgehog.option.1` | Meaty cat food | Мясного кошачьего корма | visit |
 | `visit.hedgehog.option.2` | Plain fresh water | Простой свежей воды | visit |
-| `visit.hedgehog.option.3` | Chopped unsalted nuts | Измельчённых несолёных орехов | visit |
+| `visit.hedgehog.option.3` | Crushed dry cat biscuits | Измельчённого сухого корма для кошек | visit |
 | `visit.hedgehog.fact` | Milk and bread can make hedgehogs ill. Fresh water is the safest everyday help; meaty cat or dog food may be used only as supplementary food, never as a replacement for a healthy habitat. | Молоко и хлеб могут вызвать у ежей недомогание. Свежая вода — самая безопасная повседневная помощь; мясной корм для кошек или собак можно использовать только как дополнительную пищу, а не как замену здоровой среде обитания. | visit |
 | `visit.bird.intro` | a robin keeps landing on the neighbour’s fence, watching your beds with interest! | зарянка снова и снова садится на соседский забор, с интересом поглядывая на твои грядки! | visit |
 | `visit.bird.question` | Pick the 3 foods a robin can safely find or be offered in your garden: | Выбери 3 вида пищи, которые зарянка может безопасно найти или получить в твоём саду: | visit |
@@ -583,7 +583,7 @@ A second reading on 13 November 2026 compared the Russian texts with the English
 | `visit.bird.option.3` | Whole peanuts in nesting season | Цельного арахиса в сезон гнездования | visit |
 | `visit.bird.option.4` | Salted bread | Солёного хлеба | visit |
 | `visit.bird.option.5` | Milk-soaked oats | Овсянки, размоченной в молоке | visit |
-| `visit.bird.fact` | Robins hunt invertebrates and berries. Salt is toxic to birds, they cannot digest milk — and whole peanuts can choke chicks in spring. | Зарянки охотятся на беспозвоночных и едят ягоды. Соль токсична для птиц, молоко они не переваривают, а цельный арахис весной может привести к удушью птенцов. | visit |
+| `visit.bird.fact` | Robins eat invertebrates and berries. Salt is toxic to birds, they cannot digest milk — and whole peanuts can choke chicks in spring. | Зарянки охотятся на беспозвоночных и едят ягоды. Соль токсична для птиц, молоко они не переваривают, а цельный арахис весной может привести к удушью птенцов. | visit |
 | `visit.bee.intro` | a honeybee scout is circling the neighbour’s lavender — and just noticed your garden! | медоносная пчела-разведчица кружит над соседской лавандой — и только что заметила твой сад! | visit |
 | `visit.bee.question` | Back at the hive she performs the waggle dance. What does it tell the other bees? | Вернувшись в улей, она исполняет виляющий танец. Что он сообщает другим пчёлам? | visit |
 | `visit.bee.option.0` | Direction AND distance to the flowers | Направление И расстояние до цветов | visit |
@@ -592,12 +592,12 @@ A second reading on 13 November 2026 compared the Russian texts with the English
 | `visit.bee.option.3` | That rain is coming | Что приближается дождь | visit |
 | `visit.bee.fact` | The dance angle mirrors the sun’s direction and the waggle length encodes distance — a map, danced in the dark of the hive. | Угол танца отражает направление на солнце, а продолжительность виляния кодирует расстояние — карта, станцованная в темноте улья. | visit |
 | `visit.butterfly.intro` | a peacock butterfly is sunning itself on the neighbour’s wall, eyeing your flowers! | павлиний глаз греется на солнце на соседской стене и поглядывает на твои цветы! | visit |
-| `visit.butterfly.question` | Peacock and tortoiseshell butterflies lay their eggs almost ONLY on… | Павлиний глаз и многоцветницы откладывают яйца почти ТОЛЬКО на… | visit |
+| `visit.butterfly.question` | Peacock and small tortoiseshell butterflies lay their eggs almost ONLY on… | Павлиний глаз и крапивница откладывают яйца почти ТОЛЬКО на… | visit |
 | `visit.butterfly.option.0` | Stinging nettles | Крапиву | visit |
 | `visit.butterfly.option.1` | Lavender | Лаванду | visit |
 | `visit.butterfly.option.2` | Rose leaves | Листья розы | visit |
 | `visit.butterfly.option.3` | Apple bark | Кору яблони | visit |
-| `visit.butterfly.fact` | Stinging nettle is the main larval food plant for peacocks and many tortoiseshells. Other butterfly species need different host plants, so nectar flowers alone are not enough. | Крапива — главное кормовое растение для личинок павлиньего глаза и многих многоцветниц. Другим видам бабочек нужны другие растения-хозяева, поэтому одних цветов с нектаром недостаточно. | visit |
+| `visit.butterfly.fact` | Stinging nettle is the main larval food plant for peacocks and small tortoiseshells. Other butterfly species need different host plants, so nectar flowers alone are not enough. | Крапива — главное кормовое растение для личинок павлиньего глаза и крапивницы. Другим видам бабочек нужны другие растения-хозяева, поэтому одних цветов с нектаром недостаточно. | visit |
 | `visit.ladybug.intro` | a ladybug landed on the neighbour’s bean poles — one hop from your garden! | божья коровка приземлилась на соседние бобовые жерди — всего один прыжок до твоего сада! | visit |
 | `visit.ladybug.question` | Before it pupates, one ladybug LARVA eats about how many of these aphids? | Прежде чем окуклиться, примерно сколько таких тлей съедает одна личинка божьей коровки? | visit |
 | `visit.ladybug.option.0` | About 35 | Около 35 | visit |
@@ -694,7 +694,7 @@ A second reading on 13 November 2026 compared the Russian texts with the English
 | `community.offer.rain` | A clean old barrel ready before the dry weeks | Чистая старая бочка, готовая к сухим неделям | community |
 | `community.offer.compost` | Spare market pallets for a community compost bay | Запасные рыночные поддоны для общего компостного отсека | community |
 | `community.offer.shares` | This game recognises your help at the village work-day (+2 shares) | Эта игра отмечает твою помощь на деревенском рабочем дне (+2 жетона участия) | community |
-| `community.offer.budget` | The shared garden fund can cover €80 of a useful build | Общий фонд сада может покрыть €80 полезной постройки | community |
+| `community.offer.budget` | The shared garden fund can cover €80 of a useful build | Общий фонд сада может покрыть 80 € полезной постройки | community |
 | `community.offer.planks` | Good planks saved during a fence repair | Хорошие доски, сохранённые во время ремонта забора | community |
 | `community.offer.window` | One sound window kept aside after a renovation | Одно целое окно, оставшееся после ремонта | community |
 | `community.offer.bricks` | Clean bricks left after a chimney repair | Чистые кирпичи, оставшиеся после ремонта дымохода | community |
@@ -807,7 +807,7 @@ A second reading on 13 November 2026 compared the Russian texts with the English
 | `pest.aphid.3.text` | There are ladybugs on the same stems now. I cannot tell you they will clear every one, and I would not want them to — a predator that finishes its prey has nowhere left to live. What you built was not a weapon. It was a place for something to stay long enough to matter. | Теперь на тех же стеблях появились божьи коровки. Я не могу сказать, что они уничтожат всех до одной, да и не хотела бы этого — хищнику, который съедает всю добычу, больше негде жить. Ты построил не оружие. Ты создал место, где кто-то сможет задержаться достаточно надолго, чтобы это имело значение. | pest |
 | `pest.slug.name` | Slugs | Слизни | pest |
 | `pest.slug.reading` | the cover holds water and hides them, and nothing forages here after dark | Покров удерживает воду и прячет их, а после наступления темноты здесь никто не кормится | pest |
-| `pest.slug.relief` | Lift the boards at dusk and move them on | С наступлением сумерек подними доски и перенеси слизней | pest |
+| `pest.slug.relief` | Lift the boards at dusk and move the slugs on | С наступлением сумерек подними доски и перенеси слизней | pest |
 | `pest.slug.reliefWhy` | Collecting by hand at dusk works and harms nothing else. It also has to be done again every week the cause remains. | Сбор вручную в сумерках работает и не вредит остальным обитателям сада. Но его придётся повторять каждую неделю, пока причина остаётся. | pest |
 | `pest.slug.1.title` | Silver trails across the leaves | Серебристые следы на листьях | pest |
 | `pest.slug.1.text` | By morning the young leaves had holes, and the trails were still bright across the soil. The damp cover you laid is good for much of what lives here. It is good for this, too. | К утру на молодых листьях появились дырки, а следы всё ещё блестели на почве. Влажный покров, который ты уложил, полезен для многих здешних обитателей. И для этих тоже. | pest |
@@ -897,7 +897,7 @@ A second reading on 13 November 2026 compared the Russian texts with the English
 | `book.keeping.seed.name` | Keeping seed | Сохранение семян | book |
 | `book.keeping.seed.meta` | The seed bank | Банк семян | book |
 | `book.keeping.seed.description` | The only harvest that makes next year possible. | Единственный урожай, который делает возможным следующий год. | book |
-| `book.keeping.seed.text` | Seed saved from your own garden is adapted a little to your own ground, and costs nothing to sow again. How easily it comes true varies enormously: lettuce mostly selfs and is forgiving, brassicas cross with every relative nearby, and biennials like carrot only flower in their second year. Seed given away is also the only seed that survives a bad year in one garden. | Семена, собранные в собственном саду, немного приспособлены к твоей почве, а повторный посев ничего не стоит. Насколько стабильно они сохраняют признаки, сильно различается: салат в основном самоопыляется и прощает ошибки, капустные легко скрещиваются с любыми родственниками поблизости, а двулетние культуры вроде моркови цветут только на второй год. Отданные другим семена — также единственные, что могут пережить неудачный год в одном конкретном саду. | book |
+| `book.keeping.seed.text` | Seed saved from your own garden is adapted a little to your own ground, and costs nothing to sow again. How easily it comes true varies enormously: lettuce mostly selfs and is forgiving, brassicas cross with every variety of their species nearby, and biennials like carrot only flower in their second year. Seed given away is also the safest seed: it survives a bad year in one garden. | Семена, собранные в собственном саду, немного приспособлены к твоей почве, а повторный посев ничего не стоит. Насколько стабильно они сохраняют признаки, сильно различается: салат в основном самоопыляется и прощает ошибки, капустные легко скрещиваются с любыми сортами своего вида поблизости, а двулетние культуры вроде моркови цветут только на второй год. Отданные другим семена к тому же надёжнее всего защищены: они переживут неудачный год в одном саду. | book |
 | `book.balance.reading.name` | The problem is the solution | Проблема — это решение | book |
 | `book.balance.reading.meta` | Principle | Принцип | book |
 | `book.balance.reading.description` | An outbreak names what a garden is missing. Removing the outbreak does not supply it. | Вспышка численности показывает, чего не хватает саду. Устранение вспышки этого недостатка не восполняет. | book |
@@ -905,7 +905,7 @@ A second reading on 13 November 2026 compared the Russian texts with the English
 | `book.balance.aphid.name` | Aphids and their predators | Тля и её хищники | book |
 | `book.balance.aphid.meta` | Reading an outbreak | Читаем вспышку численности | book |
 | `book.balance.aphid.description` | A sudden rise in aphid numbers is information about the garden, not only about the aphids. | Резкий рост численности тли сообщает что-то о саде, а не только о самой тле. | book |
-| `book.balance.aphid.text` | Aphid populations can build very quickly in warm weather. Where a long flowering season and dry overwintering cavities exist, predators such as some ladybird species, hoverfly larvae and lacewings may be present as well — although which species arrive, and how much difference they make, varies with place, weather and season. Broad pesticide treatments reduce those predators too, which is why an outbreak often returns worse after them. | В тёплую погоду численность тли может очень быстро расти. Там, где есть долгий сезон цветения и сухие полости для зимовки, могут появляться и хищники — например, некоторые виды божьих коровок, личинки журчалок и златоглазки. Но то, какие виды придут и насколько они повлияют на ситуацию, зависит от места, погоды и сезона. Обработка пестицидами широкого спектра уничтожает и этих хищников, поэтому после неё вспышка часто возвращается с новой силой. | book |
+| `book.balance.aphid.text` | Aphid populations can build very quickly in warm weather. Where a long flowering season and dry overwintering cavities exist, predators such as some ladybug species, hoverfly larvae and lacewings may be present as well — although which species arrive, and how much difference they make, varies with place, weather and season. Broad pesticide treatments reduce those predators too, which is why an outbreak often returns worse after them. | В тёплую погоду численность тли может очень быстро расти. Там, где есть долгий сезон цветения и сухие полости для зимовки, могут появляться и хищники — например, некоторые виды божьих коровок, личинки журчалок и златоглазки. Но то, какие виды придут и насколько они повлияют на ситуацию, зависит от места, погоды и сезона. Обработка пестицидами широкого спектра уничтожает и этих хищников, поэтому после неё вспышка часто возвращается с новой силой. | book |
 | `book.balance.slug.name` | Slugs and night foragers | Слизни и ночные кормильцы | book |
 | `book.balance.slug.meta` | Reading an outbreak | Читаем вспышку численности | book |
 | `book.balance.slug.description` | Damp cover is good for soil life. It is also good for slugs — one decision does both. | Влажный покров полезен для жизни в почве. Он полезен и слизням — одно решение делает и то и другое. | book |
@@ -1024,9 +1024,9 @@ A second reading on 13 November 2026 compared the Russian texts with the English
 | `livingLesson.candidate.share.why` | Fair share connects ecological abundance with people; it is an action, not just a score. | Справедливое распределение связывает экологическое изобилие с людьми; это действие, а не просто результат. | livingLesson |
 | `livingLesson.candidate.share.success` | Complete one sharing action. | Передай один дар. | livingLesson |
 | `livingLesson.candidate.guild.title` | Help good neighbours cooperate | Помоги хорошим соседям сотрудничать | livingLesson |
-| `livingLesson.candidate.guild.action` | Move or add related elements beside one another until their useful relationship forms an active guild. | Перемести или добавь родственные элементы рядом друг с другом, пока между ними не возникнет активная полезная связь. | livingLesson |
+| `livingLesson.candidate.guild.action` | Move or add related elements beside one another until their useful relationship forms an active design connection. | Размести рядом подходящие друг другу элементы, пока между ними не возникнет активная полезная связь. | livingLesson |
 | `livingLesson.candidate.guild.why` | Permaculture design asks what each element gives and needs, then uses placement to connect them. | Пермакультура спрашивает, что каждый элемент отдаёт и в чём нуждается, а затем связывает их с помощью размещения. | livingLesson |
-| `livingLesson.candidate.guild.success` | Discover the first active garden guild. | Открой первую активную проектную связь в саду. | livingLesson |
+| `livingLesson.candidate.guild.success` | Discover the first active design connection. | Открой первую активную проектную связь в саду. | livingLesson |
 | `livingLesson.candidate.balance.title` | Balance the living web | Уравновесь живую сеть | livingLesson |
 | `livingLesson.candidate.balance.action` | Improve the weakest relationship without removing the strongest one; watch whether the gap narrows. | Улучши самую слабую связь, не убирая самую сильную, и посмотри, сократится ли разрыв. | livingLesson |
 | `livingLesson.candidate.balance.why` | A resilient garden depends on several relationships supporting one another, not one isolated maximum. | Устойчивость сада зависит от нескольких связей, поддерживающих друг друга, а не от одной особенно сильной области. | livingLesson |
@@ -1057,7 +1057,7 @@ A second reading on 13 November 2026 compared the Russian texts with the English
 | `challenge.mulch.title` | Soil moisture rescue | Сохрани влагу в почве | challenge |
 | `challenge.mulch.principle` | Observe & conserve | Наблюдать и беречь | challenge |
 | `challenge.mulch.story` | A hot afternoon is coming. You have four barrows of mulch and six bare beds, so observation matters before action. | Приближается жаркий день. У тебя четыре тачки мульчи и шесть открытых грядок, поэтому перед действием важно понаблюдать. | challenge |
-| `challenge.mulch.prompt` | Read the moisture tags and protect the four thirsty beds first. Beds above 50% can wait until the next barrow arrives. | Изучи метки влажности и сначала защити четыре самые сухие грядки. Грядки с показателем выше 50% могут подождать следующую тачку. | challenge |
+| `challenge.mulch.prompt` | Read the moisture tags and protect the four thirsty beds first. Beds above 50% can wait until the next barrow arrives. | Изучи метки влажности и сначала защити четыре самые сухие грядки. Грядки с показателем выше 50 % могут подождать следующую тачку. | challenge |
 | `challenge.mulch.skill` | reading soil moisture and prioritising water | определять влажность почвы и расставлять приоритеты для воды | challenge |
 | `challenge.mulch.lesson` | Mulch shades soil, slows evaporation and feeds soil life. Most cultivated beds benefit from suitable cover; when materials are scarce, observe first and protect the driest, most exposed soil. | Мульча затеняет почву, замедляет испарение и питает почвенные организмы. Большинству возделываемых грядок полезен подходящий покров; когда материалов мало, сначала наблюдай и защищай самую сухую и открытую почву. | challenge |
 | `challenge.mulch.covered` | ✓ covered | ✓ покрыто | challenge |
@@ -1126,7 +1126,7 @@ A second reading on 13 November 2026 compared the Russian texts with the English
 | `challenge.rain.screen.name` | Leaf screen | Сетка для листьев | challenge |
 | `challenge.rain.screen.note` | keep debris out | не пропускает мусор | challenge |
 | `challenge.rain.barrel.name` | Covered barrel | Бочка с крышкой | challenge |
-| `challenge.rain.barrel.note` | store clean water | хранит воду | challenge |
+| `challenge.rain.barrel.note` | store the screened water | хранит воду | challenge |
 | `challenge.rain.swale.name` | Planted swale | Засаженная инфильтрационная канава | challenge |
 | `challenge.rain.swale.note` | soak overflow into soil | впитывает перелив в почву | challenge |
 | `challenge.rain.impact` | The safe rain-chain practice supports a rain-harvesting element while it remains in the garden. | Практика надёжной цепочки сбора дождевой воды поддерживает элемент сбора дождевой воды, пока он остаётся в саду. | challenge |
@@ -1338,7 +1338,7 @@ A second reading on 13 November 2026 compared the Russian texts with the English
 | `completion.strength.habitatLabel` | Connected habitat | Связанная среда обитания | completion |
 | `completion.strength.sharing` | Fair sharing | Справедливое распределение | completion |
 | `completion.reason.seasons` | Observe the design through a full turn of four seasons. | Наблюдай за дизайном в течение полного цикла из четырёх времён года. | completion |
-| `completion.reason.systems` | Bring every resilience relationship to at least 45%. | Доведи каждую связь, укрепляющую устойчивость, как минимум до 45%. | completion |
+| `completion.reason.systems` | Bring every resilience relationship to at least 45%. | Доведи каждую связь, укрепляющую устойчивость, как минимум до 45 %. | completion |
 | `completion.reason.guilds` | Keep at least two useful design connections active in the current garden. | Поддерживай активными как минимум две полезные проектные связи в текущем саду. | completion |
 | `completion.reason.sharing` | Let two genuine gifts circulate without expecting personal repayment. | Пусть два настоящих дара циркулируют без ожидания личной отдачи. | completion |
 | `completion.reason.harvest` | Grow and harvest something from this garden. | Вырасти и собери что-нибудь в этом саду. | completion |
@@ -1397,16 +1397,16 @@ A second reading on 13 November 2026 compared the Russian texts with the English
 | `garden.remove` | Remove from plot | Убрать с участка | garden |
 | `garden.give` | Give to | Подарить | garden |
 | `error.dropOutside` | Drop it on the green plot to plant it. | Перетащи это на зелёный участок, чтобы посадить. | error |
-| `error.seedBankRequired` | 🌰 Plant a Seed bank first — every crop here starts as saved community seed. | 🌰 Сначала посади банк семян — каждая культура здесь начинается с сохранённых сообществом семян. | error |
+| `error.seedBankRequired` | 🌰 Plant a Seed bank first — every crop here starts as saved community seed. | 🌰 Сначала размести банк семян — каждая культура здесь начинается с сохранённых сообществом семян. | error |
 | `error.saveUnavailable` | This browser could not save your garden. Keep this tab open, or save the garden to a file. | Браузеру не удалось сохранить твой сад. Не закрывай эту вкладку или сохрани сад в файл. | error |
 | `error.seedPacketUsed` | One seed packet of this crop is available per season — or sow from your own saved seed. Turn the season before sowing it again. | Один пакет семян этой культуры доступен за сезон — или посей свои собственные сохранённые семена. Переведи сезон, прежде чем сеять их снова. | error |
 | `error.resources` | Not enough game shares or budget — share a genuine surplus, learn through a challenge or wait for a community offering. | Недостаточно жетонов участия или бюджета — поделись настоящим излишком, учись в испытании или подожди предложения сообщества. | error |
 | `error.kitchenRequired` | 🏵 Build a Garden kitchen first — preserving needs a stove and shelves. | 🏵 Сначала построй садовую кухню — для хранения нужны плита и полки. | error |
-| `error.seedStorageRequired` | 🌰 Plant a Seed bank first — saved seed needs somewhere dry to wait. | 🌰 Сначала посади банк семян — сохранённым семенам нужно сухое место, где можно подождать. | error |
+| `error.seedStorageRequired` | 🌰 Plant a Seed bank first — saved seed needs somewhere dry to wait. | 🌰 Сначала размести банк семян — сохранённым семенам нужно сухое место, где можно подождать. | error |
 | `error.sharingLocked` | Sharing opens in the community act, after the garden has soil, water, food and habitat. | Общий доступ открывается во время действия сообщества, после того как в саду появятся почва, вода, пища и среда обитания. | error |
 | `error.cherryLocked` | The cherry surplus will glow when the community act begins. First build soil, water, food and habitat. | Излишек вишни засияет, когда начнётся действие сообщества. Сначала создай почву, воду, пищу и среду обитания. | error |
 | `error.giveLocked` | The sharing table opens in the community act. Build the garden’s four living layers first. | Стол даров открывается во время действия сообщества. Сначала создай четыре живых слоя сада. | error |
-| `error.tableContribution` | The table begins with contribution, not a vending machine. Share one real harvest or established spare, then neighbours may answer in time. | Стол начинается с вклада, а не с торгового автомата. Поделись настоящим урожаем или имеющимся запасом, и соседи со временем могут ответить. | error |
+| `error.tableContribution` | The table begins with a contribution; it is not a vending machine. Share one real harvest or established spare, then neighbours may answer in time. | Стол начинается с вклада: это не торговый автомат. Поделись настоящим урожаем или имеющимся запасом, и соседи со временем могут ответить. | error |
 | `error.tableFull` | The table is already full — take what you need first. | Стол уже полон — сначала возьми то, что тебе нужно. | error |
 | `error.checkedAlready` | You already checked since the last gift or seasonal turn. Let the community rhythm breathe before checking again. | Ты уже проверял стол после последнего дара или сезонного хода. Дай ритму сообщества немного времени, прежде чем проверять снова. | error |
 | `error.noSurplus` | Nobody has surplus right now — check back after another genuine gift or the next season. | Сейчас ни у кого нет излишков — загляни снова после следующего настоящего дара или в следующем сезоне. | error |
@@ -1518,7 +1518,7 @@ A second reading on 13 November 2026 compared the Russian texts with the English
 | `systems.missing.habitat` | Connect wildlife shelter with food, water and undisturbed cover | Соедини укрытие для диких животных с пищей, водой и нетронутым покровом | systems |
 | `systems.missing.sharing` | Let one real surplus circulate through the Menet sharing table | Передай один настоящий излишек через общий стол даров деревни Menet | systems |
 | `systems.missing.wildlife` | The design could support more kinds of wildlife — dim tiles reveal habitat relationships to explore | Проект может поддержать больше видов диких животных — затемнённые плитки показывают связи со средой обитания, которые можно исследовать | systems |
-| `systems.missing.guild` | Try placing related elements side by side — good neighbours can form a useful design connection | Попробуй разместить родственные элементы рядом — хорошие соседи могут образовать полезную проектную связь | systems |
+| `systems.missing.guild` | Try placing related elements side by side — good neighbours can form a useful design connection | Попробуй разместить подходящие друг другу элементы рядом — хорошие соседи могут образовать полезную проектную связь | systems |
 | `livingLesson.strengthen.defaultWhy` | This is currently the garden's least-supported relationship. | Сейчас это наименее поддержанная связь в саду. | livingLesson |
 | `challenge.compost.feedback.contaminant.one` | One chosen item is a contaminant. Keep plastic and cooked meat out of this simple compost. | Один из выбранных предметов загрязняет компост. Не клади пластик и приготовленное мясо в этот простой компост. | challenge |
 | `completion.status.firstCycle` | First learning cycle complete · keep tending toward flourishing | Первый учебный цикл завершён · продолжай заботиться о саде, чтобы он процветал | completion |
@@ -1734,7 +1734,7 @@ A second reading on 13 November 2026 compared the Russian texts with the English
 | `catalog.lock.shares#few` | {count} shares (you have {have}) | {count} жетона участия (у тебя {have}) | catalog |
 | `catalog.lock.shares#many` | {count} shares (you have {have}) | {count} жетонов участия (у тебя {have}) | catalog |
 | `catalog.lock.shares#other` | {count} shares (you have {have}) | {count} жетона участия (у тебя {have}) | catalog |
-| `catalog.lock.money` | €{price} (you have €{have}) | €{price} (у тебя €{have}) | catalog |
+| `catalog.lock.money` | €{price} (you have €{have}) | {price} € (у тебя {have} €) | catalog |
 | `season.preview.winter.hardy#one` | {count} hardy young crop can wait under mulch | {count} морозостойкая молодая культура может переждать под мульчей | season |
 | `season.preview.winter.hardy#few` | {count} hardy young crops can wait under mulch | {count} морозостойкие молодые культуры могут переждать под мульчей | season |
 | `season.preview.winter.hardy#many` | {count} hardy young crops can wait under mulch | {count} морозостойких молодых культур могут переждать под мульчей | season |
@@ -1744,7 +1744,7 @@ A second reading on 13 November 2026 compared the Russian texts with the English
 | `season.preview.winter.atRisk#few` | {count} other young crops remain at risk from frost | {count} другие молодые культуры под угрозой заморозков | season |
 | `season.preview.winter.atRisk#many` | {count} other young crops remain at risk from frost | {count} других молодых культур под угрозой заморозков | season |
 | `season.preview.winter.atRisk#other` | {count} other young crops remain at risk from frost | {count} другой молодой культуры под угрозой заморозков | season |
-| `season.preview.winter.protected` | the modeled young crops are protected for this turn | смоделированные молодые культуры защищены в этом ходу | season |
+| `season.preview.winter.protected` | the modelled young crops are protected for this turn | смоделированные молодые культуры защищены в этом ходу | season |
 | `community.fromPerson` |  from {person} |  (от: {person}) | community |
 | `visit.deferred.unknownName` | The visitor | Гость | visit |
 | `workshop.cover.label` | Where does this group begin? | С чего начнёт эта группа? | workshop |

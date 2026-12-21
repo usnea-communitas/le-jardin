@@ -3661,7 +3661,7 @@ class Component extends DCLogic {
     const I=this.ICONS;
     return {
       compost:{name:'Compost',group:'soil',catLabel:'Soil & nutrient cycling',accent:'#B5613A',icon:I.compost,
-        desc:'A three-stage bin system that turns kitchen scraps and garden waste into dark, living soil.',
+        desc:'A three-stage bin system that turns kitchen scraps and garden waste into dark, crumbly compost.',
         why:'It keeps many local organic materials in the nutrient cycle, returning them to the soil instead of treating them as waste. Compost heaps can shelter wildlife, including hedgehogs, so check carefully before turning or forking one.',
         attracts:['Earthworms','Beetles','Decomposer fungi']},
       hugel:{name:'Hügelkultur bed',group:'soil',catLabel:'Soil & nutrient cycling',accent:'#B5613A',icon:I.hugel,
@@ -3836,7 +3836,7 @@ class Component extends DCLogic {
       note:'A root left in the ground over winter will flower the following summer and set seed then. Both cross readily with relatives nearby, so saved seed does not always come true to the parent.'},
     crop_leafy:{keeps:'Lettuce runs to seed in heat, and the seed is easy to catch.',
       note:'Let one good plant bolt, let the heads dry, and the seed can be rubbed out by hand. Lettuce mostly self-pollinates, which is part of why it is a forgiving place to start saving seed.'},
-    crop_cabbage:{keeps:'Brassicas flower in their second year and cross with almost every relative.',
+    crop_cabbage:{keeps:'Brassicas flower in their second year and cross with every variety of the same species.',
       note:'Kale, cabbage, broccoli, cauliflower and kohlrabi are one species and cross freely with each other — turnip is a different one and does not. Isolation follows the species, not the name on the packet, and the distance you need varies with wind, insects and what your neighbours grow — a reason seed libraries and hand pollination exist at all.'},
     crop_herb:{keeps:'Most culinary herbs give seed generously at the end of summer.',
       note:'Dill, coriander and chervil set seed within one season and are among the simplest to save. Perennial herbs are more often divided or struck from cuttings than grown from seed.'}
@@ -3934,20 +3934,20 @@ class Component extends DCLogic {
   visitDefs={
     hedgehog:{intro:'a hedgehog shuffled out of the neighbour’s hedge and is sniffing at your gate!',
       q:'You want to leave it a welcome saucer. What must NEVER be in it?',
-      opts:[{label:'Milk and bread',img:'qz-milkbread'},{label:'Meaty cat food',img:'qz-catfood'},{label:'Plain fresh water',img:'qz-water'},{label:'Chopped unsalted nuts',img:'qz-nuts'}],a:0,
+      opts:[{label:'Milk and bread',img:'qz-milkbread'},{label:'Meaty cat food',img:'qz-catfood'},{label:'Plain fresh water',img:'qz-water'},{label:'Crushed dry cat biscuits',img:'qz-kibble'}],a:0,
       fact:'Milk and bread can make hedgehogs ill. Fresh water is the safest everyday help; meaty cat or dog food may be used only as supplementary food, never as a replacement for a healthy habitat.'},
     bird:{intro:'a robin keeps landing on the neighbour’s fence, watching your beds with interest!',type:'pick',
       q:'Pick the 3 foods a robin can safely find or be offered in your garden:',
       opts:[{label:'Mealworms & caterpillars',ok:1,img:'qz-mealworms'},{label:'Spiders',ok:1,img:'qz-spider'},{label:'Autumn berries',ok:1,img:'qz-berries'},{label:'Whole peanuts in nesting season',ok:0,img:'qz-peanuts'},{label:'Salted bread',ok:0,img:'qz-saltbread'},{label:'Milk-soaked oats',ok:0,img:'qz-porridge'}],
-      fact:'Robins hunt invertebrates and berries. Salt is toxic to birds, they cannot digest milk — and whole peanuts can choke chicks in spring.'},
+      fact:'Robins eat invertebrates and berries. Salt is toxic to birds, they cannot digest milk — and whole peanuts can choke chicks in spring.'},
     bee:{intro:'a honeybee scout is circling the neighbour’s lavender — and just noticed your garden!',
       q:'Back at the hive she performs the waggle dance. What does it tell the other bees?',
       opts:[{label:'Direction AND distance to the flowers',img:'qz-waggle'},{label:'That the queen is healthy',img:'qz-queen'},{label:'Where the swarm should move',img:'qz-swarm'},{label:'That rain is coming',img:'qz-raincloud'}],a:0,
       fact:'The dance angle mirrors the sun’s direction and the waggle length encodes distance — a map, danced in the dark of the hive.'},
     butterfly:{intro:'a peacock butterfly is sunning itself on the neighbour’s wall, eyeing your flowers!',seasons:['Spring','Summer'],
-      q:'Peacock and tortoiseshell butterflies lay their eggs almost ONLY on…',
+      q:'Peacock and small tortoiseshell butterflies lay their eggs almost ONLY on…',
       opts:[{label:'Stinging nettles',img:'qz-nettles'},{label:'Lavender',img:'qz-lavender'},{label:'Rose leaves',img:'qz-rosestem'},{label:'Apple bark',img:'qz-bark'}],a:0,
-      fact:'Stinging nettle is the main larval food plant for peacocks and many tortoiseshells. Other butterfly species need different host plants, so nectar flowers alone are not enough.'},
+      fact:'Stinging nettle is the main larval food plant for peacocks and small tortoiseshells. Other butterfly species need different host plants, so nectar flowers alone are not enough.'},
     ladybug:{intro:'a ladybug landed on the neighbour’s bean poles — one hop from your garden!',qArt:'qz-aphids',
       q:'Before it pupates, one ladybug LARVA eats about how many of these aphids?',
       opts:['About 35','About 350','About 3,500','None — larvae eat leaves'],a:1,
@@ -4226,7 +4226,7 @@ class Component extends DCLogic {
     slug:{name:'Slugs',noun:'slugs',
       allyName:'Night foragers',
       reading:'the cover holds water and hides them, and nothing forages here after dark',
-      relief:'Lift the boards at dusk and move them on',
+      relief:'Lift the boards at dusk and move the slugs on',
       reliefWhy:'Collecting by hand at dusk works and harms nothing else. It also has to be done again every week the cause remains.',
       beats:{
         'slug-1':{title:'Silver trails across the leaves',
@@ -4303,7 +4303,7 @@ class Component extends DCLogic {
       tags:['Potatoes','Roots','Darkness']},
     {key:'seed',name:'Keeping seed',meta:'The seed bank',art:'assets/seedbank/scene.webp',
       desc:'The only harvest that makes next year possible.',
-      why:'Seed saved from your own garden is adapted a little to your own ground, and costs nothing to sow again. How easily it comes true varies enormously: lettuce mostly selfs and is forgiving, brassicas cross with every relative nearby, and biennials like carrot only flower in their second year. Seed given away is also the only seed that survives a bad year in one garden.',
+      why:'Seed saved from your own garden is adapted a little to your own ground, and costs nothing to sow again. How easily it comes true varies enormously: lettuce mostly selfs and is forgiving, brassicas cross with every variety of their species nearby, and biennials like carrot only flower in their second year. Seed given away is also the safest seed: it survives a bad year in one garden.',
       tags:['Saving','Sharing','Adaptation']}
   ];
   balanceEntries=[
@@ -4313,7 +4313,7 @@ class Component extends DCLogic {
       tags:['Observation','Diversity','Habitat']},
     {key:'aphid',name:'Aphids and their predators',meta:'Reading an outbreak',art:'assets/pests/aphid-1.webp',
       desc:'A sudden rise in aphid numbers is information about the garden, not only about the aphids.',
-      why:'Aphid populations can build very quickly in warm weather. Where a long flowering season and dry overwintering cavities exist, predators such as some ladybird species, hoverfly larvae and lacewings may be present as well — although which species arrive, and how much difference they make, varies with place, weather and season. Broad pesticide treatments reduce those predators too, which is why an outbreak often returns worse after them.',
+      why:'Aphid populations can build very quickly in warm weather. Where a long flowering season and dry overwintering cavities exist, predators such as some ladybug species, hoverfly larvae and lacewings may be present as well — although which species arrive, and how much difference they make, varies with place, weather and season. Broad pesticide treatments reduce those predators too, which is why an outbreak often returns worse after them.',
       tags:['Ladybugs','Bug hotel','Flower strip']},
     {key:'slug',name:'Slugs and night foragers',meta:'Reading an outbreak',art:'assets/pests/slug-2.webp',
       desc:'Damp cover is good for soil life. It is also good for slugs — one decision does both.',
@@ -4563,7 +4563,8 @@ class Component extends DCLogic {
   }
   // How long until the player's hands have rested for a moment (0: they have).
   // A page that waits in a queue never opens in the middle of an action.
-  quietIn(ms=3000){const left=(this._lastInputAt||0)+ms-Date.now();return left>0?left+60:0;}
+  // A relationship that is just being drawn on the plot is seen first, too.
+  quietIn(ms=3000){const left=Math.max((this._lastInputAt||0)+ms,this._linkSeenAt||0)-Date.now();return left>0?left+60:0;}
   queueGardenReflection(ref){
     if(!ref){return;}
     const s=this.state,seen=s.gardenReflectionsSeen||[],active=s.gardenReflection;
@@ -5035,7 +5036,7 @@ class Component extends DCLogic {
     const resetMessage=this.i18n()?this.i18n().translateValue(resetSource):resetSource;
     if(meaningful&&!window.confirm(resetMessage)){return;}
     this.clearTransientWork();this.stopAllAudio();this.dragData=null;this._dragActive=false;this._gateOpening=false;this._seasonChanging=false;this._n=0;this._g=0;this._gaveJust=false;this._suppressFx=true;
-    const ns=this.freshState(false);ns.season='Summer';ns.market=this.freshMarket('Summer');ns.cherryPicks=3;ns.springSprouts=0;ns.leafPiles=0;ns.linkFx=null;ns.giftFx=null;ns.calmDoneId=null;
+    const ns=this.freshState(false);ns.season='Summer';ns.market=this.freshMarket('Summer');ns.cherryPicks=3;ns.springSprouts=0;ns.leafPiles=0;ns.linkFx=null;this._linkSeenAt=0;ns.giftFx=null;ns.calmDoneId=null;
     this.setState(ns,()=>{this.capturePreviousState();this._suppressFx=false;this.setMusicMode('garden');});
   }
   // Measured, because the words decide: English fits a laptop window, German or Polish may not.
@@ -5576,7 +5577,7 @@ class Component extends DCLogic {
     // A dialog covers the plot (a new layer or the first design connection opens
     // one, sometimes a moment later): wait until it closes, and start again if it
     // opens before the relationship could be seen.
-    const covered=()=>!!this.activeDialogKey()||(this.state.gardenReflectionQueue||[]).length>0||(this.state.guildCardQueue||[]).length>0;
+    const covered=()=>!!this.activeDialogKey()||(this.state.guildCardQueue||[]).length>0;
     const show=()=>{
       if(covered()){if(++tries<120){this._linkFxT=setTimeout(show,500);}return;}
       const plot=document.querySelector('[data-plot]'),ids=new Set((this.state.placed||[]).map(p=>p.id));
@@ -5591,6 +5592,7 @@ class Component extends DCLogic {
       };
       this._linkFxT=setTimeout(step,300);
     };
+    this._linkSeenAt=Date.now()+4200;
     this._linkFxT=setTimeout(show,350);
   }
   // An arc from the helper to its neighbour that bows out from behind the two
@@ -5784,7 +5786,7 @@ class Component extends DCLogic {
     const clauses=[];
     if(hardy){clauses.push(t('season.preview.winter.hardy',hardy>1?'{count} hardy young crops can wait under mulch':'{count} hardy young crop can wait under mulch',{count:hardy}));}
     if(greenhouse){clauses.push(t('season.preview.winter.greenhouse','leafy greens in the greenhouse can keep growing'));}
-    clauses.push(atRisk?t('season.preview.winter.atRisk',atRisk>1?'{count} other young crops remain at risk from frost':'{count} other young crop remains at risk from frost',{count:atRisk}):t('season.preview.winter.protected','the modeled young crops are protected for this turn'));
+    clauses.push(atRisk?t('season.preview.winter.atRisk',atRisk>1?'{count} other young crops remain at risk from frost':'{count} other young crop remains at risk from frost',{count:atRisk}):t('season.preview.winter.protected','the modelled young crops are protected for this turn'));
     const cjk=this.currentLocale()==='zh-CN';
     return t('season.preview.winter','Winter preview · {detail}',{detail:clauses.join(cjk?'；':'; ')+(cjk?'。':'.')});
   }
@@ -6398,6 +6400,9 @@ class Component extends DCLogic {
     const dialog=document.querySelector('[data-pg-dialog="gate"]');if(!dialog){return;}
     const from=dialog.querySelector('.pg-gate-body');
     dialog.scrollTop=0;if(from){from.scrollTop=0;}
+    // the keyboard's place on the board (keepFocus) stays, and in sight
+    const at=document.activeElement;
+    if(g.status==='play'&&at&&at!==dialog&&dialog.contains(at)){if(at.matches(':focus-visible')){at.scrollIntoView({block:'nearest'});}return;}
     const target=g.status==='won'||g.status==='lost'?dialog.querySelector('[data-pg-gate-result]'):dialog;
     try{(target||dialog).focus({preventScroll:true});}catch(_){}
   }
@@ -6906,7 +6911,7 @@ class Component extends DCLogic {
   }
   onSeeSharing(){
     const s=this.state,T=this.rules.table;
-    if(!this.reciprocityUnlocked(s)){this.setState({toast:'The table begins with contribution, not a vending machine. Share one real harvest or established spare, then neighbours may answer in time.'});return;}
+    if(!this.reciprocityUnlocked(s)){this.setState({toast:'The table begins with a contribution; it is not a vending machine. Share one real harvest or established spare, then neighbours may answer in time.'});return;}
     if(this._marketChecking){return;}
     if(T.isFull(s.market)){ this.setState({toast:'The table is already full — take what you need first.'}); return; }
     const checkKey=T.checkKey(s);
@@ -8103,7 +8108,7 @@ class Component extends DCLogic {
         if(d2.placed.length>=5){return 'won';}
       })}));
     } else if(g.key==='rain'){
-      const S={gutter:{label:'Gutter',icon:'⌁',note:'collect from the roof'},screen:{label:'Leaf screen',icon:this.uiIcon('autumn',22),note:'keep debris out'},barrel:{label:'Covered barrel',icon:'🛢️',note:'store clean water'},swale:{label:'Planted swale',icon:'🌿',note:'soak overflow into soil'}};
+      const S={gutter:{label:'Gutter',icon:'⌁',note:'collect from the roof'},screen:{label:'Leaf screen',icon:this.uiIcon('autumn',22),note:'keep debris out'},barrel:{label:'Covered barrel',icon:'🛢️',note:'store the screened water'},swale:{label:'Planted swale',icon:'🌿',note:'soak overflow into soil'}};
       progressText=d.placed.length+'/4 links complete';
       boardStyle.height='235px';boardStyle.background='linear-gradient(180deg,#DCECF2,#EFF3DF 72%,#C7D7A6 72%)';
       const chain=['roof'].concat(d.placed);const xpos=[10,30,50,70,90];

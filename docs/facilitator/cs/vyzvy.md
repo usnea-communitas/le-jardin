@@ -32,7 +32,7 @@ Výzva skupinu čeká pokaždé, když se změní roční období. Hra vybere ta
 
 *Pozoruj experimentální systémy* · **Kdy se objeví:** V zahradě je vyvýšený záhon na dřevě (hügelkultur).
 
-**Úkol.** Sestav jednu běžnou posloupnost vrstev od země nahoru a potom plánuj sledování sesedání, vlhkosti a růstu rostlin, místo abys předem počítal s úspěchem.
+**Úkol.** Sestav jednu běžnou posloupnost vrstev od země nahoru a potom naplánuj sledování sesedání, vlhkosti a růstu rostlin; s úspěchem předem nepočítej.
 
 **Řešení.** Odspodu nahoru: *Kmeny a polena* → *Větve a větvičky* → *Listí a sláma* → *Zralý kompost* → *Ornice a rostliny*.
 
@@ -138,11 +138,11 @@ Ke každému prvku jeho partner z propojení, které skupina našla (hra se ptá
 
 **Řešení.**
 
-- *Suché hlávky bylinek se semeny* → *Ulož do semínkovny*
-- *Zelené hlávky salátu se semeny* → *Počkej a usuš*
-- *Lusky po ranním dešti* → *Počkej a usuš*
+- *Suchá plodenství bylinek* → *Ulož do semínkovny*
+- *Zelená plodenství salátu* → *Počkej a usuš*
+- *Šešule po ranním dešti* → *Počkej a usuš*
 - *Plesnivá dávka osiva* → *Tuto dávku vyřaď*
-- *Čisté lusky zelí* → *Ulož do semínkovny*
+- *Čisté šešule zelí* → *Ulož do semínkovny*
 
 **Proč.** Uchovávej zcela suchá a zralá semena vhodných volně opylovaných rostlin. Potomstvo hybridů nemusí vypadat jako rodič a plodiny opylované křížem potřebují dostatek rostlin i vhodnou izolaci. Riziko chorob závisí na plodině a patogenu: viditelně plesnivé osivo se nemá skladovat, zatímco příznak na mateřské rostlině automaticky neznamená, že je každé semeno nebezpečné.
 
@@ -159,7 +159,7 @@ Ke každému prvku jeho partner z propojení, které skupina našla (hra se ptá
 Tři z těchto čtyř situací, v libovolném pořadí:
 
 - Předpověď hlásí tři horké a suché dny a mladé záhony vadnou. → *Ráno zalij do hloubky*
-- Chceš založit nový záhon na trávníku, aniž bys poškodil živou půdní síť. → *Navrstvi karton, kompost a mulč*
+- Chceš založit nový záhon na trávníku a nepoškodit přitom živou půdní síť. → *Navrstvi karton, kompost a mulč*
 - Po deštivém týdnu okusují nové sazenice slimáci. → *Chraň sazenice a pozoruj v noci*
 - V zahradě je dnes víc čerstvé listové zeleniny, než dokáže tvoje skupina sníst. → *Čerstvé rozděl a zbytek uchovej*
 

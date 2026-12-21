@@ -13,7 +13,7 @@ Le Jardin is a story-led educational browser game about designing a living perma
 | Edit | Role |
 | --- | --- |
 | `Permaculture Garden v2.dc.html` | The canonical source: template, styles and the game logic class |
-| `lib/` | The rules of the game (`economy.js`, `community-table.js`, `seasons.js`, `acts.js`, `wildlife.js`), the game's runtime (`runtime.js`), the i18n runtime, the deterministic Living Lesson engine, workshop mode and playing without a connection |
+| `lib/` | The rules of the game (`economy.js`, `community-table.js`, `seasons.js`, `acts.js`, `wildlife.js`, `relationships.js`, `album.js`), the game's runtime (`runtime.js`), the i18n runtime, the deterministic Living Lesson engine, workshop mode and playing without a connection |
 | `api/garden-reflection.js` | The only server boundary (model call, limits, fallback) |
 | `assets/` | WebP images, MP3 audio, fonts and `assets/i18n/catalog.<locale>.json` |
 | `scripts/` | Build, checks, unit tests and Playwright journeys |
