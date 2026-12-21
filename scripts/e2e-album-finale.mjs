@@ -12,6 +12,7 @@ import { chromium } from "./load-playwright.mjs";
 const require = createRequire(import.meta.url);
 const workshop = require("../lib/workshop.js");
 const gardenFile = require("../lib/garden-file.js");
+const { RESIDENTS } = require("../lib/wildlife.js");
 
 const baseUrl = process.env.GAME_URL || "http://127.0.0.1:8787/";
 const at = query => new URL(query, baseUrl).href;
@@ -29,7 +30,10 @@ const almost = {
   storySeen: true, introSeen: true, mode: "guided", journeyMoments: ["soil", "water", "food", "shelter", "challenge"], gardenEffects: { rain: 1 },
   discovered: ["mulch+herbspiral"], seenWildlife: ["worm", "fungi", "bee", "butterfly", "bird", "hedgehog", "ladybug", "beetle", "frog", "mushroom"], muted: false, playerName: "", season: "Summer", seasonTurns: 1,
   seedStock: { crop_potato: 2 }, harvestEver: true, gatesPlayed: { rain: 1 }, finaleSeen: false,
-  unlocksSeen: ["sharing", "seedbank", "kitchen", "askgarden", "seedsaved"]
+  unlocksSeen: ["sharing", "seedbank", "kitchen", "askgarden", "seedsaved"],
+  // read already: an unread chapter comes back a moment after `quiet`, over the
+  // button a slower engine (WebKit in CI) is about to click
+  residentBeatsSeen: RESIDENTS.flatMap(resident => resident.beats.map(beat => beat.id))
 };
 const { finaleSeen, ...withoutFinale } = almost;
 const finishedLongAgo = { ...withoutFinale, sharedActs: 2, journeyMoments: [...almost.journeyMoments, "share"] };
