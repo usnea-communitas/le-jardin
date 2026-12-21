@@ -274,7 +274,7 @@ A second reading on 13 November 2026 compared the Portuguese (Brazil) texts with
 | `journey.ready.eyebrow` | One last relationship | Uma última relação | journey |
 | `journey.ready.label` | Just one thing left: bring two elements together | Só falta uma coisa: aproxime dois elementos | journey |
 | `journey.now.kicker` | Now | Agora | journey |
-| `journey.now.place` | Now choose a place for it on the plot. | Escolha um lugar para colocar no terreno. | journey |
+| `journey.now.place` | Now choose a place for it on the plot. | Escolha um lugar no terreno para colocá-lo. | journey |
 | `journey.now.soil` | Choose compost or mulch and lay it on the bare ground. | Escolha composto ou cobertura morta e coloque sobre o solo nu. | journey |
 | `journey.now.water` | Add rain harvesting where a growing bed can stand close by. | Adicione a captação de chuva onde caiba um canteiro por perto. | journey |
 | `journey.now.food` | Plant something edible: a bed, a fruit tree, a herb spiral or an arch. | Plante algo comestível: um canteiro, uma árvore frutífera, uma espiral de ervas ou um arco. | journey |
@@ -590,7 +590,7 @@ A second reading on 13 November 2026 compared the Portuguese (Brazil) texts with
 | `visit.butterfly.option.1` | Lavender | Lavanda | visit |
 | `visit.butterfly.option.2` | Rose leaves | Folhas de roseira | visit |
 | `visit.butterfly.option.3` | Apple bark | Casca de macieira | visit |
-| `visit.butterfly.fact` | Stinging nettle is the main larval food plant for peacocks and small tortoiseshells. Other butterfly species need different host plants, so nectar flowers alone are not enough. | A urtiga é a principal planta alimentar das larvas das borboletas-pavão e de muitas borboletas-de-urtiga. Outras espécies de borboletas precisam de plantas hospedeiras diferentes, então apenas flores com néctar não são suficientes. | visit |
+| `visit.butterfly.fact` | Stinging nettle is the main larval food plant for peacocks and small tortoiseshells. Other butterfly species need different host plants, so nectar flowers alone are not enough. | A urtiga é a principal planta alimentar das larvas das borboletas-pavão e das borboletas-de-urtiga. Outras espécies de borboletas precisam de plantas hospedeiras diferentes, então apenas flores com néctar não são suficientes. | visit |
 | `visit.ladybug.intro` | a ladybug landed on the neighbour’s bean poles — one hop from your garden! | uma joaninha pousou nas estacas de feijão do vizinho — a um pulo do seu jardim! | visit |
 | `visit.ladybug.question` | Before it pupates, one ladybug LARVA eats about how many of these aphids? | Antes de entrar na fase de pupa, uma larva de joaninha come aproximadamente quantos destes pulgões? | visit |
 | `visit.ladybug.option.0` | About 35 | Cerca de 35 | visit |
@@ -1311,7 +1311,7 @@ A second reading on 13 November 2026 compared the Portuguese (Brazil) texts with
 | `finale.toReflection` | Reflect on this cycle → | Refletir sobre este ciclo → | finale |
 | `finale.backToReflection` | Back to my reflection | Voltar à minha reflexão | finale |
 | `finale.skip` | Skip the scene | Pular a cena | finale |
-| `finale.replay` | Watch your garden come alive | Veja seu jardim ganhar vida | finale |
+| `finale.replay` | Watch your garden come alive | Ver seu jardim ganhar vida | finale |
 | `completion.status.bare` | A bare plot — ready to begin | Um canteiro vazio — pronto para começar | completion |
 | `completion.status.beginning` | A living beginning | Um começo vivo | completion |
 | `completion.status.connections` | Connections taking shape | As conexões estão tomando forma | completion |
@@ -1493,7 +1493,7 @@ A second reading on 13 November 2026 compared the Portuguese (Brazil) texts with
 | `community.giveSelection` | 🌿 Choose an established duplicate. Your garden keeps one; the spare continues through the community. (Esc cancels) | 🌿 Escolha uma duplicata já estabelecida. Seu jardim fica com uma; a outra segue pela comunidade. (Esc cancela) | community |
 | `season.skipVoice` | You let the challenge pass, and the season turned all the same. It will be waiting above the plot whenever you want it. | Você deixou o desafio passar, e a estação mudou mesmo assim. Ele ficará esperando acima do canteiro quando você quiser. | season |
 | `season.winterMature` | Mature crops remain, but new growth pauses. | Os cultivos maduros permanecem, mas o crescimento novo faz uma pausa. | season |
-| `season.winterGreenhouse` | greenhouse salads kept growing | as saladas na estufa continuaram crescendo | season |
+| `season.winterGreenhouse` | greenhouse salads kept growing | as verduras da estufa continuaram crescendo | season |
 | `guild.undiscovered` | ✦ Undiscovered — place them side by side | ✦ Ainda não descoberto — coloque os elementos lado a lado | guild |
 | `systems.missing.soil` | Strengthen living soil — combine organic matter with nearby protective mulch | Fortaleça o solo vivo — combine matéria orgânica com cobertura morta protetora nas proximidades | systems |
 | `systems.missing.water` | Connect caught water to a nearby growing area | Conecte a água captada a uma área de cultivo próxima | systems |

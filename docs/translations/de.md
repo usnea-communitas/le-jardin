@@ -269,24 +269,24 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `journey.challenge.voice` | Turn the season. Read what changed, then act with the whole system in mind. | Wechsle die Jahreszeit. Schau, was sich verändert hat, und handle mit dem ganzen System im Blick. | journey |
 | `journey.complete.eyebrow` | Six acts woven together | Sechs verbundene Handlungen | journey |
 | `journey.complete.label` | The garden is ready to reflect | Der Garten ist bereit für deine Reflexion | journey |
-| `journey.complete.why` | You have cared for soil, water, food, habitat, community and a changing season, and at least two neighbours stand in a close relationship. The ending is now yours to open. Design connections, counted above the plot, are special pairs you can keep discovering. | Du hast dich um Boden, Wasser, Nahrung, Lebensraum, Gemeinschaft und eine wechselnde Jahreszeit gekümmert, und mindestens zwei Elemente leben in enger Nachbarschaft. Nun kannst du selbst das Ende öffnen. Gestaltungsbeziehungen, die über dem Gelände gezählt werden, sind besondere Paare, die du weiter entdecken kannst. | journey |
+| `journey.complete.why` | You have cared for soil, water, food, habitat, community and a changing season, and at least two neighbours stand in a close relationship. The ending is now yours to open. Design connections, counted above the plot, are special pairs you can keep discovering. | Du hast dich um Boden, Wasser, Nahrung, Lebensraum, Gemeinschaft und eine wechselnde Jahreszeit gekümmert, und mindestens zwei Elemente leben in enger Nachbarschaft. Nun kannst du selbst das Ende öffnen. Gestaltungsbeziehungen, die über der Fläche gezählt werden, sind besondere Paare, die du weiter entdecken kannst. | journey |
 | `journey.ready.eyebrow` | One last relationship | Eine letzte Beziehung | journey |
 | `journey.ready.label` | Just one thing left: bring two elements together | Nur eines fehlt noch: Bringe zwei Elemente zusammen | journey |
 | `journey.now.kicker` | Now | Jetzt | journey |
-| `journey.now.place` | Now choose a place for it on the plot. | Wähle auf dem Gelände einen Platz dafür. | journey |
+| `journey.now.place` | Now choose a place for it on the plot. | Wähle auf der Fläche einen Platz dafür. | journey |
 | `journey.now.soil` | Choose compost or mulch and lay it on the bare ground. | Wähle Kompost oder Mulch und bring ihn auf den nackten Boden. | journey |
-| `journey.now.water` | Add rain harvesting where a growing bed can stand close by. | Stelle eine Regenwassersammlung dorthin, wo ein Beet in der Nähe Platz hat. | journey |
+| `journey.now.water` | Add rain harvesting where a growing bed can stand close by. | Platziere die Regenwassernutzung dort, wo ein Beet in der Nähe Platz hat. | journey |
 | `journey.now.food` | Plant something edible: a bed, a fruit tree, a herb spiral or an arch. | Pflanze etwas Essbares: ein Beet, einen Obstbaum, eine Kräuterspirale oder einen Rankbogen. | journey |
 | `journey.now.shelter` | Make room for wildlife: flowers, a bug hotel or a bird house. | Schaffe Platz für Wildtiere: Blumen, ein Insektenhotel oder einen Nistkasten. | journey |
 | `journey.now.pick` | Pick a glowing cherry cluster from the tree. | Pflücke eine leuchtende Kirschgruppe vom Baum. | journey |
 | `journey.now.share` | Give one thing from your basket to the community table. | Lege etwas aus deinem Korb auf den Gabentisch. | journey |
 | `journey.now.grow` | Grow and harvest something, then give one piece away. | Baue etwas an, ernte es und verschenke einen Teil davon. | journey |
-| `journey.now.season` | Turn to the next season and meet its challenge. | Geh weiter in die nächste Jahreszeit und nimm ihre Herausforderung an. | journey |
+| `journey.now.season` | Turn to the next season and meet its challenge. | Geh weiter in die nächste Jahreszeit und nimm ihre Aufgabe an. | journey |
 | `journey.now.reflect` | Look back at your first garden cycle. | Blicke auf deinen ersten Gartenzyklus zurück. | journey |
 | `journey.now.connections` | Discover a design connection: two partners, side by side. | Entdecke eine Gestaltungsbeziehung: zwei Partner nebeneinander. | journey |
 | `journey.now.gifts` | Let another gift travel to the community table. | Schicke noch ein Geschenk auf den Gabentisch. | journey |
 | `journey.now.harvest` | Something is ripe. Harvest it. | Etwas ist reif. Ernte es. | journey |
-| `journey.now.challenges` | Turn the season and learn from another challenge. | Geh in die nächste Jahreszeit und lerne aus einer weiteren Herausforderung. | journey |
+| `journey.now.challenges` | Turn the season and learn from another challenge. | Geh in die nächste Jahreszeit und lerne aus einer weiteren Aufgabe. | journey |
 | `journey.now.seasons` | Keep turning the seasons and watch the garden through a full year. | Geh weiter durch die Jahreszeiten und beobachte den Garten ein ganzes Jahr lang. | journey |
 | `journey.now.certificate` | Your garden flourishes. Open your learning certificate. | Dein Garten gedeiht. Öffne dein Lernzertifikat. | journey |
 | `unlock.sharing.title` | The community table is open | Der Gemeinschaftstisch ist geöffnet | unlock |
@@ -724,7 +724,7 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `guild.relationships` | Relationships in your garden | Beziehungen in deinem Garten | guild |
 | `relationship.help.water` | water | Wasser | relationship |
 | `relationship.help.nutrients` | nutrients | Nährstoffe | relationship |
-| `relationship.help.cover` | soil cover | Bodenschutz | relationship |
+| `relationship.help.cover` | soil cover | Bodenbedeckung | relationship |
 | `relationship.help.shelter` | shelter | Unterschlupf | relationship |
 | `relationship.help.pollination` | pollination | Bestäubung | relationship |
 | `relationship.help.learning` | shared learning | gemeinsames Lernen | relationship |
@@ -840,7 +840,7 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `album.today` | Your garden today | Dein Garten heute | album |
 | `album.empty` | When the season turns, a small picture of your garden is kept here, so you can see how it changed. | Wenn die Jahreszeit wechselt, bleibt hier ein kleines Bild deines Gartens. So siehst du, wie er sich verändert hat. | album |
 | `album.first` | The first picture in your album. | Das erste Bild in deinem Album. | album |
-| `album.bare` | A bare plot, with room for everything. | Ein kahles Beet mit Platz für alles. | album |
+| `album.bare` | A bare plot, with room for everything. | Eine kahle Fläche mit Platz für alles. | album |
 | `album.compare` | Then and now | Damals und jetzt | album |
 | `album.then` | Then · {season} | Damals · {season} | album |
 | `album.now` | Now · {season} | Jetzt · {season} | album |
@@ -1010,7 +1010,7 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `livingLesson.candidate.share.why` | Fair share connects ecological abundance with people; it is an action, not just a score. | Gerechtes Teilen verbindet ökologischen Überfluss mit den Menschen; es ist eine Handlung, nicht nur eine Punktzahl. | livingLesson |
 | `livingLesson.candidate.share.success` | Complete one sharing action. | Schließe eine Handlung des Teilens ab. | livingLesson |
 | `livingLesson.candidate.guild.title` | Help good neighbours cooperate | Hilf guten Nachbarn, zusammenzuarbeiten | livingLesson |
-| `livingLesson.candidate.guild.action` | Move or add related elements beside one another until their useful relationship forms an active design connection. | Verschiebe oder ergänze verwandte Elemente, bis ihre nützliche Beziehung eine aktive Gestaltungsbeziehung bildet. | livingLesson |
+| `livingLesson.candidate.guild.action` | Move or add related elements beside one another until their useful relationship forms an active design connection. | Stelle passende Elemente nebeneinander, vorhandene oder neue, bis aus ihrer nützlichen Beziehung eine aktive Gestaltungsbeziehung wird. | livingLesson |
 | `livingLesson.candidate.guild.why` | Permaculture design asks what each element gives and needs, then uses placement to connect them. | Permakultur fragt, was jedes Element gibt und braucht, und verbindet sie dann durch ihre Platzierung. | livingLesson |
 | `livingLesson.candidate.guild.success` | Discover the first active design connection. | Entdecke die erste aktive Gestaltungsbeziehung im Garten. | livingLesson |
 | `livingLesson.candidate.balance.title` | Balance the living web | Bringe das lebendige Netz ins Gleichgewicht | livingLesson |
@@ -1301,7 +1301,7 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `finale.water.plain` | Here the rain can pause: {elements}. | Hier kann der Regen verweilen: {elements}. | finale |
 | `finale.food.linked` | {pair}: flowers that help the harvest nearby. | {pair}: Blüten, die der Ernte in der Nähe helfen. | finale |
 | `finale.food.plain` | Food is growing here: {elements}. | Hier wächst Essbares: {elements}. | finale |
-| `finale.shelter.plain` | Room for other lives: {elements}. | Platz für andere Leben: {elements}. | finale |
+| `finale.shelter.plain` | Room for other lives: {elements}. | Platz für andere Lebewesen: {elements}. | finale |
 | `finale.share.first` | Your first gift to the community: {gift}. | Dein erstes Geschenk an die Gemeinschaft: {gift}. | finale |
 | `finale.share.count#one` | {count} gift has gone out through your gate. | {count} Geschenk hat dein Gartentor verlassen. | finale |
 | `finale.share.count#other` | {count} gifts have gone out through your gate. | {count} Geschenke haben dein Gartentor verlassen. | finale |
@@ -1310,7 +1310,7 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `finale.toReflection` | Reflect on this cycle → | Über diesen Zyklus nachdenken → | finale |
 | `finale.backToReflection` | Back to my reflection | Zurück zur Reflexion | finale |
 | `finale.skip` | Skip the scene | Szene überspringen | finale |
-| `finale.replay` | Watch your garden come alive | Sieh zu, wie dein Garten erwacht | finale |
+| `finale.replay` | Watch your garden come alive | Zusehen, wie dein Garten erwacht | finale |
 | `completion.status.bare` | A bare plot — ready to begin | Eine kahle Fläche – bereit für den Anfang | completion |
 | `completion.status.beginning` | A living beginning | Ein lebendiger Anfang | completion |
 | `completion.status.connections` | Connections taking shape | Beziehungen nehmen Gestalt an | completion |

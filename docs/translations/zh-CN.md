@@ -588,7 +588,7 @@ A second reading on 13 November 2026 compared the Chinese (Simplified) texts wit
 | `visit.butterfly.option.1` | Lavender | 薰衣草上 | visit |
 | `visit.butterfly.option.2` | Rose leaves | 玫瑰叶上 | visit |
 | `visit.butterfly.option.3` | Apple bark | 苹果树皮上 | visit |
-| `visit.butterfly.fact` | Stinging nettle is the main larval food plant for peacocks and small tortoiseshells. Other butterfly species need different host plants, so nectar flowers alone are not enough. | 荨麻是孔雀蛱蝶和荨麻蛱蝶幼虫的主要食草植物。其他蝴蝶物种需要不同的寄主植物，因此只有蜜源花卉并不够。 | visit |
+| `visit.butterfly.fact` | Stinging nettle is the main larval food plant for peacocks and small tortoiseshells. Other butterfly species need different host plants, so nectar flowers alone are not enough. | 荨麻是孔雀蛱蝶和荨麻蛱蝶幼虫的主要寄主植物。其他蝴蝶物种需要不同的寄主植物，因此只有蜜源花卉并不够。 | visit |
 | `visit.ladybug.intro` | a ladybug landed on the neighbour’s bean poles — one hop from your garden! | 一只瓢虫落在邻居的豆架上——离你的花园只差一步！ | visit |
 | `visit.ladybug.question` | Before it pupates, one ladybug LARVA eats about how many of these aphids? | 在化蛹前，一只瓢虫幼虫大约会吃掉多少只这样的蚜虫？ | visit |
 | `visit.ladybug.option.0` | About 35 | 大约35只 | visit |
@@ -887,7 +887,7 @@ A second reading on 13 November 2026 compared the Chinese (Simplified) texts wit
 | `book.balance.aphid.name` | Aphids and their predators | 蚜虫与它们的捕食者 | book |
 | `book.balance.aphid.meta` | Reading an outbreak | 读懂种群暴发 | book |
 | `book.balance.aphid.description` | A sudden rise in aphid numbers is information about the garden, not only about the aphids. | 蚜虫数量突然增加，说明的是花园的情况，而不只是蚜虫本身。 | book |
-| `book.balance.aphid.text` | Aphid populations can build very quickly in warm weather. Where a long flowering season and dry overwintering cavities exist, predators such as some ladybug species, hoverfly larvae and lacewings may be present as well — although which species arrive, and how much difference they make, varies with place, weather and season. Broad pesticide treatments reduce those predators too, which is why an outbreak often returns worse after them. | 天气温暖时，蚜虫种群可能迅速增长。在花期漫长、又有干燥越冬缝隙的地方，一些瓢虫、食蚜蝇幼虫和草蛉等捕食者也可能出现——不过，哪些物种会到来，以及它们能带来多大影响，会随地点、天气和季节而变化。广谱农药处理也会减少这些捕食者，这就是为什么种群暴发之后往往会变得更严重。 | book |
+| `book.balance.aphid.text` | Aphid populations can build very quickly in warm weather. Where a long flowering season and dry overwintering cavities exist, predators such as some ladybug species, hoverfly larvae and lacewings may be present as well — although which species arrive, and how much difference they make, varies with place, weather and season. Broad pesticide treatments reduce those predators too, which is why an outbreak often returns worse after them. | 天气温暖时，蚜虫种群可能迅速增长。在花期漫长、又有干燥越冬缝隙的地方，一些瓢虫、食蚜蝇幼虫和草蛉等捕食者也可能出现——不过，哪些物种会到来，以及它们能带来多大影响，会随地点、天气和季节而变化。广谱农药处理也会减少这些捕食者，这就是为什么用药之后，虫害往往会卷土重来，而且更严重。 | book |
 | `book.balance.slug.name` | Slugs and night foragers | 蛞蝓与夜间觅食者 | book |
 | `book.balance.slug.meta` | Reading an outbreak | 读懂种群暴发 | book |
 | `book.balance.slug.description` | Damp cover is good for soil life. It is also good for slugs — one decision does both. | 潮湿的覆盖物有利于土壤生命，也有利于蛞蝓——一个决定同时带来了两种结果。 | book |

@@ -262,7 +262,7 @@
     "journey.ready.eyebrow": "Uma última relação",
     "journey.ready.label": "Só falta uma coisa: aproxime dois elementos",
     "journey.now.kicker": "Agora",
-    "journey.now.place": "Escolha um lugar para colocar no terreno.",
+    "journey.now.place": "Escolha um lugar no terreno para colocá-lo.",
     "journey.now.soil": "Escolha composto ou cobertura morta e coloque sobre o solo nu.",
     "journey.now.water": "Adicione a captação de chuva onde caiba um canteiro por perto.",
     "journey.now.food": "Plante algo comestível: um canteiro, uma árvore frutífera, uma espiral de ervas ou um arco.",
@@ -578,7 +578,7 @@
     "visit.butterfly.option.1": "Lavanda",
     "visit.butterfly.option.2": "Folhas de roseira",
     "visit.butterfly.option.3": "Casca de macieira",
-    "visit.butterfly.fact": "A urtiga é a principal planta alimentar das larvas das borboletas-pavão e de muitas borboletas-de-urtiga. Outras espécies de borboletas precisam de plantas hospedeiras diferentes, então apenas flores com néctar não são suficientes.",
+    "visit.butterfly.fact": "A urtiga é a principal planta alimentar das larvas das borboletas-pavão e das borboletas-de-urtiga. Outras espécies de borboletas precisam de plantas hospedeiras diferentes, então apenas flores com néctar não são suficientes.",
     "visit.ladybug.intro": "uma joaninha pousou nas estacas de feijão do vizinho — a um pulo do seu jardim!",
     "visit.ladybug.question": "Antes de entrar na fase de pupa, uma larva de joaninha come aproximadamente quantos destes pulgões?",
     "visit.ladybug.option.0": "Cerca de 35",
@@ -1307,7 +1307,7 @@
     "finale.toReflection": "Refletir sobre este ciclo →",
     "finale.backToReflection": "Voltar à minha reflexão",
     "finale.skip": "Pular a cena",
-    "finale.replay": "Veja seu jardim ganhar vida",
+    "finale.replay": "Ver seu jardim ganhar vida",
     "completion.status.bare": "Um canteiro vazio — pronto para começar",
     "completion.status.beginning": "Um começo vivo",
     "completion.status.connections": "As conexões estão tomando forma",
@@ -1491,7 +1491,7 @@
     "community.giveSelection": "🌿 Escolha uma duplicata já estabelecida. Seu jardim fica com uma; a outra segue pela comunidade. (Esc cancela)",
     "season.skipVoice": "Você deixou o desafio passar, e a estação mudou mesmo assim. Ele ficará esperando acima do canteiro quando você quiser.",
     "season.winterMature": "Os cultivos maduros permanecem, mas o crescimento novo faz uma pausa.",
-    "season.winterGreenhouse": "as saladas na estufa continuaram crescendo",
+    "season.winterGreenhouse": "as verduras da estufa continuaram crescendo",
     "guild.undiscovered": "✦ Ainda não descoberto — coloque os elementos lado a lado",
     "systems.missing.soil": "Fortaleça o solo vivo — combine matéria orgânica com cobertura morta protetora nas proximidades",
     "systems.missing.water": "Conecte a água captada a uma área de cultivo próxima",
@@ -1862,7 +1862,7 @@
     "story.chapterAria": "Capítulo {number}: {title}",
     "journey.nextStep": "Próximo passo",
     "journey.progress": "Progresso: {done}/{total} {unit}",
-    "journey.now.relationship": "Só falta uma coisa: aproxime estes dois elementos: {first} e {second}.",
+    "journey.now.relationship": "Só falta uma coisa. Aproxime estes dois elementos: {first} e {second}.",
     "journey.now.resilience": "Fortaleça a camada que mais precisa: {name}.",
     "catalog.price": "€{amount}",
     "catalog.barter": "Troca · {count} fichas de participação",
@@ -1943,14 +1943,14 @@
     "season.preview.winter": "Prévia do inverno · {detail}",
     "season.winterOutcome": "Resultado do inverno: {outcomes}.",
     "season.winterDormant": {
-      "one": "{count} cultivo coberto com cobertura morta entrou em dormência",
-      "other": "{count} cultivos cobertos com cobertura morta entraram em dormência"
+      "one": "{count} cultivo protegido com cobertura morta entrou em dormência",
+      "other": "{count} cultivos protegidos com cobertura morta entraram em dormência"
     },
     "season.winterLost": {
       "one": "{count} cultivo jovem desprotegido foi perdido para a geada",
       "other": "{count} cultivos jovens desprotegidos foram perdidos para a geada"
     },
-    "season.winterGreenhouse": "as saladas da estufa continuaram crescendo",
+    "season.winterGreenhouse": "as verduras da estufa continuaram crescendo",
     "season.winterMature": "Os cultivos maduros permanecem, mas o crescimento faz uma pausa.",
     "toast.two": "{first} {second}",
     "season.appleWaiting": {
@@ -2074,8 +2074,8 @@
     "garden.remove.change": "Remover {name} alterou {system} em {delta} pontos. {reason}",
     "garden.spring.rakeProgress": "🍂 Uma pilha rastelada — faltam {count}.",
     "garden.pest.active": {
-      "one": "🍃 Há {name} se alimentando aqui. {count} cultivo está parado em vez de crescer — nada se perde, mas nada se ganha.",
-      "other": "🍃 Há {name} se alimentando aqui. {count} cultivos estão parados em vez de crescer — nada se perde, mas nada se ganha."
+      "one": "🍃 Alimentando-se aqui: {name}. {count} cultivo está parado em vez de crescer — nada se perde, mas nada se ganha.",
+      "other": "🍃 Alimentando-se aqui: {name}. {count} cultivos estão parados em vez de crescer — nada se perde, mas nada se ganha."
     },
     "garden.pest.returned": "🍃 Retorno breve de {name}. Equilíbrio significa coexistência, não ausência permanente; como você já aprendeu esse padrão, o crescimento dos cultivos não está pausado.",
     "milestone.offering": "Oferta de marco do jogo — {name}",

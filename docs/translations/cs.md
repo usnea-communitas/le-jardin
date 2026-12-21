@@ -186,13 +186,13 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `howto.place.title` | Place an element | Umísti | howto |
 | `howto.place.text` | Pick an element from the list, then tap the spot on the plot where it should stand. | Vyber prvek ze seznamu a potom klepni na místo na pozemku, kde má stát. | howto |
 | `howto.move.title` | Move it | Přesuň | howto |
-| `howto.move.text` | Drag an element to a new spot. On a phone, tap it and choose Move on the plot. | Přetáhni prvek na nové místo. Na telefonu na něj klepni a zvol Přesunout na pozemku. | howto |
+| `howto.move.text` | Drag an element to a new spot. On a phone, tap it and choose Move on the plot. | Přetáhni prvek na nové místo. Na telefonu na něj klepni a zvol „Přesunout na pozemku“. | howto |
 | `howto.connect.title` | Connect neighbours | Propoj | howto |
 | `howto.connect.text` | Put elements that help each other side by side. A line appears once they work together. | Postav vedle sebe prvky, které si pomáhají. Jakmile začnou spolupracovat, objeví se mezi nimi linka. | howto |
 | `howto.share.title` | Share what is spare | Sdílej | howto |
 | `howto.share.text` | Give a spare element or part of the harvest to the community table. The shared pool grows and neighbours have more to offer. | Daruj prvek navíc nebo část úrody na komunitní stůl. Společná zásoba poroste a sousedé budou mít víc co nabídnout. | howto |
 | `howto.season.title` | Turn the season | Změň roční období | howto |
-| `howto.season.text` | When you are ready, press Next season above the plot. A short challenge waits there, and then the garden changes. | Až budeš chtít, stiskni nad pozemkem Další roční období. Čeká tam krátká výzva a potom se zahrada promění. | howto |
+| `howto.season.text` | When you are ready, press Next season above the plot. A short challenge waits there, and then the garden changes. | Až budeš chtít, stiskni nad pozemkem „Další roční období“. Čeká tam krátká výzva a potom se zahrada promění. | howto |
 | `howto.modes` | Two ways to play | Dva způsoby hry | howto |
 | `onboarding.openAllTools` | Open every tool instead | Raději otevřít všechny nástroje | onboarding |
 | `onboarding.returnGuided` | Return to Guided Journey | Vrátit se k provázené cestě | onboarding |
@@ -276,7 +276,7 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `journey.now.kicker` | Now | Teď | journey |
 | `journey.now.place` | Now choose a place for it on the plot. | Vyber místo na pozemku. | journey |
 | `journey.now.soil` | Choose compost or mulch and lay it on the bare ground. | Vyber kompost nebo mulč a polož ho na holou půdu. | journey |
-| `journey.now.water` | Add rain harvesting where a growing bed can stand close by. | Přidej sběr dešťové vody tam, kde bude mít poblízku místo záhon. | journey |
+| `journey.now.water` | Add rain harvesting where a growing bed can stand close by. | Přidej zachytávání dešťové vody tam, kde bude mít poblízku místo záhon. | journey |
 | `journey.now.food` | Plant something edible: a bed, a fruit tree, a herb spiral or an arch. | Zasaď něco k jídlu: záhon, ovocný strom, bylinkovou spirálu nebo oblouk s popínavkami. | journey |
 | `journey.now.shelter` | Make room for wildlife: flowers, a bug hotel or a bird house. | Dej prostor divokým sousedům: květiny, hmyzí hotel nebo ptačí budku. | journey |
 | `journey.now.pick` | Pick a glowing cherry cluster from the tree. | Utrhni ze stromu zářící trs třešní. | journey |
@@ -725,7 +725,7 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `guild.relationships` | Relationships in your garden | Vztahy v tvé zahradě | guild |
 | `relationship.help.water` | water | voda | relationship |
 | `relationship.help.nutrients` | nutrients | živiny | relationship |
-| `relationship.help.cover` | soil cover | kryt půdy | relationship |
+| `relationship.help.cover` | soil cover | půdní pokryv | relationship |
 | `relationship.help.shelter` | shelter | úkryt | relationship |
 | `relationship.help.pollination` | pollination | opylení | relationship |
 | `relationship.help.learning` | shared learning | společné učení | relationship |
@@ -1308,7 +1308,7 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `finale.water.plain` | Here the rain can pause: {elements}. | Tady se déšť může zastavit: {elements}. | finale |
 | `finale.food.linked` | {pair}: flowers that help the harvest nearby. | {pair}: květy, které pomáhají úrodě poblíž. | finale |
 | `finale.food.plain` | Food is growing here: {elements}. | Tady roste jídlo: {elements}. | finale |
-| `finale.shelter.plain` | Room for other lives: {elements}. | Místo pro další životy: {elements}. | finale |
+| `finale.shelter.plain` | Room for other lives: {elements}. | Místo pro jiné živé tvory: {elements}. | finale |
 | `finale.share.first` | Your first gift to the community: {gift}. | Tvůj první dar komunitě: {gift}. | finale |
 | `finale.share.count#one` | {count} gift has gone out through your gate. | Tvou brankou odešel {count} dar. | finale |
 | `finale.share.count#few` | {count} gifts have gone out through your gate. | Tvou brankou odešly {count} dary. | finale |

@@ -196,7 +196,7 @@ A second reading on 13 November 2026 compared the Spanish texts with the English
 | `howto.place.title` | Place an element | Colocar | howto |
 | `howto.place.text` | Pick an element from the list, then tap the spot on the plot where it should stand. | Elige un elemento de la lista y toca el lugar de la parcela donde debe estar. | howto |
 | `howto.move.title` | Move it | Mover | howto |
-| `howto.move.text` | Drag an element to a new spot. On a phone, tap it and choose Move on the plot. | Arrastra un elemento a otro lugar. En el teléfono, tócalo y elige «Mover por el terreno». | howto |
+| `howto.move.text` | Drag an element to a new spot. On a phone, tap it and choose Move on the plot. | Arrastra un elemento a otro lugar. En el teléfono, tócalo y elige «Mover por la parcela». | howto |
 | `howto.connect.title` | Connect neighbours | Conectar | howto |
 | `howto.connect.text` | Put elements that help each other side by side. A line appears once they work together. | Coloca juntos los elementos que se ayudan. Cuando colaboran, aparece una línea entre ellos. | howto |
 | `howto.share.title` | Share what is spare | Compartir | howto |
@@ -286,7 +286,7 @@ A second reading on 13 November 2026 compared the Spanish texts with the English
 | `journey.now.kicker` | Now | Ahora | journey |
 | `journey.now.place` | Now choose a place for it on the plot. | Elige un lugar para colocarlo en la parcela. | journey |
 | `journey.now.soil` | Choose compost or mulch and lay it on the bare ground. | Elige compost o acolchado y extiéndelo sobre el suelo desnudo. | journey |
-| `journey.now.water` | Add rain harvesting where a growing bed can stand close by. | Añade la recogida de lluvia donde quepa un bancal cerca. | journey |
+| `journey.now.water` | Add rain harvesting where a growing bed can stand close by. | Añade la captación de agua de lluvia donde quepa un bancal cerca. | journey |
 | `journey.now.food` | Plant something edible: a bed, a fruit tree, a herb spiral or an arch. | Planta algo comestible: un bancal, un frutal, una espiral de hierbas o un arco. | journey |
 | `journey.now.shelter` | Make room for wildlife: flowers, a bug hotel or a bird house. | Haz sitio a la fauna silvestre: flores, un hotel de insectos o una caja nido. | journey |
 | `journey.now.pick` | Pick a glowing cherry cluster from the tree. | Recoge del árbol un racimo de cerezas resplandeciente. | journey |
@@ -894,7 +894,7 @@ A second reading on 13 November 2026 compared the Spanish texts with the English
 | `book.keeping.seed.name` | Keeping seed | Conservar semillas | book |
 | `book.keeping.seed.meta` | The seed bank | El banco de semillas | book |
 | `book.keeping.seed.description` | The only harvest that makes next year possible. | La única cosecha que hace posible el año que viene. | book |
-| `book.keeping.seed.text` | Seed saved from your own garden is adapted a little to your own ground, and costs nothing to sow again. How easily it comes true varies enormously: lettuce mostly selfs and is forgiving, brassicas cross with every variety of their species nearby, and biennials like carrot only flower in their second year. Seed given away is also the safest seed: it survives a bad year in one garden. | Las semillas guardadas de tu propio jardín están un poco adaptadas a tu propio suelo y no cuesta nada volver a sembrarlas. La facilidad con la que mantienen sus características en la descendencia varía muchísimo: la lechuga se autopoliniza en su mayor parte y es tolerante, las brassicas se cruzan con cualquier variedad cercana de su misma especie y las bienales, como la zanahoria, solo florecen en su segundo año. Las semillas que regalas son también las más seguras: sobreviven a un mal año en un jardín. | book |
+| `book.keeping.seed.text` | Seed saved from your own garden is adapted a little to your own ground, and costs nothing to sow again. How easily it comes true varies enormously: lettuce mostly selfs and is forgiving, brassicas cross with every variety of their species nearby, and biennials like carrot only flower in their second year. Seed given away is also the safest seed: it survives a bad year in one garden. | Las semillas guardadas de tu propio jardín están un poco adaptadas a tu propio suelo y no cuesta nada volver a sembrarlas. La facilidad con la que mantienen sus características en la descendencia varía muchísimo: la lechuga se autopoliniza en su mayor parte y es tolerante, las brásicas se cruzan con cualquier variedad cercana de su misma especie y las bienales, como la zanahoria, solo florecen en su segundo año. Las semillas que regalas son también las más seguras: sobreviven a un mal año en un jardín. | book |
 | `book.balance.reading.name` | The problem is the solution | El problema es la solución | book |
 | `book.balance.reading.meta` | Principle | Principio | book |
 | `book.balance.reading.description` | An outbreak names what a garden is missing. Removing the outbreak does not supply it. | Una explosión de población señala lo que le falta a un jardín. Eliminarla no aporta aquello que falta. | book |
@@ -1321,7 +1321,7 @@ A second reading on 13 November 2026 compared the Spanish texts with the English
 | `finale.toReflection` | Reflect on this cycle → | Reflexionar sobre este ciclo → | finale |
 | `finale.backToReflection` | Back to my reflection | Volver a mi reflexión | finale |
 | `finale.skip` | Skip the scene | Saltar la escena | finale |
-| `finale.replay` | Watch your garden come alive | Mira cómo tu jardín cobra vida | finale |
+| `finale.replay` | Watch your garden come alive | Ver cómo tu jardín cobra vida | finale |
 | `completion.status.bare` | A bare plot — ready to begin | Una parcela desnuda, lista para empezar | completion |
 | `completion.status.beginning` | A living beginning | Un comienzo vivo | completion |
 | `completion.status.connections` | Connections taking shape | Las conexiones cobran forma | completion |
@@ -1413,7 +1413,7 @@ A second reading on 13 November 2026 compared the Spanish texts with the English
 | `toast.summer.thirst` | ☀️ High summer — the beds are thirsty. Add safe rain harvesting for irrigation; a bird bath supports wildlife but does not water the beds. | ☀️ Pleno verano: los bancales tienen sed. Añade captación segura de agua de lluvia para el riego; un bebedero para aves apoya a la fauna silvestre, pero no riega los bancales. | toast |
 | `toast.winter.mulched` | ❄️ The garden sleeps — your mulch blanket keeps the soil life safe underneath. | ❄️ El jardín duerme; tu manta de acolchado mantiene a salvo la vida del suelo que hay debajo. | toast |
 | `toast.winter.bare` | ❄️ Frost bites bare soil — a mulch blanket would protect the life underneath. | ❄️ La escarcha muerde el suelo desnudo; una manta de acolchado protegería la vida que hay debajo. | toast |
-| `toast.cherries.clean` | The tree is picked clean — share them, sell them fresh at the village stall, or preserve them once the kitchen is built. | El árbol ya está recogido: comparte las cerezas, véndelas frescas en el puesto del pueblo o consérvalas cuando la cocina esté construida. | toast |
+| `toast.cherries.clean` | The tree is picked clean — share them, sell them fresh at the village stall, or preserve them once the kitchen is built. | Ya has recogido todas las cerezas del árbol: compártelas, véndelas frescas en el puesto del pueblo o consérvalas cuando la cocina esté construida. | toast |
 | `toast.apples` | 🍎 Apples harvested (+3) — share them fresh or dry them in the kitchen. | 🍎 Manzanas cosechadas (+3); compártelas frescas o sécalas en la cocina. | toast |
 | `toast.forage.reward` | 🌿 You gathered wild nettles & greens for free compost tea — a gift of fertility for the community. +1 share! | 🌿 Has recogido ortigas y verduras silvestres para preparar té de compost gratis: un regalo de fertilidad para la comunidad. ¡+1 ficha! | toast |
 | `toast.forage.repeat` | 🌿 Wild greens gathered for your compost tea — nature’s free plant food. | 🌿 Has recogido verduras silvestres para tu té de compost: alimento vegetal gratis de la naturaleza. | toast |

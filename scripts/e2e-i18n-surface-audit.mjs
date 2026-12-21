@@ -730,7 +730,7 @@ try {
 
   // What the garden says back: the short messages after planting, moving, gathering,
   // keeping, giving and each turn of the year, from the game's own methods.
-  const acts = await page.evaluate(() => {
+  const turns = await page.evaluate(() => {
     const app = window.__PERMAGARDEN_APP__;
     const types = Object.keys(app.catalog), crops = Object.keys(app.cropDefs), produce = Object.keys(app.produceMeta);
     const seasons = ["Spring", "Summer", "Autumn", "Winter"];
@@ -797,7 +797,7 @@ try {
     return list;
   });
   const spoken = new Set();
-  for (const act of acts) {
+  for (const act of turns) {
     activeScenario = `act:${act.label}`;
     const { pest, ...patch } = act.patch;
     // milestones already told, and somebody already met, unless the act is about them

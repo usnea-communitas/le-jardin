@@ -186,13 +186,13 @@ A second reading on 13 November 2026 compared the French texts with the English 
 | `howto.place.title` | Place an element | Placer | howto |
 | `howto.place.text` | Pick an element from the list, then tap the spot on the plot where it should stand. | Choisis un élément dans la liste, puis touche l’endroit de la parcelle où il doit se trouver. | howto |
 | `howto.move.title` | Move it | Déplacer | howto |
-| `howto.move.text` | Drag an element to a new spot. On a phone, tap it and choose Move on the plot. | Fais glisser un élément vers un nouvel endroit. Sur un téléphone, touche-le et choisis « Déplacer sur la parcelle ». | howto |
+| `howto.move.text` | Drag an element to a new spot. On a phone, tap it and choose Move on the plot. | Fais glisser un élément vers un nouvel endroit. Sur un téléphone, touche-le et choisis « Déplacer sur la parcelle ». | howto |
 | `howto.connect.title` | Connect neighbours | Relier | howto |
 | `howto.connect.text` | Put elements that help each other side by side. A line appears once they work together. | Place côte à côte des éléments qui s’entraident. Une ligne apparaît dès qu’ils fonctionnent ensemble. | howto |
 | `howto.share.title` | Share what is spare | Partager | howto |
 | `howto.share.text` | Give a spare element or part of the harvest to the community table. The shared pool grows and neighbours have more to offer. | Donne un élément en trop ou une part de récolte à la table de partage. La réserve commune grandit et le voisinage a plus à offrir. | howto |
 | `howto.season.title` | Turn the season | Changer de saison | howto |
-| `howto.season.text` | When you are ready, press Next season above the plot. A short challenge waits there, and then the garden changes. | Quand tu veux, appuie sur « Saison suivante » au-dessus de la parcelle. Un court défi t’y attend, puis le jardin se transforme. | howto |
+| `howto.season.text` | When you are ready, press Next season above the plot. A short challenge waits there, and then the garden changes. | Quand tu veux, appuie sur « Saison suivante » au-dessus de la parcelle. Un court défi t’y attend, puis le jardin se transforme. | howto |
 | `howto.modes` | Two ways to play | Deux façons de jouer | howto |
 | `onboarding.openAllTools` | Open every tool instead | Ouvrir plutôt tous les outils | onboarding |
 | `onboarding.returnGuided` | Return to Guided Journey | Revenir au parcours guidé | onboarding |
@@ -272,19 +272,19 @@ A second reading on 13 November 2026 compared the French texts with the English 
 | `journey.complete.label` | The garden is ready to reflect | Le jardin est prêt à réfléchir | journey |
 | `journey.complete.why` | You have cared for soil, water, food, habitat, community and a changing season, and at least two neighbours stand in a close relationship. The ending is now yours to open. Design connections, counted above the plot, are special pairs you can keep discovering. | Tu as pris soin du sol, de l’eau, de la nourriture, de l’habitat, de la communauté et d’une saison en mouvement, et au moins deux éléments entretiennent une relation de voisinage. À présent, c’est à toi d’ouvrir la fin. Les liens fonctionnels de conception, comptés au-dessus de la parcelle, sont des paires particulières que tu peux continuer à découvrir. | journey |
 | `journey.ready.eyebrow` | One last relationship | Une dernière relation | journey |
-| `journey.ready.label` | Just one thing left: bring two elements together | Plus qu’une chose : rapproche deux éléments | journey |
+| `journey.ready.label` | Just one thing left: bring two elements together | Plus qu’une chose : rapproche deux éléments | journey |
 | `journey.now.kicker` | Now | Maintenant | journey |
 | `journey.now.place` | Now choose a place for it on the plot. | Choisis-lui une place sur la parcelle. | journey |
 | `journey.now.soil` | Choose compost or mulch and lay it on the bare ground. | Choisis du compost ou du paillis et dépose-le sur la terre nue. | journey |
 | `journey.now.water` | Add rain harvesting where a growing bed can stand close by. | Ajoute une récupération d’eau de pluie là où un carré de culture peut tenir tout près. | journey |
-| `journey.now.food` | Plant something edible: a bed, a fruit tree, a herb spiral or an arch. | Plante quelque chose de comestible : un carré, un arbre fruitier, une spirale d’aromatiques ou une arche. | journey |
-| `journey.now.shelter` | Make room for wildlife: flowers, a bug hotel or a bird house. | Fais une place à la faune sauvage : des fleurs, un hôtel à insectes ou un nichoir. | journey |
+| `journey.now.food` | Plant something edible: a bed, a fruit tree, a herb spiral or an arch. | Plante quelque chose de comestible : un carré, un arbre fruitier, une spirale d’aromatiques ou une arche. | journey |
+| `journey.now.shelter` | Make room for wildlife: flowers, a bug hotel or a bird house. | Fais une place à la faune sauvage : des fleurs, un hôtel à insectes ou un nichoir. | journey |
 | `journey.now.pick` | Pick a glowing cherry cluster from the tree. | Cueille une grappe de cerises brillantes sur l’arbre. | journey |
 | `journey.now.share` | Give one thing from your basket to the community table. | Dépose quelque chose de ton panier sur la table de partage. | journey |
 | `journey.now.grow` | Grow and harvest something, then give one piece away. | Cultive et récolte quelque chose, puis donnes-en une part. | journey |
 | `journey.now.season` | Turn to the next season and meet its challenge. | Passe à la saison suivante et relève son défi. | journey |
 | `journey.now.reflect` | Look back at your first garden cycle. | Regarde en arrière, vers ton premier cycle de jardin. | journey |
-| `journey.now.connections` | Discover a design connection: two partners, side by side. | Découvre un lien fonctionnel de conception : deux partenaires côte à côte. | journey |
+| `journey.now.connections` | Discover a design connection: two partners, side by side. | Découvre un lien fonctionnel de conception : deux partenaires côte à côte. | journey |
 | `journey.now.gifts` | Let another gift travel to the community table. | Envoie un autre don vers la table de partage. | journey |
 | `journey.now.harvest` | Something is ripe. Harvest it. | Quelque chose est mûr. Récolte-le. | journey |
 | `journey.now.challenges` | Turn the season and learn from another challenge. | Change de saison et apprends d’un nouveau défi. | journey |
@@ -854,9 +854,9 @@ A second reading on 13 November 2026 compared the French texts with the English 
 | `album.count.pairs#other` | {count} pairs helping each other | {count} paires qui s’entraident | album |
 | `album.count.neighbours#one` | {count} possible wild neighbour | {count} voisin sauvage possible | album |
 | `album.count.neighbours#other` | {count} possible wild neighbours | {count} voisins sauvages possibles | album |
-| `album.added` | New since then: {list}. | Nouveau depuis : {list}. | album |
-| `album.gone` | No longer here: {list}. | Plus ici : {list}. | album |
-| `album.same` | The same elements still stand here; only the season has changed. | Les mêmes éléments sont toujours là ; seule la saison a changé. | album |
+| `album.added` | New since then: {list}. | Nouveau depuis : {list}. | album |
+| `album.gone` | No longer here: {list}. | Plus ici : {list}. | album |
+| `album.same` | The same elements still stand here; only the season has changed. | Les mêmes éléments sont toujours là ; seule la saison a changé. | album |
 | `album.heading` | How your garden changed | Comment ton jardin a changé | album |
 | `book.meta.wildNeighbour` | Wild neighbour | Voisin sauvage | book |
 | `book.meta.pairwiseConnection` | Pairwise design connection | Lien de conception entre deux éléments | book |
@@ -1092,11 +1092,11 @@ A second reading on 13 November 2026 compared the French texts with the English 
 | `challenge.hugel.right.leaves` | Yes — leaves and straw add a carbon-rich layer. | Oui — les feuilles et la paille ajoutent une couche riche en carbone. | challenge |
 | `challenge.hugel.right.compost` | Yes — finished compost places fertility near the roots. | Oui — le compost mûr apporte la fertilité près des racines. | challenge |
 | `challenge.hugel.right.soil` | Yes — topsoil and plants make the living, growing layer. | Oui — la terre végétale et les plantes forment la couche vivante de culture. | challenge |
-| `challenge.hugel.next.logs` | Not yet. Logs and trunks come first: they form the woody base. | Pas encore. D’abord les bûches et les troncs : ils forment la base de bois. | challenge |
-| `challenge.hugel.next.branches` | Not yet. Branches and twigs come next: they fill the larger gaps. | Pas encore. Ensuite les branches et les brindilles : elles comblent les plus grands vides. | challenge |
-| `challenge.hugel.next.leaves` | Not yet. Leaves and straw come next: they add a carbon-rich layer. | Pas encore. Ensuite les feuilles et la paille : elles ajoutent une couche riche en carbone. | challenge |
-| `challenge.hugel.next.compost` | Not yet. Finished compost comes next: it places fertility near the roots. | Pas encore. Ensuite le compost mûr : il apporte la fertilité près des racines. | challenge |
-| `challenge.hugel.next.soil` | Not yet. Topsoil and plants come last: they make the living, growing layer. | Pas encore. En dernier, la terre végétale et les plantes : elles forment la couche vivante de culture. | challenge |
+| `challenge.hugel.next.logs` | Not yet. Logs and trunks come first: they form the woody base. | Pas encore. D’abord les bûches et les troncs : ils forment la base de bois. | challenge |
+| `challenge.hugel.next.branches` | Not yet. Branches and twigs come next: they fill the larger gaps. | Pas encore. Ensuite les branches et les brindilles : elles comblent les plus grands vides. | challenge |
+| `challenge.hugel.next.leaves` | Not yet. Leaves and straw come next: they add a carbon-rich layer. | Pas encore. Ensuite les feuilles et la paille : elles ajoutent une couche riche en carbone. | challenge |
+| `challenge.hugel.next.compost` | Not yet. Finished compost comes next: it places fertility near the roots. | Pas encore. Ensuite le compost mûr : il apporte la fertilité près des racines. | challenge |
+| `challenge.hugel.next.soil` | Not yet. Topsoil and plants come last: they make the living, growing layer. | Pas encore. En dernier, la terre végétale et les plantes : elles forment la couche vivante de culture. | challenge |
 | `challenge.hugel.impact` | The woody-bed practice supports water awareness while the mound remains in the garden. | La pratique de la butte de culture sur bois favorise l’attention portée à l’eau tant qu’elle reste dans le jardin. | challenge |
 | `challenge.rain.title` | Guide every drop | Guide chaque goutte | challenge |
 | `challenge.rain.principle` | Slow, spread & sink | Ralentir, répartir et infiltrer | challenge |
@@ -1295,19 +1295,19 @@ A second reading on 13 November 2026 compared the French texts with the English 
 | `completion.summary.perfect` | Every learning theme is represented — keep observing the real garden. | Tous les thèmes d’apprentissage sont représentés — continue à observer le vrai jardin. | completion |
 | `finale.kicker` | Six acts, one garden | Six actes, un jardin | finale |
 | `finale.title` | This is your garden | Voici ton jardin | finale |
-| `finale.oldest` | Standing here longest: {element} | Ici depuis le plus longtemps : {element} | finale |
-| `finale.soil.linked` | {pair}: a cover that protects the roots nearby. | {pair} : une couverture qui protège les racines voisines. | finale |
-| `finale.soil.plain` | What the soil received from you: {elements}. | Ce que le sol a reçu de toi : {elements}. | finale |
-| `finale.water.linked` | {pair}: caught rain with somewhere useful to go. | {pair} : une pluie recueillie qui sait où être utile. | finale |
-| `finale.water.plain` | Here the rain can pause: {elements}. | Ici, la pluie peut faire une pause : {elements}. | finale |
-| `finale.food.linked` | {pair}: flowers that help the harvest nearby. | {pair} : des fleurs qui aident la récolte voisine. | finale |
-| `finale.food.plain` | Food is growing here: {elements}. | Ici pousse de quoi manger : {elements}. | finale |
-| `finale.shelter.plain` | Room for other lives: {elements}. | De la place pour d’autres vies : {elements}. | finale |
-| `finale.share.first` | Your first gift to the community: {gift}. | Ton premier don à la communauté : {gift}. | finale |
+| `finale.oldest` | Standing here longest: {element} | Ici depuis le plus longtemps : {element} | finale |
+| `finale.soil.linked` | {pair}: a cover that protects the roots nearby. | {pair} : une couverture qui protège les racines voisines. | finale |
+| `finale.soil.plain` | What the soil received from you: {elements}. | Ce que le sol a reçu de toi : {elements}. | finale |
+| `finale.water.linked` | {pair}: caught rain with somewhere useful to go. | {pair} : une pluie recueillie qui sait où être utile. | finale |
+| `finale.water.plain` | Here the rain can pause: {elements}. | Ici, la pluie peut faire une pause : {elements}. | finale |
+| `finale.food.linked` | {pair}: flowers that help the harvest nearby. | {pair} : des fleurs qui aident la récolte voisine. | finale |
+| `finale.food.plain` | Food is growing here: {elements}. | Ici pousse de quoi manger : {elements}. | finale |
+| `finale.shelter.plain` | Room for other lives: {elements}. | De la place pour d’autres vies : {elements}. | finale |
+| `finale.share.first` | Your first gift to the community: {gift}. | Ton premier don à la communauté : {gift}. | finale |
 | `finale.share.count#one` | {count} gift has gone out through your gate. | {count} don a passé ton portail. | finale |
 | `finale.share.count#other` | {count} gifts have gone out through your gate. | {count} dons ont passé ton portail. | finale |
 | `finale.gift.seed` | {name} (seed) | {name} (semences) | finale |
-| `finale.challenge` | What the changing season asked of you: {title}. | Ce que le changement de saison t’a demandé : {title}. | finale |
+| `finale.challenge` | What the changing season asked of you: {title}. | Ce que le changement de saison t’a demandé : {title}. | finale |
 | `finale.toReflection` | Reflect on this cycle → | Réfléchir à ce cycle → | finale |
 | `finale.backToReflection` | Back to my reflection | Retour à ma réflexion | finale |
 | `finale.skip` | Skip the scene | Passer la scène | finale |
@@ -1399,7 +1399,7 @@ A second reading on 13 November 2026 compared the French texts with the English 
 | `toast.payEuros` | € Paying from the project garden fund. | € Paiement prélevé sur le fonds du projet de jardin. | toast |
 | `toast.community.noSurplus` | Nobody has surplus right now — check back after another genuine gift or the next season. | Personne n’a de surplus pour le moment — reviens après un autre don véritable ou à la prochaine saison. | toast |
 | `toast.spring.seedlings` | 🌱 Spring sowing! Your seed bank earned free seedlings on the sharing table. | 🌱 Semis de printemps ! Ta grainothèque a reçu des plants gratuits sur la table de partage. | toast |
-| `toast.autumn.surplus` | 🍒 The cherry tree gave a seasonal surplus. The shared pool grew by 3. The next cherries ripen in summer: pick some then for a gift of your own. | 🍒 Le cerisier a donné un surplus de saison. La réserve commune a augmenté de 3. Les prochaines cerises mûriront en été : cueilles-en alors pour faire ton propre don. | toast |
+| `toast.autumn.surplus` | 🍒 The cherry tree gave a seasonal surplus. The shared pool grew by 3. The next cherries ripen in summer: pick some then for a gift of your own. | 🍒 Le cerisier a donné un surplus de saison. La réserve commune a augmenté de 3. Les prochaines cerises mûriront en été : cueilles-en alors pour faire ton propre don. | toast |
 | `toast.summer.thirst` | ☀️ High summer — the beds are thirsty. Add safe rain harvesting for irrigation; a bird bath supports wildlife but does not water the beds. | ☀️ Plein été — les planches ont soif. Ajoute un système de récupération d’eau de pluie sûr pour l’irrigation ; un bain d’oiseaux peut soutenir la faune sauvage, mais n’arrose pas les planches. | toast |
 | `toast.winter.mulched` | ❄️ The garden sleeps — your mulch blanket keeps the soil life safe underneath. | ❄️ Le jardin dort — ta couverture de paillis protège la vie du sol en dessous. | toast |
 | `toast.winter.bare` | ❄️ Frost bites bare soil — a mulch blanket would protect the life underneath. | ❄️ Le gel mord la terre nue — une couverture de paillis protégerait la vie qui se trouve dessous. | toast |
