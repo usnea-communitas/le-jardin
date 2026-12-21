@@ -806,6 +806,37 @@ A second reading on 13 November 2026 compared the Polish texts with the English 
 | `book.tab.balance.intro` | When something multiplies beyond what the rest can absorb, it is describing an absence. These pages are about reading that, not about winning against it. | Kiedy coś rozmnaża się szybciej, niż reszta może to wchłonąć, wskazuje na jakiś brak. Te strony pomagają to odczytać, a nie zwyciężać nad problemem. | book |
 | `book.tab.keeping.label` | Keeping | Przechowywanie | book |
 | `book.tab.keeping.intro` | A season gives more than a week can eat. These pages are about the two ways a garden carries itself forward — food kept, and seed kept. | Sezon daje więcej, niż można zjeść w tydzień. Te strony opisują dwa sposoby, na jakie ogród niesie się dalej — przechowywanie żywności i nasion. | book |
+| `book.tab.album.label` | Your garden | Twój ogród | book |
+| `book.tab.album.intro` | How your own garden changed, season by season. The pictures stay in this browser and in your garden file. | Jak zmieniał się twój własny ogród, pora roku po porze roku. Obrazki zostają w tej przeglądarce i w pliku z twoim ogrodem. | book |
+| `album.meta` | Season album | Album pór roku | album |
+| `album.picture` | Your garden, {season} | Twój ogród, {season} | album |
+| `album.season` | {season} · season {number} | {season} · {number}. pora roku | album |
+| `album.today` | Your garden today | Twój ogród dzisiaj | album |
+| `album.empty` | When the season turns, a small picture of your garden is kept here, so you can see how it changed. | Gdy zmieni się pora roku, zostanie tu mały obrazek twojego ogrodu. Zobaczysz dzięki niemu, jak ogród się zmienił. | album |
+| `album.first` | The first picture in your album. | Pierwszy obrazek w twoim albumie. | album |
+| `album.bare` | A bare plot, with room for everything. | Pusta działka, na której jest miejsce na wszystko. | album |
+| `album.compare` | Then and now | Wtedy i teraz | album |
+| `album.then` | Then · {season} | Wtedy · {season} | album |
+| `album.now` | Now · {season} | Teraz · {season} | album |
+| `album.slider` | Slide between then and now | Przesuwaj między wtedy a teraz | album |
+| `album.sliderValue` | Then {value}% | Wtedy {value}% | album |
+| `album.pick` | Compare today with | Porównaj dzisiaj z obrazkiem | album |
+| `album.count.elements#one` | {count} element | {count} element | album |
+| `album.count.elements#few` | {count} elements | {count} elementy | album |
+| `album.count.elements#many` | {count} elements | {count} elementów | album |
+| `album.count.elements#other` | {count} elements | {count} elementu | album |
+| `album.count.pairs#one` | {count} pair helping each other | {count} para, która sobie pomaga | album |
+| `album.count.pairs#few` | {count} pairs helping each other | {count} pary, które sobie pomagają | album |
+| `album.count.pairs#many` | {count} pairs helping each other | {count} par, które sobie pomagają | album |
+| `album.count.pairs#other` | {count} pairs helping each other | {count} pary, która sobie pomaga | album |
+| `album.count.neighbours#one` | {count} possible wild neighbour | {count} możliwy dziki sąsiad | album |
+| `album.count.neighbours#few` | {count} possible wild neighbours | {count} możliwi dzicy sąsiedzi | album |
+| `album.count.neighbours#many` | {count} possible wild neighbours | {count} możliwych dzikich sąsiadów | album |
+| `album.count.neighbours#other` | {count} possible wild neighbours | {count} możliwego dzikiego sąsiada | album |
+| `album.added` | New since then: {list}. | Od tamtej pory przybyło: {list}. | album |
+| `album.gone` | No longer here: {list}. | Nie ma już: {list}. | album |
+| `album.same` | The same elements still stand here; only the season has changed. | Stoją tu wciąż te same elementy, zmieniła się tylko pora roku. | album |
+| `album.heading` | How your garden changed | Jak zmienił się twój ogród | album |
 | `book.meta.wildNeighbour` | Wild neighbour | Dziki sąsiad | book |
 | `book.meta.pairwiseConnection` | Pairwise design connection | Połączenie projektowe między parą elementów | book |
 | `book.meta.principle` | Principle | Zasada | book |
@@ -1241,6 +1272,27 @@ A second reading on 13 November 2026 compared the Polish texts with the English 
 | `completion.summary.print` | 🖨 Print | 🖨 Drukuj | completion |
 | `completion.summary.credit` | Le Jardin | Le Jardin | completion |
 | `completion.summary.perfect` | Every learning theme is represented — keep observing the real garden. | W ogrodzie widać już każdy temat nauki — teraz obserwuj dalej prawdziwe miejsce. | completion |
+| `finale.kicker` | Six acts, one garden | Sześć aktów, jeden ogród | finale |
+| `finale.title` | This is your garden | To jest twój ogród | finale |
+| `finale.oldest` | Standing here longest: {element} | Najdłużej stoi tu: {element} | finale |
+| `finale.soil.linked` | {pair}: a cover that protects the roots nearby. | {pair}: okrycie, które chroni pobliskie korzenie. | finale |
+| `finale.soil.plain` | What the soil received from you: {elements}. | Co gleba dostała od ciebie: {elements}. | finale |
+| `finale.water.linked` | {pair}: caught rain with somewhere useful to go. | {pair}: zebrany deszcz, który ma gdzie się przydać. | finale |
+| `finale.water.plain` | Here the rain can pause: {elements}. | Tutaj deszcz może się zatrzymać: {elements}. | finale |
+| `finale.food.linked` | {pair}: flowers that help the harvest nearby. | {pair}: kwiaty, które pomagają pobliskim plonom. | finale |
+| `finale.food.plain` | Food is growing here: {elements}. | Tutaj rośnie jedzenie: {elements}. | finale |
+| `finale.shelter.plain` | Room for other lives: {elements}. | Miejsce dla innych istnień: {elements}. | finale |
+| `finale.share.first` | Your first gift to the community: {gift}. | Twój pierwszy dar dla społeczności: {gift}. | finale |
+| `finale.share.count#one` | {count} gift has gone out through your gate. | Przez twoją furtkę wyszedł {count} dar. | finale |
+| `finale.share.count#few` | {count} gifts have gone out through your gate. | Przez twoją furtkę wyszły {count} dary. | finale |
+| `finale.share.count#many` | {count} gifts have gone out through your gate. | Przez twoją furtkę wyszło {count} darów. | finale |
+| `finale.share.count#other` | {count} gifts have gone out through your gate. | Przez twoją furtkę wyszło {count} daru. | finale |
+| `finale.gift.seed` | {name} (seed) | {name} (nasiona) | finale |
+| `finale.challenge` | What the changing season asked of you: {title}. | O co poprosiła cię zmiana pory roku: {title}. | finale |
+| `finale.toReflection` | Reflect on this cycle → | Zastanów się nad tym cyklem → | finale |
+| `finale.backToReflection` | Back to my reflection | Wróć do refleksji | finale |
+| `finale.skip` | Skip the scene | Pomiń scenę | finale |
+| `finale.replay` | Watch your garden come alive | Zobacz, jak twój ogród ożywa | finale |
 | `completion.status.bare` | A bare plot — ready to begin | Puste poletko — gotowe, by zacząć | completion |
 | `completion.status.beginning` | A living beginning | Żywy początek | completion |
 | `completion.status.connections` | Connections taking shape | Relacje nabierają kształtu | completion |

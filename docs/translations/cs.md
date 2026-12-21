@@ -797,6 +797,37 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `book.tab.balance.intro` | When something multiplies beyond what the rest can absorb, it is describing an absence. These pages are about reading that, not about winning against it. | Když se něco přemnoží natolik, že to zbytek systému nedokáže absorbovat, ukazuje to na něco, co chybí. Tyto stránky učí, jak to číst, ne jak nad tím zvítězit. | book |
 | `book.tab.keeping.label` | Keeping | Uchování | book |
 | `book.tab.keeping.intro` | A season gives more than a week can eat. These pages are about the two ways a garden carries itself forward — food kept, and seed kept. | Zahrada může za jednu sezónu dát víc, než se dá sníst za týden. Tyto stránky ukazují dva způsoby, jak její dary uchovat do budoucna — potraviny a osivo. | book |
+| `book.tab.album.label` | Your garden | Tvoje zahrada | book |
+| `book.tab.album.intro` | How your own garden changed, season by season. The pictures stay in this browser and in your garden file. | Jak se tvoje vlastní zahrada proměňovala, období po období. Obrázky zůstávají v tomto prohlížeči a v souboru s tvou zahradou. | book |
+| `album.meta` | Season album | Album ročních období | album |
+| `album.picture` | Your garden, {season} | Tvoje zahrada, {season} | album |
+| `album.season` | {season} · season {number} | {season} · {number}. období | album |
+| `album.today` | Your garden today | Tvoje zahrada dnes | album |
+| `album.empty` | When the season turns, a small picture of your garden is kept here, so you can see how it changed. | Až se roční období promění, uloží se sem malý obrázek tvé zahrady. Uvidíš tak, jak se změnila. | album |
+| `album.first` | The first picture in your album. | První obrázek v tvém albu. | album |
+| `album.bare` | A bare plot, with room for everything. | Holé políčko, na kterém je místo pro všechno. | album |
+| `album.compare` | Then and now | Tehdy a teď | album |
+| `album.then` | Then · {season} | Tehdy · {season} | album |
+| `album.now` | Now · {season} | Teď · {season} | album |
+| `album.slider` | Slide between then and now | Posouvej mezi tehdy a teď | album |
+| `album.sliderValue` | Then {value}% | Tehdy {value} % | album |
+| `album.pick` | Compare today with | Porovnat dnešek s obrázkem | album |
+| `album.count.elements#one` | {count} element | {count} prvek | album |
+| `album.count.elements#few` | {count} elements | {count} prvky | album |
+| `album.count.elements#many` | {count} elements | {count} prvku | album |
+| `album.count.elements#other` | {count} elements | {count} prvků | album |
+| `album.count.pairs#one` | {count} pair helping each other | {count} dvojice, která si pomáhá | album |
+| `album.count.pairs#few` | {count} pairs helping each other | {count} dvojice, které si pomáhají | album |
+| `album.count.pairs#many` | {count} pairs helping each other | {count} dvojice, která si pomáhá | album |
+| `album.count.pairs#other` | {count} pairs helping each other | {count} dvojic, které si pomáhají | album |
+| `album.count.neighbours#one` | {count} possible wild neighbour | {count} možný divoký soused | album |
+| `album.count.neighbours#few` | {count} possible wild neighbours | {count} možní divocí sousedé | album |
+| `album.count.neighbours#many` | {count} possible wild neighbours | {count} možného divokého souseda | album |
+| `album.count.neighbours#other` | {count} possible wild neighbours | {count} možných divokých sousedů | album |
+| `album.added` | New since then: {list}. | Od té doby přibylo: {list}. | album |
+| `album.gone` | No longer here: {list}. | Už tu není: {list}. | album |
+| `album.same` | The same elements still stand here; only the season has changed. | Stojí tu pořád stejné prvky, změnilo se jen roční období. | album |
+| `album.heading` | How your garden changed | Jak se tvoje zahrada proměnila | album |
 | `book.meta.wildNeighbour` | Wild neighbour | Divoký soused | book |
 | `book.meta.pairwiseConnection` | Pairwise design connection | Návrhové propojení dvou prvků | book |
 | `book.meta.principle` | Principle | Princip | book |
@@ -1232,6 +1263,27 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `completion.summary.print` | 🖨 Print | 🖨 Tisk | completion |
 | `completion.summary.credit` | Le Jardin | Le Jardin | completion |
 | `completion.summary.perfect` | Every learning theme is represented — keep observing the real garden. | Každé téma učení je zastoupené — dál pozoruj skutečnou zahradu. | completion |
+| `finale.kicker` | Six acts, one garden | Šest dějství, jedna zahrada | finale |
+| `finale.title` | This is your garden | Tohle je tvoje zahrada | finale |
+| `finale.oldest` | Standing here longest: {element} | Nejdéle tu stojí: {element} | finale |
+| `finale.soil.linked` | {pair}: a cover that protects the roots nearby. | {pair}: pokryv, který chrání kořeny poblíž. | finale |
+| `finale.soil.plain` | What the soil received from you: {elements}. | Co od tebe dostala půda: {elements}. | finale |
+| `finale.water.linked` | {pair}: caught rain with somewhere useful to go. | {pair}: zachycený déšť, který má kde být užitečný. | finale |
+| `finale.water.plain` | Here the rain can pause: {elements}. | Tady se déšť může zastavit: {elements}. | finale |
+| `finale.food.linked` | {pair}: flowers that help the harvest nearby. | {pair}: květy, které pomáhají úrodě poblíž. | finale |
+| `finale.food.plain` | Food is growing here: {elements}. | Tady roste jídlo: {elements}. | finale |
+| `finale.shelter.plain` | Room for other lives: {elements}. | Místo pro další životy: {elements}. | finale |
+| `finale.share.first` | Your first gift to the community: {gift}. | Tvůj první dar komunitě: {gift}. | finale |
+| `finale.share.count#one` | {count} gift has gone out through your gate. | Tvou brankou odešel {count} dar. | finale |
+| `finale.share.count#few` | {count} gifts have gone out through your gate. | Tvou brankou odešly {count} dary. | finale |
+| `finale.share.count#many` | {count} gifts have gone out through your gate. | Tvou brankou odešlo {count} daru. | finale |
+| `finale.share.count#other` | {count} gifts have gone out through your gate. | Tvou brankou odešlo {count} darů. | finale |
+| `finale.gift.seed` | {name} (seed) | {name} (osivo) | finale |
+| `finale.challenge` | What the changing season asked of you: {title}. | Co po tobě chtěla proměna ročního období: {title}. | finale |
+| `finale.toReflection` | Reflect on this cycle → | Zamyslet se nad tímto cyklem → | finale |
+| `finale.backToReflection` | Back to my reflection | Zpět k zamyšlení | finale |
+| `finale.skip` | Skip the scene | Přeskočit scénu | finale |
+| `finale.replay` | Watch your garden come alive | Podívat se, jak tvoje zahrada ožívá | finale |
 | `completion.status.bare` | A bare plot — ready to begin | Holý pozemek — připravený začít | completion |
 | `completion.status.beginning` | A living beginning | Živý začátek | completion |
 | `completion.status.connections` | Connections taking shape | Propojení se utvářejí | completion |

@@ -795,6 +795,28 @@ A second reading on 13 November 2026 compared the Chinese (Simplified) texts wit
 | `book.tab.balance.intro` | When something multiplies beyond what the rest can absorb, it is describing an absence. These pages are about reading that, not about winning against it. | 当某种生命的数量超过其他部分所能承受的范围时，它正在说明某种缺失。这些页面教你读懂这种信号，而不是战胜它。 | book |
 | `book.tab.keeping.label` | Keeping | 保存 | book |
 | `book.tab.keeping.intro` | A season gives more than a week can eat. These pages are about the two ways a garden carries itself forward — food kept, and seed kept. | 一个季节的产出，往往超过一周能吃完的量。这些页面讲的是花园延续自身的两种方式——保存食物，以及保存种子。 | book |
+| `book.tab.album.label` | Your garden | 你的花园 | book |
+| `book.tab.album.intro` | How your own garden changed, season by season. The pictures stay in this browser and in your garden file. | 你自己的花园如何一季一季地变化。这些图画只保存在这个浏览器和你的花园文件里。 | book |
+| `album.meta` | Season album | 季节相册 | album |
+| `album.picture` | Your garden, {season} | 你的花园，{season} | album |
+| `album.season` | {season} · season {number} | 第{number}季 · {season} | album |
+| `album.today` | Your garden today | 今天的花园 | album |
+| `album.empty` | When the season turns, a small picture of your garden is kept here, so you can see how it changed. | 季节更替时，这里会留下一幅花园的小图，让你看到它的变化。 | album |
+| `album.first` | The first picture in your album. | 相册里的第一幅图。 | album |
+| `album.bare` | A bare plot, with room for everything. | 一块空地，什么都容得下。 | album |
+| `album.compare` | Then and now | 从前与现在 | album |
+| `album.then` | Then · {season} | 从前 · {season} | album |
+| `album.now` | Now · {season} | 现在 · {season} | album |
+| `album.slider` | Slide between then and now | 在从前与现在之间滑动 | album |
+| `album.sliderValue` | Then {value}% | 从前{value}% | album |
+| `album.pick` | Compare today with | 与今天比较 | album |
+| `album.count.elements#other` | {count} elements | {count}个元素 | album |
+| `album.count.pairs#other` | {count} pairs helping each other | {count}对互相帮助的元素 | album |
+| `album.count.neighbours#other` | {count} possible wild neighbours | {count}位可能出现的野生邻居 | album |
+| `album.added` | New since then: {list}. | 从那以后新增：{list}。 | album |
+| `album.gone` | No longer here: {list}. | 已经不在这里：{list}。 | album |
+| `album.same` | The same elements still stand here; only the season has changed. | 这里的元素没有变，变的只有季节。 | album |
+| `album.heading` | How your garden changed | 你的花园如何变化 | album |
 | `book.meta.wildNeighbour` | Wild neighbour | 野生邻居 | book |
 | `book.meta.pairwiseConnection` | Pairwise design connection | 两个元素之间的设计关联 | book |
 | `book.meta.principle` | Principle | 原则 | book |
@@ -1230,6 +1252,24 @@ A second reading on 13 November 2026 compared the Chinese (Simplified) texts wit
 | `completion.summary.print` | 🖨 Print | 🖨 打印 | completion |
 | `completion.summary.credit` | Le Jardin | Le Jardin | completion |
 | `completion.summary.perfect` | Every learning theme is represented — keep observing the real garden. | 所有学习主题都已涵盖——继续观察真实的花园。 | completion |
+| `finale.kicker` | Six acts, one garden | 六幕，一座花园 | finale |
+| `finale.title` | This is your garden | 这就是你的花园 | finale |
+| `finale.oldest` | Standing here longest: {element} | 在这里最久的：{element} | finale |
+| `finale.soil.linked` | {pair}: a cover that protects the roots nearby. | {pair}：一层覆盖，保护着附近的根。 | finale |
+| `finale.soil.plain` | What the soil received from you: {elements}. | 土壤从你这里得到的：{elements}。 | finale |
+| `finale.water.linked` | {pair}: caught rain with somewhere useful to go. | {pair}：收集的雨水有了用处。 | finale |
+| `finale.water.plain` | Here the rain can pause: {elements}. | 雨水可以在这里停一停：{elements}。 | finale |
+| `finale.food.linked` | {pair}: flowers that help the harvest nearby. | {pair}：花朵帮助着附近的收成。 | finale |
+| `finale.food.plain` | Food is growing here: {elements}. | 这里生长着食物：{elements}。 | finale |
+| `finale.shelter.plain` | Room for other lives: {elements}. | 给其他生命的空间：{elements}。 | finale |
+| `finale.share.first` | Your first gift to the community: {gift}. | 你送给社区的第一份赠礼：{gift}。 | finale |
+| `finale.share.count#other` | {count} gifts have gone out through your gate. | 已有{count}份赠礼从你的园门送出。 | finale |
+| `finale.gift.seed` | {name} (seed) | {name}（种子） | finale |
+| `finale.challenge` | What the changing season asked of you: {title}. | 季节更替向你提出的考验：{title}。 | finale |
+| `finale.toReflection` | Reflect on this cycle → | 回顾这个循环 → | finale |
+| `finale.backToReflection` | Back to my reflection | 返回我的回顾 | finale |
+| `finale.skip` | Skip the scene | 跳过这一幕 | finale |
+| `finale.replay` | Watch your garden come alive | 看你的花园苏醒 | finale |
 | `completion.status.bare` | A bare plot — ready to begin | 一块裸地——准备开始 | completion |
 | `completion.status.beginning` | A living beginning | 充满生机的开始 | completion |
 | `completion.status.connections` | Connections taking shape | 关联正在成形 | completion |

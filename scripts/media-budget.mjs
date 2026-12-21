@@ -33,6 +33,7 @@ const FIRST_VISIT_SHARED = [
   "game.logic.js",
   "game.template.js",
   "lib/acts.js",
+  "lib/album.js",
   "lib/community-table.js",
   "lib/economy.js",
   "lib/i18n.js",

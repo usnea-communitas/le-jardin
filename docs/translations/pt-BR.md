@@ -797,6 +797,31 @@ A second reading on 13 November 2026 compared the Portuguese (Brazil) texts with
 | `book.tab.balance.intro` | When something multiplies beyond what the rest can absorb, it is describing an absence. These pages are about reading that, not about winning against it. | Quando algo se multiplica além do que o restante consegue absorver, isso revela uma ausência. Estas páginas falam sobre interpretar esse sinal, não sobre vencer o problema. | book |
 | `book.tab.keeping.label` | Keeping | Conservação | book |
 | `book.tab.keeping.intro` | A season gives more than a week can eat. These pages are about the two ways a garden carries itself forward — food kept, and seed kept. | Uma estação oferece mais do que uma semana consegue comer. Estas páginas falam sobre as duas formas de um jardim seguir adiante — conservar alimentos e conservar sementes. | book |
+| `book.tab.album.label` | Your garden | Seu jardim | book |
+| `book.tab.album.intro` | How your own garden changed, season by season. The pictures stay in this browser and in your garden file. | Como o seu próprio jardim mudou, estação após estação. As imagens ficam neste navegador e no arquivo do seu jardim. | book |
+| `album.meta` | Season album | Álbum das estações | album |
+| `album.picture` | Your garden, {season} | Seu jardim, {season} | album |
+| `album.season` | {season} · season {number} | {season} · estação {number} | album |
+| `album.today` | Your garden today | Seu jardim hoje | album |
+| `album.empty` | When the season turns, a small picture of your garden is kept here, so you can see how it changed. | Quando a estação muda, uma pequena imagem do seu jardim fica guardada aqui, para você ver como ele mudou. | album |
+| `album.first` | The first picture in your album. | A primeira imagem do seu álbum. | album |
+| `album.bare` | A bare plot, with room for everything. | Um terreno vazio, com espaço para tudo. | album |
+| `album.compare` | Then and now | Antes e agora | album |
+| `album.then` | Then · {season} | Antes · {season} | album |
+| `album.now` | Now · {season} | Agora · {season} | album |
+| `album.slider` | Slide between then and now | Deslize entre antes e agora | album |
+| `album.sliderValue` | Then {value}% | Antes {value}% | album |
+| `album.pick` | Compare today with | Comparar hoje com | album |
+| `album.count.elements#one` | {count} element | {count} elemento | album |
+| `album.count.elements#other` | {count} elements | {count} elementos | album |
+| `album.count.pairs#one` | {count} pair helping each other | {count} par que se ajuda | album |
+| `album.count.pairs#other` | {count} pairs helping each other | {count} pares que se ajudam | album |
+| `album.count.neighbours#one` | {count} possible wild neighbour | {count} possível vizinho silvestre | album |
+| `album.count.neighbours#other` | {count} possible wild neighbours | {count} possíveis vizinhos silvestres | album |
+| `album.added` | New since then: {list}. | Novo desde então: {list}. | album |
+| `album.gone` | No longer here: {list}. | Não está mais aqui: {list}. | album |
+| `album.same` | The same elements still stand here; only the season has changed. | Os mesmos elementos continuam aqui; só a estação mudou. | album |
+| `album.heading` | How your garden changed | Como o seu jardim mudou | album |
 | `book.meta.wildNeighbour` | Wild neighbour | Vizinho silvestre | book |
 | `book.meta.pairwiseConnection` | Pairwise design connection | Conexão de design entre dois elementos | book |
 | `book.meta.principle` | Principle | Princípio | book |
@@ -1232,6 +1257,25 @@ A second reading on 13 November 2026 compared the Portuguese (Brazil) texts with
 | `completion.summary.print` | 🖨 Print | 🖨 Imprimir | completion |
 | `completion.summary.credit` | Le Jardin | Le Jardin | completion |
 | `completion.summary.perfect` | Every learning theme is represented — keep observing the real garden. | Todos os temas de aprendizagem estão representados — continue observando o jardim real. | completion |
+| `finale.kicker` | Six acts, one garden | Seis atos, um jardim | finale |
+| `finale.title` | This is your garden | Este é o seu jardim | finale |
+| `finale.oldest` | Standing here longest: {element} | Há mais tempo aqui: {element} | finale |
+| `finale.soil.linked` | {pair}: a cover that protects the roots nearby. | {pair}: uma cobertura que protege as raízes próximas. | finale |
+| `finale.soil.plain` | What the soil received from you: {elements}. | O que o solo recebeu de você: {elements}. | finale |
+| `finale.water.linked` | {pair}: caught rain with somewhere useful to go. | {pair}: chuva captada que tem onde ser útil. | finale |
+| `finale.water.plain` | Here the rain can pause: {elements}. | Aqui a chuva pode fazer uma pausa: {elements}. | finale |
+| `finale.food.linked` | {pair}: flowers that help the harvest nearby. | {pair}: flores que ajudam a colheita próxima. | finale |
+| `finale.food.plain` | Food is growing here: {elements}. | Aqui cresce alimento: {elements}. | finale |
+| `finale.shelter.plain` | Room for other lives: {elements}. | Espaço para outras vidas: {elements}. | finale |
+| `finale.share.first` | Your first gift to the community: {gift}. | Seu primeiro presente para a comunidade: {gift}. | finale |
+| `finale.share.count#one` | {count} gift has gone out through your gate. | {count} presente saiu pelo seu portão. | finale |
+| `finale.share.count#other` | {count} gifts have gone out through your gate. | {count} presentes saíram pelo seu portão. | finale |
+| `finale.gift.seed` | {name} (seed) | {name} (sementes) | finale |
+| `finale.challenge` | What the changing season asked of you: {title}. | O que a mudança de estação pediu a você: {title}. | finale |
+| `finale.toReflection` | Reflect on this cycle → | Refletir sobre este ciclo → | finale |
+| `finale.backToReflection` | Back to my reflection | Voltar à minha reflexão | finale |
+| `finale.skip` | Skip the scene | Pular a cena | finale |
+| `finale.replay` | Watch your garden come alive | Veja seu jardim ganhar vida | finale |
 | `completion.status.bare` | A bare plot — ready to begin | Um canteiro vazio — pronto para começar | completion |
 | `completion.status.beginning` | A living beginning | Um começo vivo | completion |
 | `completion.status.connections` | Connections taking shape | As conexões estão tomando forma | completion |

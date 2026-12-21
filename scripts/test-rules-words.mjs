@@ -11,7 +11,7 @@ import { loadGameClass } from "./game-logic.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const source = await readFile(path.join(root, "Permaculture Garden v2.dc.html"), "utf8");
-const MODULES = { economy: "PermacultureEconomy", "community-table": "PermacultureCommunityTable", seasons: "PermacultureSeasons", acts: "PermacultureActs", wildlife: "PermacultureWildlife" };
+const MODULES = { economy: "PermacultureEconomy", "community-table": "PermacultureCommunityTable", seasons: "PermacultureSeasons", acts: "PermacultureActs", wildlife: "PermacultureWildlife", album: "PermacultureAlbum" };
 
 // The page loads every rule module, deferred so it does not hold up the first
 // paint, and the loading shell starts the game only after them.
@@ -43,6 +43,7 @@ assert.equal(game.rules.table, table);
 assert.equal(game.rules.seasons, seasons);
 assert.equal(game.rules.acts, acts);
 assert.equal(game.rules.wildlife, wildlife);
+assert.equal(game.rules.album, sandbox.PermacultureAlbum);
 
 const keys = object => Object.keys(object);
 // the game and its modules run in their own realm: compare plain copies
@@ -177,4 +178,4 @@ eq([game.elementGiftEligibility("b", shared).eligible, game.elementGiftEligibili
   eq(relieved(true), [2, false, false], "after the hand remedy it grows");
 }
 
-console.log("Rules and words in step: 5 rule modules load before the game, every rule has its words, every id exists, and the game asks the rules.");
+console.log(`Rules and words in step: ${Object.keys(MODULES).length} rule modules load before the game, every rule has its words, every id exists, and the game asks the rules.`);

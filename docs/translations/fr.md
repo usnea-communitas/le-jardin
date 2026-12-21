@@ -797,6 +797,31 @@ A second reading on 13 November 2026 compared the French texts with the English 
 | `book.tab.balance.intro` | When something multiplies beyond what the rest can absorb, it is describing an absence. These pages are about reading that, not about winning against it. | Quand quelque chose se multiplie au-delà de ce que le reste peut absorber, cela signale une absence. Ces pages t’apprennent à le comprendre, pas à le vaincre. | book |
 | `book.tab.keeping.label` | Keeping | Conservation | book |
 | `book.tab.keeping.intro` | A season gives more than a week can eat. These pages are about the two ways a garden carries itself forward — food kept, and seed kept. | Une saison donne plus qu’une semaine ne peut en manger. Ces pages parlent des deux façons dont un jardin se prolonge : conserver la nourriture et conserver les semences. | book |
+| `book.tab.album.label` | Your garden | Ton jardin | book |
+| `book.tab.album.intro` | How your own garden changed, season by season. The pictures stay in this browser and in your garden file. | Comment ton propre jardin a changé, saison après saison. Les images restent dans ce navigateur et dans le fichier de ton jardin. | book |
+| `album.meta` | Season album | Album des saisons | album |
+| `album.picture` | Your garden, {season} | Ton jardin, {season} | album |
+| `album.season` | {season} · season {number} | Saison {number} · {season} | album |
+| `album.today` | Your garden today | Ton jardin aujourd’hui | album |
+| `album.empty` | When the season turns, a small picture of your garden is kept here, so you can see how it changed. | Quand la saison change, une petite image de ton jardin est gardée ici, pour que tu voies comment il a changé. | album |
+| `album.first` | The first picture in your album. | La première image de ton album. | album |
+| `album.bare` | A bare plot, with room for everything. | Une parcelle nue, avec de la place pour tout. | album |
+| `album.compare` | Then and now | Avant et maintenant | album |
+| `album.then` | Then · {season} | Avant · {season} | album |
+| `album.now` | Now · {season} | Maintenant · {season} | album |
+| `album.slider` | Slide between then and now | Glisser entre avant et maintenant | album |
+| `album.sliderValue` | Then {value}% | Avant {value} % | album |
+| `album.pick` | Compare today with | Comparer aujourd’hui avec | album |
+| `album.count.elements#one` | {count} element | {count} élément | album |
+| `album.count.elements#other` | {count} elements | {count} éléments | album |
+| `album.count.pairs#one` | {count} pair helping each other | {count} paire qui s’entraide | album |
+| `album.count.pairs#other` | {count} pairs helping each other | {count} paires qui s’entraident | album |
+| `album.count.neighbours#one` | {count} possible wild neighbour | {count} voisin sauvage possible | album |
+| `album.count.neighbours#other` | {count} possible wild neighbours | {count} voisins sauvages possibles | album |
+| `album.added` | New since then: {list}. | Nouveau depuis : {list}. | album |
+| `album.gone` | No longer here: {list}. | Plus ici : {list}. | album |
+| `album.same` | The same elements still stand here; only the season has changed. | Les mêmes éléments sont toujours là ; seule la saison a changé. | album |
+| `album.heading` | How your garden changed | Comment ton jardin a changé | album |
 | `book.meta.wildNeighbour` | Wild neighbour | Voisin sauvage | book |
 | `book.meta.pairwiseConnection` | Pairwise design connection | Lien de conception entre deux éléments | book |
 | `book.meta.principle` | Principle | Principe | book |
@@ -1232,6 +1257,25 @@ A second reading on 13 November 2026 compared the French texts with the English 
 | `completion.summary.print` | 🖨 Print | 🖨 Imprimer | completion |
 | `completion.summary.credit` | Le Jardin | Le Jardin | completion |
 | `completion.summary.perfect` | Every learning theme is represented — keep observing the real garden. | Tous les thèmes d’apprentissage sont représentés — continue à observer le vrai jardin. | completion |
+| `finale.kicker` | Six acts, one garden | Six actes, un jardin | finale |
+| `finale.title` | This is your garden | Voici ton jardin | finale |
+| `finale.oldest` | Standing here longest: {element} | Ici depuis le plus longtemps : {element} | finale |
+| `finale.soil.linked` | {pair}: a cover that protects the roots nearby. | {pair} : une couverture qui protège les racines voisines. | finale |
+| `finale.soil.plain` | What the soil received from you: {elements}. | Ce que le sol a reçu de toi : {elements}. | finale |
+| `finale.water.linked` | {pair}: caught rain with somewhere useful to go. | {pair} : une pluie recueillie qui sait où être utile. | finale |
+| `finale.water.plain` | Here the rain can pause: {elements}. | Ici, la pluie peut faire une pause : {elements}. | finale |
+| `finale.food.linked` | {pair}: flowers that help the harvest nearby. | {pair} : des fleurs qui aident la récolte voisine. | finale |
+| `finale.food.plain` | Food is growing here: {elements}. | Ici pousse de quoi manger : {elements}. | finale |
+| `finale.shelter.plain` | Room for other lives: {elements}. | De la place pour d’autres vies : {elements}. | finale |
+| `finale.share.first` | Your first gift to the community: {gift}. | Ton premier don à la communauté : {gift}. | finale |
+| `finale.share.count#one` | {count} gift has gone out through your gate. | {count} don a passé ton portail. | finale |
+| `finale.share.count#other` | {count} gifts have gone out through your gate. | {count} dons ont passé ton portail. | finale |
+| `finale.gift.seed` | {name} (seed) | {name} (semences) | finale |
+| `finale.challenge` | What the changing season asked of you: {title}. | Ce que le changement de saison t’a demandé : {title}. | finale |
+| `finale.toReflection` | Reflect on this cycle → | Réfléchir à ce cycle → | finale |
+| `finale.backToReflection` | Back to my reflection | Retour à ma réflexion | finale |
+| `finale.skip` | Skip the scene | Passer la scène | finale |
+| `finale.replay` | Watch your garden come alive | Regarder ton jardin prendre vie | finale |
 | `completion.status.bare` | A bare plot — ready to begin | Une parcelle nue — prête à commencer | completion |
 | `completion.status.beginning` | A living beginning | Un début vivant | completion |
 | `completion.status.connections` | Connections taking shape | Les relations prennent forme | completion |

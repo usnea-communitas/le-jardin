@@ -804,6 +804,37 @@ A second reading on 13 November 2026 compared the Russian texts with the English
 | `book.tab.balance.intro` | When something multiplies beyond what the rest can absorb, it is describing an absence. These pages are about reading that, not about winning against it. | Когда что-то размножается быстрее, чем остальная система успевает это поглотить, оно указывает на отсутствие чего-то. Эти страницы учат читать такой сигнал, а не побеждать его. | book |
 | `book.tab.keeping.label` | Keeping | Сохранение | book |
 | `book.tab.keeping.intro` | A season gives more than a week can eat. These pages are about the two ways a garden carries itself forward — food kept, and seed kept. | За сезон сад даёт больше, чем можно съесть за неделю. Эти страницы посвящены двум способам продолжить его жизнь: сохранить пищу и сохранить семена. | book |
+| `book.tab.album.label` | Your garden | Твой сад | book |
+| `book.tab.album.intro` | How your own garden changed, season by season. The pictures stay in this browser and in your garden file. | Как менялся твой собственный сад, сезон за сезоном. Картинки остаются в этом браузере и в файле твоего сада. | book |
+| `album.meta` | Season album | Альбом сезонов | album |
+| `album.picture` | Your garden, {season} | Твой сад, {season} | album |
+| `album.season` | {season} · season {number} | Сезон {number} · {season} | album |
+| `album.today` | Your garden today | Твой сад сегодня | album |
+| `album.empty` | When the season turns, a small picture of your garden is kept here, so you can see how it changed. | Когда сменится сезон, здесь останется маленькая картинка твоего сада, и ты увидишь, как он изменился. | album |
+| `album.first` | The first picture in your album. | Первая картинка в твоём альбоме. | album |
+| `album.bare` | A bare plot, with room for everything. | Пустой участок, где есть место для всего. | album |
+| `album.compare` | Then and now | Тогда и сейчас | album |
+| `album.then` | Then · {season} | Тогда · {season} | album |
+| `album.now` | Now · {season} | Сейчас · {season} | album |
+| `album.slider` | Slide between then and now | Двигай между тогда и сейчас | album |
+| `album.sliderValue` | Then {value}% | Тогда {value} % | album |
+| `album.pick` | Compare today with | Сравнить сегодня с картинкой | album |
+| `album.count.elements#one` | {count} element | {count} элемент | album |
+| `album.count.elements#few` | {count} elements | {count} элемента | album |
+| `album.count.elements#many` | {count} elements | {count} элементов | album |
+| `album.count.elements#other` | {count} elements | {count} элемента | album |
+| `album.count.pairs#one` | {count} pair helping each other | {count} пара, где помогают друг другу | album |
+| `album.count.pairs#few` | {count} pairs helping each other | {count} пары, где помогают друг другу | album |
+| `album.count.pairs#many` | {count} pairs helping each other | {count} пар, где помогают друг другу | album |
+| `album.count.pairs#other` | {count} pairs helping each other | {count} пары, где помогают друг другу | album |
+| `album.count.neighbours#one` | {count} possible wild neighbour | {count} возможный дикий сосед | album |
+| `album.count.neighbours#few` | {count} possible wild neighbours | {count} возможных диких соседа | album |
+| `album.count.neighbours#many` | {count} possible wild neighbours | {count} возможных диких соседей | album |
+| `album.count.neighbours#other` | {count} possible wild neighbours | {count} возможного дикого соседа | album |
+| `album.added` | New since then: {list}. | С тех пор появилось: {list}. | album |
+| `album.gone` | No longer here: {list}. | Больше здесь нет: {list}. | album |
+| `album.same` | The same elements still stand here; only the season has changed. | Здесь стоят те же элементы, сменился только сезон. | album |
+| `album.heading` | How your garden changed | Как изменился твой сад | album |
 | `book.meta.wildNeighbour` | Wild neighbour | Дикий сосед | book |
 | `book.meta.pairwiseConnection` | Pairwise design connection | Проектная связь между двумя элементами | book |
 | `book.meta.principle` | Principle | Принцип | book |
@@ -1239,6 +1270,27 @@ A second reading on 13 November 2026 compared the Russian texts with the English
 | `completion.summary.print` | 🖨 Print | 🖨 Печать | completion |
 | `completion.summary.credit` | Le Jardin | Le Jardin | completion |
 | `completion.summary.perfect` | Every learning theme is represented — keep observing the real garden. | В саду уже видны все темы обучения — теперь продолжай наблюдать за настоящим местом. | completion |
+| `finale.kicker` | Six acts, one garden | Шесть актов, один сад | finale |
+| `finale.title` | This is your garden | Это твой сад | finale |
+| `finale.oldest` | Standing here longest: {element} | Дольше всего здесь стоит: {element} | finale |
+| `finale.soil.linked` | {pair}: a cover that protects the roots nearby. | {pair}: укрытие, которое защищает корни рядом. | finale |
+| `finale.soil.plain` | What the soil received from you: {elements}. | Что почва получила от тебя: {elements}. | finale |
+| `finale.water.linked` | {pair}: caught rain with somewhere useful to go. | {pair}: собранный дождь, которому есть где пригодиться. | finale |
+| `finale.water.plain` | Here the rain can pause: {elements}. | Здесь дождь может задержаться: {elements}. | finale |
+| `finale.food.linked` | {pair}: flowers that help the harvest nearby. | {pair}: цветы, которые помогают урожаю рядом. | finale |
+| `finale.food.plain` | Food is growing here: {elements}. | Здесь растёт еда: {elements}. | finale |
+| `finale.shelter.plain` | Room for other lives: {elements}. | Место для других жизней: {elements}. | finale |
+| `finale.share.first` | Your first gift to the community: {gift}. | Твой первый дар сообществу: {gift}. | finale |
+| `finale.share.count#one` | {count} gift has gone out through your gate. | Через твою калитку ушёл {count} дар. | finale |
+| `finale.share.count#few` | {count} gifts have gone out through your gate. | Через твою калитку ушло {count} дара. | finale |
+| `finale.share.count#many` | {count} gifts have gone out through your gate. | Через твою калитку ушло {count} даров. | finale |
+| `finale.share.count#other` | {count} gifts have gone out through your gate. | Через твою калитку ушло {count} дара. | finale |
+| `finale.gift.seed` | {name} (seed) | {name} (семена) | finale |
+| `finale.challenge` | What the changing season asked of you: {title}. | О чём попросила тебя смена сезона: {title}. | finale |
+| `finale.toReflection` | Reflect on this cycle → | Поразмышлять об этом цикле → | finale |
+| `finale.backToReflection` | Back to my reflection | Вернуться к размышлению | finale |
+| `finale.skip` | Skip the scene | Пропустить сцену | finale |
+| `finale.replay` | Watch your garden come alive | Посмотреть, как оживает твой сад | finale |
 | `completion.status.bare` | A bare plot — ready to begin | Пустой участок — готов начать | completion |
 | `completion.status.beginning` | A living beginning | Живое начало | completion |
 | `completion.status.connections` | Connections taking shape | Связи обретают форму | completion |

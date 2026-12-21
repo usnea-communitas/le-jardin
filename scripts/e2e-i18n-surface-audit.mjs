@@ -240,6 +240,8 @@ const quietState = {
   gardenWhisperReplay: null,
   gardenReflection: null,
   gardenCinematic: null,
+  gardenFinale: null,
+  finaleSeen: true,
   gate: null,
   visit: null,
   inspectCritter: null,
@@ -264,7 +266,8 @@ async function setState(patch) {
     const app = window.__PERMAGARDEN_APP__;
     for (const key of [
       "_residentStoryT", "_pestStoryT", "_unlockT", "_whisperStartT",
-      "_reflectionT", "_cinematicVoiceT", "_gateIv"
+      "_reflectionT", "_cinematicVoiceT", "_gateIv",
+      "_finaleStartT", "_finaleT", "_finaleVoiceT"
     ]) {
       if (app[key]) {
         clearTimeout(app[key]);
@@ -462,7 +465,7 @@ try {
     await scenario(`selected:${type}`, { selectedPlacedId: `audit-${type}` });
   }
 
-  const bookTabs = ["elements", "wildlife", "guilds", "principles", "balance", "keeping"];
+  const bookTabs = ["elements", "wildlife", "guilds", "principles", "balance", "keeping", "album"];
   for (const tab of bookTabs) {
     const leaves = await page.evaluate(bookTab => {
       const app = window.__PERMAGARDEN_APP__;
@@ -472,6 +475,51 @@ try {
       await scenario(`book:${tab}:${leaf}`, { bookOpen: true, bookTab: tab, bookLeaf: leaf });
     }
   }
+
+  // the season album: pictures of every season, compared with the garden as it is
+  // now (more, fewer and the same) and with one another
+  const album = await page.evaluate(() => {
+    const app = window.__PERMAGARDEN_APP__;
+    const whole = app.albumPicture(app.state);
+    return ["Spring", "Summer", "Autumn", "Winter"].map((season, index) => ({
+      ...whole, season, turn: index,
+      items: index === 3 ? whole.items : whole.items.slice(0, [1, 5, 2][index]),
+      pairs: [0, 2, 1, whole.pairs][index], neighbours: [0, 5, 1, whole.neighbours + 2][index]
+    }));
+  });
+  for (const count of [1, 4]) {
+    await scenario(`album:compare:${count}`, { bookOpen: true, bookTab: "album", bookLeaf: 0, seasonTurns: 5, gardenAlbum: album.slice(0, count), albumThen: null });
+  }
+  for (const picture of album) {
+    await scenario(`album:then:${picture.season}`, { bookOpen: true, bookTab: "album", bookLeaf: 0, seasonTurns: 5, gardenAlbum: album, albumThen: picture.turn });
+  }
+  const albumLeaves = await page.evaluate(() => window.__PERMAGARDEN_APP__.bookLeafCount("album"));
+  for (let leaf = 1; leaf < albumLeaves; leaf += 1) {
+    await scenario(`album:page:${leaf}`, { bookOpen: true, bookTab: "album", bookLeaf: leaf, seasonTurns: 5, gardenAlbum: album });
+  }
+  await scenario("summary:album", { showSummary: true, mode: "guided", endingSeen: true, seasonTurns: 5, gardenAlbum: album });
+
+  // the finale: each season's art, playing and done, what every act can say, and
+  // from the reflection
+  const acts = ["soil", "water", "food", "shelter", "share", "challenge"];
+  const wholeGarden = await page.evaluate(() => window.__PERMAGARDEN_APP__.state.placed);
+  const finale = { mode: "guided", journeyMoments: acts, gardenEffects: { rain: 1 }, seasonTurns: 5, placed: wholeGarden };
+  for (const season of ["Spring", "Summer", "Autumn", "Winter"]) {
+    await scenario(`finale:${season}`, { ...finale, season, gardenFinale: { done: season !== "Spring" } });
+  }
+  for (const [name, firstGift] of [["seed", { kind: "seed", key: "crop_potato" }], ["produce", { kind: "produce", key: "cherries" }], ["element", { kind: "element", key: "bench" }]]) {
+    await scenario(`finale:gift:${name}`, { ...finale, firstGift, gardenFinale: { done: true } });
+  }
+  for (const sharedActs of [1, 3, 7]) {
+    await scenario(`finale:gifts:${sharedActs}`, { ...finale, firstGift: null, sharedActs, gardenFinale: { done: true } });
+  }
+  for (const key of challenges) {
+    await scenario(`finale:challenge:${key}`, { ...finale, gardenEffects: { [key]: 1 }, gardenFinale: { done: true } });
+  }
+  // one element of each kind, far apart: the lines without a connection
+  await scenario("finale:plain", { ...finale, placed: wholeGarden.filter(item => ["mulch", "rain", "crop_potato", "bughotel"].includes(item.type)).map((item, index) => ({ ...item, x: [6, 92, 8, 90][index], y: [12, 12, 90, 90][index] })), gardenFinale: { done: true } });
+  await scenario("finale:replay", { ...finale, showSummary: true, gardenFinale: { done: true } });
+  await setState({ placed: wholeGarden, firstGift: null });
 
   await scenario("kitchen:overview", { kitchenOpen: true });
   for (const key of ["cherries", "potato", "root", "leafy", "cabbage", "herb"]) {
