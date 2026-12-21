@@ -2801,7 +2801,7 @@ class Component extends DCLogic {
       const item=S.startGrowth({id:id,type:type,x:x,y:y,paidMethod:pay.source,paidAmount:pay.amount,usedMaterials:(pay.used||[]).slice(),placedAtTurn:st.seasonTurns||0});
       const sown=S.afterSowing(st,type,savedSeed);
       let ns={...st, placed:[...st.placed,item], shares:wallet.shares, budget:wallet.budget, given:st.given, materials:wallet.materials,seedAllowance:sown.seedAllowance,seedStock:sown.seedStock,paymentChoice:null, selectedPlacedId:id, selectedType:type, plantType:null, toast:null};
-      if(pay.source==='buy'&&pay.used&&pay.used.length){ const saved=this.econ[type].price-pay.amount; ns.toast='🧰 Built with '+pay.used.map(m=>this.MATS[m].name.toLowerCase()).join(', ')+' from neighbours — saved €'+saved+'.'; }
+      if(pay.source==='buy'&&pay.used&&pay.used.length){ const saved=this.econ[type].price-pay.amount; const materials=this.i18nNames(pay.used.map(m=>this.MATS[m].name.toLowerCase())); ns.toast=this.i18nText('garden.build.reclaimed','🧰 Built with '+materials+' from neighbours — saved €'+saved+'.',{materials:materials,amount:saved}); }
       // who arrives and who may visit (lib/wildlife.js)
       const came=W.arrivals(st.placed,ns.placed,st.seenWildlife);
       const firstArrivals=came.first,returning=came.returning;
@@ -2886,7 +2886,7 @@ class Component extends DCLogic {
     const t=(key,fallback,vars)=>this.i18nText(key,fallback,vars);
     const from=o.person?t('community.fromPerson',' from {person}',{person:o.person}):'';
     const person=o.person||'Camille';
-    const offered=o.text.replace(/\s*\([^)]*\)\s*$/,'').toLowerCase();
+    const offered=o.kind==='shares'?'thanks for your help at the village work-day':o.kind==='budget'?'money from the shared garden fund':o.text.replace(/\s*\([^)]*\)\s*$/,'').toLowerCase();
     const remember=(s)=>[{id:'cm'+Date.now(),person:person,text:person+' offered '+offered+'. Taking it records help received as well as help given.'},...(s.communityMemory||[])].slice(0,4);
     // the offer leaves the table, the pool pays, and what was offered arrives (lib/community-table.js)
     const consume=(s)=>({...this.rules.table.takeOffer(s,o,cost),communityMemory:remember(s)});
@@ -2912,7 +2912,7 @@ class Component extends DCLogic {
     this.setState(s=>{
       const left=(s.cherryPicks||0)-1;
       return {...s,cherryPicks:left,harvestEver:true,basket:{...(s.basket||{}),cherries:((s.basket||{}).cherries||0)+1},
-        toast:'🍒 Cherries picked! '+(left>0?(left+' ripe clusters still on the tree.'):'The tree is picked clean — share them, sell them fresh at the village stall, or preserve them once the kitchen is built.')};
+        toast:this.i18nText('garden.harvest.cherries','🍒 Cherries picked!',{detail:left>1?this.i18nText('garden.harvest.cherriesRemaining',left+' ripe clusters still on the tree.',{count:left}):left===1?this.i18nText('garden.harvest.cherriesLast','One ripe cluster is still on the tree.'):this.i18nText('toast.cherries.clean','The tree is picked clean — share them, sell them fresh at the village stall, or preserve them once the kitchen is built.')})};
     });
     this.playHarvest();
   }
@@ -2957,7 +2957,7 @@ class Component extends DCLogic {
     this.setState(s=>{
       const b={...(s.basket||{})};
       b[k]=b[k]-1; b[r.to]=(b[r.to]||0)+1;
-      return {...s,basket:b,preservedCount:(s.preservedCount||0)+1,toast:'🫙 '+this.produceMeta[k].name+' '+r.verb+' — preserves can be shared even in deep winter.'};
+      return {...s,basket:b,preservedCount:(s.preservedCount||0)+1,toast:this.i18nText('garden.preserve','🫙 '+this.produceMeta[k].name+' '+r.verb+' — preserves can be shared even in deep winter.',{name:this.i18nValue(this.produceMeta[k].name),verb:this.i18nValue(r.verb)})};
     });
     this.playSparkle();
   }
@@ -3058,7 +3058,7 @@ class Component extends DCLogic {
         b[k]=b[k]-1;b[a.to]=(b[a.to]||0)+1;
         if(b[k]<=0){delete b[k];}
         return {basket:b,preservedCount:(s.preservedCount||0)+1,kitchenPick:null,kitchenBusy:null,
-          kitchenNote:{tone:'good',title:meta.name+' '+a.verb,
+          kitchenNote:{tone:'good',title:this.i18nText('kitchen.note.alternativeTitle',meta.name+' '+a.verb,{name:this.i18nValue(meta.name),verb:this.i18nValue(a.verb)}),
             text:'More than one method suits this harvest. '+right.name+' would also have kept it, in a different way. Neither answer is the wrong one — they are different decisions about the same crop.'}};
       });
       return;
@@ -3076,7 +3076,7 @@ class Component extends DCLogic {
         kitchenPick:(b[k]>0?k:null),
         kitchenBusy:{station:stationKey,n:(this._kitchenN=(this._kitchenN||0)+1)},
         kitchenNote:{tone:'done',title:this.produceMeta[r.to].name+' on the shelf',
-          text:meta.name+' '+r.verb+'. A preserve can be shared even in deep winter, when the beds have nothing left to give.'}};
+          text:this.i18nText('kitchen.note.doneText',meta.name+' '+r.verb+'. A preserve can be shared even in deep winter, when the beds have nothing left to give.',{name:this.i18nValue(meta.name),verb:this.i18nValue(r.verb)})}};
     });
     this.playSparkle();
   }
@@ -4205,16 +4205,17 @@ class Component extends DCLogic {
       if(k==='Winter'){
         const hasCrops=ns.placed.some(p=>this.cropDefs[p.type]);
         const outcomes=[];
-        if(growth.greenhouseSaved){outcomes.push('greenhouse salads kept growing');}
-        if(growth.dormant){outcomes.push(growth.dormant+' mulched crop'+(growth.dormant>1?'s':'')+' went dormant');}
-        if(growth.lost){outcomes.push(growth.lost+' unprotected young crop'+(growth.lost>1?'s were':' was')+' lost to frost');}
-        const tail=outcomes.length?' Winter outcome: '+outcomes.join('; ')+'.':(hasCrops?' Mature crops remain, but new growth pauses.':'');
-        if(growth.hasMulch){ ns.pool=E.poolAfterSeason(ns.pool,'winterMulched'); ns.toast='❄️ The garden sleeps — your mulch blanket keeps the soil life safe underneath.'+tail; }
-        else { ns.pool=E.poolAfterSeason(ns.pool,'winterBare'); ns.toast='❄️ Frost bites bare soil — a mulch blanket would protect the life underneath.'+tail; }
+        if(growth.greenhouseSaved){outcomes.push(this.i18nText('season.winterGreenhouse','greenhouse salads kept growing'));}
+        if(growth.dormant){outcomes.push(this.i18nText('season.winterDormant',growth.dormant+' mulched crop'+(growth.dormant>1?'s':'')+' went dormant',{count:growth.dormant}));}
+        if(growth.lost){outcomes.push(this.i18nText('season.winterLost',growth.lost+' unprotected young crop'+(growth.lost>1?'s were':' was')+' lost to frost',{count:growth.lost}));}
+        const outcome=outcomes.length?this.i18nText('season.winterOutcome','Winter outcome: '+outcomes.join('; ')+'.',{outcomes:outcomes.join('; ')}):(hasCrops?this.i18nText('season.winterMature','Mature crops remain, but new growth pauses.'):'');
+        if(growth.hasMulch){ ns.pool=E.poolAfterSeason(ns.pool,'winterMulched'); ns.toast=this.i18nText('toast.winter.mulched','❄️ The garden sleeps — your mulch blanket keeps the soil life safe underneath.'); }
+        else { ns.pool=E.poolAfterSeason(ns.pool,'winterBare'); ns.toast=this.i18nText('toast.winter.bare','❄️ Frost bites bare soil — a mulch blanket would protect the life underneath.'); }
+        if(outcome){ns.toast=this.i18nText('toast.two',ns.toast+' '+outcome,{first:ns.toast,second:outcome});}
       }
       if(k!=='Winter'&&ns.pestActive&&heldCrops){
         const pp=this.pestPressures.find(x=>x.key===ns.pestActive);
-        if(pp){ns.toast='🍃 '+pp.name+' are feeding here. '+heldCrops+' crop'+(heldCrops>1?'s are':' is')+' holding instead of growing — nothing is lost, but nothing is gained either.';}
+        if(pp){ns.toast=this.i18nText('garden.pest.active','🍃 '+pp.name+' are feeding here. '+heldCrops+' crop'+(heldCrops>1?'s are':' is')+' holding instead of growing — nothing is lost, but nothing is gained either.',{name:this.i18nValue(pp.name),count:heldCrops});}
       }
       if(k!=='Winter'&&returnedPest){
         const pp=this.pestPressures.find(x=>x.key===returnedPest);
@@ -4234,7 +4235,7 @@ class Component extends DCLogic {
       if(k==='Autumn'){
         if(S.firstAutumnHarvest(s,k)){ ns.autumnHarvestDone=true; ns.pool=E.poolAfterSeason(ns.pool,'firstAutumn'); ns.toast='🍒 The cherry tree gave a seasonal surplus. The shared pool grew by 3; harvest it if you want to make a personal gift.'; }
         ns.leafPiles=finds.leafPiles;
-        if(appleWaiting){ns.toast=(ns.toast?ns.toast+' ':'')+'🍎 '+appleWaiting+' established apple tree'+(appleWaiting>1?'s':'')+' did not set a game harvest. Add a second established apple tree nearby — standing for a compatible cultivar — plus a nearby flower strip or herb spiral.';}
+        if(appleWaiting){const apples=this.i18nText('season.appleWaiting','🍎 '+appleWaiting+' established apple tree'+(appleWaiting>1?'s':'')+' did not set a game harvest. Add a second established apple tree nearby — standing for a compatible cultivar — plus a nearby flower strip or herb spiral.',{count:appleWaiting});ns.toast=ns.toast?this.i18nText('toast.two',ns.toast+' '+apples,{first:this.i18nValue(ns.toast),second:apples}):apples;}
       }
       if(k==='Summer'){
         const hasStoredRain=s.placed.some(p=>p.type==='rain');

@@ -651,6 +651,11 @@
     "community.offer.window": "Una ventana en buen estado apartada tras una reforma",
     "community.offer.bricks": "Ladrillos limpios que sobraron de reparar una chimenea",
     "community.offer.straw": "Paja seca que sobró después de la feria de la cosecha",
+    "community.gift.compost": "un cubo de compost maduro",
+    "community.gift.mulch": "una parte del montón de acolchado",
+    "community.gift.herbs": "esquejes de hierbas ya enraizados",
+    "community.memory.itemThanks": "un agradecimiento por tu ayuda en la jornada de trabajo del pueblo",
+    "community.memory.itemFund": "dinero del fondo común del jardín",
     "winter.worm": "menos activos en suelo sin heladas y entre materia orgánica protegida",
     "winter.bee": "pasando el invierno de formas propias de cada especie: como colonia, adulto, larva o pupa",
     "winter.butterfly": "pasando el invierno en una fase propia de la especie: huevo, oruga, crisálida o adulto",
@@ -1306,7 +1311,7 @@
     "toast.summer.thirst": "☀️ Pleno verano: los bancales tienen sed. Añade captación segura de agua de lluvia para el riego; un bebedero para aves apoya a la fauna silvestre, pero no riega los bancales.",
     "toast.winter.mulched": "❄️ El jardín duerme; tu manta de acolchado mantiene a salvo la vida del suelo que hay debajo.",
     "toast.winter.bare": "❄️ La escarcha muerde el suelo desnudo; una manta de acolchado protegería la vida que hay debajo.",
-    "toast.cherries.clean": "El cerezo se ha quedado sin cerezas; compártelas frescas o consérvalas como mermelada.",
+    "toast.cherries.clean": "El árbol ya está recogido: comparte las cerezas, véndelas frescas en el puesto del pueblo o consérvalas cuando la cocina esté construida.",
     "toast.apples": "🍎 Manzanas cosechadas (+3); compártelas frescas o sécalas en la cocina.",
     "toast.forage.reward": "🌿 Has recogido ortigas y verduras silvestres para preparar té de compost gratis: un regalo de fertilidad para la comunidad. ¡+1 ficha!",
     "toast.forage.repeat": "🌿 Has recogido verduras silvestres para tu té de compost: alimento vegetal gratis de la naturaleza.",
@@ -1822,7 +1827,7 @@
     "community.poolLabel": "Reserva comunitaria {value}/100",
     "community.seasonOffering": "{person} ofreció {item}",
     "community.firstGift.basket": "Tu cesta contiene {name}; compartir la cosecha cuenta como un regalo real. 🧺",
-    "community.firstGift.established": "Tu jardín puede ofrecer {gift} de {name} sin retirar nada del jardín.",
+    "community.firstGift.established": "Tu jardín puede ofrecer {gift} y conservar lo que ya tienes: {name}.",
     "community.eligibility.new": "Tras añadir este elemento al jardín, espera un turno estacional antes de compartir {gift}.",
     "community.eligibility.abundant": "Con presencia estable y abundante en el jardín, ya se puede compartir {gift} sin retirar nada del jardín.",
     "community.eligibility.keepOne": "Conserva un ejemplar vivo en el jardín; solo un duplicado establecido es excedente. {hint}",
@@ -1835,9 +1840,21 @@
     "season.skip": "Saltar el desafío; pasar a {season} de todos modos →",
     "season.preview.winter": "Avance de invierno · {detail}",
     "season.winterOutcome": "Resultado del invierno: {outcomes}.",
-    "season.winterDormant": "{count} cultivos acolchados entraron en reposo",
-    "season.winterLost": "Las heladas acabaron con {count} cultivos jóvenes sin protección",
-    "season.appleWaiting": "🍎 {count} manzanos establecidos no produjeron una cosecha en el juego. Añade cerca un segundo manzano establecido —que represente una variedad compatible— y una franja floral o una espiral de hierbas.",
+    "season.winterDormant": {
+      "one": "{count} cultivo acolchado entró en reposo",
+      "other": "{count} cultivos acolchados entraron en reposo"
+    },
+    "season.winterLost": {
+      "one": "las heladas acabaron con {count} cultivo joven sin protección",
+      "other": "las heladas acabaron con {count} cultivos jóvenes sin protección"
+    },
+    "season.winterGreenhouse": "las ensaladas del invernadero siguieron creciendo",
+    "season.winterMature": "Los cultivos maduros se quedan, pero el crecimiento se detiene.",
+    "toast.two": "{first} {second}",
+    "season.appleWaiting": {
+      "one": "🍎 {count} manzano establecido no produjo cosecha en el juego. Añade cerca un segundo manzano establecido —que represente una variedad compatible— y una franja floral o una espiral de hierbas.",
+      "other": "🍎 {count} manzanos establecidos no produjeron cosecha en el juego. Añade cerca un segundo manzano establecido —que represente una variedad compatible— y una franja floral o una espiral de hierbas."
+    },
     "guild.count": "{count}/{total} descubiertas · cada pareja es una conexión útil, no un gremio vegetal completo por sí sola",
     "guild.new": {
       "one": "✦ Nueva conexión de diseño: {names} — observar una relación añade {count} ficha. Abre Conexiones en el libro del jardín cuando quieras conocer la historia completa.",
@@ -1936,6 +1953,7 @@
     "garden.wildlife.winterLabel": "{name} — posible refugio invernal o poca actividad",
     "garden.harvest.cherries": "🍒 ¡Cerezas recogidas! {detail}",
     "garden.harvest.cherriesRemaining": "Aún quedan {count} racimos maduros en el árbol.",
+    "garden.harvest.cherriesLast": "Queda un racimo maduro en el árbol.",
     "garden.harvest.notReady": "🌱 Aún no — la cosecha de {name} es en {seasons}.",
     "garden.harvest.crop": "🧺 Cosecha de {name} (+{count}){seedNote}",
     "garden.preserve": "🫙 {name} {verb} — los alimentos conservados se pueden compartir incluso en pleno invierno.",
@@ -1948,7 +1966,10 @@
     "garden.remove.toast": "↩ {name} eliminado — {refund}{giftNote}{consequence}",
     "garden.remove.change": "Eliminar {name} ha cambiado {system} en {delta} puntos. {reason}",
     "garden.spring.rakeProgress": "🍂 Un montón rastrillado — faltan {count}.",
-    "garden.pest.active": "🍃 Hay {name} alimentándose aquí. {count} cultivos se mantienen en lugar de crecer: no se pierde nada, pero tampoco se gana nada.",
+    "garden.pest.active": {
+      "one": "🍃 Presencia activa: {name}. {count} cultivo se mantiene en lugar de crecer: no se pierde nada, pero tampoco se gana nada.",
+      "other": "🍃 Presencia activa: {name}. {count} cultivos se mantienen en lugar de crecer: no se pierde nada, pero tampoco se gana nada."
+    },
     "garden.pest.returned": "🍃 Se ha vuelto a ver {name} brevemente. El equilibrio significa coexistencia, no ausencia permanente; como ya has aprendido este patrón, el crecimiento de los cultivos no se ha pausado.",
     "milestone.offering": "Ofrenda por hito del juego — {name}",
     "art.illustrationCredit": "Ilustración: {credit}",

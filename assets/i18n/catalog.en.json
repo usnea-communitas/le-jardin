@@ -651,6 +651,11 @@
     "community.offer.window": "One sound window kept aside after a renovation",
     "community.offer.bricks": "Clean bricks left after a chimney repair",
     "community.offer.straw": "Dry straw left after the harvest fair",
+    "community.gift.compost": "a bucket of finished compost",
+    "community.gift.mulch": "a share of the mulch pile",
+    "community.gift.herbs": "rooted herb cuttings",
+    "community.memory.itemThanks": "thanks for your help at the village work-day",
+    "community.memory.itemFund": "money from the shared garden fund",
     "winter.worm": "less active in frost-free soil and sheltered organic matter",
     "winter.bee": "overwintering in species-specific ways — a colony, adult, larva or pupa",
     "winter.butterfly": "overwintering in a species-specific stage — egg, caterpillar, chrysalis or adult",
@@ -1306,7 +1311,7 @@
     "toast.summer.thirst": "☀️ High summer — the beds are thirsty. Add safe rain harvesting for irrigation; a bird bath supports wildlife but does not water the beds.",
     "toast.winter.mulched": "❄️ The garden sleeps — your mulch blanket keeps the soil life safe underneath.",
     "toast.winter.bare": "❄️ Frost bites bare soil — a mulch blanket would protect the life underneath.",
-    "toast.cherries.clean": "The tree is picked clean — share them fresh or preserve them as jam.",
+    "toast.cherries.clean": "The tree is picked clean — share them, sell them fresh at the village stall, or preserve them once the kitchen is built.",
     "toast.apples": "🍎 Apples harvested (+3) — share them fresh or dry them in the kitchen.",
     "toast.forage.reward": "🌿 You gathered wild nettles & greens for free compost tea — a gift of fertility for the community. +1 share!",
     "toast.forage.repeat": "🌿 Wild greens gathered for your compost tea — nature’s free plant food.",
@@ -1835,9 +1840,21 @@
     "season.skip": "Skip the challenge — turn to {season} anyway →",
     "season.preview.winter": "Winter preview · {detail}",
     "season.winterOutcome": "Winter outcome: {outcomes}.",
-    "season.winterDormant": "{count} mulched crops went dormant",
-    "season.winterLost": "{count} unprotected young crops were lost to frost",
-    "season.appleWaiting": "🍎 {count} established apple trees did not set a game harvest. Add a second established apple tree nearby — standing for a compatible cultivar — plus a nearby flower strip or herb spiral.",
+    "season.winterDormant": {
+      "one": "{count} mulched crop went dormant",
+      "other": "{count} mulched crops went dormant"
+    },
+    "season.winterLost": {
+      "one": "{count} unprotected young crop was lost to frost",
+      "other": "{count} unprotected young crops were lost to frost"
+    },
+    "season.winterGreenhouse": "greenhouse salads kept growing",
+    "season.winterMature": "Mature crops remain, but new growth pauses.",
+    "toast.two": "{first} {second}",
+    "season.appleWaiting": {
+      "one": "🍎 {count} established apple tree did not set a game harvest. Add a second established apple tree nearby — standing for a compatible cultivar — plus a nearby flower strip or herb spiral.",
+      "other": "🍎 {count} established apple trees did not set a game harvest. Add a second established apple tree nearby — standing for a compatible cultivar — plus a nearby flower strip or herb spiral."
+    },
     "guild.count": "{count}/{total} discovered · each pair is one useful connection, not a complete plant guild by itself",
     "guild.new": {
       "one": "✦ New design connection: {names} — noticing a relationship adds {count} share. Open Connections in the Garden Book when you want the full story.",
@@ -1936,6 +1953,7 @@
     "garden.wildlife.winterLabel": "{name} — potential winter shelter or low activity",
     "garden.harvest.cherries": "🍒 Cherries picked! {detail}",
     "garden.harvest.cherriesRemaining": "{count} ripe clusters still on the tree.",
+    "garden.harvest.cherriesLast": "One ripe cluster is still on the tree.",
     "garden.harvest.notReady": "🌱 Not ready yet — {name} are harvested in {seasons}.",
     "garden.harvest.crop": "🧺 {name} harvested (+{count}){seedNote}",
     "garden.preserve": "🫙 {name} {verb} — preserves can be shared even in deep winter.",
@@ -1948,7 +1966,10 @@
     "garden.remove.toast": "↩ {name} removed — {refund}{giftNote}{consequence}",
     "garden.remove.change": "Removing {name} changed {system} by {delta} points. {reason}",
     "garden.spring.rakeProgress": "🍂 One pile raked — {count} to go.",
-    "garden.pest.active": "🍃 {name} are feeding here. {count} crops are holding instead of growing — nothing is lost, but nothing is gained either.",
+    "garden.pest.active": {
+      "one": "🍃 {name} are feeding here. {count} crop is holding instead of growing — nothing is lost, but nothing is gained either.",
+      "other": "🍃 {name} are feeding here. {count} crops are holding instead of growing — nothing is lost, but nothing is gained either."
+    },
     "garden.pest.returned": "🍃 {name} have returned briefly. Balance means coexistence, not permanent absence; because you have already learned this pattern, crop growth is not paused.",
     "milestone.offering": "Game milestone offering — {name}",
     "art.illustrationCredit": "Illustration: {credit}",

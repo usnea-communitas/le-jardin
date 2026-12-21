@@ -651,6 +651,11 @@
     "community.offer.window": "Uma janela em bom estado separada depois de uma reforma",
     "community.offer.bricks": "Tijolos limpos que sobraram do conserto de uma chaminé",
     "community.offer.straw": "Palha seca que sobrou depois da feira da colheita",
+    "community.gift.compost": "um balde de composto pronto",
+    "community.gift.mulch": "uma parte do monte de cobertura morta",
+    "community.gift.herbs": "mudas de ervas já enraizadas",
+    "community.memory.itemThanks": "um agradecimento pela sua ajuda no dia de trabalho da vila",
+    "community.memory.itemFund": "dinheiro do fundo do jardim compartilhado",
     "winter.worm": "menos ativo em solo sem geada e na matéria orgânica protegida",
     "winter.bee": "passando o inverno de maneiras específicas para cada espécie — como colônia, adulto, larva ou pupa",
     "winter.butterfly": "passando o inverno em uma fase específica da espécie — ovo, lagarta, crisálida ou adulto",
@@ -1306,7 +1311,7 @@
     "toast.summer.thirst": "☀️ Alto verão — os canteiros estão com sede. Adicione captação segura de água da chuva para irrigação; um bebedouro para aves apoia a vida silvestre, mas não rega os canteiros.",
     "toast.winter.mulched": "❄️ O jardim dorme — sua cobertura morta mantém a vida do solo protegida por baixo.",
     "toast.winter.bare": "❄️ A geada castiga o solo descoberto — uma cobertura morta protegeria a vida por baixo.",
-    "toast.cherries.clean": "A árvore foi completamente colhida — compartilhe as cerejas frescas ou conserve-as como geleia.",
+    "toast.cherries.clean": "A cerejeira foi toda colhida — compartilhe as cerejas, venda-as frescas na banca da vila ou conserve-as quando a cozinha estiver pronta.",
     "toast.apples": "🍎 Maçãs colhidas (+3) — compartilhe-as frescas ou seque-as na cozinha.",
     "toast.forage.reward": "🌿 Você colheu urtigas silvestres e folhas verdes para fazer um chá de composto grátis — um presente de fertilidade para a comunidade. +1 ficha!",
     "toast.forage.repeat": "🌿 Folhas verdes silvestres colhidas para seu chá de composto — alimento grátis para as plantas, oferecido pela natureza.",
@@ -1835,9 +1840,21 @@
     "season.skip": "Pular o desafio — avançar para {season} mesmo assim →",
     "season.preview.winter": "Prévia do inverno · {detail}",
     "season.winterOutcome": "Resultado do inverno: {outcomes}.",
-    "season.winterDormant": "{count} cultivos cobertos com cobertura morta entraram em dormência",
-    "season.winterLost": "{count} cultivos jovens desprotegidos foram perdidos para a geada",
-    "season.appleWaiting": "🍎 {count} macieiras estabelecidas não produziram uma colheita no jogo. Adicione uma segunda macieira estabelecida por perto — representando uma cultivar compatível — além de uma faixa de flores ou espiral de ervas nas proximidades.",
+    "season.winterDormant": {
+      "one": "{count} cultivo protegido com cobertura morta entrou em dormência",
+      "other": "{count} cultivos protegidos com cobertura morta entraram em dormência"
+    },
+    "season.winterLost": {
+      "one": "{count} cultivo jovem desprotegido se perdeu com a geada",
+      "other": "{count} cultivos jovens desprotegidos se perderam com a geada"
+    },
+    "season.winterGreenhouse": "as saladas da estufa continuaram crescendo",
+    "season.winterMature": "Os cultivos maduros permanecem, mas o crescimento faz uma pausa.",
+    "toast.two": "{first} {second}",
+    "season.appleWaiting": {
+      "one": "🍎 {count} macieira estabelecida não produziu colheita no jogo. Adicione uma segunda macieira estabelecida por perto — representando uma cultivar compatível — além de uma faixa de flores ou espiral de ervas nas proximidades.",
+      "other": "🍎 {count} macieiras estabelecidas não produziram colheita no jogo. Adicione uma segunda macieira estabelecida por perto — representando uma cultivar compatível — além de uma faixa de flores ou espiral de ervas nas proximidades."
+    },
     "guild.count": "{count}/{total} descobertas · cada par é uma conexão útil, não um conjunto completo de plantas por si só",
     "guild.new": {
       "one": "✦ Nova conexão de design: {names} — perceber uma relação adiciona {count} ficha. Abra Conexões no Livro do jardim quando quiser conhecer a história completa.",
@@ -1936,6 +1953,7 @@
     "garden.wildlife.winterLabel": "{name} — possível abrigo de inverno ou baixa atividade",
     "garden.harvest.cherries": "🍒 Cerejas colhidas! {detail}",
     "garden.harvest.cherriesRemaining": "Ainda há {count} cachos maduros na árvore.",
+    "garden.harvest.cherriesLast": "Ainda resta um cacho maduro na árvore.",
     "garden.harvest.notReady": "🌱 Ainda não é época de colheita — {name}: {seasons}.",
     "garden.harvest.crop": "🧺 Colheita de {name} (+{count}){seedNote}",
     "garden.preserve": "🫙 {name} {verb} — as conservas podem ser compartilhadas até no auge do inverno.",
@@ -1948,7 +1966,10 @@
     "garden.remove.toast": "↩ Remoção de {name} — {refund}{giftNote}{consequence}",
     "garden.remove.change": "Remover {name} alterou {system} em {delta} pontos. {reason}",
     "garden.spring.rakeProgress": "🍂 Uma pilha rastelada — faltam {count}.",
-    "garden.pest.active": "🍃 Há {name} se alimentando aqui. {count} cultivos estão parados em vez de crescer — nada se perde, mas nada se ganha.",
+    "garden.pest.active": {
+      "one": "🍃 Presença ativa: {name}. {count} cultivo está parado em vez de crescer — nada se perde, mas nada se ganha.",
+      "other": "🍃 Presença ativa: {name}. {count} cultivos estão parados em vez de crescer — nada se perde, mas nada se ganha."
+    },
     "garden.pest.returned": "🍃 Retorno breve de {name}. Equilíbrio significa coexistência, não ausência permanente; como você já aprendeu esse padrão, o crescimento dos cultivos não está pausado.",
     "milestone.offering": "Oferta de marco do jogo — {name}",
     "art.illustrationCredit": "Ilustração: {credit}",

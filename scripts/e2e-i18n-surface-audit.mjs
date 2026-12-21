@@ -600,6 +600,98 @@ try {
   await scenario("living-lesson:ready", { livingLesson: { status: "ready", lesson } });
   await scenario("living-lesson:loading", { livingLesson: { status: "loading" } });
 
+  // What the garden says back: the short messages after planting, moving, gathering,
+  // keeping, giving and each turn of the year, from the game's own methods.
+  const acts = await page.evaluate(() => {
+    const app = window.__PERMAGARDEN_APP__;
+    const types = Object.keys(app.catalog), crops = Object.keys(app.cropDefs), produce = Object.keys(app.produceMeta);
+    const seasons = ["Spring", "Summer", "Autumn", "Winter"];
+    const at = (type, i = 0, more = {}) => ({ id: `${type}-${i}`, type, x: 10 + (i * 13) % 80, y: 20 + (i * 17) % 60, placedAtTurn: 0, ...more });
+    const basket = Object.fromEntries(produce.map(key => [key, 3]));
+    const rich = { shares: 99, budget: 9999, seedStock: {}, seedAllowance: {} };
+    const list = [];
+    const add = (label, patch, method, ...args) => list.push({ label, patch, method, args });
+    for (const type of types) {
+      for (const season of seasons) add(`place:${type}:${season}`, { ...rich, season, placed: [at("seedbank")] }, "placeType", type, 50, 50, "auto");
+      add(`place:poor:${type}`, { shares: 0, budget: 0, placed: [at("compost")] }, "placeType", type, 50, 50, "auto");
+      add(`give:spare:${type}`, { placed: [at(type), at(type, 1), at(type, 2)], seasonTurns: 6 }, "giveElement", `${type}-1`, type);
+      add(`give:one:${type}`, { placed: [at(type)], seasonTurns: 6 }, "giveElement", `${type}-0`, type);
+      add(`give:new:${type}`, { placed: [at(type, 0, { placedAtTurn: 6 })], seasonTurns: 6 }, "giveElement", `${type}-0`, type);
+    }
+    for (const type of ["greenhouse", "kitchen"]) {
+      add(`place:reclaimed:${type}`, { shares: 0, budget: 9999, payWith: "euro", season: "Spring", placed: [at("seedbank")], materials: Object.fromEntries(Object.keys(app.MATS).map(key => [key, 2])) }, "placeType", type, 50, 50, "gift");
+    }
+    for (const crop of crops) {
+      add(`sow:again:${crop}`, { ...rich, season: "Spring", seedAllowance: { [crop]: 1 }, placed: [at("seedbank")] }, "placeType", crop, 50, 50, "auto");
+      add(`seed:share:${crop}`, { seedStock: { [crop]: 2 }, placed: [at("seedbank")] }, "shareSeed", crop);
+      for (const season of ["Summer", "Autumn"]) for (const bank of [true, false]) {
+        add(`harvest:${crop}:${season}:${bank}`, { season, seasonTurns: 5, placed: [at(crop, 0, { stage: 3 }), at(bank ? "seedbank" : "compost", 2)] }, "harvestCrop", `${crop}-0`);
+      }
+    }
+    for (const key of produce) {
+      add(`preserve:${key}`, { basket, placed: [at("kitchen")] }, "preserveProduce", key);
+      add(`preserve:nowhere:${key}`, { basket, placed: [at("compost")] }, "preserveProduce", key);
+      add(`sell:fresh:${key}`, { basket }, "sellFreshProduce", key);
+      add(`sell:kept:${key}`, { basket }, "sellPreserve", key);
+      for (const season of seasons) add(`share:${key}:${season}`, { basket, season }, "shareProduce", key);
+      for (const station of app.kitchenStations) add(`kitchen:${key}:${station.key}`, { basket, kitchenOpen: true, placed: [at("kitchen")] }, "preserveWith", key, station.key);
+    }
+    for (const count of [1, 2, 3, 6]) add(`cherries:${count}`, { cherryPicks: count }, "pickCherries");
+    add("apples", { placed: [at("appletree", 0, { appleReady: true })] }, "harvestApples", "appletree-0");
+    for (const bed of ["compost", "bench"]) for (const done of [true, false]) {
+      add(`greens:${bed}:${done}`, { season: "Spring", springSprouts: 1, springForageDone: done, placed: [at(bed)] }, "forageSprouts");
+      for (const count of [1, 3]) add(`leaves:${bed}:${done}:${count}`, { season: "Autumn", leafPiles: count, rakeRewardDone: done, placed: [at(bed)] }, "rakeLeaves");
+    }
+    app.giftPool.forEach((gift, index) => {
+      const offer = app.rules.table.offerFrom(gift, `offer-${index}`);
+      add(`offer:${index}`, { market: [offer], pool: 90 }, "takeOffering", offer.id);
+      add(`offer:low:${index}`, { market: [offer], pool: 0 }, "takeOffering", offer.id);
+    });
+    add("table:ask", { market: [], lastCommunityCheck: null }, "onSeeSharing");
+    add("table:give", { giveMode: false }, "giveToTable");
+    add("table:closed", { placed: [], giveMode: false }, "giveToTable");
+    for (const given of [9, 19, 29]) add(`milestone:${given}`, { given, awarded: [10, 20].filter(at => at <= given), placed: [at("compost"), at("compost", 1)], seasonTurns: 5 }, "giveElement", "compost-1", "compost");
+    const beds = {
+      bare: [at("compost")], young: [at("crop_leafy"), at("crop_potato", 1)], one: [at("crop_leafy"), at("mulch", 2)],
+      grown: [at("crop_potato", 0, { stage: 3 })], trees: [at("appletree", 0, { stage: 3, placedAtTurn: -9 }), at("seedbank", 2)],
+      all: types.map((type, index) => at(type, index)), warm: [at("greenhouse"), ...["crop_leafy", "crop_leafy", "crop_cabbage", "crop_root"].map((type, index) => at(type, index + 1))]
+    };
+    seasons.forEach((season, index) => {
+      for (const [name, placed] of Object.entries(beds)) for (const again of [false, true]) {
+        add(`turn:${season}:${name}:${again}`, { season, placed, seasonTurns: 4, springBonusDone: again, autumnHarvestDone: again }, "_applySeasonNow", seasons[(index + 1) % 4]);
+      }
+      for (const wrong of seasons) if (wrong !== season && wrong !== seasons[(index + 1) % 4]) add(`turn:order:${season}:${wrong}`, { season }, "applySeason", wrong);
+    });
+    for (const pest of app.pestPressures) for (const count of [1, 3]) for (const back of [false, true]) {
+      add(`pest:${pest.key}:${count}:${back}`, { season: "Winter", springBonusDone: true, seasonTurns: 6, pest: { key: pest.key, back }, placed: Array.from({ length: count }, (_, i) => [at("crop_leafy", i), at("crop_cabbage", i + 5)]).flat() }, "_applySeasonNow", "Spring");
+    }
+    for (let i = 0; i < types.length; i += 3) add(`connections:${i}`, { discovered: ["known"], placed: types.slice(i, i + 9).map((type, j) => at(type, j)) }, "forceUpdate");
+    return list;
+  });
+  const spoken = new Set();
+  for (const act of acts) {
+    activeScenario = `act:${act.label}`;
+    const { pest, ...patch } = act.patch;
+    // milestones already told, and somebody already met, unless the act is about them
+    await page.evaluate(({ quiet, base, patch, pest, method, args }) => {
+      const app = window.__PERMAGARDEN_APP__;
+      for (const key of ["_residentStoryT", "_pestStoryT", "_unlockT", "_whisperStartT", "_reflectionT", "_tt"]) { clearTimeout(app[key]); app[key] = null; }
+      app._seasonChanging = false; app._marketChecking = false;
+      app.setState({ ...quiet, ...base, awarded: [10, 20, 30], kitchenNote: null, ...patch }, () => {
+        const pests = app.stepPests, chance = Math.random;
+        if (pest) app.stepPests = () => pest.back ? { pestActive: null, pestReturned: pest.key } : { pestActive: pest.key };
+        Math.random = () => 0.999;
+        try { app[method](...args); }
+        finally { setTimeout(() => { app.stepPests = pests; Math.random = chance; }, 0); }
+      });
+    }, { quiet: quietState, base: savedState, patch, pest, method: act.method, args: act.args });
+    await settle();
+    const said = await page.evaluate(() => [document.querySelector(".pg-toast")?.textContent, document.querySelector(".pg-kit-note")?.textContent, document.querySelector(".pg-community-pane")?.textContent].join("|"));
+    if (spoken.has(said)) continue;
+    spoken.add(said);
+    await capture(`act:${act.label}`);
+  }
+
   await scenario("summary:progress", { showSummary: true, mode: "explore", endingSeen: false });
   await scenario("summary:complete", {
     showSummary: true,
