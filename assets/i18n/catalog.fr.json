@@ -1859,6 +1859,7 @@
     "season.appleWaiting": "🍎 Pommiers bien établis sans récolte cette saison : {count}. Ajoute un deuxième pommier bien établi à proximité — représentant une variété compatible — ainsi qu’une bande fleurie ou une spirale d’aromatiques.",
     "guild.count": "Découvertes : {count}/{total} · chaque paire forme un lien fonctionnel utile, pas une guilde végétale complète à elle seule",
     "guild.new": "✦ Nouveau lien fonctionnel de conception : {names} — remarquer une relation ajoute {shares}. Ouvre les Connexions dans le Livre du jardin quand tu veux en découvrir toute l’histoire.",
+    "placement.title": "À placer : {name}",
     "guild.pending": "{first} et {second} pourraient former un lien fonctionnel de conception — place-les côte à côte ! ✦",
     "relationship.pair": "{from} → {to} : {help}",
     "relationship.new.close": "Nouvelle relation de voisinage. {pair}",

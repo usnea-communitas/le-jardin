@@ -1872,6 +1872,7 @@
     "season.appleWaiting": "🍎 Zavedené jabloně bez herní úrody: {count}. Přidej poblíž druhou zavedenou jabloň — představuje kompatibilní odrůdu — a také blízký květinový pás nebo bylinkovou spirálu.",
     "guild.count": "{count}/{total} objeveno · každý pár je jedno užitečné propojení, ne úplné rostlinné společenstvo",
     "guild.new": "✦ Nové návrhové propojení: {names} — všimnutí si vztahu přidává {shares}. Až budeš chtít znát celý příběh, otevři Propojení v Zahradní knize.",
+    "placement.title": "Umístit: {name}",
     "guild.pending": "Prvky {first} a {second} mohou vytvořit návrhové propojení — přesuň je vedle sebe! ✦",
     "relationship.pair": "{from} → {to}: {help}",
     "relationship.new.close": "Nový blízký vztah. {pair}",

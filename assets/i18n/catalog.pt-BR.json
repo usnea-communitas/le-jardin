@@ -1859,6 +1859,7 @@
     "season.appleWaiting": "🍎 {count} macieiras estabelecidas não produziram uma colheita no jogo. Adicione uma segunda macieira estabelecida por perto — representando uma cultivar compatível — além de uma faixa de flores ou espiral de ervas nas proximidades.",
     "guild.count": "{count}/{total} descobertas · cada par é uma conexão útil, não um conjunto completo de plantas por si só",
     "guild.new": "✦ Nova conexão de design: {names} — perceber uma relação adiciona {shares}. Abra Conexões no Livro do jardim quando quiser conhecer a história completa.",
+    "placement.title": "Posicionar: {name}",
     "guild.pending": "{first} e {second} podem formar uma conexão de design — coloque-os lado a lado! ✦",
     "relationship.pair": "{from} → {to}: {help}",
     "relationship.new.close": "Nova relação de vizinhança. {pair}",

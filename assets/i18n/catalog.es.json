@@ -1859,6 +1859,7 @@
     "season.appleWaiting": "🍎 {count} manzanos establecidos no produjeron una cosecha en el juego. Añade cerca un segundo manzano establecido —que represente una variedad compatible— y una franja floral o una espiral de hierbas.",
     "guild.count": "{count}/{total} descubiertas · cada pareja es una conexión útil, no un gremio vegetal completo por sí sola",
     "guild.new": "✦ Nueva conexión de diseño: {names} — observar una relación añade {shares}. Abre Conexiones en el libro del jardín cuando quieras conocer la historia completa.",
+    "placement.title": "Colocar: {name}",
     "guild.pending": "{first} y {second} podrían formar una conexión de diseño; ¡muévelos para que queden uno junto al otro! ✦",
     "relationship.pair": "{from} → {to}: {help}",
     "relationship.new.close": "Nueva relación de vecindad. {pair}",

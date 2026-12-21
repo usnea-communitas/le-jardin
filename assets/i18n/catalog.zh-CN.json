@@ -1852,6 +1852,7 @@
     "season.appleWaiting": "🍎 {count}棵已建立的苹果树没有结出游戏收成。在附近再添加一棵已建立的苹果树——代表花期相容的品种——并在附近添加花带或香草螺旋花坛。",
     "guild.count": "已发现{count}/{total} · 每一对都是一个有用的关联，本身并不是完整的互助植物组合",
     "guild.new": "✦ 新的设计关联：{names}——注意到一段关系即可获得{shares}。想了解完整内容时，可在花园之书中打开“关联”。",
+    "placement.title": "放置{name}",
     "guild.pending": "{first}和{second}可能形成设计关联——把它们并排放置！✦",
     "relationship.pair": "{from} → {to}：{help}",
     "relationship.new.close": "新的近邻关系。{pair}",

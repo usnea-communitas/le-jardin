@@ -1859,6 +1859,7 @@
     "season.appleWaiting": "🍎 {count} established apple trees did not set a game harvest. Add a second established apple tree nearby — standing for a compatible cultivar — plus a nearby flower strip or herb spiral.",
     "guild.count": "{count}/{total} discovered · each pair is one useful connection, not a complete plant guild by itself",
     "guild.new": "✦ New design connection: {names} — noticing a relationship adds {shares}. Open Connections in the Garden Book when you want the full story.",
+    "placement.title": "Place {name}",
     "guild.pending": "{first} and {second} could form a design connection — move them side by side! ✦",
     "relationship.pair": "{from} → {to}: {help}",
     "relationship.new.close": "New close relationship. {pair}",

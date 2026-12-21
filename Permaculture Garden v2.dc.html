@@ -8518,7 +8518,7 @@ class Component extends DCLogic {
       onBackToGarden:()=>this.setAdaptivePane('garden',false),
       communityLocked:!communityAvailable,
       placementActive:!!st.plantType||!!st.movingPlacedId,
-      placementTitle:st.movingPlacedId?'Choose a new place':(st.plantType?('Place '+this.catalog[st.plantType].name):''),
+      placementTitle:st.movingPlacedId?'Choose a new place':(st.plantType?this.i18nText('placement.title','Place {name}',{name:this.i18nValue(this.catalog[st.plantType].name)}):''),
       placementHint:st.movingPlacedId?'Tap anywhere inside the garden plot.':'Tap a clear place inside the garden plot.',
       onCancelPlacement:()=>this.cancelPlacement(),
       ambientVideoVisible:!st.story&&!reducedMotion&&!saveData,

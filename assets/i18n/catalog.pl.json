@@ -1873,6 +1873,7 @@
     "season.appleWaiting": "🍎 {count} zadomowionych jabłoni nie zawiązało plonu w grze. Dodaj w pobliżu drugą zadomowioną jabłoń — reprezentującą kompatybilną odmianę — oraz pobliski pas kwiatowy lub spiralę ziołową.",
     "guild.count": "Odkryte połączenia: {count}/{total} · każda para to jedno użyteczne połączenie, a nie pełna gildia roślin",
     "guild.new": "✦ Nowe połączenie projektowe: {names} — dostrzeżenie relacji dodaje {shares}. Otwórz Połączenia w Księdze ogrodu, gdy zechcesz poznać całą historię.",
+    "placement.title": "Umieść: {name}",
     "guild.pending": "{first} i {second} mogą utworzyć połączenie projektowe — przesuń je obok siebie! ✦",
     "relationship.pair": "{from} → {to}: {help}",
     "relationship.new.close": "Nowa bliska relacja. {pair}",

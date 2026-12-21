@@ -1859,6 +1859,7 @@
     "season.appleWaiting": "🍎 Spielerernte ausgeblieben: {count} etablierte Apfelbäume. Füge einen zweiten etablierten Apfelbaum in der Nähe hinzu – als Vertreter einer kompatiblen Sorte – sowie einen nahegelegenen Blühstreifen oder eine Kräuterspirale.",
     "guild.count": "{count}/{total} entdeckt · jedes Paar ist eine nützliche Verbindung, für sich allein aber keine vollständige Pflanzengilde",
     "guild.new": "✦ Neue Gestaltungsbeziehung: {names} – eine bemerkte Beziehung fügt {shares} hinzu. Öffne die Verbindungen im Gartenbuch, wenn du die ganze Geschichte erfahren möchtest.",
+    "placement.title": "Platzieren: {name}",
     "guild.pending": "{first} und {second} könnten eine Gestaltungsbeziehung bilden – stelle sie nebeneinander! ✦",
     "relationship.pair": "{from} → {to}: {help}",
     "relationship.new.close": "Neue enge Nachbarschaft. {pair}",
