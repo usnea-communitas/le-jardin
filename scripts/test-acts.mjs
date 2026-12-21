@@ -82,4 +82,28 @@ assert.deepEqual(acts.completion(garden([]), { links: 0, values: { soil: 0, wate
 assert.deepEqual(acts.completion({ ...flourishing, seasonTurns: 3 }, { links: 1, values: { ...strong, food: 44 }, connections: 1 }).missing, ["seasons", "resilience", "connections"]);
 assert.equal(acts.completion({ ...flourishing, gardenEffects: { compost: 1, rain: 1 } }, { links: 1, values: strong, connections: 2 }).flourishingReady, false, "three different challenges");
 
-console.log("Act rules OK: six acts, progress, what opens, unlock cards, suggestions, first cycle and flourishing.");
+// The finale: once, in the guided journey, when the first cycle is complete
+const cycle = { ...all, mode: "guided", finaleSeen: false };
+assert.equal(acts.finaleDue(cycle, 1), true);
+assert.equal(acts.finaleDue(cycle, 0), false, "not before the garden shows a relationship");
+assert.equal(acts.finaleDue({ ...cycle, finaleSeen: true }, 1), false, "once");
+assert.equal(acts.finaleDue({ ...cycle, mode: "explore" }, 1), false);
+assert.equal(acts.finaleDue({ ...atShare, mode: "guided" }, 1), false);
+
+// …and what it tells: only what the garden holds
+const told = garden(["mulch", "rain", "herbspiral", "compost", "appletree", "bughotel", "pollinator"], { sharedActs: 2, journeyMoments: ["share", "challenge"], gardenEffects: { bee: 0, rain: 1, mulch: 1 }, firstGift: { kind: "produce", key: "cherries" } });
+assert.deepEqual(acts.retell(told, { links: [{ kind: "soil", a: "mulch", b: "appletree" }, { kind: "habitat", a: "bughotel", b: "pollinator" }] }), [
+  { act: "soil", elements: ["mulch", "compost"], link: ["mulch", "appletree"] },
+  { act: "water", elements: ["rain"], link: null },
+  { act: "food", elements: ["herbspiral", "appletree"], link: null },
+  { act: "shelter", elements: ["bughotel", "pollinator"], link: null },
+  { act: "share", gift: { kind: "produce", key: "cherries" }, count: 2 },
+  { act: "challenge", challenge: "rain" }
+]);
+assert.deepEqual(acts.retell(garden([]), {}), [], "an empty garden has nothing to tell");
+assert.deepEqual(acts.retell(garden([], { sharedActs: 3, journeyMoments: ["challenge"] }), {}), [{ act: "share", gift: null, count: 3 }], "an unknown gift and an unknown challenge are not made up");
+assert.deepEqual(acts.firstGift({ sharedActs: 0 }, "seed", "crop_leafy"), { kind: "seed", key: "crop_leafy" });
+assert.deepEqual(acts.firstGift({ sharedActs: 4, firstGift: { kind: "element", key: "mulch" } }, "seed", "crop_leafy"), { kind: "element", key: "mulch" });
+assert.equal(acts.firstGift({ sharedActs: 4 }, "seed", "crop_leafy"), null, "a later gift is not the first");
+
+console.log("Act rules OK: six acts, progress, what opens, unlock cards, suggestions, first cycle, finale and flourishing.");
