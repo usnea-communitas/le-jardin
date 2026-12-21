@@ -61,6 +61,20 @@ assert.equal(acts.unlocked("askgarden", garden(["bench", "sign"])), false, "aski
 assert.equal(acts.unlocked("askgarden", garden(["bench", "sign", "birdbath"])), true);
 assert.equal(acts.unlocked("seedsaved", garden([], { seedStock: { crop_root: 0 } })), false);
 assert.equal(acts.unlocked("nothing", busy), false);
+assert.equal(acts.nextUnlock({ ...busy, sharedActs: 1 }), "seedbank", "after a first gift the table needs no announcement");
+assert.equal(acts.nextUnlock({ ...busy, journeyMoments: ["share"] }), "seedbank");
+
+// Lines that wait in the queue: only those of the latest act still fit
+const line = key => ({ key, text: key });
+const keys = list => list.map(item => item.key || item.id);
+assert.deepEqual(keys(acts.currentWhispers([line("soil"), line("water"), line("kitchen-note")], { journeyMoments: ["soil", "water"] })), ["water", "kitchen-note"]);
+assert.deepEqual(keys(acts.currentWhispers([line("water")], { journeyMoments: ["soil", "water", "food"] })), []);
+assert.deepEqual(keys(acts.currentWhispers([line("begin")], { journeyMoments: [] })), ["begin"]);
+assert.deepEqual(keys(acts.currentWhispers([line("begin")], { journeyMoments: ["soil"] })), []);
+assert.deepEqual(acts.currentWhispers(null, {}), []);
+const thoughts = [{ id: "three-layers" }, { id: "fair-share" }, { id: "other" }];
+assert.deepEqual(keys(acts.currentReflections(thoughts, garden(["compost", "rain", "crop_leafy"]))), ["three-layers", "fair-share", "other"]);
+assert.deepEqual(keys(acts.currentReflections(thoughts, garden(["compost", "rain", "crop_leafy", "pollinator"]))), ["fair-share", "other"]);
 
 // What the guided journey suggests
 const atShare = garden(["compost", "rain", "crop_leafy", "pollinator"]);
