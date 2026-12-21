@@ -192,6 +192,17 @@ A second reading on 13 November 2026 compared the Polish texts with the English 
 | `onboarding.explore.description` | Open every element and system now. Best when you already know the garden or want to experiment. | Od razu otwórz wszystkie elementy i systemy. Wybierz ten tryb, jeśli znasz już ogród albo chcesz poeksperymentować. | onboarding |
 | `onboarding.explore.cta` | Explore freely | Odkrywaj swobodnie | onboarding |
 | `onboarding.modeNote` | You can switch modes later without losing your garden. | Później możesz zmienić tryb bez utraty ogrodu. | onboarding |
+| `howto.place.title` | Place an element | Umieść | howto |
+| `howto.place.text` | Pick an element from the list, then tap the spot on the plot where it should stand. | Wybierz element z listy, a potem dotknij miejsca na poletku, w którym ma stanąć. | howto |
+| `howto.move.title` | Move it | Przenieś | howto |
+| `howto.move.text` | Drag an element to a new spot. On a phone, tap it and choose Move on the plot. | Przeciągnij element w nowe miejsce. Na telefonie dotknij go i wybierz „Przenieś na poletku”. | howto |
+| `howto.connect.title` | Connect neighbours | Połącz | howto |
+| `howto.connect.text` | Put elements that help each other side by side. A line appears once they work together. | Ustaw obok siebie elementy, które sobie pomagają. Gdy zaczną współdziałać, pojawi się między nimi linia. | howto |
+| `howto.share.title` | Share what is spare | Podziel się | howto |
+| `howto.share.text` | Give a spare element or part of the harvest to the community table. The shared pool grows and neighbours have more to offer. | Oddaj zbędny element lub część zbiorów na stół społeczności. Wspólna pula rośnie, a sąsiedzi mają więcej do zaoferowania. | howto |
+| `howto.season.title` | Turn the season | Zmień porę roku | howto |
+| `howto.season.text` | When you are ready, press Next season above the plot. A short challenge waits there, and then the garden changes. | Gdy zechcesz, naciśnij nad poletkiem „Następna pora roku”. Czeka tam krótkie wyzwanie, a potem ogród się zmienia. | howto |
+| `howto.modes` | Two ways to play | Dwa sposoby gry | howto |
 | `onboarding.openAllTools` | Open every tool instead | Zamiast tego otwórz wszystkie narzędzia | onboarding |
 | `onboarding.returnGuided` | Return to Guided Journey | Wróć do trybu z przewodnikiem | onboarding |
 | `onboarding.startGardening` | Start gardening 🌱 | Zacznij uprawiać ogród 🌱 | onboarding |
@@ -661,6 +672,11 @@ A second reading on 13 November 2026 compared the Polish texts with the English 
 | `community.offer.window` | One sound window kept aside after a renovation | Jedno nieuszkodzone okno odłożone po remoncie | community |
 | `community.offer.bricks` | Clean bricks left after a chimney repair | Czyste cegły pozostałe po naprawie komina | community |
 | `community.offer.straw` | Dry straw left after the harvest fair | Sucha słoma pozostała po święcie plonów | community |
+| `community.gift.compost` | a bucket of finished compost | wiadro gotowego kompostu | community |
+| `community.gift.mulch` | a share of the mulch pile | część sterty ściółki | community |
+| `community.gift.herbs` | rooted herb cuttings | ukorzenione sadzonki ziół | community |
+| `community.memory.itemThanks` | thanks for your help at the village work-day | podziękowanie za twoją pomoc podczas wiejskiego dnia pracy | community |
+| `community.memory.itemFund` | money from the shared garden fund | pieniądze ze wspólnego funduszu ogrodu | community |
 | `winter.worm` | less active in frost-free soil and sheltered organic matter | mniej aktywne w niezamarzającej glebie i osłoniętej materii organicznej | winter |
 | `winter.bee` | overwintering in species-specific ways — a colony, adult, larva or pupa | zimujące na różne dla gatunku sposoby — jako kolonia, osobnik dorosły, larwa lub poczwarka | winter |
 | `winter.butterfly` | overwintering in a species-specific stage — egg, caterpillar, chrysalis or adult | zimujące w stadium właściwym dla gatunku — jako jajo, gąsienica, poczwarka lub osobnik dorosły | winter |
@@ -965,6 +981,8 @@ A second reading on 13 November 2026 compared the Polish texts with the English 
 | `livingLesson.action.habitat.connect` | Place shelter close to food or cover so wildlife finds a connected refuge. | Umieść schronienie blisko pożywienia lub osłony, aby dzicy sąsiedzi znaleźli spójną ostoję. | livingLesson |
 | `challenge.start` | Start challenge → | Rozpocznij wyzwanie → | challenge |
 | `challenge.skip` | Skip the challenge | Pomiń wyzwanie | challenge |
+| `challenge.later` | Leave it for later | Zostaw na później | challenge |
+| `challenge.waiting` | Challenge waiting | Wyzwanie czeka | challenge |
 | `challenge.practiceRetained` | Practice retained | Umiejętność utrwalona | challenge |
 | `challenge.whatRemains` | What remains | Co pozostaje | challenge |
 | `challenge.complete` | Challenge complete — the lesson remains | Wyzwanie ukończone — lekcja pozostaje | challenge |
@@ -1017,6 +1035,16 @@ A second reading on 13 November 2026 compared the Polish texts with the English 
 | `challenge.hugel.layer.soil.name` | Topsoil & plants | Wierzchnia warstwa gleby i rośliny | challenge |
 | `challenge.hugel.layer.soil.note` | make the living growing layer | tworzą żywą warstwę uprawną | challenge |
 | `challenge.hugel.nextLayer` | next layer? | następna warstwa? | challenge |
+| `challenge.hugel.right.logs` | Yes — logs and trunks form the woody base. | Tak — pnie i kłody tworzą drewnianą podstawę. | challenge |
+| `challenge.hugel.right.branches` | Yes — branches and twigs fill the larger gaps. | Tak — gałęzie i gałązki wypełniają większe szczeliny. | challenge |
+| `challenge.hugel.right.leaves` | Yes — leaves and straw add a carbon-rich layer. | Tak — liście i słoma tworzą warstwę bogatą w węgiel. | challenge |
+| `challenge.hugel.right.compost` | Yes — finished compost places fertility near the roots. | Tak — dojrzały kompost dostarcza składniki odżywcze blisko korzeni. | challenge |
+| `challenge.hugel.right.soil` | Yes — topsoil and plants make the living, growing layer. | Tak — żyzna gleba i rośliny tworzą żywą warstwę uprawną. | challenge |
+| `challenge.hugel.next.logs` | Not yet. Logs and trunks come first: they form the woody base. | Jeszcze nie. Najpierw pnie i kłody: tworzą drewnianą podstawę. | challenge |
+| `challenge.hugel.next.branches` | Not yet. Branches and twigs come next: they fill the larger gaps. | Jeszcze nie. Teraz gałęzie i gałązki: wypełniają większe szczeliny. | challenge |
+| `challenge.hugel.next.leaves` | Not yet. Leaves and straw come next: they add a carbon-rich layer. | Jeszcze nie. Teraz liście i słoma: tworzą warstwę bogatą w węgiel. | challenge |
+| `challenge.hugel.next.compost` | Not yet. Finished compost comes next: it places fertility near the roots. | Jeszcze nie. Teraz dojrzały kompost: dostarcza składniki odżywcze blisko korzeni. | challenge |
+| `challenge.hugel.next.soil` | Not yet. Topsoil and plants come last: they make the living, growing layer. | Jeszcze nie. Na końcu żyzna gleba i rośliny: tworzą żywą warstwę uprawną. | challenge |
 | `challenge.hugel.impact` | The woody-bed practice supports water awareness while the mound remains in the garden. | Ćwiczenie z drewnianym zagonem wspiera świadomość wodną, dopóki kopiec pozostaje w ogrodzie. | challenge |
 | `challenge.rain.title` | Guide every drop | Pokieruj każdą kroplą | challenge |
 | `challenge.rain.principle` | Slow, spread & sink | Spowolnij, rozprowadź i pozwól wsiąknąć | challenge |
@@ -1193,6 +1221,7 @@ A second reading on 13 November 2026 compared the Polish texts with the English 
 | `completion.summary.flourishing.eyebrow` | Le Jardin · Learning certificate | Le Jardin · Certyfikat nauki | completion |
 | `completion.summary.closeReflection` | Close garden reflection | Zamknij refleksję nad ogrodem | completion |
 | `completion.summary.closeCertificate` | Close learning certificate | Zamknij certyfikat nauki | completion |
+| `completion.summary.keepCaring` | Keep caring for the garden | Dalej dbać o ogród | completion |
 | `completion.summary.nameReflection` | Gardener name for this reflection | Imię ogrodnika do tej refleksji | completion |
 | `completion.summary.nameCertificate` | Gardener name on the learning certificate | Imię ogrodnika na certyfikacie nauki | completion |
 | `completion.summary.first.voice` | You completed a first cycle of care. Now let time, harvest and repeated relationships test what you designed. | Masz za sobą pierwszy cykl troski. Teraz pozwól, by czas, plony i powracające relacje sprawdziły twój projekt. | completion |
@@ -1264,9 +1293,9 @@ A second reading on 13 November 2026 compared the Polish texts with the English 
 | `garden.empty.guided.title` | Begin with my soil | Zacznij od mojej gleby | garden |
 | `garden.empty.explore.title` | Start shaping your garden | Zacznij kształtować swój ogród | garden |
 | `garden.empty.guided.desktop` | Choose compost or mulch on the left, then place it on the bare plot. One meaningful action is enough to begin. | Wybierz po lewej kompost lub ściółkę, a następnie umieść je na pustym poletku. Jedno znaczące działanie wystarczy, by zacząć. | garden |
-| `garden.empty.guided.mobile` | Choose compost or mulch under Build, then place it on the bare plot. One meaningful action is enough to begin. | Wybierz kompost lub ściółkę w sekcji Budowa, a następnie umieść je na pustym poletku. Jedno znaczące działanie wystarczy, by zacząć. | garden |
+| `garden.empty.guided.mobile` | Choose compost or mulch under Build, then place it on the bare plot. One meaningful action is enough to begin. | Wybierz kompost lub ściółkę w sekcji Buduj, a następnie umieść je na pustym poletku. Jedno znaczące działanie wystarczy, by zacząć. | garden |
 | `garden.empty.explore.desktop` | Choose any element on the left, then place it on the plot. Related neighbours become stronger when they are close. | Wybierz dowolny element po lewej, a następnie umieść go na poletku. Powiązani sąsiedzi wzmacniają się, gdy znajdują się blisko siebie. | garden |
-| `garden.empty.explore.mobile` | Choose any element under Build, then place it on the plot. Related neighbours become stronger when they are close. | Wybierz dowolny element w sekcji Budowa, a następnie umieść go na poletku. Powiązani sąsiedzi wzmacniają się, gdy znajdują się blisko siebie. | garden |
+| `garden.empty.explore.mobile` | Choose any element under Build, then place it on the plot. Related neighbours become stronger when they are close. | Wybierz dowolny element w sekcji Buduj, a następnie umieść go na poletku. Powiązani sąsiedzi wzmacniają się, gdy znajdują się blisko siebie. | garden |
 | `garden.placement.chooseNew` | Choose a new place | Wybierz nowe miejsce | garden |
 | `garden.placement.tap` | Tap anywhere inside the garden plot. | Dotknij dowolnego miejsca wewnątrz ogrodowego poletka. | garden |
 | `garden.placement.clear` | Tap a clear place inside the garden plot. | Dotknij wolnego miejsca wewnątrz ogrodowego poletka. | garden |
@@ -1301,11 +1330,11 @@ A second reading on 13 November 2026 compared the Polish texts with the English 
 | `toast.payEuros` | € Paying from the project garden fund. | € Płatność ze wspólnego funduszu ogrodu projektu. | toast |
 | `toast.community.noSurplus` | Nobody has surplus right now — check back after another genuine gift or the next season. | Nikt nie ma teraz nadwyżki — zajrzyj ponownie po kolejnym prawdziwym darze lub w następnym sezonie. | toast |
 | `toast.spring.seedlings` | 🌱 Spring sowing! Your seed bank earned free seedlings on the sharing table. | 🌱 Wiosenny siew! Twój bank nasion zdobył darmowe sadzonki na stole dzielenia się. | toast |
-| `toast.autumn.surplus` | 🍒 The cherry tree gave a seasonal surplus. The shared pool grew by 3; harvest it if you want to make a personal gift. | 🍒 Wiśnia podarowała sezonową nadwyżkę. Wspólna pula powiększyła się o 3; zbierz je, jeśli chcesz ofiarować je osobiście. | toast |
+| `toast.autumn.surplus` | 🍒 The cherry tree gave a seasonal surplus. The shared pool grew by 3. The next cherries ripen in summer: pick some then for a gift of your own. | 🍒 Wiśnia podarowała sezonową nadwyżkę. Wspólna pula powiększyła się o 3. Następne wiśnie dojrzeją latem: zbierz wtedy trochę na własny dar. | toast |
 | `toast.summer.thirst` | ☀️ High summer — the beds are thirsty. Add safe rain harvesting for irrigation; a bird bath supports wildlife but does not water the beds. | ☀️ Pełnia lata — zagony są spragnione. Dodaj bezpieczne zbieranie deszczówki do podlewania; ptasie poidełko i kąpielisko wspiera dzikie zwierzęta, ale nie podlewa zagonów. | toast |
 | `toast.winter.mulched` | ❄️ The garden sleeps — your mulch blanket keeps the soil life safe underneath. | ❄️ Ogród śpi — Twoja warstwa ściółki chroni życie gleby pod spodem. | toast |
 | `toast.winter.bare` | ❄️ Frost bites bare soil — a mulch blanket would protect the life underneath. | ❄️ Mróz kąsa gołą glebę — warstwa ściółki ochroniłaby życie pod spodem. | toast |
-| `toast.cherries.clean` | The tree is picked clean — share them fresh or preserve them as jam. | Drzewo zostało całkowicie ogołocone — podziel się wiśniami świeżymi albo zachowaj je jako dżem. | toast |
+| `toast.cherries.clean` | The tree is picked clean — share them, sell them fresh at the village stall, or preserve them once the kitchen is built. | Drzewo jest obrane do czysta — podziel się wiśniami, sprzedaj świeże na wiejskim stoisku albo przetwórz je, gdy kuchnia będzie gotowa. | toast |
 | `toast.apples` | 🍎 Apples harvested (+3) — share them fresh or dry them in the kitchen. | 🍎 Zebrano jabłka (+3) — podziel się nimi świeżymi albo wysusz je w kuchni. | toast |
 | `toast.forage.reward` | 🌿 You gathered wild nettles & greens for free compost tea — a gift of fertility for the community. +1 share! | 🌿 Zebrano dzikie pokrzywy i zieleninę na darmową herbatkę kompostową — dar żyzności dla społeczności. +1 punkt zaangażowania! | toast |
 | `toast.forage.repeat` | 🌿 Wild greens gathered for your compost tea — nature’s free plant food. | 🌿 Zebrano dziką zieleninę na Twoją herbatkę kompostową — darmowy pokarm dla roślin od natury. | toast |
@@ -1394,6 +1423,8 @@ A second reading on 13 November 2026 compared the Polish texts with the English 
 | `visit.lost` | 🌫 They kept searching… for now. | 🌫 Nadal szukali… na razie. | visit |
 | `community.giveSelection` | 🌿 Choose an established duplicate. Your garden keeps one; the spare continues through the community. (Esc cancels) | 🌿 Wybierz zadomowiony duplikat. Twój ogród zachowa jeden, a nadmiar będzie dalej krążyć we wspólnocie. (Esc anuluje) | community |
 | `season.skipVoice` | You let the challenge pass, and the season turned all the same. It will be waiting above the plot whenever you want it. | Wyzwanie minęło, a pora roku i tak się zmieniła. Będzie czekać nad działką, gdy tylko zechcesz do niego wrócić. | season |
+| `season.winterMature` | Mature crops remain, but new growth pauses. | Dojrzałe uprawy zostają, ale nowy wzrost ustaje. | season |
+| `season.winterGreenhouse` | greenhouse salads kept growing | sałaty w szklarni rosły dalej | season |
 | `guild.undiscovered` | ✦ Undiscovered — place them side by side | ✦ Nieodkryte — umieść je obok siebie | guild |
 | `systems.missing.soil` | Strengthen living soil — combine organic matter with nearby protective mulch | Wzmocnij żywą glebę — połącz materię organiczną z pobliską ochronną ściółką | systems |
 | `systems.missing.water` | Connect caught water to a nearby growing area | Połącz zebraną wodę z pobliskim obszarem uprawy | systems |
@@ -1471,6 +1502,7 @@ A second reading on 13 November 2026 compared the Polish texts with the English 
 | `community.poolLow` | Pool low | Mało w puli | community |
 | `community.poolTooLow` | The shared pool is too low for this offering. Let another genuine gift circulate first. | Wspólna pula jest zbyt mała dla tej oferty. Najpierw pozwól, by krążył w niej kolejny prawdziwy dar. | community |
 | `community.newElement` | Newly placed — let it establish through one seasonal turn, then it can spare | Dopiero umieszczone — pozwól temu zadomowić się przez jedną turę sezonu, a potem może się podzielić nadmiarem | community |
+| `community.gift.herbspiral` | rooted herb cuttings | ukorzenione sadzonki ziół | community |
 | `community.establishedSpare` | Established duplicate available as a genuine spare. | Dostępny zadomowiony duplikat jako prawdziwy nadmiar. | community |
 | `community.noSpare` | No established spare yet. | Nie ma jeszcze zadomowionego nadmiaru. | community |
 | `community.fillsNeed` | Fills a need | Zaspokaja potrzebę | community |
@@ -1523,6 +1555,7 @@ A second reading on 13 November 2026 compared the Polish texts with the English 
 | `principle.rainFlow` | The next rain can pause, fill, overflow and sink instead of hurrying away. | Podczas następnego deszczu woda może zatrzymać się, napełnić zbiornik, przelać się i wsiąknąć, zamiast szybko odpłynąć. | principle |
 | `principle.rainFlowPoetic` | The next rain will pause, fill, overflow and sink — instead of hurrying away. | Podczas następnego deszczu woda zatrzyma się, napełni zbiornik, przeleje się i wsiąknie — zamiast szybko odpłynąć. | principle |
 | `principle.mulchResult` | The driest beds are now covered. Their soil can lose water more slowly in hot weather. | Najbardziej suche zagony są teraz przykryte. Ich gleba może wolniej tracić wodę podczas upałów. | principle |
+| `principle.hugelResult` | The woody bed is now treated as a moisture-holding experiment that still needs observation. | Grządka z drewnem jest teraz eksperymentem z zatrzymywaniem wilgoci, który wymaga dalszej obserwacji. | principle |
 | `principle.preserveResult` | The pantry plan keeps suitable harvests useful beyond their fresh season. | Plan spiżarni pozwala zachować użyteczność odpowiednich plonów poza ich świeżym sezonem. | principle |
 | `principle.pollinatorResult` | The planting plan reduces seasonal gaps in nectar and pollen. | Plan nasadzeń ogranicza sezonowe przerwy w dostępności nektaru i pyłku. | principle |
 | `principle.predatorResult` | Predators have food and shelter, while young plants receive targeted protection. | Drapieżniki mają pożywienie i schronienie, a młode rośliny otrzymują celowaną ochronę. | principle |

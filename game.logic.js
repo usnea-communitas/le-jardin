@@ -535,9 +535,9 @@ class Component extends DCLogic {
   };
   nameKey={Earthworms:'worm',Bees:'bee',Butterflies:'butterfly',Birds:'bird',Hedgehog:'hedgehog',Ladybugs:'ladybug',Beetles:'beetle','Wine cap':'winecap',Oyster:'oyster','Field cap':'field'};
   communityPeople={
-    Camille:{color:'#D88967',role:'keeps the shared pantry'},Noa:{color:'#6E924F',role:'collects seed stories'},
-    Léa:{color:'#C99A3C',role:'builds habitats from scraps'},Malik:{color:'#6288A3',role:'watches weather and water'},
-    Anaïs:{color:'#A7768B',role:'grows flowers for pollinators'},Baptiste:{color:'#6F5530',role:'repairs what the village can reuse'}
+    Camille:{color:'#A5583A',role:'keeps the shared pantry'},Noa:{color:'#54733A',role:'collects seed stories'},
+    Léa:{color:'#86621A',role:'builds habitats from scraps'},Malik:{color:'#4A6D87',role:'watches weather and water'},
+    Anaïs:{color:'#875A6F',role:'grows flowers for pollinators'},Baptiste:{color:'#6F5530',role:'repairs what the village can reuse'}
   };
   communityPerson(name){const p=this.communityPeople[name]||this.communityPeople.Camille;return {name:name||'Camille',initial:(name||'C').slice(0,1),color:p.color,role:p.role};}
   communityRecipient(n){const names=Object.keys(this.communityPeople);return names[(n||0)%names.length];}
@@ -811,7 +811,8 @@ class Component extends DCLogic {
       const beats=this.pendingResidentBeats(st);
       if(!beats.length||st.residentStory){return;}
       const busy=this.activeDialogKey(st)||st.gardenWhisper||(st.gardenReflectionQueue||[]).length;
-      if(busy){this._residentStoryT=setTimeout(attempt,760);return;}
+      const wait=busy?760:this.quietIn();
+      if(wait){this._residentStoryT=setTimeout(attempt,wait);return;}
       const beat=beats[0];
       this.setState({residentStory:beat},()=>{this.setMusicMode('reflection');this.speakGarden(beat.id);});
     };
@@ -835,7 +836,8 @@ class Component extends DCLogic {
       const beats=this.pendingPestBeats(st);
       if(!beats.length||st.pestStory){return;}
       const busy=this.activeDialogKey(st)||st.gardenWhisper||(st.gardenReflectionQueue||[]).length||st.residentStory;
-      if(busy){this._pestStoryT=setTimeout(attempt,800);return;}
+      const wait=busy?800:this.quietIn();
+      if(wait){this._pestStoryT=setTimeout(attempt,wait);return;}
       const beat=beats[0];
       this.setState({pestStory:beat},()=>{this.setMusicMode('reflection');this.speakGarden(beat.id);});
     };
@@ -935,13 +937,15 @@ class Component extends DCLogic {
   addJourneyMoment(ns,key,whisper){
     if(this.hasJourneyMoment(ns,key)){return ns;}
     if(!whisper){return {...ns,journeyMoments:[...(ns.journeyMoments||[]),key]};}
-    const next={key:key,text:whisper};
-    return {...ns,journeyMoments:[...(ns.journeyMoments||[]),key],gardenWhisper:ns.gardenWhisper||next,gardenWhisperQueue:ns.gardenWhisper?[...(ns.gardenWhisperQueue||[]),next]:(ns.gardenWhisperQueue||[])};
+    const next={key:key,text:whisper},moments=[...(ns.journeyMoments||[]),key];
+    // the opening line asks for a first act: the first act answers it
+    const showing=ns.gardenWhisper&&ns.gardenWhisper.key!=='begin'?ns.gardenWhisper:null;
+    return {...ns,journeyMoments:moments,gardenWhisper:showing||next,gardenWhisperQueue:this.rules.acts.currentWhispers(showing?[...(ns.gardenWhisperQueue||[]),next]:(ns.gardenWhisperQueue||[]),{...ns,journeyMoments:moments})};
   }
   dismissGardenWhisper(){
     const w=this.state.gardenWhisper;clearTimeout(this._whisperT);this._whisperT=null;clearTimeout(this._replayT);
     if(!w){return;}this.stopGardenVoice(w.key);
-    this.setState(s=>{const q=s.gardenWhisperQueue||[];return q.length?{gardenWhisper:q[0],gardenWhisperQueue:q.slice(1),gardenWhisperReplay:null}:{gardenWhisper:null,gardenWhisperQueue:[],gardenWhisperReplay:w};},()=>{
+    this.setState(s=>{const q=this.rules.acts.currentWhispers(s.gardenWhisperQueue||[],s);return q.length?{gardenWhisper:q[0],gardenWhisperQueue:q.slice(1),gardenWhisperReplay:null}:{gardenWhisper:null,gardenWhisperQueue:[],gardenWhisperReplay:w};},()=>{
       if(!this.state.gardenWhisper){this._replayT=setTimeout(()=>{if(this.state.gardenWhisperReplay===w){this.setState({gardenWhisperReplay:null});}},12000);}
     });
   }
@@ -1002,6 +1006,21 @@ class Component extends DCLogic {
       return {intro:false,introSeen:true,mode:nextMode,insightsExpanded:nextMode==='explore',gardenWhisper:begin};
     },()=>{if(this.state.gardenWhisper){this.scheduleGardenWhisper(this.state.gardenWhisper,120);}});
   }
+  // "How to play": five small scenes built from the garden's own pictures.
+  howtoView(){
+    const E=React.createElement,t=(k,f)=>this.i18nText('howto.'+k,f);
+    const el=(type,x,extra=null)=>E('span',{key:type+x,className:'pg-howto-el',style:Object.assign({left:x+'%'},extra)},this.sprites[type]);
+    const mark=(text,x,cls='')=>E('span',{key:'m'+x,className:'pg-howto-mark '+cls,style:{left:x+'%'}},text);
+    const scene=(k,kids)=>E('div',{key:k,className:'pg-howto-art','aria-hidden':'true'},kids);
+    const emblem=(k,x)=>E('img',{key:k,className:'pg-howto-season',src:'assets/season-passages/'+k+'-emblem.webp',alt:'',draggable:false,style:{left:x+'%'}});
+    return [
+      {title:t('place.title','Place an element'),text:t('place.text','Pick an element from the list, then tap the spot on the plot where it should stand.'),scene:scene('place',[E('span',{key:'r',className:'pg-howto-spot'}),el('compost',50)])},
+      {title:t('move.title','Move it'),text:t('move.text','Drag an element to a new spot. On a phone, tap it and choose Move on the plot.'),scene:scene('move',[el('herbspiral',24,{opacity:.42}),mark('→',50),el('herbspiral',76)])},
+      {title:t('connect.title','Connect neighbours'),text:t('connect.text','Put elements that help each other side by side. A line appears once they work together.'),scene:scene('connect',[E('span',{key:'l',className:'pg-howto-line'}),el('pollinator',25),mark('✦',50,'is-gold'),el('appletree',75)])},
+      {title:t('share.title','Share what is spare'),text:t('share.text','Give a spare element or part of the harvest to the community table. The shared pool grows and neighbours have more to offer.'),scene:scene('share',[el('crop_root',24),mark('→',50),E('span',{key:'n',className:'pg-howto-person',style:{left:'76%'}},this.uiIcon('gift',26))])},
+      {title:t('season.title','Turn the season'),text:t('season.text','When you are ready, press Next season above the plot. A short challenge waits there, and then the garden changes.'),scene:scene('season',[emblem('summer',24),mark('→',50),emblem('autumn',76)])}
+    ];
+  }
   reflectionForCount(count){
     if(count===3){return {id:'three-layers',voiceId:'reflection-three',text:'I can feel soil, water and food beginning to answer one another. Resilience grows in the conversation between them.',note:'Three living layers are now present. The next step is to make room for other species, then let a real surplus circulate.'};}
     if(count===5){return {id:'fair-share',voiceId:'reflection-share',text:'You made room for lives you may never meet, then let one gift continue beyond my gate.',note:'Care for earth, care for people and fair share are becoming one system rather than three separate tasks.'};}
@@ -1014,6 +1033,9 @@ class Component extends DCLogic {
     if(id==='fair-share'){return 'gift-travels-onward';}
     return (st.season==='Winter')?'garden-sleeps-winter':'garden-listens';
   }
+  // How long until the player's hands have rested for a moment (0: they have).
+  // A page that waits in a queue never opens in the middle of an action.
+  quietIn(ms=3000){const left=(this._lastInputAt||0)+ms-Date.now();return left>0?left+60:0;}
   queueGardenReflection(ref){
     if(!ref){return;}
     const s=this.state,seen=s.gardenReflectionsSeen||[],active=s.gardenReflection;
@@ -1026,7 +1048,15 @@ class Component extends DCLogic {
     const attempt=()=>{
       const s=this.state;
       if(!s||s.gardenReflection||!(s.gardenReflectionQueue||[]).length){return;}
+      const current=this.rules.acts.currentReflections(s.gardenReflectionQueue,s);
+      if(current.length<s.gardenReflectionQueue.length){
+        // the garden has grown past this thought: it counts as heard and stays out of the way
+        const past=s.gardenReflectionQueue.filter(r=>current.indexOf(r)<0).map(r=>r.id);
+        this.setState(st=>({gardenReflectionQueue:(st.gardenReflectionQueue||[]).filter(r=>past.indexOf(r.id)<0),gardenReflectionsSeen:Array.from(new Set([...(st.gardenReflectionsSeen||[]),...past]))}),()=>this.scheduleGardenReflection(delay));
+        return;
+      }
       if(this.activeDialogKey(s)||s.gardenWhisper){this._reflectionT=setTimeout(attempt,1400);return;}
+      const busyHands=this.quietIn();if(busyHands){this._reflectionT=setTimeout(attempt,busyHands);return;}
       const ref=s.gardenReflectionQueue[0];
       this.setState(st=>({gardenReflection:ref,gardenReflectionQueue:(st.gardenReflectionQueue||[]).slice(1)}),()=>{this.setMusicMode('reflection');this.speakGarden(ref.voiceId);});
     };
@@ -1653,7 +1683,7 @@ class Component extends DCLogic {
       if(narrativePending){
         this._unlockT=setTimeout(attempt,900);return;
       }
-      const calm=(this._unlockCalm||0)-Date.now();
+      const calm=Math.max((this._unlockCalm||0)-Date.now(),this.quietIn());
       if(calm>0){this._unlockT=setTimeout(attempt,Math.min(4000,calm+120));return;}
       this.setState({unlockCard:next.key},()=>{
         this.playUnlockSound();
@@ -1803,6 +1833,11 @@ class Component extends DCLogic {
   }
   i18nValue(value){
     const i18n=this.i18n();return i18n?i18n.translateValue(value):value;
+  }
+  // Names in a sentence, each translated, in the word order of the player's language.
+  i18nNames(names){
+    const i18n=this.i18n(),list=names.map(n=>this.i18nValue(n));
+    return i18n&&i18n.locale!=='en'&&typeof i18n.list==='function'?i18n.list(list):list.join(', ');
   }
   // "Winter preview · 2 hardy young crops can wait under mulch; …" from catalogue
   // clauses, so other languages get sentences instead of English pieces.
@@ -2015,6 +2050,8 @@ class Component extends DCLogic {
       this.setState({seedMenuId:null,selectedPlacedId:null,selectedType:null,guildCard:null,guildReview:false,showGuilds:false,showSummary:false,intro:false,plantType:null,inspectCritter:null,giveMode:false,toast:null});
     };
     window.addEventListener('keydown',this._esc);
+    this._noteInput=()=>{this._lastInputAt=Date.now();};
+    window.addEventListener('pointerdown',this._noteInput,true);window.addEventListener('keydown',this._noteInput,true);
     this._focusTrap=(e)=>this.trapDialogFocus(e);
     window.addEventListener('keydown',this._focusTrap);
     this._visibility=()=>{this.syncAmbientVideoPlayback();this.syncAudioVisibility();};
@@ -2239,6 +2276,7 @@ class Component extends DCLogic {
     if(window.__PERMAGARDEN_APP__===this){delete window.__PERMAGARDEN_APP__;}
     if(this._warmOnInput){window.removeEventListener('pointerdown',this._warmOnInput,true);window.removeEventListener('keydown',this._warmOnInput,true);}
     window.removeEventListener('keydown',this._esc);
+    window.removeEventListener('pointerdown',this._noteInput,true);window.removeEventListener('keydown',this._noteInput,true);
     window.removeEventListener('keydown',this._focusTrap);
     document.removeEventListener('visibilitychange',this._visibility);
     clearTimeout(this._ambientRestT);
@@ -2403,8 +2441,23 @@ class Component extends DCLogic {
       if(document.activeElement!==dialog&&dialog.contains(document.activeElement)){return;}
       // A dialog may name its starting point; the story cover starts at its title so a short screen opens at the top.
       const first=dialog.querySelector('[data-pg-autofocus]')||dialog.querySelector('button:not([disabled]),input:not([disabled]),[href],[tabindex]:not([tabindex="-1"])');
-      try{(first||dialog).focus();}catch(_){}
+      // focus only: a long dialog still opens at its title, not at its first button
+      const from=dialog.querySelector('.pg-gate-body');
+      try{(first||dialog).focus({preventScroll:key==='gate'||key==='summary'||key==='intro'});}catch(_){}
+      if(key==='gate'){dialog.scrollTop=0;if(from){from.scrollTop=0;}}
     });
+  }
+  // The gate keeps one dialog for the briefing, the task and the result: each opens at its top.
+  syncGateStage(){
+    const g=this.state.gate,stage=g?g.key+'|'+g.target+'|'+g.status:null;
+    if(this._gateStage===stage){return;}
+    const opened=!this._gateStage;this._gateStage=stage;
+    if(!stage||opened){return;}
+    const dialog=document.querySelector('[data-pg-dialog="gate"]');if(!dialog){return;}
+    const from=dialog.querySelector('.pg-gate-body');
+    dialog.scrollTop=0;if(from){from.scrollTop=0;}
+    const target=g.status==='won'||g.status==='lost'?dialog.querySelector('[data-pg-gate-result]'):dialog;
+    try{(target||dialog).focus({preventScroll:true});}catch(_){}
   }
   // the garden (main) can mount behind an open dialog, the opening story; hide it like the
   // rest of the page was hidden when the dialog opened, and restore it with the rest when it closes
@@ -2598,6 +2651,7 @@ class Component extends DCLogic {
     this.syncResponsiveAccess();
     this.syncDialogAccess();
     this.keepFocus();
+    this.syncDialogAccess();this.syncGateStage();
     this.syncAmbientVideoPlayback();
     const st=this.state;
     if(this.WORKSHOP.enabled){this.observeWorkshop(st);}
@@ -2641,7 +2695,7 @@ class Component extends DCLogic {
       const fresh=this.activeGuilds(st.placed).filter(g=>disc.indexOf(g.key)<0);
       if(fresh.length){
         const introduceGuildVoice=!st.guildVoicePlayed;
-        this.setState(s=>{const keys=fresh.map(g=>g.key),firstEver=(s.discovered||[]).length===0&&!s.guildCard;return {discovered:[...(s.discovered||[]),...keys],shares:s.shares+fresh.length,guildCard:firstEver?keys[0]:s.guildCard,guildCardQueue:s.guildCardQueue||[],toast:firstEver?null:('✦ New design connection: '+fresh.map(g=>g.name).join(', ')+' — noticing a relationship adds '+(fresh.length===1?'a share':fresh.length+' shares')+'. Open Connections in the Garden Book when you want the full story.')};},()=>{
+        this.setState(s=>{const keys=fresh.map(g=>g.key),firstEver=(s.discovered||[]).length===0&&!s.guildCard;return {discovered:[...(s.discovered||[]),...keys],shares:s.shares+fresh.length,guildCard:firstEver?keys[0]:s.guildCard,guildCardQueue:s.guildCardQueue||[],toast:firstEver?null:this.i18nText('guild.new','✦ New design connection: '+fresh.map(g=>g.name).join(', ')+' — noticing a relationship adds '+fresh.length+(fresh.length===1?' share':' shares')+'. Open Connections in the Garden Book when you want the full story.',{names:this.i18nNames(fresh.map(g=>g.name)),count:fresh.length})};},()=>{
           this.later(()=>this.playGuild(),150);
           if(introduceGuildVoice&&this.state.guildCard){this.scheduleGuildVoice();}
         });
@@ -2849,14 +2903,14 @@ class Component extends DCLogic {
       const item=S.startGrowth({id:id,type:type,x:x,y:y,paidMethod:pay.source,paidAmount:pay.amount,usedMaterials:(pay.used||[]).slice(),placedAtTurn:st.seasonTurns||0});
       const sown=S.afterSowing(st,type,savedSeed);
       let ns={...st, placed:[...st.placed,item], shares:wallet.shares, budget:wallet.budget, given:st.given, materials:wallet.materials,seedAllowance:sown.seedAllowance,seedStock:sown.seedStock,paymentChoice:null, selectedPlacedId:id, selectedType:type, plantType:null, toast:null};
-      if(pay.source==='buy'&&pay.used&&pay.used.length){ const saved=this.econ[type].price-pay.amount; ns.toast='🧰 Built with '+pay.used.map(m=>this.MATS[m].name.toLowerCase()).join(', ')+' from neighbours — saved €'+saved+'.'; }
+      if(pay.source==='buy'&&pay.used&&pay.used.length){ const saved=this.econ[type].price-pay.amount; const materials=this.i18nNames(pay.used.map(m=>this.MATS[m].name.toLowerCase())); ns.toast=this.i18nText('garden.build.reclaimed','🧰 Built with '+materials+' from neighbours — saved €'+saved+'.',{materials:materials,amount:saved}); }
       // who arrives and who may visit (lib/wildlife.js)
       const came=W.arrivals(st.placed,ns.placed,st.seenWildlife);
       const firstArrivals=came.first,returning=came.returning;
       ns.seenWildlife=came.seen;
       if(firstArrivals.length&&!(st.seenWildlife||[]).length){ ns.arrivalQueue=[...(st.arrivalQueue||[]),firstArrivals[0]]; }
-      else if(firstArrivals.length&&!ns.toast){ns.toast='🐾 New habitat match: '+firstArrivals.map(k=>{const w=this.wildlife.find(x=>x.key===k);return w?w.name:k;}).join(', ')+'. Open “Who might visit?” when you want the details.';}
-      else if(returning.length&&!ns.toast){ ns.toast='🐾 '+returning.map(k=>{const w=this.wildlife.find(x=>x.key===k);return w?w.name:k;}).join(', ')+' returned — the habitat is welcoming again.'; }
+      else if(firstArrivals.length&&!ns.toast){const names=this.i18nNames(firstArrivals.map(k=>{const w=this.wildlife.find(x=>x.key===k);return w?w.name:k;}));ns.toast=this.i18nText('garden.wildlife.newMatch','🐾 New habitat match: '+names+'. See “Who might visit your garden” when you want the details.',{names:names});}
+      else if(returning.length&&!ns.toast){ const names=this.i18nNames(returning.map(k=>{const w=this.wildlife.find(x=>x.key===k);return w?w.name:k;}));ns.toast=this.i18nText('garden.wildlife.returned','🐾 '+names+' returned — the habitat is welcoming again.',{names:names}); }
       if(W.visitPossible(st,this.rules.acts.wildlifeIntroduced(st),came.arrived.length) && Math.random()<W.VISIT_CHANCE){
         const cands=W.visitCandidates(st,ns.placed,came.active,this.visitDefs,this.awayWinter);
         if(cands.length){ const key=cands[Math.floor(Math.random()*cands.length)]; ns.visit={key:key,status:'ask',picked:[]}; ns.visitTurn=st.seasonTurns||0; }
@@ -2934,7 +2988,7 @@ class Component extends DCLogic {
     const t=(key,fallback,vars)=>this.i18nText(key,fallback,vars);
     const from=o.person?t('community.fromPerson',' from {person}',{person:o.person}):'';
     const person=o.person||'Camille';
-    const offered=o.text.replace(/\s*\([^)]*\)\s*$/,'').toLowerCase();
+    const offered=o.kind==='shares'?'thanks for your help at the village work-day':o.kind==='budget'?'money from the shared garden fund':o.text.replace(/\s*\([^)]*\)\s*$/,'').toLowerCase();
     const remember=(s)=>[{id:'cm'+Date.now(),person:person,text:person+' offered '+offered+'. Taking it records help received as well as help given.'},...(s.communityMemory||[])].slice(0,4);
     // the offer leaves the table, the pool pays, and what was offered arrives (lib/community-table.js)
     if(o.kind==='item'&&this.rules.seasons.gardenFull(this.state)){this.flash(this.plotFullText());return;}
@@ -2961,7 +3015,7 @@ class Component extends DCLogic {
     this.setState(s=>{
       const left=(s.cherryPicks||0)-1;
       return {...s,cherryPicks:left,harvestEver:true,basket:{...(s.basket||{}),cherries:((s.basket||{}).cherries||0)+1},
-        toast:'🍒 Cherries picked! '+(left>0?(left+' ripe clusters still on the tree.'):'The tree is picked clean — share them, sell them fresh at the village stall, or preserve them once the kitchen is built.')};
+        toast:this.i18nText('garden.harvest.cherries','🍒 Cherries picked!',{detail:left>1?this.i18nText('garden.harvest.cherriesRemaining',left+' ripe clusters still on the tree.',{count:left}):left===1?this.i18nText('garden.harvest.cherriesLast','One ripe cluster is still on the tree.'):this.i18nText('toast.cherries.clean','The tree is picked clean — share them, sell them fresh at the village stall, or preserve them once the kitchen is built.')})};
     });
     this.playHarvest();
   }
@@ -3006,7 +3060,7 @@ class Component extends DCLogic {
     this.setState(s=>{
       const b={...(s.basket||{})};
       b[k]=b[k]-1; b[r.to]=(b[r.to]||0)+1;
-      return {...s,basket:b,preservedCount:(s.preservedCount||0)+1,toast:'🫙 '+this.produceMeta[k].name+' '+r.verb+' — preserves can be shared even in deep winter.'};
+      return {...s,basket:b,preservedCount:(s.preservedCount||0)+1,toast:this.i18nText('garden.preserve','🫙 '+this.produceMeta[k].name+' '+r.verb+' — preserves can be shared even in deep winter.',{name:this.i18nValue(this.produceMeta[k].name),verb:this.i18nValue(r.verb)})};
     });
     this.playSparkle();
   }
@@ -3107,7 +3161,7 @@ class Component extends DCLogic {
         b[k]=b[k]-1;b[a.to]=(b[a.to]||0)+1;
         if(b[k]<=0){delete b[k];}
         return {basket:b,preservedCount:(s.preservedCount||0)+1,kitchenPick:null,kitchenBusy:null,
-          kitchenNote:{tone:'good',title:meta.name+' '+a.verb,
+          kitchenNote:{tone:'good',title:this.i18nText('kitchen.note.alternativeTitle',meta.name+' '+a.verb,{name:this.i18nValue(meta.name),verb:this.i18nValue(a.verb)}),
             text:'More than one method suits this harvest. '+right.name+' would also have kept it, in a different way. Neither answer is the wrong one — they are different decisions about the same crop.'}};
       });
       return;
@@ -3125,7 +3179,7 @@ class Component extends DCLogic {
         kitchenPick:(b[k]>0?k:null),
         kitchenBusy:{station:stationKey,n:(this._kitchenN=(this._kitchenN||0)+1)},
         kitchenNote:{tone:'done',title:this.produceMeta[r.to].name+' on the shelf',
-          text:meta.name+' '+r.verb+'. A preserve can be shared even in deep winter, when the beds have nothing left to give.'}};
+          text:this.i18nText('kitchen.note.doneText',meta.name+' '+r.verb+'. A preserve can be shared even in deep winter, when the beds have nothing left to give.',{name:this.i18nValue(meta.name),verb:this.i18nValue(r.verb)})}};
     });
     this.playSparkle();
   }
@@ -4040,7 +4094,7 @@ class Component extends DCLogic {
 
     if(g.key==='mulch'){
       const covered=d.patches.filter(p=>p.c).length;
-      progressText=covered+'/4 protected'+((d.mist||0)?' · '+d.mist+' way'+(d.mist===1?'':'s')+' tried':'');
+      progressText=covered+'/4 protected';
       boardStyle.height='252px';boardStyle.background='linear-gradient(180deg,#F1E6C9,#E3D1A8)';
       tiles=d.patches.map((p,i)=>{
         const click=(p.c||!play)?null:((e)=>{e.stopPropagation();this.gateAct(d2=>{
@@ -4058,13 +4112,13 @@ class Component extends DCLogic {
       });
     } else if(g.key==='compost'){
       const selected=d.selected||[];
-      progressText=selected.length+'/4 chosen'+((d.mist||0)?' · '+d.mist+' way'+(d.mist===1?'':'s')+' tried':'');
+      progressText=selected.length+'/4 chosen';
       boardStyle.height='268px';boardStyle.background='linear-gradient(180deg,#F3ECDD,#E7DDC7)';
       const pos=[[12.5,29],[37.5,29],[62.5,29],[87.5,29],[12.5,73],[37.5,73],[62.5,73],[87.5,73]];
       tiles=d.items.map((it,i)=>{const sel=selected.indexOf(i)>=0;const click=!play?null:((e)=>{e.stopPropagation();this.gateAct(d2=>{const on=(d2.selected||[]).indexOf(i)>=0;d2.selected=on?d2.selected.filter(x=>x!==i):(d2.selected.length<4?[...d2.selected,i]:d2.selected);d2.feedback=null;});});return {
         onClick:click,title:(sel?'Remove ':'Choose ')+it.t,
         style:{...abs(pos[i][0],pos[i][1],116,104),border:'2px solid '+(sel?'#6E924F':'#E1D5BE'),borderRadius:'15px',cursor:click?'pointer':'default',background:sel?'#EDF4DE':'#FFFDF6',boxShadow:sel?'0 0 0 3px rgba(110,146,79,.13)':'0 8px 17px -15px rgba(50,40,25,.6)',display:'grid',placeItems:'center'},
-        art:this.gimg(it.img),artStyle:{position:'absolute',top:'9px',left:'31px',width:'54px',height:'54px',display:'block'},
+        art:this.gimg(it.img),artStyle:{position:'absolute',top:'9px',left:'calc(50% - 27px)',width:'54px',height:'54px',display:'block',clipPath:it.img==='mg-leaves'?'inset(0 0 12% 0)':it.img==='mg-grass'?'inset(0 6% 0 0)':'none'},
         label:it.t,labelStyle:{position:'absolute',left:'7px',right:'7px',bottom:'9px',textAlign:'center',fontSize:'12px',lineHeight:'1.2',fontWeight:'800',color:'#4A4337'},
         note:sel?'✓':null,noteStyle:{position:'absolute',right:'6px',top:'5px',width:'18px',height:'18px',borderRadius:'50%',background:'#6E924F',color:'#fff',display:'grid',placeItems:'center',fontSize:'11px',fontWeight:'900'}};});
       buttons=[{label:'Build this compost pile',note:'2 greens + 2 browns',style:btn('#5E7E4A',true),onClick:()=>this.gateAct(d2=>{
@@ -4077,24 +4131,26 @@ class Component extends DCLogic {
         return 'won';
       })}];
     } else if(g.key==='hugel'){
+      const right={logs:'Yes — logs and trunks form the woody base.',branches:'Yes — branches and twigs fill the larger gaps.',leaves:'Yes — leaves and straw add a carbon-rich layer.',compost:'Yes — finished compost places fertility near the roots.',soil:'Yes — topsoil and plants make the living, growing layer.'};
+      const next={logs:'Not yet. Logs and trunks come first: they form the woody base.',branches:'Not yet. Branches and twigs come next: they fill the larger gaps.',leaves:'Not yet. Leaves and straw come next: they add a carbon-rich layer.',compost:'Not yet. Finished compost comes next: it places fertility near the roots.',soil:'Not yet. Topsoil and plants come last: they make the living, growing layer.'};
       const L={logs:{name:'Logs & trunks',img:'mg-logs',note:'form the woody base'},branches:{name:'Branches & twigs',img:'mg-branches',note:'fill larger gaps'},leaves:{name:'Leaves & straw',img:'mg-strawleaves',note:'add a carbon-rich layer'},compost:{name:'Finished compost',img:'mg-compost',note:'place fertility near roots'},soil:{name:'Topsoil & plants',img:'mg-soil',note:'make the living growing layer'}};
-      progressText=d.placed.length+'/5 layers'+((d.mist||0)?' · '+d.mist+' way'+(d.mist===1?'':'s')+' tried':'');
-      boardStyle.height='260px';boardStyle.background='linear-gradient(180deg,#DDEBCB 0 56%,#C9A875 56% 100%)';
+      progressText=d.placed.length+'/5 layers';
+      boardStyle.height='260px';boardStyle.background='linear-gradient(rgba(255,251,238,.3),rgba(255,251,238,.3)),url("assets/minigames/hugel.webp") center 94%/cover no-repeat #EFE6D2';
       tiles=d.placed.map((k,idx)=>({title:L[k].name,style:{position:'absolute',left:(22+idx*3)+'%',width:(56-idx*6)+'%',bottom:(5+idx*16)+'%',height:'18%',animation:'pop .25s ease'},art:this.gimg(L[k].img),artStyle:{width:'100%',height:'100%',display:'block'}}));
-      if(d.placed.length<5){tiles.push({title:'Next layer',style:{position:'absolute',left:(22+d.placed.length*3)+'%',width:(56-d.placed.length*6)+'%',bottom:(5+d.placed.length*16)+'%',height:'14%',border:'2px dashed rgba(90,80,55,.28)',borderRadius:'50%',display:'grid',placeItems:'center'},label:'next layer?',labelStyle:{fontSize:'10px',fontWeight:'800',color:'#7F725D'}});}
+      if(d.placed.length<5){tiles.push({title:'Next layer',style:{position:'absolute',left:(22+d.placed.length*3)+'%',width:(56-d.placed.length*6)+'%',bottom:(5+d.placed.length*16)+'%',height:'14%',border:'2px dashed rgba(90,70,40,.62)',background:'rgba(255,252,242,.35)',borderRadius:'50%',display:'grid',placeItems:'center'},label:'next layer?',labelStyle:{fontSize:'11px',fontWeight:'800',color:'#4F4636',background:'rgba(255,252,242,.92)',padding:'2px 10px',borderRadius:'10px'}});}
       buttons=d.opts.filter(k=>d.placed.indexOf(k)<0).map(k=>({label:L[k].name,note:L[k].note,style:paleBtn(true),onClick:()=>this.gateAct(d2=>{
         const need=d2.order[d2.placed.length];
-        if(k!==need){d2.mist++;d2.feedback='Not yet. '+L[need].name+' comes next because it will '+L[need].note+'.';d2.feedbackGood=false;return;}
-        d2.placed=[...d2.placed,k];d2.feedback='Yes — '+L[k].name.toLowerCase()+' '+L[k].note+'.';d2.feedbackGood=true;
+        if(k!==need){d2.mist++;d2.feedback=next[need];d2.feedbackGood=false;return;}
+        d2.placed=[...d2.placed,k];d2.feedback=right[k];d2.feedbackGood=true;
         if(d2.placed.length>=5){return 'won';}
       })}));
     } else if(g.key==='rain'){
       const S={gutter:{label:'Gutter',icon:'⌁',note:'collect from the roof'},screen:{label:'Leaf screen',icon:this.uiIcon('autumn',22),note:'keep debris out'},barrel:{label:'Covered barrel',icon:'🛢️',note:'store clean water'},swale:{label:'Planted swale',icon:'🌿',note:'soak overflow into soil'}};
-      progressText=d.placed.length+'/4 links complete'+((d.mist||0)?' · '+d.mist+' way'+(d.mist===1?'':'s')+' tried':'');
+      progressText=d.placed.length+'/4 links complete';
       boardStyle.height='235px';boardStyle.background='linear-gradient(180deg,#DCECF2,#EFF3DF 72%,#C7D7A6 72%)';
       const chain=['roof'].concat(d.placed);const xpos=[10,30,50,70,90];
-      tiles=[{title:'Roof catchment',style:{...abs(xpos[0],47,92,94),display:'grid',placeItems:'center'},label:'🏠',labelStyle:{fontSize:'42px'},note:'ROOF',noteStyle:{position:'absolute',bottom:'3px',fontSize:'10px',fontWeight:'900',color:'#687568'}}];
-      d.order.forEach((k,i)=>{const filled=chain[i+1]===k;tiles.push({title:filled?S[k].label:'Empty water-chain step',style:{...abs(xpos[i+1],47,102,92),background:filled?'rgba(255,253,246,.9)':'rgba(255,255,255,.35)',border:filled?'1.5px solid #8DB07A':'2px dashed rgba(83,109,78,.28)',borderRadius:'16px',display:'grid',placeItems:'center'},label:filled?S[k].icon:'?',labelStyle:{fontSize:filled?'30px':'22px',fontWeight:'800',color:'#8AA081'},note:filled?S[k].label:'',noteStyle:{position:'absolute',bottom:'8px',left:'4px',right:'4px',textAlign:'center',fontSize:'9.5px',fontWeight:'800',color:'#4F6048'}});if(i<4){tiles.push({title:'Water flows onward',style:{position:'absolute',left:(19+i*20)+'%',top:'47%',width:'20px',height:'18px',display:'grid',placeItems:'center'},label:'→',labelStyle:{fontSize:'17px',fontWeight:'900',color:'#6FA0C8'}});}});
+      tiles=[{title:'Roof catchment',style:{...abs(xpos[0],47,92,94),display:'grid',placeItems:'center'},label:'🏠',labelStyle:{fontSize:'42px'},note:'ROOF',noteStyle:{position:'absolute',bottom:'3px',fontSize:'10px',fontWeight:'900',color:'#4F5B4F'}}];
+      d.order.forEach((k,i)=>{const filled=chain[i+1]===k;tiles.push({title:filled?S[k].label:'Empty water-chain step',style:{...abs(xpos[i+1],47,102,92),background:filled?'rgba(255,253,246,.9)':'rgba(255,255,255,.35)',border:filled?'1.5px solid #8DB07A':'2px dashed rgba(83,109,78,.28)',borderRadius:'16px',display:'grid',placeItems:'center'},label:filled?S[k].icon:'?',labelStyle:{fontSize:filled?'30px':'22px',fontWeight:'800',color:'#5F7556'},note:filled?S[k].label:'',noteStyle:{position:'absolute',bottom:'8px',left:'4px',right:'4px',textAlign:'center',fontSize:'9.5px',fontWeight:'800',color:'#4F6048'}});if(i<4){tiles.push({title:'Water flows onward',style:{position:'absolute',left:(19+i*20)+'%',top:'47%',width:'20px',height:'18px',display:'grid',placeItems:'center'},label:'→',labelStyle:{fontSize:'17px',fontWeight:'900',color:'#6FA0C8'}});}});
       buttons=d.opts.filter(k=>d.placed.indexOf(k)<0).map(k=>({label:typeof S[k].icon==='string'?S[k].icon+' '+S[k].label:React.createElement('span',{className:'pg-icon-label'},S[k].icon,S[k].label),note:S[k].note,style:paleBtn(true),onClick:()=>this.gateAct(d2=>{
         const need=d2.order[d2.placed.length];
         if(k!==need){d2.mist++;d2.feedback='Water cannot jump there yet. First add the '+S[need].label.toLowerCase()+': it will '+S[need].note+'.';d2.feedbackGood=false;return;}
@@ -4105,9 +4161,9 @@ class Component extends DCLogic {
       const cur=d.items[Math.min(d.i,d.items.length-1)],meta=this.produceMeta[cur];
       const methods={jam:['Jam','cook fruit for long storage'],dry:['Dry','remove moisture with sun or air'],ferment:['Ferment','use salt and helpful microbes'],cellar:['Cellar','keep cool, dark and ventilated'],fresh:['Share fresh','use tender harvest today']};
       const why={cherries:'Cherries make a bright preserve when cooked as jam.',apples:'Apple slices dry well and keep with very little energy.',cabbage:'Salt and time turn cabbage into a stable ferment.',herbs:'Gentle air-drying keeps their fragrance.',leafy:'Tender leaves lose quality quickly, so share them fresh.',roots:'Cool, dark storage keeps roots firm for months.'};
-      progressText='crate '+(d.i+1)+'/'+d.items.length+((d.mist||0)?' · '+d.mist+' way'+(d.mist===1?'':'s')+' tried':'');
-      boardStyle.height='210px';boardStyle.background='linear-gradient(180deg,#F4E8CF,#E8D5AE)';
-      tiles=[{title:meta.name,style:{...abs(50,43,190,150),background:'rgba(255,253,246,.82)',border:'1px solid #E1D2B3',borderRadius:'22px',display:'grid',placeItems:'center',boxShadow:'0 14px 24px -22px #4a3520'},art:this.gimg(meta.img),artStyle:{position:'absolute',top:'16px',left:'49px',width:'92px',height:'82px',display:'block',animation:'pop .25s ease'},label:meta.name,labelStyle:{position:'absolute',bottom:'24px',left:'8px',right:'8px',textAlign:'center',fontFamily:"'Bricolage Grotesque',sans-serif",fontWeight:'800',fontSize:'16px',color:'#3F382D'},note:'What will keep this harvest useful?',noteStyle:{position:'absolute',bottom:'8px',left:'8px',right:'8px',textAlign:'center',fontSize:'9.5px',color:'#8A775D'}}];
+      progressText='crate '+(d.i+1)+'/'+d.items.length;
+      boardStyle.height='224px';boardStyle.background='linear-gradient(rgba(250,240,218,.34),rgba(250,240,218,.34)),url("assets/minigames/kitchen.webp") center 62%/cover no-repeat #EBDDBF';
+      tiles=[{title:meta.name,style:{...abs(50,50,270,178),maxWidth:'92%',background:'rgba(255,253,246,.95)',border:'1px solid #E1D2B3',borderRadius:'22px',display:'grid',placeItems:'center',boxShadow:'0 14px 24px -22px #4a3520'},art:this.gimg(meta.img),artStyle:{position:'absolute',top:'12px',left:'calc(50% - 46px)',width:'92px',height:'82px',display:'block',animation:'pop .25s ease'},label:meta.name,labelStyle:{position:'absolute',top:'100px',left:'8px',right:'8px',textAlign:'center',fontFamily:"'Bricolage Grotesque',sans-serif",fontWeight:'800',fontSize:'16px',lineHeight:'1.15',color:'#3F382D'},note:'What will keep this harvest useful?',noteStyle:{position:'absolute',top:'126px',left:'14px',right:'14px',textAlign:'center',fontSize:'12px',lineHeight:'1.3',color:'#6A5942'}}];
       buttons=Object.keys(methods).map(k=>({label:methods[k][0],note:methods[k][1],style:paleBtn(true),onClick:()=>this.gateAct(d2=>{
         const crop=d2.items[d2.i],answer=this.GATE_PRESERVE[crop];
         if(k!==answer){d2.mist++;d2.feedback=why[crop]+' Try a different method.';d2.feedbackGood=false;return;}
@@ -4116,7 +4172,7 @@ class Component extends DCLogic {
       })}));
     } else if(g.key==='ladybug'){
       const selected=d.selected||[];
-      progressText=selected.length+'/3 actions chosen'+((d.mist||0)?' · '+d.mist+' way'+(d.mist===1?'':'s')+' tried':'');
+      progressText=selected.length+'/3 actions chosen';
       boardStyle.height='252px';boardStyle.background='radial-gradient(circle at 50% 48%,#ECF3D9,#D8E7BE)';
       const pos=[[17,29],[50,29],[83,29],[17,73],[50,73],[83,73]];
       tiles=d.actions.map((a,i)=>{const sel=selected.indexOf(a.k)>=0;const click=!play?null:((e)=>{e.stopPropagation();this.gateAct(d2=>{const on=d2.selected.indexOf(a.k)>=0;d2.selected=on?d2.selected.filter(x=>x!==a.k):(d2.selected.length<3?[...d2.selected,a.k]:d2.selected);d2.feedback=null;});});return {onClick:click,title:(sel?'Remove ':'Choose ')+a.label,style:{...abs(pos[i][0],pos[i][1],154,92),background:sel?'#FFF9DD':'rgba(255,253,246,.88)',border:'2px solid '+(sel?'#C99A3C':'#D9E2C4'),borderRadius:'16px',display:'grid',placeItems:'center',cursor:click?'pointer':'default',boxShadow:sel?'0 0 0 3px rgba(201,154,60,.12)':'0 8px 16px -15px #394c2d'},label:a.icon,labelStyle:{position:'absolute',top:'11px',fontSize:'28px'},note:a.label,noteStyle:{position:'absolute',bottom:'12px',left:'8px',right:'8px',textAlign:'center',fontSize:'12px',lineHeight:'1.2',fontWeight:'800',color:'#46513B'}};});
@@ -4127,9 +4183,9 @@ class Component extends DCLogic {
         return 'won';
       })}];
     } else if(g.key==='bee'){
-      progressText=d.placed.length+'/3 seasons connected'+((d.mist||0)?' · '+d.mist+' way'+(d.mist===1?'':'s')+' tried':'');
+      progressText=d.placed.length+'/3 seasons connected';
       boardStyle.height='230px';boardStyle.background='linear-gradient(90deg,#EAF2D9 0 33.33%,#F7EBC7 33.33% 66.66%,#F0D9B8 66.66%)';
-      d.slots.forEach((s,i)=>{const plant=d.plants.find(p=>p.k===d.placed[i]);tiles.push({title:s.season+' nectar slot',style:{position:'absolute',left:(i*33.33)+'%',top:'0',width:'33.34%',height:'100%',borderRight:i<2?'1px solid rgba(100,100,65,.16)':'none',display:'grid',placeItems:'center'},label:s.emoji,labelStyle:{position:'absolute',top:'18px',fontSize:'26px'},note:plant?plant.label:(i===d.i?'choose for '+s.season:'waiting'),noteStyle:{position:'absolute',left:'8px',right:'8px',bottom:'23px',textAlign:'center',fontFamily:"'Bricolage Grotesque',sans-serif",fontSize:plant?'13px':'11px',fontWeight:'800',color:plant?'#3E5432':'#8A846F'}});if(plant){tiles.push({title:plant.label,style:{...abs(16.66+i*33.33,51,64,64),display:'grid',placeItems:'center'},art:this.gimg('mg-flower'),artStyle:{width:'58px',height:'58px',display:'block',animation:'pop .3s ease'}});}});
+      d.slots.forEach((s,i)=>{const plant=d.plants.find(p=>p.k===d.placed[i]);tiles.push({title:s.season+' nectar slot',style:{position:'absolute',left:(i*33.33)+'%',top:'0',width:'33.34%',height:'100%',borderRight:i<2?'1px solid rgba(100,100,65,.16)':'none',display:'grid',placeItems:'center'},label:s.emoji,labelStyle:{position:'absolute',top:'18px',fontSize:'26px'},note:plant?plant.label:(i===d.i?'choose for '+s.season:'waiting'),noteStyle:{position:'absolute',left:'8px',right:'8px',bottom:'23px',textAlign:'center',fontFamily:"'Bricolage Grotesque',sans-serif",fontSize:plant?'13px':'11px',fontWeight:'800',color:plant?'#3E5432':'#625C48'}});if(plant){tiles.push({title:plant.label,style:{...abs(16.66+i*33.33,51,64,64),display:'grid',placeItems:'center'},art:this.gimg('mg-flower'),artStyle:{width:'58px',height:'58px',display:'block',animation:'pop .3s ease'}});}});
       tiles.push({title:'Pollinator',style:{position:'absolute',left:(10+d.placed.length*30)+'%',top:'18%',width:'42px',height:'42px',transition:'left .4s ease',pointerEvents:'none'},art:this.gimg('bug-bee'),artStyle:{width:'100%',height:'100%',display:'block',animation:'bob 1.8s ease-in-out infinite'}});
       buttons=d.plants.filter(p=>d.placed.indexOf(p.k)<0).map(p=>({label:'🌼 '+p.label,style:paleBtn(true),onClick:()=>this.gateAct(d2=>{
         const slot=d2.slots[d2.i];
@@ -4139,10 +4195,10 @@ class Component extends DCLogic {
       })}));
     } else if(g.key==='shelter'){
       const cur=d.animals[Math.min(d.i,d.animals.length-1)];
-      progressText=d.matched.length+'/4 safely housed'+((d.mist||0)?' · '+d.mist+' way'+(d.mist===1?'':'s')+' tried':'');
-      boardStyle.height='220px';boardStyle.background='linear-gradient(180deg,#E8EEF0,#DCE5E5 60%,#D7D4C1 60%)';
-      tiles=[{title:cur.name,style:{...abs(50,39,150,132),background:'rgba(255,255,255,.62)',border:'1px solid #CFDADB',borderRadius:'50%',display:'grid',placeItems:'center'},art:(this.winterBugs&&this.winterBugs[cur.k])||this.critters[cur.k],artStyle:{width:'92px',height:'92px',display:'block',animation:'bob 2.6s ease-in-out infinite'},label:cur.name,labelStyle:{position:'absolute',left:'8px',right:'8px',bottom:'7px',textAlign:'center',fontWeight:'800',fontSize:'11px',color:'#4C5A58'}}];
-      d.matched.forEach((m,i)=>{tiles.push({title:m.animal+' is sheltered',style:{position:'absolute',left:(18+i*21)+'%',bottom:'8px',width:'18%',height:'34px',background:'rgba(255,253,246,.8)',borderRadius:'10px',display:'grid',placeItems:'center'},label:'✓ '+m.animal,labelStyle:{fontSize:'8.5px',fontWeight:'800',color:'#5E7E4A',textAlign:'center'}});});
+      progressText=d.matched.length+'/4 safely housed';
+      boardStyle.height='220px';boardStyle.background='linear-gradient(rgba(250,252,250,.28),rgba(250,252,250,.28)),url("assets/minigames/shelter.webp") center 70%/cover no-repeat #E3E9E6';
+      tiles=[{title:cur.name,style:{...abs(50,39,150,132),background:'rgba(255,255,255,.9)',border:'1px solid #CFDADB',borderRadius:'50%',boxShadow:'0 14px 26px -20px #2c3a34',display:'grid',placeItems:'center'},art:(this.winterBugs&&this.winterBugs[cur.k])||this.critters[cur.k],artStyle:{width:'92px',height:'92px',display:'block',animation:'bob 2.6s ease-in-out infinite'},label:cur.name,labelStyle:{position:'absolute',left:'8px',right:'8px',bottom:'7px',textAlign:'center',fontWeight:'800',fontSize:'11px',color:'#4C5A58'}}];
+      d.matched.forEach((m,i)=>{tiles.push({title:m.animal+' is sheltered',style:{position:'absolute',left:(18+i*21)+'%',bottom:'8px',width:'18%',height:'34px',background:'rgba(255,253,246,.95)',borderRadius:'10px',display:'grid',placeItems:'center'},label:'✓ '+m.animal,labelStyle:{fontSize:'11px',lineHeight:'1.1',fontWeight:'800',color:'#4E6B3D',textAlign:'center'}});});
       buttons=d.homes.map(h=>({label:h.label,note:h.note,style:paleBtn(true),onClick:()=>this.gateAct(d2=>{
         const animal=d2.animals[d2.i];
         if(h.k!==animal.home){d2.mist++;d2.feedback=h.label+' is useful habitat, but not the best match for this '+animal.name.toLowerCase()+'.';d2.feedbackGood=false;return;}
@@ -4151,9 +4207,9 @@ class Component extends DCLogic {
       })}));
     } else if(g.key==='pexeso'){
       const q=d.qs[Math.min(d.i,d.qs.length-1)];
-      progressText=d.matched.length+'/'+d.qs.length+' connections completed'+((d.mist||0)?' · '+d.mist+' way'+(d.mist===1?'':'s')+' tried':'');
+      progressText=d.matched.length+'/'+d.qs.length+' connections completed';
       boardStyle.height='220px';boardStyle.background='linear-gradient(135deg,#EEF3E2,#E5E1CE)';
-      tiles=[{title:nameOf(q.base),style:{...abs(34,47,150,150),background:'#FFFDF6',border:'1.5px solid #D6DFC3',borderRadius:'24px',display:'grid',placeItems:'center',boxShadow:'0 12px 22px -20px #334526'},art:this.sprites[q.base],artStyle:{position:'absolute',top:'18px',left:'35px',width:'80px',height:'80px',display:'block'},label:nameOf(q.base),labelStyle:{position:'absolute',bottom:'18px',left:'8px',right:'8px',textAlign:'center',fontSize:'12px',fontWeight:'800',color:'#44503A'}},{title:'Choose a design partner',style:{...abs(66,47,150,150),background:'rgba(255,253,246,.42)',border:'2px dashed #BFCBAA',borderRadius:'24px',display:'grid',placeItems:'center'},label:'+',labelStyle:{fontSize:'36px',fontWeight:'500',color:'#8FA079'},note:'Which partner completes\n'+q.name+'?',noteStyle:{position:'absolute',left:'10px',right:'10px',bottom:'22px',whiteSpace:'pre-line',textAlign:'center',fontSize:'10px',fontWeight:'800',lineHeight:'1.25',color:'#6C755F'}}];
+      tiles=[{title:nameOf(q.base),style:{...abs(34,47,150,150),background:'#FFFDF6',border:'1.5px solid #D6DFC3',borderRadius:'24px',display:'grid',placeItems:'center',boxShadow:'0 12px 22px -20px #334526'},art:this.sprites[q.base],artStyle:{position:'absolute',top:'18px',left:'calc(50% - 40px)',width:'80px',height:'80px',display:'block'},label:nameOf(q.base),labelStyle:{position:'absolute',bottom:'18px',left:'8px',right:'8px',textAlign:'center',fontSize:'12px',fontWeight:'800',color:'#44503A'}},{title:'Choose a design partner',style:{...abs(66,47,150,150),background:'rgba(255,253,246,.42)',border:'2px dashed #BFCBAA',borderRadius:'24px',display:'grid',placeItems:'center'},label:'+',labelStyle:{fontSize:'36px',fontWeight:'500',color:'#8FA079'},note:'Which partner completes\n'+q.name+'?',noteStyle:{position:'absolute',left:'10px',right:'10px',bottom:'22px',whiteSpace:'pre-line',textAlign:'center',fontSize:'10px',fontWeight:'800',lineHeight:'1.25',color:'#5A634D'}}];
       buttons=q.opts.map(k=>({label:nameOf(k),style:paleBtn(true),onClick:()=>this.gateAct(d2=>{
         const cur=d2.qs[d2.i];
         if(k!==cur.answer){d2.mist++;d2.feedback=nameOf(k)+' can be useful, but it does not complete this relationship. '+cur.why;d2.feedbackGood=false;return;}
@@ -4163,9 +4219,9 @@ class Component extends DCLogic {
     } else if(g.key==='seeds'){
       const cur=d.items[Math.min(d.i,d.items.length-1)];
       const actions={save:['Store in seed bank','mature, dry and healthy'],wait:['Wait & dry','not ready for safe storage'],reject:['Reject this batch','do not carry disease forward']};
-      progressText='batch '+(d.i+1)+'/'+d.items.length+((d.mist||0)?' · '+d.mist+' way'+(d.mist===1?'':'s')+' tried':'');
+      progressText='batch '+(d.i+1)+'/'+d.items.length;
       boardStyle.height='220px';boardStyle.background='linear-gradient(180deg,#EEE8D4,#DFD3B5)';
-      tiles=[{title:cur.title,style:{...abs(34,49,170,168),background:'rgba(255,253,246,.82)',border:'1px solid #DACEB1',borderRadius:'22px',display:'grid',placeItems:'center'},art:this.gimg('crop-'+cur.crop+'-'+cur.stage),artStyle:{position:'absolute',top:'18px',left:'45px',width:'80px',height:'80px',display:'block'},label:cur.title,labelStyle:{position:'absolute',left:'10px',right:'10px',bottom:'24px',textAlign:'center',fontWeight:'800',fontSize:'12px',color:'#4B4436'}},{title:'Seed clues',style:{...abs(69,49,190,138),background:'rgba(245,240,225,.9)',border:'1px dashed #C8B996',borderRadius:'18px',display:'grid',placeItems:'center',padding:'12px',boxSizing:'border-box'},label:'OBSERVATION',labelStyle:{position:'absolute',top:'18px',fontSize:'10px',letterSpacing:'.14em',fontWeight:'900',color:'#9A8258'},note:cur.clue,noteStyle:{fontFamily:"'Bricolage Grotesque',sans-serif",fontSize:'14px',fontWeight:'800',lineHeight:'1.35',color:'#4A4538',textAlign:'center'}}];
+      tiles=[{title:cur.title,style:{...abs(34,49,170,168),background:'rgba(255,253,246,.82)',border:'1px solid #DACEB1',borderRadius:'22px',display:'grid',placeItems:'center'},art:this.gimg('crop-'+cur.crop+'-'+cur.stage),artStyle:{position:'absolute',top:'18px',left:'calc(50% - 40px)',width:'80px',height:'80px',display:'block'},label:cur.title,labelStyle:{position:'absolute',left:'10px',right:'10px',bottom:'24px',textAlign:'center',fontWeight:'800',fontSize:'12px',color:'#4B4436'}},{title:'Seed clues',style:{...abs(69,49,190,138),background:'rgba(245,240,225,.9)',border:'1px dashed #C8B996',borderRadius:'18px',display:'grid',placeItems:'center',padding:'12px',boxSizing:'border-box'},label:'OBSERVATION',labelStyle:{position:'absolute',top:'18px',fontSize:'10px',letterSpacing:'.14em',fontWeight:'900',color:'#77602F'},note:cur.clue,noteStyle:{fontFamily:"'Bricolage Grotesque',sans-serif",fontSize:'14px',fontWeight:'800',lineHeight:'1.35',color:'#4A4538',textAlign:'center'}}];
       buttons=Object.keys(actions).map(k=>({label:actions[k][0],note:actions[k][1],style:paleBtn(true),onClick:()=>this.gateAct(d2=>{
         const batch=d2.items[d2.i];
         if(k!==batch.answer){d2.mist++;d2.feedback='Look again: '+batch.clue.toLowerCase()+'. Choose the action that protects next year’s seed quality.';d2.feedbackGood=false;return;}
@@ -4174,7 +4230,7 @@ class Component extends DCLogic {
       })}));
     } else if(g.key==='quiz'){
       const q=d.qs[Math.min(d.i,d.qs.length-1)];
-      progressText='situation '+(d.i+1)+'/'+d.qs.length+((d.mist||0)?' · '+d.mist+' way'+(d.mist===1?'':'s')+' tried':'');
+      progressText='situation '+(d.i+1)+'/'+d.qs.length;
       boardStyle.height='190px';boardStyle.background='radial-gradient(circle at 50% 45%,#F7F2E5,#E7EED8)';
       tiles=[{title:'Garden situation',style:{...abs(50,49,500,138),display:'grid',placeItems:'center',textAlign:'center'},label:q.icon,labelStyle:{position:'absolute',top:'8px',fontSize:'36px'},note:q.q,noteStyle:{position:'absolute',left:'25px',right:'25px',bottom:'21px',fontFamily:"'Bricolage Grotesque',sans-serif",fontSize:'16px',fontWeight:'800',lineHeight:'1.35',color:'#35412D',textAlign:'center'}}];
       buttons=q.opts.map(o=>({label:o.label,note:o.note,style:paleBtn(true),onClick:()=>this.gateAct(d2=>{
@@ -4185,6 +4241,8 @@ class Component extends DCLogic {
       })}));
     }
 
+    if(d.mist){progressText=this.i18nText('challenge.progress.mistakes',progressText+' · '+d.mist+' way'+(d.mist===1?'':'s')+' tried',{progress:this.i18nValue(progressText),count:d.mist});}
+
     if(this.state.viewportMode==='phone'){
       const gridTile=(t,i,cols,rows,height)=>{
         const col=i%cols,row=Math.floor(i/cols);
@@ -4193,7 +4251,7 @@ class Component extends DCLogic {
       if(g.key==='mulch'){
         boardStyle.height='330px';tiles=tiles.map((t,i)=>gridTile(t,i,2,3,82));
       }else if(g.key==='compost'){
-        boardStyle.height='400px';tiles=tiles.map((t,i)=>gridTile(t,i,2,4,82));
+        boardStyle.height='400px';tiles=tiles.map((t,i)=>{const u=gridTile(t,i,2,4,82);return {...u,artStyle:{...u.artStyle,top:'4px',left:'calc(50% - 24px)',width:'48px',height:'48px'}};});
       }else if(g.key==='hugel'){
         boardStyle.height='250px';
       }else if(g.key==='rain'){
@@ -4209,7 +4267,7 @@ class Component extends DCLogic {
           return {...t,style:{...t.style,left:'50%',top:y+'%',width:'28px',height:'24px',transform:'translate(-50%,-50%) rotate(90deg)',display:arrow>4?'none':'grid'}};
         });
       }else if(g.key==='kitchen'){
-        boardStyle.height='220px';
+        boardStyle.height='224px';
       }else if(g.key==='ladybug'){
         boardStyle.height='330px';tiles=tiles.map((t,i)=>gridTile(t,i,2,3,78));
       }else if(g.key==='bee'){
@@ -4419,13 +4477,13 @@ class Component extends DCLogic {
         hasTermHelp:!!termHelp,termHelp:termHelp,
         reuseIcon:this.uiIcon('recycle',11),seedIcon:this.uiIcon('seed',11),
         hasSeasonBadge:!!winP,seasonBadge:winP?seasonIconSet(winP.s,10):null,seasonBadgeTitle:winP?('Can be planted in '+this.seasonList(winP.s)):'',
-        seasonBadgeStyle:{display:'inline-flex',alignItems:'center',background:offSeason?'#F6E3D3':'#EDF1E0',color:offSeason?'#B5613A':'#5E7E4A',fontSize:'10px',fontWeight:'700',padding:'1.5px 5px',borderRadius:'6px',opacity:offSeason?1:.85},
-        priceStyle:{fontSize:'10px',fontWeight:discounted?'800':'600',color:discounted?'#4E6B3D':'#A99E86',minWidth:'30px',textAlign:'right'},
+        seasonBadgeStyle:{display:'inline-flex',alignItems:'center',background:offSeason?'#F6E3D3':'#EDF1E0',color:offSeason?'#94451F':'#48653A',fontSize:'10px',fontWeight:'700',padding:'1.5px 5px',borderRadius:'6px',opacity:offSeason?1:.85},
+        priceStyle:{fontSize:'10px',fontWeight:discounted?'800':'600',color:discounted?'#4E6B3D':'#655D4B',minWidth:'30px',textAlign:'right'},
         hint:(()=>{const head=(offSeason?(c.name+' — '+winP.why+' Plantable: '+this.seasonList(winP.s)+'.'):(seedLocked?(c.name+' — place a Seed bank first: seeds come from the community swap'):(discounted?(c.name+' — cheaper thanks to reclaimed materials from neighbours'):(affordable?c.name:(c.name+' — not affordable yet. Shares and euros come from design connections, challenges and offers on the community table.')))));return termHelp?localText('catalog.hintWithTerm','{hint} {term}',{hint:this.i18nValue(head),term:localText('catalog.term','In this game: {definition}.',{definition:termHelp})}):head;})(),
         // The chip is named by its visible text; hidden words around it say what pressing it does and what the bare numbers mean.
         srBefore:affordable?localText('catalog.selectHeading','Select'):localText('catalog.unavailableHeading','Unavailable'),
         srAfter:e.barter!=null&&!isCrop?localText('a11y.elementCost','— {shares} or €{price}',{shares:localText('a11y.shareCount',e.barter===1?'1 share':e.barter+' shares',{count:e.barter}),price:eff.price}):'',
-        chipStyle:{display:'flex',alignItems:'center',gap:'10px',width:'100%',padding:'5px 10px 5px 5px',background:(st.plantType===type?'#EDF4DE':'#fff'),border:'1px solid '+(st.plantType===type?'#5E7E4A':'#EBE2D0'),boxShadow:(st.plantType===type?'0 0 0 2px rgba(94,126,74,.35)':'none'),borderRadius:'12px',cursor:affordable?'grab':'not-allowed',fontSize:'12px',fontWeight:'600',color:'#3A3527',userSelect:'none',WebkitUserSelect:'none',touchAction:'pan-y',opacity:affordable?1:0.42,transition:'transform .15s,box-shadow .15s,border-color .15s'},
+        chipStyle:{display:'flex',alignItems:'center',gap:'10px',width:'100%',padding:'5px 10px 5px 5px',background:(st.plantType===type?'#EDF4DE':'#fff'),border:'1px solid '+(st.plantType===type?'#48653A':'#EBE2D0'),boxShadow:(st.plantType===type?'0 0 0 2px rgba(94,126,74,.35)':'none'),borderRadius:'12px',cursor:affordable?'grab':'not-allowed',fontSize:'12px',fontWeight:'600',color:'#3A3527',userSelect:'none',WebkitUserSelect:'none',touchAction:'pan-y',opacity:affordable?1:0.42,transition:'transform .15s,box-shadow .15s,border-color .15s'},
         iconBoxStyle:{width:'38px',height:'38px',borderRadius:'10px',background:'linear-gradient(160deg,#EFF4E2,#E2ECCC)',display:'grid',placeItems:'center',flex:'none',boxShadow:'inset 0 0 0 1px '+c.accent+'2E',overflow:'hidden'},
         onPointerDown:this.beginPointerDrag({mode:'add',type:type}),
         onSelect:activate,
@@ -4531,7 +4589,7 @@ class Component extends DCLogic {
         seedBtnStyle:{marginTop:'2px',background:menuOpen?'#5E7E4A':'#6F5530',border:'none',color:'#F7F1E3',fontSize:'10px',fontWeight:'700',padding:'2px 8px',borderRadius:'8px',cursor:'pointer',fontFamily:'inherit',boxShadow:'0 2px 6px -2px rgba(0,0,0,.4)',whiteSpace:'nowrap',display:'inline-flex',alignItems:'center',gap:'3px'},
         onSeedMenu:(e)=>{if(e&&e.stopPropagation){e.stopPropagation();}this.setState(s=>({seedMenuId:s.seedMenuId===p.id?null:p.id}));},
         seedMenuOpen:menuOpen,
-        seedMenuStyle:{position:'absolute',[p.y<38?'top':'bottom']:'calc(100% + 5px)',left:p.x>72?'auto':(p.x<20?'0':'50%'),right:p.x>72?'0':'auto',transform:p.x>72||p.x<20?'none':'translateX(-50%)',background:'#FBF8F1',border:'1.5px solid #CFE0AC',borderRadius:'14px',padding:'7px',boxShadow:'0 18px 40px -16px rgba(20,35,10,.6)',display:'flex',flexDirection:'column',gap:'4px',zIndex:90,width:'196px',animation:'pop .25s ease'},
+        seedMenuStyle:{position:'absolute',[p.y<50?'top':'bottom']:'calc(100% + 5px)',maxHeight:Math.max(120,Math.round((menuOpen?(document.querySelector('.pg-plot')||{}).clientHeight||360:360)*Math.max(p.y,100-p.y)/100-36))+'px',overflowY:'auto',left:p.x>72?'auto':(p.x<20?'0':'50%'),right:p.x>72?'0':'auto',transform:p.x>72||p.x<20?'none':'translateX(-50%)',background:'#FBF8F1',border:'1.5px solid #CFE0AC',borderRadius:'14px',padding:'7px',boxShadow:'0 18px 40px -16px rgba(20,35,10,.6)',display:'flex',flexDirection:'column',gap:'4px',zIndex:90,width:'196px',animation:'pop .25s ease'},
         seedMenu:menuOpen?['crop_potato','crop_root','crop_leafy','crop_cabbage','crop_herb'].map(ct=>{
           const wp=this.plantWindows[ct];
           const off=!!wp&&wp.s.indexOf(seasonOv)<0;
@@ -4543,7 +4601,7 @@ class Component extends DCLogic {
           return {type:ct,name:this.catalog[ct].name,art:this.sprites[ct],
             badge:wp?seasonIconSet(wp.s,10):null,
             title:off?(this.catalog[ct].name+' — '+wp.why+' Plantable: '+this.seasonList(wp.s)+'.'):('Plant '+this.catalog[ct].name+' next to the seed bank — free seed'),
-            style:{display:'flex',alignItems:'center',gap:'8px',width:'100%',padding:'4px 7px',borderRadius:'9px',background:'#fff',border:'1px solid #EBE2D0',fontFamily:'inherit',fontSize:'12px',fontWeight:'600',textAlign:'left',color:'#3A3527',cursor:off?'not-allowed':'pointer',opacity:off?.45:1,userSelect:'none'},
+            style:{display:'flex',alignItems:'center',gap:'8px',width:'100%',padding:'4px 7px',borderRadius:'9px',background:off?'#F1EADB':'#fff',border:off?'1px dashed #D8CDB6':'1px solid #EBE2D0',fontFamily:'inherit',fontSize:'12px',fontWeight:'600',textAlign:'left',color:off?'#655D4B':'#3A3527',cursor:off?'not-allowed':'pointer',userSelect:'none'},
             onPlant:plantSeed,onKeyDown:(e)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();plantSeed(e);}}};
         }):[],
         tokenStyle:{position:'absolute',left:p.x+'%',top:p.y+'%',transform:'translate(-50%,-86%)',display:'flex',flexDirection:'column',alignItems:'center',gap:'0',cursor:harvestable?'pointer':'grab',touchAction:'none',zIndex:menuOpen?85:(selected?60:Math.round(5+p.y/4))},
@@ -4706,21 +4764,21 @@ class Component extends DCLogic {
       let art,badge=null,badgeStyle={};
       if(isItem){ art=this.sprites[o.type];
         if(have){ badge='You have this'; badgeStyle={background:'#F6EAD6',color:'#7A5D18',fontSize:'10px',fontWeight:'700',padding:'2px 7px',borderRadius:'6px',maxWidth:'100%'}; }
-        else { badge='Fills a need'; badgeStyle={background:'#EAF1DC',color:'#5E7E4A',fontSize:'10px',fontWeight:'700',padding:'2px 7px',borderRadius:'6px',maxWidth:'100%'}; } }
-      else if(o.kind==='shares'){ art=giftEmblem('+'+o.value,'#5E7E4A'); }
+        else { badge='Fills a need'; badgeStyle={background:'#EAF1DC',color:'#48653A',fontSize:'10px',fontWeight:'700',padding:'2px 7px',borderRadius:'6px',maxWidth:'100%'}; } }
+      else if(o.kind==='shares'){ art=giftEmblem('+'+o.value,'#4E6E3C'); }
       else if(mat){ art=E('img',{src:'assets/'+mat.img+'.webp',alt:'',loading:'lazy',draggable:false,style:{width:'100%',height:'100%',objectFit:'contain'}}); badge='Building material'; badgeStyle={background:'#EFE9D8',color:'#6F5530',fontSize:'10px',fontWeight:'700',padding:'2px 7px',borderRadius:'6px',maxWidth:'100%'}; }
       else { art=giftEmblem('€','#B5613A'); }
       const seasonTag=((isItem||o.kind==='material')&&o.seasons&&o.seasons.length<4)?seasonIconSet(o.seasons,10):null;
       const person=this.communityPerson(o.person||'Camille');
       const take=this.offeringEligibility(o,st);
       const takeText=!this.reciprocityUnlocked(st)?'Give first':(!take.eligible?'Pool low':this.i18nText('community.take','Take · −'+take.cost,{cost:take.cost}));
-      const takeStyle={background:take.eligible?'#C99A3C':'#D8D0BF',border:'none',color:take.eligible?'#fff':'#756C5B',fontWeight:'700',fontSize:'10.5px',padding:'3px 9px',minHeight:'24px',whiteSpace:'nowrap',borderRadius:'7px',cursor:take.eligible?'pointer':'not-allowed',fontFamily:'inherit',transition:'background .15s',opacity:take.eligible?1:.8};
+      const takeStyle={background:take.eligible?'#E0B654':'#E4DCCB',border:'none',color:take.eligible?'#3A2A0C':'#5A5240',fontWeight:'700',fontSize:'10.5px',padding:'3px 9px',minHeight:'24px',whiteSpace:'nowrap',borderRadius:'7px',cursor:take.eligible?'pointer':'not-allowed',fontFamily:'inherit',transition:'background .15s',opacity:1};
       return {id:o.id,text:o.text,person:person.name,personRole:person.role,personInitial:person.initial,personStyle:{width:'21px',height:'21px',borderRadius:'50%',display:'grid',placeItems:'center',background:person.color,color:'#fff',fontSize:'10px',fontWeight:'800',flex:'none'},takeLabel:take.eligible?('Take this offering from '+person.name+'. Uses '+take.cost+' shared-pool points: '+o.text):take.reason,takeDisabled:!take.eligible,takeText:takeText,takeStyle:takeStyle,seasonTag:seasonTag,art:art,hasBadge:!!badge,badge:badge,badgeStyle:badgeStyle,onTake:()=>this.takeOffering(o.id)};
     });
 
     const kitchenPlaced=types.has('kitchen');
     const basketObj=st.basket||{};
-    const nudgeNow=this.journeyNudge(st);
+    const nudgeNow=this.journeyNudge(st),openDialog=this.activeDialogKey(st);
     // every kind of produce there is, in the order of produceMeta: a new preserve cannot be forgotten here
     const basketOrder=Object.keys(this.produceMeta);
     const prodImg=(f)=>E('img',{src:'assets/'+f+'.webp',alt:'',loading:'lazy',draggable:false,style:{width:'100%',height:'100%',objectFit:'contain'}});
@@ -4735,7 +4793,7 @@ class Component extends DCLogic {
         onShare:()=>this.shareProduce(k),
         shareCls:(nudgeNow&&nudgeNow.key==='share'&&inSeason)?'pg-share-call':'',
         shareDisabled:inSeason?'false':'true',
-        shareStyle:{background:inSeason?'#5E7E4A':'#EDE6D6',color:inSeason?'#fff':'#8A8069',cursor:inSeason?'pointer':'not-allowed',border:'none',borderRadius:'9px',padding:'6px 12px',minHeight:'44px',fontSize:'12px',fontWeight:'700',fontFamily:'inherit',transition:'background .15s'},
+        shareStyle:{background:inSeason?'#55743F':'#EDE6D6',color:inSeason?'#fff':'#655D4B',cursor:inSeason?'pointer':'not-allowed',border:'none',borderRadius:'9px',padding:'6px 12px',minHeight:'44px',fontSize:'12px',fontWeight:'700',fontFamily:'inherit',transition:'background .15s'},
         showFreshSale:showFreshSale,
         freshSaleLabel:localText('economy.freshStall.button','Stall · €15'),
         freshSaleTitle:freshSaleTitle,
@@ -4746,7 +4804,7 @@ class Component extends DCLogic {
         preserveTitle:rec?(kitchenPlaced?('Preserve in the kitchen → '+this.produceMeta[rec.to].name):'Build a Garden kitchen to preserve this'):'',
         onPreserve:()=>this.preserveProduce(k),
         preserveDisabled:kitchenPlaced?'false':'true',
-        preserveStyle:{background:kitchenPlaced?'#C99A3C':'#EDE6D6',color:kitchenPlaced?'#fff':'#8A8069',cursor:kitchenPlaced?'pointer':'not-allowed',border:'none',borderRadius:'9px',padding:'6px 12px',minHeight:'44px',minWidth:'44px',fontSize:'15px',fontWeight:'700',fontFamily:'inherit',transition:'background .15s'}};
+        preserveStyle:{background:kitchenPlaced?'#E0B654':'#EDE6D6',color:kitchenPlaced?'#3A2A0C':'#655D4B',cursor:kitchenPlaced?'pointer':'not-allowed',border:'none',borderRadius:'9px',padding:'6px 12px',minHeight:'44px',minWidth:'44px',fontSize:'15px',fontWeight:'700',fontFamily:'inherit',transition:'background .15s'}};
     });
     const sharingIntroduced=this.sharingUnlocked(st);
     const basketHasFreshSale=basketView.some(item=>item.showFreshSale);
@@ -5158,7 +5216,7 @@ class Component extends DCLogic {
       onBackToGarden:()=>this.setAdaptivePane('garden',false),
       communityLocked:!communityAvailable,
       placementActive:!!st.plantType||!!st.movingPlacedId,
-      placementTitle:st.movingPlacedId?'Choose a new place':(st.plantType?('Place '+this.catalog[st.plantType].name):''),
+      placementTitle:st.movingPlacedId?'Choose a new place':(st.plantType?this.i18nText('garden.placeNamed','Place '+this.catalog[st.plantType].name,{name:this.i18nValue(this.catalog[st.plantType].name)}):''),
       placementHint:st.movingPlacedId?'Tap anywhere inside the garden plot.':'Tap a clear place inside the garden plot.',
       onCancelPlacement:()=>this.cancelPlacement(),
       // on a phone the panels cover all but the edges: the painting behind them stays still
@@ -5200,7 +5258,7 @@ class Component extends DCLogic {
       paymentBarter:st.paymentChoice?st.paymentChoice.barter:0,paymentBuy:st.paymentChoice?st.paymentChoice.buy:0,
       paymentMaterialsNote:st.paymentChoice&&(st.paymentChoice.used||[]).length?('The euro option already includes reclaimed '+st.paymentChoice.used.map(k=>this.MATS[k].name.toLowerCase()).join(', ')+'.'):'Nothing is spent until you choose.',
       onPayWithShares:()=>this.confirmPayment('barter'),onPayWithEuros:()=>this.confirmPayment('buy'),onCancelPayment:()=>this.cancelPayment(),
-      introVisible:!!st.intro,
+      introVisible:!!st.intro,helpAgain:!!st.introSeen,onDismissHelp:()=>{if(this.state.introSeen){this.closeIntro();}},howtoView:st.intro&&st.introSeen?this.howtoView():[],howtoModesTitle:this.i18nText('howto.modes','Two ways to play'),
       onChooseGuided:()=>this.closeIntro('guided'),
       onChooseExplore:()=>this.closeIntro('explore'),
       guidedJourneyVisible:guided,freeExplore:!guided,
@@ -5220,7 +5278,7 @@ class Component extends DCLogic {
       worldToolsVisible:!guided||journey.index>=1||journey.ready,
       communityVisible:communityAvailable,
       wildlifeVisible:!guided||journey.index>=1||journey.ready,
-      hasPendingGuild:!!pendingGuild&&!st.plantType&&(!guided||journey.index>=5||journey.ready),
+      hasPendingGuild:!!pendingGuild&&!st.plantType&&!st.toast&&!st.gardenPulse&&!nudgeNow&&!openDialog&&(!guided||journey.index>=5||journey.ready),
       pendingGuildText:pendingGuild?(this.catalog[pendingGuild.types[0]].name+' and '+this.catalog[pendingGuild.types[1]].name+' could form a design connection — move them side by side! ✦'):'',
       plotClass:(st.story?'pg-plot-suspended':'pg-plot')+' pg-stage-'+mapStage+' pg-season-'+season.toLowerCase()+((st.plantType||st.movingPlacedId)?' plot-drop-hot':''),
       onOpenIntro:()=>this.openIntro(),
@@ -5293,12 +5351,12 @@ class Component extends DCLogic {
       onToggleGuildList:()=>this.setState(s=>({showGuilds:!s.showGuilds})),
       isEmpty:st.placed.length===0,
       // guided start on desktop/tablet: the journey card beside the plot already says this
-      emptyOverlayVisible:st.placed.length===0&&!(guided&&st.viewportMode!=='phone'),
+      emptyOverlayVisible:st.placed.length===0&&!st.plantType&&!(guided&&st.viewportMode!=='phone'),
       emptyTitle:guided?'Begin with my soil':'Start shaping your garden',
       emptyText:(()=>{const kde=(st.viewportMode==='phone'||st.viewportMode==='tablet')?'under Build':'on the left';return guided?('Choose compost or mulch '+kde+', then place it on the bare plot. One meaningful action is enough to begin.'):('Choose any element '+kde+', then place it on the plot. Related neighbours become stronger when they are close.');})(),
-      gardenWhisperVisible:!!st.gardenWhisper,gardenWhisperText:st.gardenWhisper?st.gardenWhisper.text:'',gardenWhisperHasArt:!!(st.gardenWhisper&&this.milestoneArt[st.gardenWhisper.key]),gardenWhisperNoArt:!(st.gardenWhisper&&this.milestoneArt[st.gardenWhisper.key]),gardenWhisperArtEl:(st.gardenWhisper&&this.milestoneArt[st.gardenWhisper.key])?E('img',{className:'pg-whisper-art',src:this.milestoneArt[st.gardenWhisper.key],alt:'',draggable:false,onError:(e)=>{const n=e.currentTarget;if(n&&n.parentNode){n.parentNode.removeChild(n);}}}):null,onDismissGardenWhisper:()=>this.dismissGardenWhisper(),
-      gardenWhisperReplayVisible:!!st.gardenWhisperReplay&&!st.gardenWhisper,onReplayGardenWhisper:()=>this.replayGardenWhisper(),
-      gardenPulseVisible:!!st.gardenPulse,gardenPulseName:st.gardenPulse?st.gardenPulse.name:'',gardenPulseDelta:st.gardenPulse?st.gardenPulse.delta:0,gardenPulseReason:st.gardenPulse?st.gardenPulse.reason:'',
+      gardenWhisperVisible:!!st.gardenWhisper&&!openDialog,gardenWhisperText:st.gardenWhisper?st.gardenWhisper.text:'',gardenWhisperHasArt:!!(st.gardenWhisper&&this.milestoneArt[st.gardenWhisper.key]),gardenWhisperNoArt:!(st.gardenWhisper&&this.milestoneArt[st.gardenWhisper.key]),gardenWhisperArtEl:(st.gardenWhisper&&this.milestoneArt[st.gardenWhisper.key])?E('img',{className:'pg-whisper-art',src:this.milestoneArt[st.gardenWhisper.key],alt:'',draggable:false,onError:(e)=>{const n=e.currentTarget;if(n&&n.parentNode){n.parentNode.removeChild(n);}}}):null,onDismissGardenWhisper:()=>this.dismissGardenWhisper(),
+      gardenWhisperReplayVisible:!!st.gardenWhisperReplay&&!st.gardenWhisper&&!openDialog,onReplayGardenWhisper:()=>this.replayGardenWhisper(),
+      gardenPulseVisible:!!st.gardenPulse&&!openDialog,gardenPulseName:st.gardenPulse?st.gardenPulse.name:'',gardenPulseDelta:st.gardenPulse?st.gardenPulse.delta:0,gardenPulseReason:st.gardenPulse?st.gardenPulse.reason:'',
       sharesWord:(st.shares===1?'share':'shares'),toastVisible:!!st.toast&&!st.gardenWhisper,toastText:st.toast||'',liveAnnouncement:st.toast||'',
       poolBarStyle:{width:st.pool+'%',height:'100%',background:(st.pool<25?'#C2703D':st.pool<55?'#D2A24C':'#4E6A43'),borderRadius:'5px',transition:'width .4s,background .4s'},poolValue:st.pool,poolImpact:st.pool<25?'low flow; few offers expected':(st.pool<55?'steady flow; some offers likely':'strong flow; several offers likely'),
       marketView:marketView,marketEmpty:st.market.length===0,
@@ -5507,8 +5565,9 @@ class Component extends DCLogic {
       onCloseSummary:()=>this.closeSummary(),
       summaryTitle:flourishingReady?'A Flourishing Learning Garden':'First Learning Cycle Reflection',
       summaryEyebrow:flourishingReady?'Le Jardin · Learning certificate':(firstCycleReady?'First cycle complete · Pause · Notice · Continue':'First cycle in progress · Pause · Notice · Choose'),
+      summaryKeepLabel:this.i18nText('completion.summary.keepCaring','Keep caring for the garden'),
       summaryCertificateAttr:flourishingReady?'1':'0',summaryCloseLabel:flourishingReady?'Close learning certificate':'Close garden reflection',summaryNameLabel:flourishingReady?'Gardener name on the learning certificate':'Gardener name for this reflection',
-      summaryGardenVoice:flourishingReady?'You did not finish me. You helped me become able to continue — through another season, another visitor and another gift.':(firstCycleReady?'You completed a first cycle of care. Now let time, harvest and repeated relationships test what you designed.':('I am changing already. '+journey.current.voice)),
+      summaryGardenVoice:flourishingReady?'You did not finish me. You helped me become able to continue — through another season, another visitor and another gift.':(firstCycleReady?'You completed a first cycle of care. Now let time, harvest and repeated relationships test what you designed.':this.i18nText('completion.summary.changing','I am changing already. '+journey.current.voice,{voice:this.i18nValue(journey.current.voice)})),
       reflectionDecision:keyDecision,reflectionLearning:learnedPrinciple,reflectionAction:realWorldAction,
       reflectionNote:st.reflectionNote||'',onReflectionNoteChange:(e)=>this.setState({reflectionNote:e.target.value.slice(0,500)}),
       showCertificateActions:flourishingReady,
@@ -5517,7 +5576,7 @@ class Component extends DCLogic {
       playerName:st.playerName||'',
       onNameChange:(e)=>this.setState({playerName:e.target.value.slice(0,80)}),
       sumScore:summaryScore,sumStatus:flourishingReady?('Learning certificate earned · '+statusText):(firstCycleReady?'First learning cycle complete · keep tending toward flourishing':statusText),sumDate:today,summaryCredit:localText('completion.summary.credit','Le Jardin'),
-      summaryMapStyle:{position:'relative',height:'150px',borderRadius:'14px',overflow:'hidden',marginBottom:'12px',background:'linear-gradient(rgba(20,34,17,.05),rgba(20,34,17,.12)),url("'+mapStageSrc+'") center 55% / cover no-repeat',boxShadow:'inset 0 0 0 1px rgba(90,110,60,.3),inset 0 10px 24px -14px rgba(40,60,20,.45)'},
+      summaryMapStyle:{position:'relative',isolation:'isolate',height:'150px',borderRadius:'14px',overflow:'hidden',marginBottom:'12px',background:'linear-gradient(rgba(20,34,17,.05),rgba(20,34,17,.12)),url("'+mapStageSrc+'") center 55% / cover no-repeat',boxShadow:'inset 0 0 0 1px rgba(90,110,60,.3),inset 0 10px 24px -14px rgba(40,60,20,.45)'},
       miniPlaced:miniPlaced,miniCritters:miniCritters,
       sumCritters:arrivedList,sumCritterCount:arrivedList.length,sumCritterLine:'🐾 '+arrivedList.length+'/10 potential wild neighbours',
       sumGuilds:foundGuilds,sumGuildCount:foundGuilds.length,hasGuilds:foundGuilds.length>0,
