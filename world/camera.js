@@ -19,6 +19,7 @@ export class View {
     this.tilt = { x: 0, y: 0 };
     this.tiltGoal = { x: 0, y: 0 };
     this.path = null;
+    this.leaning = null;
     this.depth = 0; // 0 above the ground, 1 under it (under.js)
     this.depthGoal = 0;
     this.ray = new Raycaster();
@@ -90,6 +91,7 @@ export class View {
   }
   setDepth(on) {
     this.depthGoal = on ? 1 : 0;
+    this.settleLean();
     if (on) {
       this.setWalk(false);
       this.path = null;
@@ -109,7 +111,27 @@ export class View {
     if (camera.position.y < floor) camera.position.y = floor;
     camera.lookAt(v.x, y, v.z);
   }
+  // The garden leans in to what has just begun there, and back again. It ends the
+  // moment the player moves the view, from where it stands.
+  lean(x, z) {
+    if (this.mode === "walk" || this.depthGoal || this.path) return;
+    this.settleLean();
+    this.leaning = { x: clamp(x, -4.6, 4.6), z: clamp(z, -3.4, 3), at: 0 };
+  }
+  leant(v) {
+    const l = this.leaning;
+    if (!l) return v;
+    const rise = clamp(l.at / 1.3),
+      fall = clamp((l.at - 3) / 1.7),
+      k = rise * rise * (3 - 2 * rise) * (1 - fall * fall * (3 - 2 * fall));
+    return { ...v, x: lerp(v.x, l.x, k * 0.72), z: lerp(v.z, l.z, k * 0.62), dist: lerp(v.dist, Math.max(4.6, v.dist * 0.6), k), pitch: lerp(v.pitch, v.pitch * 0.9, k) };
+  }
+  settleLean() {
+    if (this.leaning) this.now = this.leant(this.now);
+    this.leaning = null;
+  }
   turn(dx, dy) {
+    this.settleLean();
     if (this.mode === "walk") {
       this.walkGoal.yaw += dx * 1.15;
       this.walkGoal.look = clamp(this.walkGoal.look + dy * 0.9, -0.9, 0.55);
@@ -120,6 +142,7 @@ export class View {
     this.path = null;
   }
   shift(dx, dz) {
+    this.settleLean();
     const g = this.goal,
       s = Math.sin(g.az),
       c = Math.cos(g.az);
@@ -129,6 +152,7 @@ export class View {
   }
   // nearer or farther; `at` keeps the place under the pointer
   zoom(factor, at) {
+    this.settleLean();
     if (this.mode === "walk") {
       this.step(factor < 1 ? 0.7 : -0.7, 0);
       return;
@@ -148,6 +172,7 @@ export class View {
     this.path = null;
   }
   reset() {
+    this.settleLean();
     this.goal = { ...this.home };
     this.now.az = ((this.now.az + Math.PI) % (Math.PI * 2)) - Math.PI;
     this.path = null;
@@ -155,6 +180,7 @@ export class View {
   }
   setWalk(on) {
     if ((this.mode === "walk") === on) return;
+    this.settleLean();
     this.mode = on ? "walk" : "over";
     this.blendGoal = on ? 1 : 0;
     if (on) {
@@ -193,6 +219,7 @@ export class View {
       n = this.now,
       g = this.goal;
     for (const key of ["az", "pitch", "dist", "x", "z"]) n[key] = near(n[key], g[key], k);
+    if (this.leaning && (still || (this.leaning.at += dt) > 4.7)) this.leaning = null;
     const wk = still ? 1 : 1 - Math.exp(-dt * 2.6),
       w = this.walk,
       wg = this.walkGoal;
@@ -238,7 +265,10 @@ export class View {
       }
     } else {
       const e = this.blend * this.blend * (3 - 2 * this.blend);
-      if (e < 1) this.place(camera, { ...n, az: n.az + this.tilt.x * 0.055 * (1 - e), pitch: n.pitch + this.tilt.y * 0.022 * (1 - e) });
+      if (e < 1) {
+        const v = this.leant(n);
+        this.place(camera, { ...v, az: v.az + this.tilt.x * 0.055 * (1 - e), pitch: v.pitch + this.tilt.y * 0.022 * (1 - e) });
+      }
       if (e > 0) {
         const over = camera.position.clone(),
           q = camera.quaternion.clone();

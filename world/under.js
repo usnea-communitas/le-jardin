@@ -341,8 +341,8 @@ export class Under {
     this.worm = w.geometry();
     // a queen bumblebee asleep in her chamber: next year's whole colony
     const b = new Kit(6);
-    b.lump(0.26, 0.2, 0.24, { color: "#5a3c20", rough: 0.2, rows: 6, sides: 10, half: true });
-    b.at({ y: 0.02, z: 0.06, ry: 0.7, s: 2.1 }, () => SHAPES.bee(b));
+    b.lump(0.3, 0.3, 0.1, { color: "#3a2413", rough: 0.07, rows: 9, sides: 18 });
+    b.at({ y: -0.16, z: 0.24, ry: 0.7, s: 2.4 }, () => SHAPES.bee(b));
     this.queen = new Mesh(b.geometry(), this.stuff);
     this.scene.add(this.queen);
     this.worms = [];

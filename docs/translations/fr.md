@@ -270,6 +270,8 @@ A second reading on 13 November 2026 compared the French texts with the English 
 | `journey.challenge.voice` | Turn the season. Read what changed, then act with the whole system in mind. | Fais tourner la saison. Observe ce qui a changé, puis agis en gardant tout le système à l’esprit. | journey |
 | `journey.complete.eyebrow` | Six acts woven together | Six actes tissés ensemble | journey |
 | `journey.complete.label` | The garden is ready to reflect | Le jardin est prêt à réfléchir | journey |
+| `journey.after.label` | The garden goes on | Le jardin continue | journey |
+| `journey.after.why` | Your first year is behind you, and the garden keeps growing. The hint above the plot says what would help it most right now. | Ta première année est derrière toi et le jardin continue de grandir. L’indice au-dessus de la parcelle te dit ce qui l’aiderait le plus maintenant. | journey |
 | `journey.complete.why` | You have cared for soil, water, food, habitat, community and a changing season, and at least two neighbours stand in a close relationship. The ending is now yours to open. Design connections, counted above the plot, are special pairs you can keep discovering. | Tu as pris soin du sol, de l’eau, de la nourriture, de l’habitat, de la communauté et d’une saison en mouvement, et au moins deux éléments entretiennent une relation de voisinage. À présent, c’est à toi d’ouvrir la fin. Les liens fonctionnels de conception, comptés au-dessus de la parcelle, sont des paires particulières que tu peux continuer à découvrir. | journey |
 | `journey.ready.eyebrow` | One last relationship | Une dernière relation | journey |
 | `journey.ready.label` | Just one thing left: bring two elements together | Plus qu’une chose : rapproche deux éléments | journey |

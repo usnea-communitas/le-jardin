@@ -279,6 +279,8 @@ A second reading on 13 November 2026 compared the Polish texts with the English 
 | `journey.challenge.voice` | Turn the season. Read what changed, then act with the whole system in mind. | Zmień porę roku. Zobacz, co się zmieniło, a potem działaj, mając na uwadze cały system. | journey |
 | `journey.complete.eyebrow` | Six acts woven together | Sześć działań splecionych w całość | journey |
 | `journey.complete.label` | The garden is ready to reflect | Ogród jest gotowy odpowiedzieć | journey |
+| `journey.after.label` | The garden goes on | Ogród rośnie dalej | journey |
+| `journey.after.why` | Your first year is behind you, and the garden keeps growing. The hint above the plot says what would help it most right now. | Pierwszy rok masz już za sobą, a ogród rośnie dalej. Podpowiedź nad działką powie ci, co teraz najbardziej mu pomoże. | journey |
 | `journey.complete.why` | You have cared for soil, water, food, habitat, community and a changing season, and at least two neighbours stand in a close relationship. The ending is now yours to open. Design connections, counted above the plot, are special pairs you can keep discovering. | Masz za sobą troskę o glebę, wodę, plony, siedlisko, społeczność i zmieniającą się porę roku, a co najmniej dwa elementy łączy bliska relacja. Zakończenie czeka teraz, aż je otworzysz. Połączenia projektowe, liczone nad poletkiem, to szczególne pary, które możesz odkrywać dalej. | journey |
 | `journey.ready.eyebrow` | One last relationship | Jeszcze jedna relacja | journey |
 | `journey.ready.label` | Just one thing left: bring two elements together | Została już tylko jedna rzecz: zbliż do siebie dwa elementy | journey |

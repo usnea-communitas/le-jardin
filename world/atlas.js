@@ -1,7 +1,7 @@
 // The garden's paint box: one picture with sixteen small paintings, made by brush
 // strokes when the garden is first drawn, so nothing has to be downloaded. Leaves are
 // painted in greys and take their colour from the plant that wears them.
-import { CanvasTexture, LinearFilter, LinearMipmapLinearFilter, RepeatWrapping, SRGBColorSpace } from "three";
+import { CanvasTexture, DataTexture, LinearFilter, LinearMipmapLinearFilter, RepeatWrapping, SRGBColorSpace } from "three";
 import { random } from "./core.js";
 
 export const CELL = Object.freeze({
@@ -35,7 +35,7 @@ export function cellUv(cell, u, v) {
 export function makeAtlas(size = 1024) {
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = size;
-  const g = canvas.getContext("2d"),
+  const g = canvas.getContext("2d", { willReadFrequently: true }),
     S = size / GRID,
     rnd = random(20261222);
   const between = (a, b) => a + (b - a) * rnd();
@@ -382,16 +382,22 @@ export function makeAtlas(size = 1024) {
     }
   });
 
-  // colour under the clear parts, so far-away leaves keep no dark rim
-  const image = g.getImageData(0, 0, size, size),
-    px = image.data;
-  for (let i = 0; i < px.length; i += 4)
-    if (px[i + 3] < 8) {
-      px[i] = px[i + 1] = px[i + 2] = 150;
-    }
-  g.putImageData(image, 0, 0);
-
-  const texture = new CanvasTexture(canvas);
+  // Colour under the clear parts, so far-away leaves keep no dark rim. It goes to
+  // the graphics card as plain numbers, because a canvas forgets the colour of what
+  // is clear. A browser that will not hand the pixels over (Safari has refused with
+  // "InvalidStateError") gives the picture itself: a darker rim beats no garden.
+  let texture;
+  try {
+    const px = g.getImageData(0, 0, size, size).data;
+    for (let i = 0; i < px.length; i += 4)
+      if (px[i + 3] < 8) px[i] = px[i + 1] = px[i + 2] = 150;
+    texture = new DataTexture(new Uint8Array(px.buffer), size, size);
+    texture.flipY = true;
+    texture.generateMipmaps = true;
+    texture.needsUpdate = true;
+  } catch {
+    texture = new CanvasTexture(canvas);
+  }
   texture.colorSpace = SRGBColorSpace;
   texture.premultiplyAlpha = false;
   texture.minFilter = LinearMipmapLinearFilter;

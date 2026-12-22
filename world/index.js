@@ -211,6 +211,13 @@ export class Stage {
   get walking() {
     return this.world.view.mode === "walk";
   }
+  // a closer look at a place of the plot (in percent), and back
+  lean(x, y) {
+    if (this.world.still) return;
+    const at = toWorld(x, y);
+    this.world.view.lean(at.x, at.z);
+    this.world.touch();
+  }
   toggleWalk() {
     this.toggleUnder(false);
     this.world.view.path = null;

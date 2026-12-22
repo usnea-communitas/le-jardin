@@ -270,6 +270,8 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `journey.challenge.voice` | Turn the season. Read what changed, then act with the whole system in mind. | Nech přijít další roční období. Všimni si, co se změnilo, a potom jednej s ohledem na celou zahradu. | journey |
 | `journey.complete.eyebrow` | Six acts woven together | Šest dějství propojených v jeden celek | journey |
 | `journey.complete.label` | The garden is ready to reflect | Zahrada je připravená k zamyšlení | journey |
+| `journey.after.label` | The garden goes on | Zahrada roste dál | journey |
+| `journey.after.why` | Your first year is behind you, and the garden keeps growing. The hint above the plot says what would help it most right now. | První rok máš za sebou a zahrada roste dál. Nápověda nad pozemkem ti řekne, co jí teď nejvíc pomůže. | journey |
 | `journey.complete.why` | You have cared for soil, water, food, habitat, community and a changing season, and at least two neighbours stand in a close relationship. The ending is now yours to open. Design connections, counted above the plot, are special pairs you can keep discovering. | Půda, voda, potraviny, životní prostor, komunita i proměny ročních období mají tvou péči a alespoň dva sousedé spolu mají blízký vztah. Teď můžeš otevřít závěr. Návrhová propojení, která se počítají nad pozemkem, jsou zvláštní dvojice a můžeš je objevovat dál. | journey |
 | `journey.ready.eyebrow` | One last relationship | Poslední vztah | journey |
 | `journey.ready.label` | Just one thing left: bring two elements together | Zbývá už jen jedno: přibliž k sobě dva prvky | journey |

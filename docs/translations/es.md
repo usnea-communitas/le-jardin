@@ -280,6 +280,8 @@ A second reading on 13 November 2026 compared the Spanish texts with the English
 | `journey.challenge.voice` | Turn the season. Read what changed, then act with the whole system in mind. | Haz avanzar la estación. Observa qué ha cambiado y actúa teniendo en cuenta todo el sistema. | journey |
 | `journey.complete.eyebrow` | Six acts woven together | Seis acciones entrelazadas | journey |
 | `journey.complete.label` | The garden is ready to reflect | El jardín está listo para reflexionar | journey |
+| `journey.after.label` | The garden goes on | El jardín sigue creciendo | journey |
+| `journey.after.why` | Your first year is behind you, and the garden keeps growing. The hint above the plot says what would help it most right now. | Tu primer año ha quedado atrás y el jardín sigue creciendo. La pista sobre la parcela te dice qué le ayudaría más ahora. | journey |
 | `journey.complete.why` | You have cared for soil, water, food, habitat, community and a changing season, and at least two neighbours stand in a close relationship. The ending is now yours to open. Design connections, counted above the plot, are special pairs you can keep discovering. | Has cuidado el suelo, el agua, los alimentos, el hábitat, la comunidad y una estación cambiante, y al menos dos elementos tienen una relación de vecindad. Ahora puedes abrir el final. Las conexiones de diseño, que se cuentan sobre la parcela, son parejas especiales que puedes seguir descubriendo. | journey |
 | `journey.ready.eyebrow` | One last relationship | Una última relación | journey |
 | `journey.ready.label` | Just one thing left: bring two elements together | Solo queda una cosa: acerca dos elementos | journey |

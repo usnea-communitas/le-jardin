@@ -277,6 +277,8 @@ A second reading on 13 November 2026 compared the Russian texts with the English
 | `journey.challenge.voice` | Turn the season. Read what changed, then act with the whole system in mind. | Смени сезон. Посмотри, что изменилось, и действуй, учитывая всю систему. | journey |
 | `journey.complete.eyebrow` | Six acts woven together | Шесть действий сплелись воедино | journey |
 | `journey.complete.label` | The garden is ready to reflect | Сад готов ответить | journey |
+| `journey.after.label` | The garden goes on | Сад растёт дальше | journey |
+| `journey.after.why` | Your first year is behind you, and the garden keeps growing. The hint above the plot says what would help it most right now. | Первый год позади, а сад продолжает расти. Подсказка над участком говорит, что сейчас поможет ему больше всего. | journey |
 | `journey.complete.why` | You have cared for soil, water, food, habitat, community and a changing season, and at least two neighbours stand in a close relationship. The ending is now yours to open. Design connections, counted above the plot, are special pairs you can keep discovering. | У тебя позади забота о почве, воде, урожае, среде обитания, сообществе и смене сезона, а по меньшей мере два элемента связаны по-добрососедски. Теперь можно открыть завершение этой истории. Проектные связи, счёт которых виден над участком, — это особые пары, и их можно открывать дальше. | journey |
 | `journey.ready.eyebrow` | One last relationship | Ещё одна связь | journey |
 | `journey.ready.label` | Just one thing left: bring two elements together | Осталось только одно: сблизь два элемента | journey |

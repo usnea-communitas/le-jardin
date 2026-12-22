@@ -80,6 +80,10 @@ const worm = (soil, winters) => due({ residentBeatsSeen: ["hedgehog-1", "worm-1"
 assert.deepEqual([worm(49, 0), worm(50, 0), worm(63, 1), worm(64, 1), worm(64, 0)], [[], ["worm-2"], [], ["worm-3"], []]);
 const bees = (seasons, food) => wildlife.dueResidentBeats({ placed: elements(["pollinator", "birdbath"]), residentBeatsSeen: ["bee-1", "bee-2"], residentSeasons: { bee: seasons } }, { food }).map(b => b.id);
 assert.deepEqual([bees(2, 44), bees(2, 45), bees(1, 90)], [[], ["bee-3"], []], "fruit follows the bees after two seasons and food 45");
+// one chapter a season
+assert.equal(wildlife.storyMayStart({}), true);
+assert.equal(wildlife.storyMayStart({ storyTurn: 0, seasonTurns: 0 }), false);
+assert.equal(wildlife.storyMayStart({ storyTurn: 0, seasonTurns: 1 }), true);
 assert.deepEqual(wildlife.dueResidentBeats({ placed: elements(["compost", "mulch"]) }, {})[0], { id: "hedgehog-1", resident: "hedgehog", index: 1, total: 3 });
 
 // Pests: a reading of the garden, never a dice roll

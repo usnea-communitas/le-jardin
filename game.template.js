@@ -40,7 +40,7 @@ function render(v) {
               h("span", {key: 1, "data-pg-no-i18n": "true", style: {color: "#5E7E4A"}},
                 "Jardin")),
             "\n        ",
-            h("div", {key: 3, className: "pg-brand-subtitle", style: {fontSize: "10.5px", color: "#9A8F77", fontWeight: "600", letterSpacing: ".12em", textTransform: "uppercase", marginTop: "3px", whiteSpace: "nowrap"}},
+            h("div", {key: 3, className: "pg-brand-subtitle", style: {fontSize: "11.5px", color: "#9A8F77", fontWeight: "600", letterSpacing: ".12em", textTransform: "uppercase", marginTop: "3px", whiteSpace: "nowrap"}},
               "Care for the earth · Care for people · Fair share"),
             "\n      "),
           "\n    "),
@@ -140,46 +140,46 @@ function render(v) {
     "\n\n  ",
     (v.seedbankVisible ? h(F, {key: 33}, f160(v)) : null),
     "\n\n  ",
-    (v.bookVisible ? h(F, {key: 35}, f168(v)) : null),
+    (v.bookVisible ? h(F, {key: 35}, f169(v)) : null),
     "\n\n  ",
-    (v.livingLessonVisible ? h(F, {key: 37}, f171(v)) : null),
-    "\n\n  ",
-    "\n  ",
-    (v.workshopVisible ? h(F, {key: 40}, f175(v)) : null),
+    (v.livingLessonVisible ? h(F, {key: 37}, f172(v)) : null),
     "\n\n  ",
     "\n  ",
-    (v.offlineVisible ? h(F, {key: 43}, f181(v)) : null),
+    (v.workshopVisible ? h(F, {key: 40}, f176(v)) : null),
     "\n\n  ",
     "\n  ",
-    (v.saveNoticeVisible ? h(F, {key: 46}, f191(v)) : null),
+    (v.offlineVisible ? h(F, {key: 43}, f182(v)) : null),
     "\n\n  ",
     "\n  ",
-    (v.gardenFileVisible ? h(F, {key: 49}, f193(v)) : null),
+    (v.saveNoticeVisible ? h(F, {key: 46}, f192(v)) : null),
     "\n\n  ",
     "\n  ",
-    (v.gardenReflectionVisible ? h(F, {key: 52}, f194(v)) : null),
+    (v.gardenFileVisible ? h(F, {key: 49}, f194(v)) : null),
     "\n\n  ",
     "\n  ",
-    (v.gardenCinematicVisible ? h(F, {key: 55}, f196(v)) : null),
+    (v.gardenReflectionVisible ? h(F, {key: 52}, f195(v)) : null),
     "\n\n  ",
     "\n  ",
-    (v.finaleVisible ? h(F, {key: 58}, f197(v)) : null),
+    (v.gardenCinematicVisible ? h(F, {key: 55}, f197(v)) : null),
     "\n\n  ",
     "\n  ",
-    (v.showSummary ? h(F, {key: 61}, f198(v)) : null),
+    (v.finaleVisible ? h(F, {key: 58}, f198(v)) : null),
     "\n\n  ",
     "\n  ",
-    (v.storyVisible ? h(F, {key: 64}, f211(v)) : null),
+    (v.showSummary ? h(F, {key: 61}, f199(v)) : null),
     "\n\n  ",
     "\n  ",
-    (v.paymentChoiceVisible ? h(F, {key: 67}, f228(v)) : null),
+    (v.storyVisible ? h(F, {key: 64}, f212(v)) : null),
     "\n\n  ",
     "\n  ",
-    (v.introVisible ? h(F, {key: 70}, f229(v)) : null),
+    (v.paymentChoiceVisible ? h(F, {key: 67}, f229(v)) : null),
     "\n\n  ",
-    (v.showGuildList ? h(F, {key: 72}, f234(v)) : null),
+    "\n  ",
+    (v.introVisible ? h(F, {key: 70}, f230(v)) : null),
     "\n\n  ",
-    (v.guildCardVisible ? h(F, {key: 74}, f237(v)) : null))
+    (v.showGuildList ? h(F, {key: 72}, f235(v)) : null),
+    "\n\n  ",
+    (v.guildCardVisible ? h(F, {key: 74}, f238(v)) : null))
   ];
 }
 function f1(v) {
@@ -205,18 +205,18 @@ function f2(v) {
         h("path", {key: 3, d: "M21 11.8v2a4 4 0 0 1-4 4H4.2"})),
       h("span", {key: 1, style: {fontFamily: "'Bricolage Grotesque',sans-serif", fontWeight: "700", color: "#3F5C33", fontSize: "14px"}},
         h(F, {key: 0}, "", hole(1, v.shares, "shares"), "")),
-      h("span", {key: 2, style: {fontSize: "11px", color: "#6E8456", fontWeight: "600"}},
+      h("span", {key: 2, style: {fontSize: "12px", color: "#6E8456", fontWeight: "600"}},
         h(F, {key: 0}, "", hole(1, v.sharesWord, "sharesWord"), ""))),
   "\n      ",
   h("div", {key: 3, className: "pg-header-pill", title: "Money is the backup — most things can be shared", style: {display: "flex", alignItems: "center", gap: "5px", background: "#F4EBDD", border: "1px solid #E7D1BE", padding: "5px 12px", borderRadius: "20px"}},
       h("span", {key: 0, style: {fontFamily: "'Bricolage Grotesque',sans-serif", fontWeight: "700", color: "#B5613A", fontSize: "14px"}},
         h(F, {key: 0}, "€", hole(1, v.budget, "budget"), "")),
-      h("span", {key: 1, style: {fontSize: "10.5px", color: "#A07A56", fontWeight: "600"}},
+      h("span", {key: 1, style: {fontSize: "11.5px", color: "#A07A56", fontWeight: "600"}},
         "budget")),
   "\n      ",
   h("div", {key: 5, className: "pg-header-progress", title: "This is a game milestone, not a promise of real-world repayment", style: {display: "flex", flexDirection: "column", gap: "3px", padding: "0 4px"}},
       "\n        ",
-      h("span", {key: 1, style: {fontSize: "10px", fontWeight: "700", color: "#9A8F77", letterSpacing: ".07em", textTransform: "uppercase", whiteSpace: "nowrap"}},
+      h("span", {key: 1, style: {fontSize: "11px", fontWeight: "700", color: "#9A8F77", letterSpacing: ".07em", textTransform: "uppercase", whiteSpace: "nowrap"}},
         h(F, {key: 0}, "", hole(1, v.givenLabel, "givenLabel"), "")),
       "\n        ",
       h("div", {key: 3, style: {width: "104px", height: "6px", borderRadius: "4px", background: "#E7DECB", overflow: "hidden"}},
@@ -447,7 +447,7 @@ function f18(v) {
         "\n      ",
         h("div", {key: 5, className: "pg-panel", title: "Both choices build the same element. Shares represent contributed time and knowledge; euros the project fund. Elements with only one option ignore this switch.", style: {background: "#FBF8F1", border: "1px solid #E7DECB", borderRadius: "13px", padding: "6px 7px", display: "flex", alignItems: "center", gap: "6px", flexWrap: "wrap", flex: "none"}},
           "\n        ",
-          h("span", {key: 1, style: {fontSize: "10px", fontWeight: "800", letterSpacing: ".1em", textTransform: "uppercase", color: "#655D4B", paddingLeft: "4px", flex: "none"}},
+          h("span", {key: 1, style: {fontSize: "11px", fontWeight: "800", letterSpacing: ".1em", textTransform: "uppercase", color: "#655D4B", paddingLeft: "4px", flex: "none"}},
             "Pay with"),
           "\n        ",
           h("div", {key: 3, style: {flex: "1", display: "flex", gap: "4px"}},
@@ -460,7 +460,7 @@ function f18(v) {
             "\n        "),
           "\n      "),
         "\n      ",
-        h("p", {key: 7, className: "pg-pay-note pg-panel", style: {margin: "0", padding: "7px 11px", background: "#FBF8F1", border: "1px solid #E7DECB", borderRadius: "12px", fontSize: "11px", lineHeight: "1.45", color: "#655D4B", flex: "none"}},
+        h("p", {key: 7, className: "pg-pay-note pg-panel", style: {margin: "0", padding: "7px 11px", background: "#FBF8F1", border: "1px solid #E7DECB", borderRadius: "12px", fontSize: "12px", lineHeight: "1.45", color: "#655D4B", flex: "none"}},
           "Shares are time and know-how from the community; the Fund is the shared project budget in euros."),
         "\n      ",
         each(9, v.groups, "{{ groups }}", (a1, i1) => h(F, {key: i1}, f22(v, a1, i1))),
@@ -564,7 +564,7 @@ function f18(v) {
                 h("div", {key: 1, style: {position: "relative", width: "100%", transformOrigin: "50% 90%", animation: "pg-sway 7.5s ease-in-out infinite", filter: "drop-shadow(0 9px 8px rgba(40,30,10,.16))"}},
                   h(F, {key: 0}, "\n                ", hole(1, v.treeEl, "treeEl"), "\n              ")),
                 "\n              ",
-                h("div", {key: 3, style: {position: "absolute", left: "50%", bottom: "-1px", transform: "translateX(-50%)", background: "rgba(245,242,230,.92)", padding: "1px 8px", borderRadius: "7px", fontSize: "10px", fontWeight: "700", color: "#56693F", whiteSpace: "nowrap"}},
+                h("div", {key: 3, style: {position: "absolute", left: "50%", bottom: "-1px", transform: "translateX(-50%)", background: "rgba(245,242,230,.92)", padding: "1px 8px", borderRadius: "7px", fontSize: "11px", fontWeight: "700", color: "#56693F", whiteSpace: "nowrap"}},
                   "Cherry tree"),
                 "\n            "),
               "\n\n            ",
@@ -573,7 +573,7 @@ function f18(v) {
                 "\n              ",
                 h("div", {key: 1, style: {position: "relative", width: "100%", animation: "pg-sway 8s ease-in-out infinite", transformOrigin: "50% 92%", filter: "drop-shadow(0 7px 6px rgba(40,30,10,.14))"}},
                   h(F, {key: 0}, "\n                ", hole(1, v.gateEl, "gateEl"), "\n                "),
-                  h("div", {key: 1, style: {position: "absolute", top: "19%", left: "50%", transform: "translateX(-50%)", width: "52px", textAlign: "center", fontFamily: "Georgia,'Times New Roman',serif", fontWeight: "700", fontSize: "10px", letterSpacing: ".06em", color: "#3A2A16", textShadow: "0 1px 0 rgba(255,246,225,.55)", pointerEvents: "none", lineHeight: "1"}},
+                  h("div", {key: 1, style: {position: "absolute", top: "19%", left: "50%", transform: "translateX(-50%)", width: "52px", textAlign: "center", fontFamily: "Lora,Georgia,'Times New Roman',serif", fontWeight: "700", fontSize: "11px", letterSpacing: ".06em", color: "#3A2A16", textShadow: "0 1px 0 rgba(255,246,225,.55)", pointerEvents: "none", lineHeight: "1"}},
                     "Menet"),
                   "\n              "),
                 "\n            "),
@@ -720,10 +720,10 @@ function f20(v) {
       "\n          ",
       h("div", {key: 1, style: {position: "relative", zIndex: "1", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "9px", marginBottom: "7px"}},
         "\n            ",
-        h("span", {key: 1, style: {fontSize: "10px", fontWeight: "800", letterSpacing: ".13em", textTransform: "uppercase", color: "#7B8D65"}},
+        h("span", {key: 1, style: {fontSize: "11px", fontWeight: "800", letterSpacing: ".13em", textTransform: "uppercase", color: "#7B8D65"}},
           h(F, {key: 0}, "", hole(1, v.journeyEyebrow, "journeyEyebrow"), "")),
         "\n            ",
-        h("span", {key: 3, style: {fontSize: "10px", fontWeight: "800", color: "#5E7E4A"}, title: v.journeyProgressLabel},
+        h("span", {key: 3, style: {fontSize: "11px", fontWeight: "800", color: "#5E7E4A"}, title: v.journeyProgressLabel},
           h("span", {key: 0, "aria-hidden": "true"},
             h(F, {key: 0}, "", hole(1, v.journeyDone, "journeyDone"), "/", hole(3, v.journeyTotal, "journeyTotal"), "")),
           h("span", {key: 1, className: "pg-sr-only"},
@@ -737,7 +737,7 @@ function f20(v) {
         "\n            ",
         h("div", {key: 3, style: {minWidth: "0"}},
           "\n              ",
-          h("div", {key: 1, style: {fontFamily: "Georgia,'Times New Roman',serif", fontSize: "18px", fontWeight: "700", color: "#2F3B29", lineHeight: "1.08", margin: "1px 0 5px"}},
+          h("div", {key: 1, style: {fontFamily: "Lora,Georgia,'Times New Roman',serif", fontSize: "18px", fontWeight: "700", color: "#2F3B29", lineHeight: "1.08", margin: "1px 0 5px"}},
             h(F, {key: 0}, "", hole(1, v.journeyLabel, "journeyLabel"), "")),
           "\n              ",
           (v.journeyWhyVisible ? h(F, {key: 3}, f21(v)) : null),
@@ -747,7 +747,7 @@ function f20(v) {
       h("div", {key: 5, style: {height: "5px", borderRadius: "5px", background: "#E2DCCB", overflow: "hidden"}},
         h("div", {key: 0, style: css(v.journeyBarStyle)})),
       "\n          ",
-      h("button", {key: 7, onClick: v.onSwitchExplore, style: {position: "relative", zIndex: "1", marginTop: "9px", padding: "3px 0", minHeight: "24px", border: "0", background: "transparent", color: "#7B856E", fontSize: "10.5px", fontWeight: "700", cursor: "pointer", fontFamily: "inherit"}},
+      h("button", {key: 7, onClick: v.onSwitchExplore, style: {position: "relative", zIndex: "1", marginTop: "9px", padding: "3px 0", minHeight: "24px", border: "0", background: "transparent", color: "#7B856E", fontSize: "11.5px", fontWeight: "700", cursor: "pointer", fontFamily: "inherit"}},
         "Open every tool instead"),
       "\n        "),
   "\n      "
@@ -822,13 +822,13 @@ function f24(v, a1, i1, a2, i2) {
 }
 function f25(v, a1, i1, a2, i2) {
   return [
-  h("span", {key: 0, style: {display: "inline-flex", alignItems: "center", gap: "2px", background: "#EAF1DC", color: "#5E7E4A", fontSize: "9.5px", fontWeight: "700", padding: "1.5px 6px", borderRadius: "6px"}},
+  h("span", {key: 0, style: {display: "inline-flex", alignItems: "center", gap: "2px", background: "#EAF1DC", color: "#5E7E4A", fontSize: "10.5px", fontWeight: "700", padding: "1.5px 6px", borderRadius: "6px"}},
       h(F, {key: 0}, "", hole(1, a2?.reuseIcon, "it.reuseIcon"), " ", hole(3, a2?.barter, "it.barter"), ""))
   ];
 }
 function f26(v, a1, i1, a2, i2) {
   return [
-  h("span", {key: 0, style: {display: "inline-flex", alignItems: "center", background: "#F4EBDD", color: "#7A5D18", fontSize: "9.5px", fontWeight: "700", padding: "1.5px 6px", borderRadius: "6px"}},
+  h("span", {key: 0, style: {display: "inline-flex", alignItems: "center", background: "#F4EBDD", color: "#7A5D18", fontSize: "10.5px", fontWeight: "700", padding: "1.5px 6px", borderRadius: "6px"}},
       "buy only")
   ];
 }
@@ -840,7 +840,7 @@ function f27(v, a1, i1, a2, i2) {
 }
 function f28(v, a1, i1, a2, i2) {
   return [
-  h("span", {key: 0, style: {display: "inline-flex", alignItems: "center", gap: "3px", background: "#EFE9D8", color: "#6F5530", fontSize: "9.5px", fontWeight: "700", padding: "1px 6px", borderRadius: "6px"}},
+  h("span", {key: 0, style: {display: "inline-flex", alignItems: "center", gap: "3px", background: "#EFE9D8", color: "#6F5530", fontSize: "10.5px", fontWeight: "700", padding: "1px 6px", borderRadius: "6px"}},
       h(F, {key: 0}, "", hole(1, a2?.seedIcon, "it.seedIcon"), " free seed"))
   ];
 }
@@ -940,7 +940,7 @@ function f34(v) {
       each(1, v.seasonsView, "{{ seasonsView }}", (a1, i1) => h(F, {key: i1}, f35(v, a1, i1))),
       "\n            "),
   "\n            ",
-  h("button", {key: 3, className: "pg-next-season pg-hover-4", onClick: v.nextSeason?.onClick, title: ["Advance to ", (v.nextSeason?.name) ?? "", ""].join(""), style: {display: "flex", alignItems: "center", gap: "5px", background: "#55743F", border: "1px solid #46612F", borderRadius: "20px", padding: "5px 11px 5px 12px", cursor: "pointer", fontFamily: "inherit", fontSize: "11px", fontWeight: "700", color: "#FFFCF2", letterSpacing: ".01em", boxShadow: "0 2px 5px -2px rgba(50,60,30,.5)", whiteSpace: "nowrap"}},
+  h("button", {key: 3, className: "pg-next-season pg-hover-4", onClick: v.nextSeason?.onClick, title: ["Advance to ", (v.nextSeason?.name) ?? "", ""].join(""), style: {display: "flex", alignItems: "center", gap: "5px", background: "#55743F", border: "1px solid #46612F", borderRadius: "20px", padding: "5px 11px 5px 12px", cursor: "pointer", fontFamily: "inherit", fontSize: "12px", fontWeight: "700", color: "#FFFCF2", letterSpacing: ".01em", boxShadow: "0 2px 5px -2px rgba(50,60,30,.5)", whiteSpace: "nowrap"}},
       "Next season ",
       h("span", {key: 1, className: "pg-next-season-name"},
         h(F, {key: 0}, "", hole(1, v.nextSeason?.name, "nextSeason.name"), "")),
@@ -953,7 +953,7 @@ function f34(v) {
   "\n            ",
   h("div", {key: 5, style: {position: "relative"}},
       "\n              ",
-      h("button", {key: 1, className: "pg-guild-toggle pg-hover-5", onClick: v.onToggleGuildList, title: "Explore the pairwise design connections you have discovered", style: {fontSize: "11px", color: "#7A5D18", background: "#FBF3DC", border: "1px solid #E0C583", padding: "5px 11px", borderRadius: "20px", fontWeight: "700", cursor: "pointer", fontFamily: "inherit", transition: "all .15s"}},
+      h("button", {key: 1, className: "pg-guild-toggle pg-hover-5", onClick: v.onToggleGuildList, title: "Explore the pairwise design connections you have discovered", style: {fontSize: "12px", color: "#7A5D18", background: "#FBF3DC", border: "1px solid #E0C583", padding: "5px 11px", borderRadius: "20px", fontWeight: "700", cursor: "pointer", fontFamily: "inherit", transition: "all .15s"}},
         h(F, {key: 0}, "✦ Connections ", hole(1, v.guildCount, "guildCount"), "/", hole(3, v.guildTotal, "guildTotal"), " ▾")),
       "\n            "),
   "\n            "
@@ -1211,7 +1211,7 @@ function f52(v, a1, i1, a2, i2) {
       h("span", {key: 3, style: {flex: "1", minWidth: "0", textAlign: "left"}},
         h(F, {key: 0}, "", hole(1, a2?.name, "sm.name"), "")),
       "\n                        ",
-      h("span", {key: 5, style: {fontSize: "9.5px", flex: "none"}},
+      h("span", {key: 5, style: {fontSize: "10.5px", flex: "none"}},
         h(F, {key: 0}, "", hole(1, a2?.badge, "sm.badge"), "")),
       "\n                      "),
   "\n                    "
@@ -1255,7 +1255,7 @@ function f56(v, a1, i1) {
   h("div", {key: 1, className: "pg-critter", "data-gx": a1?.gx, "data-gy": a1?.gy, "data-gz": "0.25", title: a1?.name, style: css(a1?.posStyle)},
       h("div", {key: 0, style: css(a1?.animStyle)},
         h(F, {key: 0}, "", hole(1, a1?.art, "cr.art"), "")),
-      h("span", {key: 1, style: {position: "absolute", top: "-9px", right: "-7px", fontSize: "10px", pointerEvents: "none"}},
+      h("span", {key: 1, style: {position: "absolute", top: "-9px", right: "-7px", fontSize: "11px", pointerEvents: "none"}},
         h(F, {key: 0}, "", hole(1, a1?.zzz, "cr.zzz"), ""))),
   "\n            "
   ];
@@ -1328,13 +1328,13 @@ function f61(v) {
   "\n              ",
   h("div", {key: 1, className: "pg-impact-pulse", "aria-live": "polite"},
       "\n                ",
-      h("div", {key: 1, style: {fontSize: "10px", fontWeight: "800", letterSpacing: ".11em", textTransform: "uppercase", color: "#9A7428"}},
+      h("div", {key: 1, style: {fontSize: "11px", fontWeight: "800", letterSpacing: ".11em", textTransform: "uppercase", color: "#9A7428"}},
         "Relationship changed"),
       "\n                ",
       h("div", {key: 3, style: {fontFamily: "'Bricolage Grotesque',sans-serif", fontSize: "13px", fontWeight: "800", color: "#36422F", margin: "2px 0"}},
         h(F, {key: 0}, "", hole(1, v.gardenPulseName, "gardenPulseName"), " +", hole(3, v.gardenPulseDelta, "gardenPulseDelta"), "")),
       "\n                ",
-      h("div", {key: 5, style: {fontSize: "10.5px", lineHeight: "1.35", color: "#706654"}},
+      h("div", {key: 5, style: {fontSize: "11.5px", lineHeight: "1.35", color: "#706654"}},
         h(F, {key: 0}, "", hole(1, v.gardenPulseReason, "gardenPulseReason"), "")),
       "\n              "),
   "\n            "
@@ -1376,7 +1376,7 @@ function f64(v) {
       "\n                ",
       h("div", {key: 5, style: {flex: "1", minWidth: "0"}},
         "\n                  ",
-        h("div", {key: 1, style: {fontSize: "10px", fontWeight: "800", letterSpacing: ".17em", textTransform: "uppercase", color: "#718263", marginBottom: "2px"}},
+        h("div", {key: 1, style: {fontSize: "11px", fontWeight: "800", letterSpacing: ".17em", textTransform: "uppercase", color: "#718263", marginBottom: "2px"}},
           "The garden notices"),
         "\n                  ",
         h("div", {key: 3, className: "pg-garden-whisper-text"},
@@ -1449,11 +1449,11 @@ function f69(v) {
         h("div", {key: 3, style: {display: "flex", alignItems: "center", gap: "8px"}},
           "\n            ",
           h("div", {key: 1, title: "A transparent learning-game estimate: giving grows the shared pool; taking uses it.", style: {display: "flex", alignItems: "center", gap: "6px", flexWrap: "wrap"}},
-            h("span", {key: 0, style: {fontSize: "11px", fontWeight: "800", color: "#675F50"}},
+            h("span", {key: 0, style: {fontSize: "12px", fontWeight: "800", color: "#675F50"}},
               h(F, {key: 0}, "Shared pool ", hole(1, v.poolValue, "poolValue"), "/100")),
             h("div", {key: 1, style: {width: "64px", height: "7px", borderRadius: "5px", background: "#E7DECB", overflow: "hidden"}},
               h("div", {key: 0, style: css(v.poolBarStyle)})),
-            h("span", {key: 2, style: {fontSize: "11px", color: "#756C5B"}},
+            h("span", {key: 2, style: {fontSize: "12px", color: "#756C5B"}},
               h(F, {key: 0}, "· ", hole(1, v.poolImpact, "poolImpact"), ""))),
           "\n            ",
           h("button", {key: 3, className: "pg-primary-action pg-hover-8", onClick: v.onSeeSharing, style: {display: "flex", alignItems: "center", gap: "5px", background: "#5E7E4A", border: "none", color: "#F2E9D2", fontWeight: "600", fontSize: "12px", padding: "6px 11px", borderRadius: "9px", cursor: "pointer", fontFamily: "inherit", transition: "background .15s"}},
@@ -1491,7 +1491,7 @@ function f69(v) {
               "\n              "),
             "\n            "),
           "\n            ",
-          h("span", {key: 3, style: {fontSize: "9.5px", fontWeight: "700", color: "#7A5D18", lineHeight: "1.25"}},
+          h("span", {key: 3, style: {fontSize: "10.5px", fontWeight: "700", color: "#7A5D18", lineHeight: "1.25"}},
             "Give to the community"),
           "\n          "),
         "\n          ",
@@ -1518,10 +1518,10 @@ function f70(v, a1, i1) {
         h("div", {key: 1, style: {display: "flex", alignItems: "center", gap: "5px"}},
           h("span", {key: 0, style: css(a1?.personStyle)},
             h(F, {key: 0}, "", hole(1, a1?.personInitial, "o.personInitial"), "")),
-          h("span", {key: 1, title: a1?.personRole, style: {fontSize: "9.5px", fontWeight: "800", color: "#6C755F"}},
+          h("span", {key: 1, title: a1?.personRole, style: {fontSize: "10.5px", fontWeight: "800", color: "#6C755F"}},
             h(F, {key: 0}, "", hole(1, a1?.person, "o.person"), ""))),
         "\n                ",
-        h("div", {key: 3, style: {fontSize: "10.5px", color: "#5A5240", lineHeight: "1.25"}},
+        h("div", {key: 3, style: {fontSize: "11.5px", color: "#5A5240", lineHeight: "1.25"}},
           h(F, {key: 0}, "", hole(1, a1?.seasonTag, "o.seasonTag"), "", hole(3, a1?.text, "o.text"), "")),
         "\n                ",
         h("div", {key: 5, style: {display: "flex", alignItems: "center", flexWrap: "wrap", gap: "6px"}},
@@ -1731,7 +1731,7 @@ function f84(v) {
   "\n        ",
   h("div", {key: 5, className: "pg-systems-list", role: "group", style: {borderTop: "1px solid #EFE7D6", paddingTop: "10px", marginTop: "2px", display: "flex", flexDirection: "column", gap: "8px"}, "aria-label": "Learning-game model of garden connections"},
       "\n          ",
-      h("div", {key: 1, style: {fontSize: "10px", fontWeight: "800", color: "#8A7E66", letterSpacing: ".11em", textTransform: "uppercase"}},
+      h("div", {key: 1, style: {fontSize: "11px", fontWeight: "800", color: "#8A7E66", letterSpacing: ".11em", textTransform: "uppercase"}},
         "Relationships, not checkboxes"),
       "\n          ",
       each(3, v.systemView, "{{ systemView }}", (a1, i1) => h(F, {key: i1}, f86(v, a1, i1))),
@@ -1758,7 +1758,7 @@ function f86(v, a1, i1) {
   "\n            ",
   h("div", {key: 1, className: "pg-system-row", tabindex: "0", role: "progressbar", "aria-valuenow": a1?.value, "aria-valuemin": "0", "aria-valuemax": "100", "aria-label": a1?.aria, title: a1?.reason},
       "\n              ",
-      h("div", {key: 1, style: {display: "flex", alignItems: "center", gap: "7px", fontSize: "10.5px", fontWeight: "700", color: "#5A5240"}},
+      h("div", {key: 1, style: {display: "flex", alignItems: "center", gap: "7px", fontSize: "11.5px", fontWeight: "700", color: "#5A5240"}},
         h("span", {key: 0, className: "pg-system-icon", "aria-hidden": "true"},
           h(F, {key: 0}, "", hole(1, a1?.icon, "sv.icon"), "")),
         h(F, {key: 1}, "", hole(1, a1?.name, "sv.name"), "")),
@@ -1776,7 +1776,7 @@ function f86(v, a1, i1) {
 }
 function f87(v, a1, i1) {
   return [
-  h("div", {key: 0, style: {gridColumn: "1/-1", fontSize: "10px", lineHeight: "1.3", color: "#536148", background: "#F1F5E9", borderRadius: "7px", padding: "3px 6px"}},
+  h("div", {key: 0, style: {gridColumn: "1/-1", fontSize: "11px", lineHeight: "1.3", color: "#536148", background: "#F1F5E9", borderRadius: "7px", padding: "3px 6px"}},
       h(F, {key: 0}, "", hole(1, a1?.learnedLine, "sv.learnedLine"), ""))
   ];
 }
@@ -1816,10 +1816,10 @@ function f91(v) {
       "\n            ",
       h("div", {key: 1, style: {display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px", marginBottom: "6px"}},
         "\n              ",
-        h("span", {key: 1, style: {fontSize: "10px", fontWeight: "700", color: "#8A7E66", letterSpacing: ".1em", textTransform: "uppercase"}},
+        h("span", {key: 1, style: {fontSize: "11px", fontWeight: "700", color: "#8A7E66", letterSpacing: ".1em", textTransform: "uppercase"}},
           h(F, {key: 0}, "", hole(1, v.nextStep?.kicker, "nextStep.kicker"), "")),
         "\n              ",
-        h("span", {key: 3, style: {fontSize: "10px", fontWeight: "700", color: "#5E7E4A"}},
+        h("span", {key: 3, style: {fontSize: "11px", fontWeight: "700", color: "#5E7E4A"}},
           h(F, {key: 0}, "", hole(1, v.nextStep?.progress, "nextStep.progress"), "")),
         "\n            "),
       "\n            ",
@@ -1938,7 +1938,7 @@ function f99(v, a1, i1) {
       h("span", {key: 1, style: {width: "26px", height: "26px", display: "block"}},
         h(F, {key: 0}, "", hole(1, a1?.art, "mt.art"), "")),
       "\n                ",
-      h("span", {key: 3, style: {fontSize: "10.5px", fontWeight: "700", color: "#5A5240"}},
+      h("span", {key: 3, style: {fontSize: "11.5px", fontWeight: "700", color: "#5A5240"}},
         h(F, {key: 0}, "", hole(1, a1?.name, "mt.name"), " × ", hole(3, a1?.count, "mt.count"), "")),
       "\n              "),
   "\n            "
@@ -1989,10 +1989,10 @@ function f101(v) {
         "\n              ",
         (v.info?.barterable ? h(F, {key: 1}, f102(v)) : null),
         "\n              ",
-        h("span", {key: 3, style: {display: "inline-flex", alignItems: "center", gap: "3px", background: "#F4EBDD", color: "#B5613A", fontSize: "11px", fontWeight: "700", padding: "2px 8px", borderRadius: "7px"}},
+        h("span", {key: 3, style: {display: "inline-flex", alignItems: "center", gap: "3px", background: "#F4EBDD", color: "#B5613A", fontSize: "12px", fontWeight: "700", padding: "2px 8px", borderRadius: "7px"}},
           h(F, {key: 0}, "€ ", hole(1, v.info?.price, "info.price"), "")),
         "\n              ",
-        h("span", {key: 5, style: {display: "inline-flex", alignItems: "center", gap: "3px", background: "#EFE9DA", color: "#7A6E58", fontSize: "11px", fontWeight: "600", padding: "2px 8px", borderRadius: "7px"}},
+        h("span", {key: 5, style: {display: "inline-flex", alignItems: "center", gap: "3px", background: "#EFE9DA", color: "#7A6E58", fontSize: "12px", fontWeight: "600", padding: "2px 8px", borderRadius: "7px"}},
           "share later · no personal payout"),
         "\n            "),
       "\n            ",
@@ -2003,7 +2003,7 @@ function f101(v) {
         h("span", {key: 2, style: {color: "#9A8F77"}},
           h(F, {key: 0}, "", hole(1, v.info?.materialText, "info.materialText"), ""))),
       "\n            ",
-      h("div", {key: 9, style: {fontSize: "9.5px", fontWeight: "700", color: "#9A8F77", letterSpacing: ".09em", textTransform: "uppercase", marginBottom: "5px"}},
+      h("div", {key: 9, style: {fontSize: "10.5px", fontWeight: "700", color: "#9A8F77", letterSpacing: ".09em", textTransform: "uppercase", marginBottom: "5px"}},
         "Why it matters"),
       "\n            ",
       h("p", {key: 11, style: {fontSize: "13px", lineHeight: "1.55", color: "#4A4334", margin: "0 0 13px"}},
@@ -2011,7 +2011,7 @@ function f101(v) {
       "\n            ",
       (v.info?.hasRelationships ? h(F, {key: 13}, f103(v)) : null),
       "\n            ",
-      h("div", {key: 15, style: {fontSize: "9.5px", fontWeight: "700", color: "#9A8F77", letterSpacing: ".09em", textTransform: "uppercase", marginBottom: "7px"}},
+      h("div", {key: 15, style: {fontSize: "10.5px", fontWeight: "700", color: "#9A8F77", letterSpacing: ".09em", textTransform: "uppercase", marginBottom: "7px"}},
         "It may support"),
       "\n            ",
       h("div", {key: 17, style: {display: "flex", flexWrap: "wrap", gap: "6px", marginBottom: "14px"}},
@@ -2030,7 +2030,7 @@ function f101(v) {
 }
 function f102(v) {
   return [
-  h("span", {key: 0, style: {display: "inline-flex", alignItems: "center", gap: "3px", background: "#EAF1DC", color: "#5E7E4A", fontSize: "11px", fontWeight: "700", padding: "2px 8px", borderRadius: "7px"}},
+  h("span", {key: 0, style: {display: "inline-flex", alignItems: "center", gap: "3px", background: "#EAF1DC", color: "#5E7E4A", fontSize: "12px", fontWeight: "700", padding: "2px 8px", borderRadius: "7px"}},
       h(F, {key: 0}, "", hole(1, v.info?.reuseIcon, "info.reuseIcon"), " ", hole(3, v.info?.barterText, "info.barterText"), ""))
   ];
 }
@@ -2039,7 +2039,7 @@ function f103(v) {
   "\n              ",
   h("div", {key: 1, style: {background: "#F2F5E8", border: "1px solid #D8E4C2", borderRadius: "11px", padding: "8px 10px", marginBottom: "12px"}},
       "\n                ",
-      h("div", {key: 1, style: {fontSize: "10px", fontWeight: "800", color: "#5E7E4A", letterSpacing: ".09em", textTransform: "uppercase", marginBottom: "4px"}},
+      h("div", {key: 1, style: {fontSize: "11px", fontWeight: "800", color: "#5E7E4A", letterSpacing: ".09em", textTransform: "uppercase", marginBottom: "4px"}},
         "Working relationships here"),
       "\n                ",
       each(3, v.info?.relationships, "{{ info.relationships }}", (a1, i1) => h(F, {key: i1}, f104(v, a1, i1))),
@@ -2049,7 +2049,7 @@ function f103(v) {
 }
 function f104(v, a1, i1) {
   return [
-  h("div", {key: 0, style: {fontSize: "11px", lineHeight: "1.4", color: "#536148"}},
+  h("div", {key: 0, style: {fontSize: "12px", lineHeight: "1.4", color: "#536148"}},
       h(F, {key: 0}, "↔ ", hole(1, a1, "rel"), ""))
   ];
 }
@@ -2132,7 +2132,7 @@ function f111(v) {
           h(F, {key: 0}, "\n                    ", hole(1, v.gateView?.image, "gateView.image"), "\n                    "),
           h("div", {key: 1, className: "pg-gate-hero-copy"},
             "\n                      ",
-            h("div", {key: 1, style: {display: "flex", alignItems: "center", gap: "8px", fontSize: "10px", fontWeight: "800", letterSpacing: ".18em", textTransform: "uppercase", color: "#F1E4B6"}},
+            h("div", {key: 1, style: {display: "flex", alignItems: "center", gap: "8px", fontSize: "11px", fontWeight: "800", letterSpacing: ".18em", textTransform: "uppercase", color: "#F1E4B6"}},
               h(F, {key: 0}, "", hole(1, v.gateView?.seasonEmblem, "gateView.seasonEmblem"), ""),
               h("span", {key: 1},
                 h(F, {key: 0}, "", hole(1, v.gateView?.kicker, "gateView.kicker"), ""))),
@@ -2146,11 +2146,11 @@ function f111(v) {
           "\n                    ",
           h("div", {key: 1, style: {display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", marginBottom: "12px"}},
             "\n                      ",
-            h("div", {key: 1, style: {display: "flex", alignItems: "center", gap: "8px", color: "#526546", fontSize: "10px", fontWeight: "800", letterSpacing: ".13em", textTransform: "uppercase"}},
+            h("div", {key: 1, style: {display: "flex", alignItems: "center", gap: "8px", color: "#526546", fontSize: "11px", fontWeight: "800", letterSpacing: ".13em", textTransform: "uppercase"}},
               h("img", {key: 0, className: "pg-system-icon", src: "assets/ui/icons/season.svg", alt: ""}),
               "One principle for this gate"),
             "\n                      ",
-            h("span", {key: 3, style: {fontSize: "10.5px", fontWeight: "800", color: "#4F6942", background: "#E7EED5", border: "1px solid #CAD8AF", padding: "5px 10px", borderRadius: "16px", whiteSpace: "nowrap"}},
+            h("span", {key: 3, style: {fontSize: "11.5px", fontWeight: "800", color: "#4F6942", background: "#E7EED5", border: "1px solid #CAD8AF", padding: "5px 10px", borderRadius: "16px", whiteSpace: "nowrap"}},
               h(F, {key: 0}, "", hole(1, v.gateView?.principle, "gateView.principle"), "")),
             "\n                    "),
           "\n\n                  ",
@@ -2174,7 +2174,7 @@ function f112(v) {
       "\n                      ",
       h("div", {key: 1, style: {position: "absolute", width: "150px", height: "150px", borderRadius: "50%", background: "rgba(255,255,255,.38)", right: "-42px", top: "-70px"}}),
       "\n                      ",
-      h("div", {key: 3, style: {fontSize: "10px", fontWeight: "800", color: "#9B7A3C", letterSpacing: ".16em", textTransform: "uppercase", marginBottom: "8px"}},
+      h("div", {key: 3, style: {fontSize: "11px", fontWeight: "800", color: "#9B7A3C", letterSpacing: ".16em", textTransform: "uppercase", marginBottom: "8px"}},
         "I have something to show you"),
       h(F, {key: 4}, "\n                      ", hole(1, v.gateView?.scene, "gateView.scene"), "\n                      "),
       h("div", {key: 5, className: "pg-gate-story", style: {maxWidth: "680px", margin: "0 auto 18px"}},
@@ -2188,7 +2188,7 @@ function f112(v) {
       "\n                      ",
       h("div", {key: 11, style: {background: "rgba(255,253,246,.82)", border: "1px solid #E4DAC4", borderRadius: "14px", padding: "12px 15px", textAlign: "left", maxWidth: "550px", margin: "0 auto"}},
         "\n                        ",
-        h("div", {key: 1, style: {fontSize: "10px", fontWeight: "800", color: "#8A7E66", letterSpacing: ".13em", textTransform: "uppercase", marginBottom: "4px"}},
+        h("div", {key: 1, style: {fontSize: "11px", fontWeight: "800", color: "#8A7E66", letterSpacing: ".13em", textTransform: "uppercase", marginBottom: "4px"}},
           "Your mission"),
         "\n                        ",
         h("div", {key: 3, style: {fontSize: "12px", lineHeight: "1.5", color: "#514A3C"}},
@@ -2220,7 +2220,7 @@ function f114(v) {
       h("div", {key: 1, style: {fontSize: "12px", color: "#5F584A", lineHeight: "1.35"}},
         h(F, {key: 0}, "", hole(1, v.gateView?.prompt, "gateView.prompt"), "")),
       "\n                      ",
-      h("span", {key: 3, style: {fontSize: "10.5px", fontWeight: "800", color: "#48653A", whiteSpace: "nowrap"}},
+      h("span", {key: 3, style: {fontSize: "11.5px", fontWeight: "800", color: "#48653A", whiteSpace: "nowrap"}},
         h(F, {key: 0}, "", hole(1, v.gateView?.progressText, "gateView.progressText"), "")),
       "\n                    "),
   "\n                    ",
@@ -2310,7 +2310,7 @@ function f122(v, a1, i1) {
 }
 function f123(v, a1, i1) {
   return [
-  h("span", {key: 0, style: {display: "block", fontSize: "9.5px", fontWeight: "600", opacity: ".94", marginTop: "2px"}},
+  h("span", {key: 0, style: {display: "block", fontSize: "10.5px", fontWeight: "600", opacity: ".94", marginTop: "2px"}},
       h(F, {key: 0}, "", hole(1, a1?.note, "gb.note"), ""))
   ];
 }
@@ -2330,7 +2330,7 @@ function f124(v) {
       "\n                      ",
       (v.gateView?.hasImpact ? h(F, {key: 7}, f125(v)) : null),
       "\n                      ",
-      h("div", {key: 9, style: {marginTop: "10px", paddingTop: "9px", borderTop: "1px solid rgba(94,126,74,.2)", fontSize: "10.5px", fontWeight: "700", color: "#6D7E5C"}},
+      h("div", {key: 9, style: {marginTop: "10px", paddingTop: "9px", borderTop: "1px solid rgba(94,126,74,.2)", fontSize: "11.5px", fontWeight: "700", color: "#6D7E5C"}},
         h(F, {key: 0}, "", hole(1, v.gateView?.skillLine, "gateView.skillLine"), "")),
       "\n                    "),
   "\n                    ",
@@ -2380,7 +2380,7 @@ function f128(v) {
         h("span", {key: 3, style: {position: "absolute", left: "78%", top: "10%", fontSize: "12px", color: "#D98BA6", animation: "confetti 3.1s .5s ease-in infinite"}},
           "❀"),
         "\n                  ",
-        h("span", {key: 5, style: {position: "absolute", left: "7%", top: "38%", fontSize: "11px", color: "#6E924F", animation: "confetti 2.9s 1.1s ease-in infinite"}},
+        h("span", {key: 5, style: {position: "absolute", left: "7%", top: "38%", fontSize: "12px", color: "#6E924F", animation: "confetti 2.9s 1.1s ease-in infinite"}},
           "✿"),
         "\n                  ",
         h("span", {key: 7, style: {position: "absolute", left: "89%", top: "36%", fontSize: "14px", color: "#C99A3C", animation: "confetti 3.4s .8s ease-in infinite"}},
@@ -2392,7 +2392,7 @@ function f128(v) {
             h(F, {key: 0}, "", hole(1, v.arrival?.art, "arrival.art"), "")),
           "\n                  "),
         "\n                  ",
-        h("div", {key: 11, style: {position: "relative", fontSize: "9.5px", fontWeight: "700", color: "#5E7E4A", letterSpacing: ".14em", textTransform: "uppercase", marginBottom: "2px"}},
+        h("div", {key: 11, style: {position: "relative", fontSize: "10.5px", fontWeight: "700", color: "#5E7E4A", letterSpacing: ".14em", textTransform: "uppercase", marginBottom: "2px"}},
           h(F, {key: 0}, "", hole(1, v.arrival?.label, "arrival.label"), "")),
         "\n                  ",
         h("div", {key: 13, style: {position: "relative", fontFamily: "'Bricolage Grotesque',sans-serif", fontWeight: "800", fontSize: "26px", color: "#2C3525", lineHeight: "1.08", marginBottom: "8px"}},
@@ -2415,7 +2415,7 @@ function f129(v) {
       "\n                ",
       h("div", {key: 1, "data-pg-dialog": "visit", role: "dialog", "aria-modal": "true", "aria-label": "Wildlife visitor", tabindex: "-1", style: {width: "min(400px,92%)", maxHeight: "96%", overflowY: "auto", background: "#FBF8F1", border: "2px solid #E3D4A8", borderRadius: "22px", padding: "19px 20px 17px", boxShadow: "0 34px 80px -24px rgba(20,35,10,.75)", textAlign: "center", animation: "pop .45s cubic-bezier(.2,.9,.3,1.4)"}},
         "\n                  ",
-        h("div", {key: 1, style: {fontSize: "9.5px", fontWeight: "700", color: "#7A5D18", letterSpacing: ".14em", textTransform: "uppercase", marginBottom: "8px"}},
+        h("div", {key: 1, style: {fontSize: "10.5px", fontWeight: "700", color: "#7A5D18", letterSpacing: ".14em", textTransform: "uppercase", marginBottom: "8px"}},
           "🌿 A possible visitor"),
         "\n                  ",
         h("div", {key: 3, style: {width: "132px", height: "132px", margin: "0 auto 8px", borderRadius: "50%", background: "radial-gradient(circle,#F2F0E2,#E4E2CC)", boxShadow: "inset 0 0 0 3px #E3D4A8", display: "grid", placeItems: "center", overflow: "hidden"}},
@@ -2562,7 +2562,7 @@ function f139(v, a1, i1) {
         h("div", {key: 1, style: {fontFamily: "'Bricolage Grotesque',sans-serif", fontWeight: "700", fontSize: "14px", color: "#2C3525", lineHeight: "1.1"}},
           h(F, {key: 0}, "", hole(1, a1?.name, "it.name"), "")),
         "\n                        ",
-        h("div", {key: 3, style: {fontSize: "11px", lineHeight: "1.4", color: "#6A6047", marginTop: "2px"}},
+        h("div", {key: 3, style: {fontSize: "12px", lineHeight: "1.4", color: "#6A6047", marginTop: "2px"}},
           h(F, {key: 0}, "", hole(1, a1?.why, "it.why"), "")),
         "\n                      "),
       "\n                    "),
@@ -3042,7 +3042,7 @@ function f160(v) {
               each(1, v.seedRows, "{{ seedRows }}", (a1, i1) => h(F, {key: i1}, f161(v, a1, i1))),
               "\n            "),
             "\n            ",
-            (v.seedEmpty ? h(F, {key: 5}, f162(v)) : null),
+            (v.seedEmpty ? h(F, {key: 5}, f163(v)) : null),
             "\n          "),
           "\n          ",
           h("aside", {key: 5, className: "pg-kit-info", "aria-label": "About this seed"},
@@ -3050,9 +3050,9 @@ function f160(v) {
             h("h3", {key: 1, className: "pg-kit-h"},
               "Info"),
             "\n            ",
-            (v.seedHasPick ? h(F, {key: 3}, f163(v)) : null),
+            (v.seedHasPick ? h(F, {key: 3}, f164(v)) : null),
             "\n            ",
-            (v.seedHasNote ? h(F, {key: 5}, f164(v)) : null),
+            (v.seedHasNote ? h(F, {key: 5}, f165(v)) : null),
             "\n            ",
             h("div", {key: 7, className: "pg-kit-table"},
               "\n              ",
@@ -3062,7 +3062,7 @@ function f160(v) {
               h("p", {key: 3, className: "pg-kit-table-text"},
                 "Seed given away is the only seed that survives a bad year. Someone else keeps a copy for you."),
               "\n              ",
-              each(5, v.seedRows, "{{ seedRows }}", (a1, i1) => h(F, {key: i1}, f166(v, a1, i1))),
+              each(5, v.seedRows, "{{ seedRows }}", (a1, i1) => h(F, {key: i1}, f167(v, a1, i1))),
               "\n              ",
               h("div", {key: 7, className: "pg-kit-tally"},
                 h("span", {key: 0, className: "pg-icon-label"},
@@ -3086,13 +3086,18 @@ function f161(v, a1, i1) {
       h("span", {key: 3, className: "pg-kit-item-name"},
         h(F, {key: 0}, "", hole(1, a1?.name, "sd.name"), "")),
       "\n                  ",
-      h("span", {key: 5, className: "pg-kit-item-count"},
-        h(F, {key: 0}, "", hole(1, a1?.count, "sd.count"), "")),
+      (a1?.hasSeed ? h(F, {key: 5}, f162(v, a1, i1)) : null),
       "\n                "),
   "\n              "
   ];
 }
-function f162(v) {
+function f162(v, a1, i1) {
+  return [
+  h("span", {key: 0, className: "pg-kit-item-count"},
+      h(F, {key: 0}, "", hole(1, a1?.count, "sd.count"), ""))
+  ];
+}
+function f163(v) {
   return [
   "\n              ",
   h("p", {key: 1, className: "pg-kit-empty"},
@@ -3100,7 +3105,7 @@ function f162(v) {
   "\n            "
   ];
 }
-function f163(v) {
+function f164(v) {
   return [
   "\n              ",
   h("div", {key: 1, className: "pg-kit-holding"},
@@ -3129,7 +3134,7 @@ function f163(v) {
   "\n            "
   ];
 }
-function f164(v) {
+function f165(v) {
   return [
   "\n              ",
   h("div", {key: 1, className: v.seedNoteCls},
@@ -3140,25 +3145,25 @@ function f164(v) {
       h("p", {key: 3, className: "pg-kit-note-text"},
         h(F, {key: 0}, "", hole(1, v.seedNoteText, "seedNoteText"), "")),
       "\n                ",
-      (v.seedNoteReply ? h(F, {key: 5}, f165(v)) : null),
+      (v.seedNoteReply ? h(F, {key: 5}, f166(v)) : null),
       "\n              "),
   "\n            "
   ];
 }
-function f165(v) {
+function f166(v) {
   return [
   h("p", {key: 0, className: "pg-kit-note-text", style: {marginTop: "6px", fontWeight: "700"}},
       h(F, {key: 0}, "", hole(1, v.seedNoteReply, "seedNoteReply"), ""))
   ];
 }
-function f166(v, a1, i1) {
+function f167(v, a1, i1) {
   return [
   "\n                ",
-  (a1?.hasSeed ? h(F, {key: 1}, f167(v, a1, i1)) : null),
+  (a1?.hasSeed ? h(F, {key: 1}, f168(v, a1, i1)) : null),
   "\n              "
   ];
 }
-function f167(v, a1, i1) {
+function f168(v, a1, i1) {
   return [
   "\n                  ",
   h("button", {key: 1, className: "pg-kit-give pg-seed-give", onClick: a1?.onShare},
@@ -3166,7 +3171,7 @@ function f167(v, a1, i1) {
   "\n                "
   ];
 }
-function f168(v) {
+function f169(v) {
   return [
   "\n    ",
   h("div", {key: 1, className: "pg-garden-dialog-backdrop", onClick: v.onCloseBook},
@@ -3185,11 +3190,11 @@ function f168(v) {
           h("h2", {key: 3, className: "pg-book-title"},
             "Everything the garden can teach you"),
           "\n          ",
-          (v.bookCount ? h(F, {key: 5}, f169(v)) : null),
+          (v.bookCount ? h(F, {key: 5}, f170(v)) : null),
           "\n          ",
           h("div", {key: 7, className: "pg-book-tabs", role: "tablist"},
             "\n            ",
-            each(1, v.bookTabs, "{{ bookTabs }}", (a1, i1) => h(F, {key: i1}, f170(v, a1, i1))),
+            each(1, v.bookTabs, "{{ bookTabs }}", (a1, i1) => h(F, {key: i1}, f171(v, a1, i1))),
             "\n          "),
           "\n        "),
         "\n        ",
@@ -3212,13 +3217,13 @@ function f168(v) {
   "\n  "
   ];
 }
-function f169(v) {
+function f170(v) {
   return [
   h("p", {key: 0, className: "pg-book-sub"},
       h(F, {key: 0}, "", hole(1, v.bookCount, "bookCount"), " entries · what each part does, why it matters and what it may support. Nothing here is a promise — gardens differ."))
   ];
 }
-function f170(v, a1, i1) {
+function f171(v, a1, i1) {
   return [
   "\n              ",
   h("button", {key: 1, className: a1?.cls, role: "tab", "aria-selected": a1?.active, onClick: a1?.onClick},
@@ -3226,7 +3231,7 @@ function f170(v, a1, i1) {
   "\n            "
   ];
 }
-function f171(v) {
+function f172(v) {
   return [
   "\n    ",
   h("div", {key: 1, className: "pg-garden-dialog-backdrop", onClick: v.onCloseLivingLesson},
@@ -3251,15 +3256,15 @@ function f171(v) {
         h("div", {key: 9, className: "pg-sr-only", role: "status", "aria-live": "polite", "aria-atomic": "true"},
           h(F, {key: 0}, "", hole(1, v.livingLessonStatusAnnouncement, "livingLessonStatusAnnouncement"), "")),
         "\n        ",
-        (v.livingLessonLoading ? h(F, {key: 11}, f172(v)) : null),
+        (v.livingLessonLoading ? h(F, {key: 11}, f173(v)) : null),
         "\n        ",
-        (v.livingLessonReady ? h(F, {key: 13}, f173(v)) : null),
+        (v.livingLessonReady ? h(F, {key: 13}, f174(v)) : null),
         "\n      "),
       "\n    "),
   "\n  "
   ];
 }
-function f172(v) {
+function f173(v) {
   return [
   "\n          ",
   h("div", {key: 1, className: "pg-living-lesson-loading"},
@@ -3267,17 +3272,17 @@ function f172(v) {
         h("div", {key: 0, className: "pg-living-lesson-orbit", "aria-hidden": "true"}),
         h("strong", {key: 1},
           h(F, {key: 0}, "", hole(1, v.livingLessonLoadingLabel, "livingLessonLoadingLabel"), "")),
-        h("div", {key: 2, style: {fontSize: "11px", marginTop: "6px", color: "#746b5b"}},
+        h("div", {key: 2, style: {fontSize: "12px", marginTop: "6px", color: "#746b5b"}},
           h(F, {key: 0}, "", hole(1, v.livingLessonLoadingDetail, "livingLessonLoadingDetail"), "")))),
   "\n        "
   ];
 }
-function f173(v) {
+function f174(v) {
   return [
   "\n          ",
   h("div", {key: 1, className: "pg-ll-hero"},
       "\n            ",
-      (v.livingLessonHasArt ? h(F, {key: 1}, f174(v)) : null),
+      (v.livingLessonHasArt ? h(F, {key: 1}, f175(v)) : null),
       "\n            ",
       h("div", {key: 3, className: "pg-living-lesson-voice"},
         h("span", {key: 0, className: "pg-q"},
@@ -3338,7 +3343,7 @@ function f173(v) {
   "\n        "
   ];
 }
-function f174(v) {
+function f175(v) {
   return [
   "\n              ",
   h("div", {key: 1, className: "pg-ll-art-frame", "aria-hidden": "true"},
@@ -3348,7 +3353,7 @@ function f174(v) {
   "\n            "
   ];
 }
-function f175(v) {
+function f176(v) {
   return [
   "\n    ",
   h("div", {key: 1, className: "pg-garden-dialog-backdrop", onClick: v.onCloseWorkshop},
@@ -3395,7 +3400,7 @@ function f175(v) {
           "\n          ",
           h("ol", {key: 3, className: "pg-ws-acts"},
             "\n            ",
-            each(1, v.workshopActsView, "{{ workshopActsView }}", (a1, i1) => h(F, {key: i1}, f176(v, a1, i1))),
+            each(1, v.workshopActsView, "{{ workshopActsView }}", (a1, i1) => h(F, {key: i1}, f177(v, a1, i1))),
             "\n          "),
           "\n        "),
         "\n\n        ",
@@ -3404,9 +3409,9 @@ function f175(v) {
           h("h3", {key: 1, id: "pg-ws-log-h"},
             "Session log"),
           "\n          ",
-          (v.workshopLogEmpty ? h(F, {key: 3}, f177(v)) : null),
+          (v.workshopLogEmpty ? h(F, {key: 3}, f178(v)) : null),
           "\n          ",
-          (v.workshopHasEntries ? h(F, {key: 5}, f178(v)) : null),
+          (v.workshopHasEntries ? h(F, {key: 5}, f179(v)) : null),
           "\n          ",
           h("div", {key: 7, className: "pg-ws-actions"},
             "\n            ",
@@ -3440,7 +3445,7 @@ function f175(v) {
             h("span", {key: 3, className: "pg-ws-langs"},
               h("span", {key: 0, className: "pg-ws-langs-label"},
                 "Other languages:"),
-              each(1, v.workshopGuideOthers, "{{ workshopGuideOthers }}", (a1, i1) => h(F, {key: i1}, f180(v, a1, i1)))),
+              each(1, v.workshopGuideOthers, "{{ workshopGuideOthers }}", (a1, i1) => h(F, {key: i1}, f181(v, a1, i1)))),
             "\n          "),
           "\n        "),
         "\n\n        ",
@@ -3460,7 +3465,7 @@ function f175(v) {
   "\n  "
   ];
 }
-function f176(v, a1, i1) {
+function f177(v, a1, i1) {
   return [
   "\n              ",
   h("li", {key: 1, className: a1?.className},
@@ -3488,7 +3493,7 @@ function f176(v, a1, i1) {
   "\n            "
   ];
 }
-function f177(v) {
+function f178(v) {
   return [
   "\n            ",
   h("p", {key: 1, className: "pg-ws-empty"},
@@ -3496,17 +3501,17 @@ function f177(v) {
   "\n          "
   ];
 }
-function f178(v) {
+function f179(v) {
   return [
   "\n            ",
   h("ol", {key: 1, className: "pg-ws-log", "data-testid": "workshop-log", tabindex: "0", "aria-labelledby": "pg-ws-log-h"},
       "\n              ",
-      each(1, v.workshopLogView, "{{ workshopLogView }}", (a1, i1) => h(F, {key: i1}, f179(v, a1, i1))),
+      each(1, v.workshopLogView, "{{ workshopLogView }}", (a1, i1) => h(F, {key: i1}, f180(v, a1, i1))),
       "\n            "),
   "\n          "
   ];
 }
-function f179(v, a1, i1) {
+function f180(v, a1, i1) {
   return [
   "\n                ",
   h("li", {key: 1},
@@ -3517,13 +3522,13 @@ function f179(v, a1, i1) {
   "\n              "
   ];
 }
-function f180(v, a1, i1) {
+function f181(v, a1, i1) {
   return [
   h("a", {key: 0, href: a1?.href, hreflang: a1?.lang, lang: a1?.lang, target: "_blank", rel: "noopener", "data-pg-no-i18n": "true"},
       h(F, {key: 0}, "", hole(1, a1?.label, "gl.label"), ""))
   ];
 }
-function f181(v) {
+function f182(v) {
   return [
   "\n    ",
   h("div", {key: 1, className: "pg-garden-dialog-backdrop", onClick: v.onCloseOffline},
@@ -3539,20 +3544,20 @@ function f181(v) {
         h("p", {key: 5, className: "pg-ws-intro", id: "pg-off-intro"},
           "Download Le Jardin to this device, and it opens and plays without a connection. Nothing is sent anywhere, and your garden stays in this browser."),
         "\n        ",
-        (v.offlineUnsupported ? h(F, {key: 7}, f182(v)) : null),
+        (v.offlineUnsupported ? h(F, {key: 7}, f183(v)) : null),
         "\n        ",
-        (v.offlineNeedsConnection ? h(F, {key: 9}, f183(v)) : null),
+        (v.offlineNeedsConnection ? h(F, {key: 9}, f184(v)) : null),
         "\n        ",
-        (v.offlineDownloaded ? h(F, {key: 11}, f184(v)) : null),
+        (v.offlineDownloaded ? h(F, {key: 11}, f185(v)) : null),
         "\n        ",
-        (v.offlineUpdateReady ? h(F, {key: 13}, f185(v)) : null),
+        (v.offlineUpdateReady ? h(F, {key: 13}, f186(v)) : null),
         "\n        ",
-        (v.offlineCanChoose ? h(F, {key: 15}, f186(v)) : null),
+        (v.offlineCanChoose ? h(F, {key: 15}, f187(v)) : null),
         "\n        ",
         h("p", {key: 17, className: "pg-ws-status", role: "status", "aria-live": "polite", "aria-atomic": "true", "data-testid": "offline-status"},
           h(F, {key: 0}, "", hole(1, v.offlineStatusText, "offlineStatusText"), "")),
         "\n        ",
-        (v.offlineDownloaded ? h(F, {key: 19}, f190(v)) : null),
+        (v.offlineDownloaded ? h(F, {key: 19}, f191(v)) : null),
         "\n        ",
         h("p", {key: 21, className: "pg-ws-fine"},
           "Other languages and the moving pictures need a connection; without one, the game shows still pictures instead."),
@@ -3564,7 +3569,7 @@ function f181(v) {
   "\n  "
   ];
 }
-function f182(v) {
+function f183(v) {
   return [
   "\n          ",
   h("p", {key: 1, className: "pg-ws-status", "data-testid": "offline-unsupported"},
@@ -3572,7 +3577,7 @@ function f182(v) {
   "\n        "
   ];
 }
-function f183(v) {
+function f184(v) {
   return [
   "\n          ",
   h("p", {key: 1, className: "pg-ws-status", "data-testid": "offline-needs-connection"},
@@ -3580,7 +3585,7 @@ function f183(v) {
   "\n        "
   ];
 }
-function f184(v) {
+function f185(v) {
   return [
   "\n          ",
   h("p", {key: 1, className: "pg-off-ready", "data-testid": "offline-ready"},
@@ -3588,7 +3593,7 @@ function f184(v) {
   "\n        "
   ];
 }
-function f185(v) {
+function f186(v) {
   return [
   "\n          ",
   h("div", {key: 1, className: "pg-ws-section"},
@@ -3603,7 +3608,7 @@ function f185(v) {
   "\n        "
   ];
 }
-function f186(v) {
+function f187(v) {
   return [
   "\n          ",
   h("fieldset", {key: 1, className: "pg-off-choice", disabled: v.offlineBusy},
@@ -3617,7 +3622,7 @@ function f186(v) {
         "\n              ",
         h("select", {key: 2, "data-testid": "offline-language", value: val(v.offlineLocale), onChange: v.onOfflineLocale},
           "\n                ",
-          each(1, v.languageOptions, "{{ languageOptions }}", (a1, i1) => h(F, {key: i1}, f187(v, a1, i1))),
+          each(1, v.languageOptions, "{{ languageOptions }}", (a1, i1) => h(F, {key: i1}, f188(v, a1, i1))),
           "\n              "),
         "\n            "),
       "\n            ",
@@ -3639,29 +3644,29 @@ function f186(v) {
   h("p", {key: 3, className: "pg-off-total", "data-testid": "offline-size"},
       h(F, {key: 0}, "", hole(1, v.offlineTotalText, "offlineTotalText"), "")),
   "\n          ",
-  (v.offlineBusy ? h(F, {key: 5}, f188(v)) : null),
+  (v.offlineBusy ? h(F, {key: 5}, f189(v)) : null),
   "\n          ",
   h("div", {key: 7, className: "pg-ws-actions"},
       "\n            ",
-      (v.offlineShowDownload ? h(F, {key: 1}, f189(v)) : null),
+      (v.offlineShowDownload ? h(F, {key: 1}, f190(v)) : null),
       "\n          "),
   "\n        "
   ];
 }
-function f187(v, a1, i1) {
+function f188(v, a1, i1) {
   return [
   h("option", {key: 0, "data-pg-no-i18n": "true", value: val(a1?.code)},
       h(F, {key: 0}, "", hole(1, a1?.label, "lo.label"), ""))
   ];
 }
-function f188(v) {
+function f189(v) {
   return [
   "\n            ",
   h("progress", {key: 1, className: "pg-off-progress", "data-testid": "offline-progress", max: v.offlineProgressMax, value: val(v.offlineProgressValue), "aria-label": "Download progress"}),
   "\n          "
   ];
 }
-function f189(v) {
+function f190(v) {
   return [
   "\n              ",
   h("button", {key: 1, className: "pg-primary-action pg-off-download", "data-testid": "offline-download", onClick: v.onOfflineDownload, "aria-disabled": v.offlineBusy},
@@ -3669,7 +3674,7 @@ function f189(v) {
   "\n            "
   ];
 }
-function f190(v) {
+function f191(v) {
   return [
   "\n          ",
   h("div", {key: 1, className: "pg-ws-section"},
@@ -3680,7 +3685,7 @@ function f190(v) {
   "\n        "
   ];
 }
-function f191(v) {
+function f192(v) {
   return [
   "\n    ",
   h("div", {key: 1, className: "pg-save-notice", role: "alert", "data-testid": "save-notice"},
@@ -3693,13 +3698,13 @@ function f191(v) {
         h("button", {key: 1, type: "button", className: "pg-save-notice-act", "data-testid": "save-notice-action", onClick: v.onSaveNoticeAction},
           h(F, {key: 0}, "", hole(1, v.saveNoticeAction, "saveNoticeAction"), "")),
         "\n        ",
-        (v.saveNoticeClosable ? h(F, {key: 3}, f192(v)) : null),
+        (v.saveNoticeClosable ? h(F, {key: 3}, f193(v)) : null),
         "\n      "),
       "\n    "),
   "\n  "
   ];
 }
-function f192(v) {
+function f193(v) {
   return [
   "\n          ",
   h("button", {key: 1, type: "button", className: "pg-save-notice-close", "data-testid": "save-notice-close", "aria-label": v.saveNoticeCloseLabel, onClick: v.onSaveNoticeClose},
@@ -3707,7 +3712,7 @@ function f192(v) {
   "\n        "
   ];
 }
-function f193(v) {
+function f194(v) {
   return [
   "\n    ",
   h("div", {key: 1, className: "pg-garden-dialog-backdrop", onClick: v.onCloseGardenFile},
@@ -3744,18 +3749,18 @@ function f193(v) {
   "\n  "
   ];
 }
-function f194(v) {
+function f195(v) {
   return [
   "\n    ",
   h("div", {key: 1, className: "pg-garden-dialog-backdrop", onClick: v.onDismissGardenReflection},
       "\n      ",
       h("div", {key: 1, className: "pg-garden-reflection", "data-pg-dialog": "garden-reflection", role: "dialog", "aria-modal": "true", "aria-label": "The garden reflects", tabindex: "-1", onClick: v.stopProp},
         "\n        ",
-        h("div", {key: 1, style: {position: "relative", zIndex: "1", display: "flex", alignItems: "center", gap: "9px", color: "#4D6644", fontSize: "9.5px", fontWeight: "900", letterSpacing: ".18em", textTransform: "uppercase"}},
+        h("div", {key: 1, style: {position: "relative", zIndex: "1", display: "flex", alignItems: "center", gap: "9px", color: "#4D6644", fontSize: "10.5px", fontWeight: "900", letterSpacing: ".18em", textTransform: "uppercase"}},
           h("img", {key: 0, className: "pg-system-icon", src: "assets/ui/icons/garden-voice.svg", alt: ""}),
           "The garden reflects"),
         "\n        ",
-        (v.gardenReflectionVisible ? h(F, {key: 3}, f195(v)) : null),
+        (v.gardenReflectionVisible ? h(F, {key: 3}, f196(v)) : null),
         "\n        ",
         h("div", {key: 5, className: "pg-garden-reflection-voice"},
           h("span", {key: 0, className: "pg-q"},
@@ -3766,7 +3771,7 @@ function f194(v) {
         "\n        ",
         h("div", {key: 9, style: {position: "relative", zIndex: "1", display: "flex", alignItems: "center", justifyContent: "flex-end", gap: "8px", marginTop: "18px"}},
           "\n          ",
-          h("button", {key: 1, onClick: v.onReplayGardenReflection, style: {border: "1px solid rgba(102,120,87,.28)", background: "rgba(255,252,243,.65)", color: "#54644A", borderRadius: "11px", padding: "9px 12px", fontWeight: "700", fontSize: "11px", fontFamily: "inherit", cursor: "pointer"}},
+          h("button", {key: 1, onClick: v.onReplayGardenReflection, style: {border: "1px solid rgba(102,120,87,.28)", background: "rgba(255,252,243,.65)", color: "#54644A", borderRadius: "11px", padding: "9px 12px", fontWeight: "700", fontSize: "12px", fontFamily: "inherit", cursor: "pointer"}},
             "↺ Replay cue"),
           "\n          ",
           h("button", {key: 3, className: "pg-primary-action", onClick: v.onDismissGardenReflection, style: {border: "none", color: "#fff8e9", borderRadius: "11px", padding: "10px 17px", fontWeight: "800", fontSize: "12px", fontFamily: "inherit", cursor: "pointer"}},
@@ -3777,7 +3782,7 @@ function f194(v) {
   "\n  "
   ];
 }
-function f195(v) {
+function f196(v) {
   return [
   "\n          ",
   h("div", {key: 1, className: "pg-reflection-art", "aria-hidden": "true"},
@@ -3789,7 +3794,7 @@ function f195(v) {
   "\n        "
   ];
 }
-function f196(v) {
+function f197(v) {
   return [
   "\n    ",
   h("div", {key: 1, className: "pg-cinematic", "data-pg-dialog": "garden-cinematic", role: "dialog", "aria-modal": "true", "aria-label": ["", (v.gardenCinematicSeason) ?? "", " has arrived"].join(""), tabindex: "-1"},
@@ -3798,7 +3803,7 @@ function f196(v) {
       "\n      ",
       h("div", {key: 3, className: "pg-cinematic-copy"},
         "\n        ",
-        h("div", {key: 1, style: {fontSize: "10px", fontWeight: "900", letterSpacing: ".22em", textTransform: "uppercase", color: "#EADDAF"}},
+        h("div", {key: 1, style: {fontSize: "11px", fontWeight: "900", letterSpacing: ".22em", textTransform: "uppercase", color: "#EADDAF"}},
           h(F, {key: 0}, "", hole(1, v.gardenCinematicKicker, "gardenCinematicKicker"), "")),
         "\n        ",
         h("h2", {key: 3},
@@ -3818,12 +3823,12 @@ function f196(v) {
   "\n  "
   ];
 }
-function f197(v) {
+function f198(v) {
   return [
   h(F, {key: 0}, "", hole(1, v.finaleEl, "finaleEl"), "")
   ];
 }
-function f198(v) {
+function f199(v) {
   return [
   "\n    ",
   h("div", {key: 1, className: "pg-modal-backdrop", onClick: v.onCloseSummary, style: {position: "absolute", inset: "0", background: "rgba(44,53,37,.61)", backdropFilter: "blur(5px)", display: "grid", placeItems: "center", zIndex: "70", padding: "20px", overflowY: "auto"}},
@@ -3835,7 +3840,7 @@ function f198(v) {
         "\n\n        ",
         h("div", {key: 3, className: "pg-summary-head", style: {textAlign: "center", marginBottom: "14px"}},
           "\n          ",
-          h("div", {key: 1, style: {fontSize: "9.5px", fontWeight: "700", color: "#7A5D18", letterSpacing: ".18em", textTransform: "uppercase", marginBottom: "5px"}},
+          h("div", {key: 1, style: {fontSize: "10.5px", fontWeight: "700", color: "#7A5D18", letterSpacing: ".18em", textTransform: "uppercase", marginBottom: "5px"}},
             h(F, {key: 0}, "", hole(1, v.summaryEyebrow, "summaryEyebrow"), "")),
           "\n          ",
           h("div", {key: 3, style: {fontFamily: "'Bricolage Grotesque',sans-serif", fontWeight: "800", fontSize: "25px", letterSpacing: "-.015em", color: "#2C3525", lineHeight: "1.05"}},
@@ -3853,7 +3858,7 @@ function f198(v) {
             "\n          "),
           "\n        "),
         "\n\n        ",
-        h("div", {key: 5, style: {fontFamily: "Georgia,'Times New Roman',serif", fontSize: "14px", lineHeight: "1.5", color: "#45503F", fontStyle: "italic", textAlign: "center", background: "#F2F5E8", border: "1px solid #D8E4C2", borderRadius: "13px", padding: "10px 14px", marginBottom: "13px"}},
+        h("div", {key: 5, style: {fontFamily: "Lora,Georgia,'Times New Roman',serif", fontSize: "14px", lineHeight: "1.5", color: "#45503F", fontStyle: "italic", textAlign: "center", background: "#F2F5E8", border: "1px solid #D8E4C2", borderRadius: "13px", padding: "10px 14px", marginBottom: "13px"}},
           h("span", {key: 0, className: "pg-q"},
             h(F, {key: 0}, "", hole(1, v.summaryGardenVoice, "summaryGardenVoice"), ""))),
         "\n\n        ",
@@ -3867,11 +3872,11 @@ function f198(v) {
         "\n\n        ",
         h("div", {key: 9, className: "pg-summary-map", style: css(v.summaryMapStyle)},
           "\n          ",
-          each(1, v.miniPlaced, "{{ miniPlaced }}", (a1, i1) => h(F, {key: i1}, f199(v, a1, i1))),
+          each(1, v.miniPlaced, "{{ miniPlaced }}", (a1, i1) => h(F, {key: i1}, f200(v, a1, i1))),
           "\n          ",
-          each(3, v.miniCritters, "{{ miniCritters }}", (a1, i1) => h(F, {key: i1}, f200(v, a1, i1))),
+          each(3, v.miniCritters, "{{ miniCritters }}", (a1, i1) => h(F, {key: i1}, f201(v, a1, i1))),
           "\n          ",
-          h("div", {key: 5, style: {position: "absolute", right: "7px", bottom: "6px", background: "rgba(245,242,230,.85)", padding: "1px 8px", borderRadius: "8px", fontSize: "8.5px", fontWeight: "700", color: "#56693F", zIndex: "15"}},
+          h("div", {key: 5, style: {position: "absolute", right: "7px", bottom: "6px", background: "rgba(245,242,230,.85)", padding: "1px 8px", borderRadius: "8px", fontSize: "10px", fontWeight: "700", color: "#56693F", zIndex: "15"}},
             "Le Jardin"),
           "\n        "),
         h(F, {key: 10}, "\n        ", hole(1, v.summaryAlbumEl, "summaryAlbumEl"), "\n\n        "),
@@ -3885,7 +3890,7 @@ function f198(v) {
             h("div", {key: 1, style: {fontFamily: "'Bricolage Grotesque',sans-serif", fontWeight: "700", fontSize: "16px", color: "#2C3525", lineHeight: "1.15"}},
               h(F, {key: 0}, "", hole(1, v.sumStatus, "sumStatus"), "")),
             "\n            ",
-            h("div", {key: 3, style: {display: "flex", flexWrap: "wrap", gap: "9px", marginTop: "6px", fontSize: "11px", color: "#7A6E58", fontWeight: "600"}},
+            h("div", {key: 3, style: {display: "flex", flexWrap: "wrap", gap: "9px", marginTop: "6px", fontSize: "12px", color: "#7A6E58", fontWeight: "600"}},
               "\n              ",
               h("span", {key: 1},
                 h(F, {key: 0}, "", hole(1, v.sumCritterLine, "sumCritterLine"), "")),
@@ -3899,50 +3904,50 @@ function f198(v) {
             "\n          "),
           "\n        "),
         "\n\n        ",
-        (v.sumCritterCount ? h(F, {key: 13}, f201(v)) : null),
+        (v.sumCritterCount ? h(F, {key: 13}, f202(v)) : null),
         "\n\n        ",
-        (v.hasGuilds ? h(F, {key: 15}, f203(v)) : null),
+        (v.hasGuilds ? h(F, {key: 15}, f204(v)) : null),
         "\n\n        ",
-        (v.hasStrengths ? h(F, {key: 17}, f205(v)) : null),
+        (v.hasStrengths ? h(F, {key: 17}, f206(v)) : null),
         "\n\n        ",
-        h("div", {key: 19, style: {fontSize: "9.5px", fontWeight: "700", color: "#5E7E4A", letterSpacing: ".1em", textTransform: "uppercase", marginBottom: "6px"}},
+        h("div", {key: 19, style: {fontSize: "10.5px", fontWeight: "700", color: "#5E7E4A", letterSpacing: ".1em", textTransform: "uppercase", marginBottom: "6px"}},
           "What this garden remembers"),
         "\n        ",
         h("div", {key: 21, className: "pg-reflection-block"},
-          h("div", {key: 0, style: {fontSize: "10px", fontWeight: "800", color: "#9A7B2E", textTransform: "uppercase", letterSpacing: ".09em", marginBottom: "3px"}},
+          h("div", {key: 0, style: {fontSize: "11px", fontWeight: "800", color: "#9A7B2E", textTransform: "uppercase", letterSpacing: ".09em", marginBottom: "3px"}},
             "A decision with consequences"),
           h("div", {key: 1, style: {fontSize: "12px", lineHeight: "1.45", color: "#524B3E"}},
             h(F, {key: 0}, "", hole(1, v.reflectionDecision, "reflectionDecision"), ""))),
         "\n        ",
         h("div", {key: 23, className: "pg-reflection-block"},
-          h("div", {key: 0, style: {fontSize: "10px", fontWeight: "800", color: "#5E7E4A", textTransform: "uppercase", letterSpacing: ".09em", marginBottom: "3px"}},
+          h("div", {key: 0, style: {fontSize: "11px", fontWeight: "800", color: "#5E7E4A", textTransform: "uppercase", letterSpacing: ".09em", marginBottom: "3px"}},
             "A principle you practised"),
           h("div", {key: 1, style: {fontSize: "12px", lineHeight: "1.45", color: "#524B3E"}},
             h(F, {key: 0}, "", hole(1, v.reflectionLearning, "reflectionLearning"), ""))),
         "\n        ",
         h("div", {key: 25, className: "pg-reflection-block"},
-          h("div", {key: 0, style: {fontSize: "10px", fontWeight: "800", color: "#B5613A", textTransform: "uppercase", letterSpacing: ".09em", marginBottom: "3px"}},
+          h("div", {key: 0, style: {fontSize: "11px", fontWeight: "800", color: "#B5613A", textTransform: "uppercase", letterSpacing: ".09em", marginBottom: "3px"}},
             "One small action beyond the screen"),
           h("div", {key: 1, style: {fontSize: "12px", lineHeight: "1.45", color: "#524B3E"}},
             h(F, {key: 0}, "", hole(1, v.reflectionAction, "reflectionAction"), ""))),
         "\n        ",
-        h("label", {key: 27, style: {display: "block", margin: "10px 0 13px", fontSize: "9.5px", fontWeight: "800", color: "#5E7E4A", letterSpacing: ".09em", textTransform: "uppercase"}},
+        h("label", {key: 27, style: {display: "block", margin: "10px 0 13px", fontSize: "10.5px", fontWeight: "800", color: "#5E7E4A", letterSpacing: ".09em", textTransform: "uppercase"}},
           "Make the reflection yours\n          ",
           h("textarea", {key: 1, value: val(v.reflectionNote), onChange: v.onReflectionNoteChange, maxlength: "500", "aria-label": "Your own garden reflection", placeholder: "What did you notice, and what will you try in a real garden?", style: {display: "block", width: "100%", minHeight: "66px", resize: "vertical", marginTop: "6px", border: "1.5px solid #D8CEB8", borderRadius: "11px", background: "#FFFDF6", color: "#3F4939", font: "500 12px/1.45 'Hanken Grotesk',sans-serif", padding: "9px 10px"}}),
           "\n        "),
         "\n\n        ",
-        (v.hasImprove ? h(F, {key: 29}, f207(v)) : null),
+        (v.hasImprove ? h(F, {key: 29}, f208(v)) : null),
         "\n        ",
-        (v.perfectGarden ? h(F, {key: 31}, f209(v)) : null),
+        (v.perfectGarden ? h(F, {key: 31}, f210(v)) : null),
         "\n\n        ",
         h("div", {key: 33, className: "pg-summary-foot"},
           "\n          ",
-          h("div", {key: 1, style: {fontSize: "10.5px", color: "#655D4B", lineHeight: "1.4", flex: "1 1 210px"}},
+          h("div", {key: 1, style: {fontSize: "11.5px", color: "#655D4B", lineHeight: "1.4", flex: "1 1 210px"}},
             h(F, {key: 0}, "", hole(1, v.sumDate, "sumDate"), " · ", hole(3, v.summaryCredit, "summaryCredit"), ""),
             h("br", {key: 1}),
             "Care for the earth · Care for people · Fair share"),
           "\n          ",
-          (v.showCertificateActions ? h(F, {key: 3}, f210(v)) : null),
+          (v.showCertificateActions ? h(F, {key: 3}, f211(v)) : null),
           "\n          ",
           h("button", {key: 5, className: "pg-primary-action pg-summary-keep", "data-no-print": "1", "data-testid": "summary-keep-caring", onClick: v.onCloseSummary},
             h(F, {key: 0}, "", hole(1, v.summaryKeepLabel, "summaryKeepLabel"), "")),
@@ -3952,7 +3957,7 @@ function f198(v) {
   "\n  "
   ];
 }
-function f199(v, a1, i1) {
+function f200(v, a1, i1) {
   return [
   "\n            ",
   h("div", {key: 1, style: css(a1?.style)},
@@ -3960,7 +3965,7 @@ function f199(v, a1, i1) {
   "\n          "
   ];
 }
-function f200(v, a1, i1) {
+function f201(v, a1, i1) {
   return [
   "\n            ",
   h("div", {key: 1, style: css(a1?.style)},
@@ -3968,23 +3973,23 @@ function f200(v, a1, i1) {
   "\n          "
   ];
 }
-function f201(v) {
+function f202(v) {
   return [
   "\n          ",
-  h("div", {key: 1, style: {fontSize: "9.5px", fontWeight: "700", color: "#9A8F77", letterSpacing: ".1em", textTransform: "uppercase", marginBottom: "6px"}},
+  h("div", {key: 1, style: {fontSize: "10.5px", fontWeight: "700", color: "#9A8F77", letterSpacing: ".1em", textTransform: "uppercase", marginBottom: "6px"}},
       "Who may be using this garden"),
   "\n          ",
   h("div", {key: 3, style: {display: "flex", flexWrap: "wrap", gap: "6px", marginBottom: "12px"}},
       "\n            ",
-      each(1, v.sumCritters, "{{ sumCritters }}", (a1, i1) => h(F, {key: i1}, f202(v, a1, i1))),
+      each(1, v.sumCritters, "{{ sumCritters }}", (a1, i1) => h(F, {key: i1}, f203(v, a1, i1))),
       "\n          "),
   "\n        "
   ];
 }
-function f202(v, a1, i1) {
+function f203(v, a1, i1) {
   return [
   "\n              ",
-  h("span", {key: 1, style: {display: "inline-flex", alignItems: "center", gap: "5px", background: "#EFF4E2", border: "1px solid #D8E4BC", padding: "3px 10px 3px 5px", borderRadius: "20px", fontSize: "11px", fontWeight: "600", color: "#4E6B3D"}},
+  h("span", {key: 1, style: {display: "inline-flex", alignItems: "center", gap: "5px", background: "#EFF4E2", border: "1px solid #D8E4BC", padding: "3px 10px 3px 5px", borderRadius: "20px", fontSize: "12px", fontWeight: "600", color: "#4E6B3D"}},
       "\n                ",
       h("span", {key: 1, style: {width: "19px", height: "19px", display: "block"}},
         h(F, {key: 0}, "", hole(1, a1?.art, "sc.art"), "")),
@@ -3992,41 +3997,41 @@ function f202(v, a1, i1) {
   "\n            "
   ];
 }
-function f203(v) {
+function f204(v) {
   return [
   "\n          ",
-  h("div", {key: 1, style: {fontSize: "9.5px", fontWeight: "700", color: "#9A8F77", letterSpacing: ".1em", textTransform: "uppercase", marginBottom: "6px"}},
+  h("div", {key: 1, style: {fontSize: "10.5px", fontWeight: "700", color: "#9A8F77", letterSpacing: ".1em", textTransform: "uppercase", marginBottom: "6px"}},
       "Design connections discovered"),
   "\n          ",
   h("div", {key: 3, style: {display: "flex", flexWrap: "wrap", gap: "6px", marginBottom: "12px"}},
       "\n            ",
-      each(1, v.sumGuilds, "{{ sumGuilds }}", (a1, i1) => h(F, {key: i1}, f204(v, a1, i1))),
+      each(1, v.sumGuilds, "{{ sumGuilds }}", (a1, i1) => h(F, {key: i1}, f205(v, a1, i1))),
       "\n          "),
   "\n        "
   ];
 }
-function f204(v, a1, i1) {
+function f205(v, a1, i1) {
   return [
   "\n              ",
-  h("span", {key: 1, style: {background: "#FBF3DC", border: "1px solid #E0C583", padding: "3px 10px", borderRadius: "20px", fontSize: "11px", fontWeight: "700", color: "#7A5D18"}},
+  h("span", {key: 1, style: {background: "#FBF3DC", border: "1px solid #E0C583", padding: "3px 10px", borderRadius: "20px", fontSize: "12px", fontWeight: "700", color: "#7A5D18"}},
       h(F, {key: 0}, "", hole(1, a1, "sg"), "")),
   "\n            "
   ];
 }
-function f205(v) {
+function f206(v) {
   return [
   "\n          ",
-  h("div", {key: 1, style: {fontSize: "9.5px", fontWeight: "700", color: "#5E7E4A", letterSpacing: ".1em", textTransform: "uppercase", marginBottom: "5px"}},
+  h("div", {key: 1, style: {fontSize: "10.5px", fontWeight: "700", color: "#5E7E4A", letterSpacing: ".1em", textTransform: "uppercase", marginBottom: "5px"}},
       "What you did beautifully"),
   "\n          ",
   h("div", {key: 3, style: {display: "flex", flexDirection: "column", gap: "4px", marginBottom: "12px"}},
       "\n            ",
-      each(1, v.sumStrengths, "{{ sumStrengths }}", (a1, i1) => h(F, {key: i1}, f206(v, a1, i1))),
+      each(1, v.sumStrengths, "{{ sumStrengths }}", (a1, i1) => h(F, {key: i1}, f207(v, a1, i1))),
       "\n          "),
   "\n        "
   ];
 }
-function f206(v, a1, i1) {
+function f207(v, a1, i1) {
   return [
   "\n              ",
   h("div", {key: 1, style: {display: "flex", alignItems: "flex-start", gap: "7px", fontSize: "12px", color: "#4A4334", lineHeight: "1.4"}},
@@ -4036,20 +4041,20 @@ function f206(v, a1, i1) {
   "\n            "
   ];
 }
-function f207(v) {
+function f208(v) {
   return [
   "\n          ",
-  h("div", {key: 1, style: {fontSize: "9.5px", fontWeight: "700", color: "#7A5D18", letterSpacing: ".1em", textTransform: "uppercase", marginBottom: "5px"}},
+  h("div", {key: 1, style: {fontSize: "10.5px", fontWeight: "700", color: "#7A5D18", letterSpacing: ".1em", textTransform: "uppercase", marginBottom: "5px"}},
       "Seeds for next time"),
   "\n          ",
   h("div", {key: 3, style: {display: "flex", flexDirection: "column", gap: "4px", marginBottom: "13px"}},
       "\n            ",
-      each(1, v.sumImprove, "{{ sumImprove }}", (a1, i1) => h(F, {key: i1}, f208(v, a1, i1))),
+      each(1, v.sumImprove, "{{ sumImprove }}", (a1, i1) => h(F, {key: i1}, f209(v, a1, i1))),
       "\n          "),
   "\n        "
   ];
 }
-function f208(v, a1, i1) {
+function f209(v, a1, i1) {
   return [
   "\n              ",
   h("div", {key: 1, style: {display: "flex", alignItems: "flex-start", gap: "7px", fontSize: "12px", color: "#655D4B", lineHeight: "1.4"}},
@@ -4059,7 +4064,7 @@ function f208(v, a1, i1) {
   "\n            "
   ];
 }
-function f209(v) {
+function f210(v) {
   return [
   "\n          ",
   h("div", {key: 1, style: {display: "flex", alignItems: "center", gap: "8px", background: "#EAF1DC", border: "1px solid #CFE0AC", borderRadius: "12px", padding: "9px 13px", marginBottom: "13px", fontSize: "12px", color: "#3E5A33", fontWeight: "600"}},
@@ -4067,55 +4072,55 @@ function f209(v) {
   "\n        "
   ];
 }
-function f210(v) {
+function f211(v) {
   return [
   "\n          ",
   h("div", {key: 1, "data-certificate-actions": "1", style: {display: "flex", gap: "7px", alignItems: "center"}},
       "\n            ",
-      h("button", {key: 1, "data-save-certificate": "1", onClick: v.onSaveCertificate, disabled: v.certificatePreparing, "aria-disabled": v.certificatePreparing, "aria-label": "Save a standalone certificate SVG with all artwork embedded", style: {background: "#E0B654", border: "none", color: "#3A2A0C", fontWeight: "800", fontSize: "11px", minHeight: "44px", padding: "7px 12px", borderRadius: "9px", cursor: "pointer", fontFamily: "inherit"}},
+      h("button", {key: 1, "data-save-certificate": "1", onClick: v.onSaveCertificate, disabled: v.certificatePreparing, "aria-disabled": v.certificatePreparing, "aria-label": "Save a standalone certificate SVG with all artwork embedded", style: {background: "#E0B654", border: "none", color: "#3A2A0C", fontWeight: "800", fontSize: "12px", minHeight: "44px", padding: "7px 12px", borderRadius: "9px", cursor: "pointer", fontFamily: "inherit"}},
         h(F, {key: 0}, "", hole(1, v.certificateSaveLabel, "certificateSaveLabel"), "")),
       "\n            ",
-      h("button", {key: 3, onClick: v.onPrintCertificate, "aria-label": "Print certificate", style: {background: "#fff", border: "1px solid #DCC98F", color: "#7A5D18", fontWeight: "700", fontSize: "11px", minHeight: "44px", padding: "7px 12px", borderRadius: "9px", cursor: "pointer", fontFamily: "inherit"}},
+      h("button", {key: 3, onClick: v.onPrintCertificate, "aria-label": "Print certificate", style: {background: "#fff", border: "1px solid #DCC98F", color: "#7A5D18", fontWeight: "700", fontSize: "12px", minHeight: "44px", padding: "7px 12px", borderRadius: "9px", cursor: "pointer", fontFamily: "inherit"}},
         "🖨 Print"),
       "\n          "),
   "\n          "
   ];
 }
-function f211(v) {
+function f212(v) {
   return [
   "\n    ",
   h("div", {key: 1, className: v.storyClass, "data-pg-dialog": "story", role: "dialog", "aria-modal": "true", "aria-label": "The Garden Is Waiting — opening story", tabindex: "-1"},
       "\n      ",
-      each(1, v.storyFrames, "{{ storyFrames }}", (a1, i1) => h(F, {key: i1}, f212(v, a1, i1))),
+      each(1, v.storyFrames, "{{ storyFrames }}", (a1, i1) => h(F, {key: i1}, f213(v, a1, i1))),
       "\n      ",
       h("div", {key: 3, className: "pg-story-vignette"}),
       "\n      ",
       h("div", {key: 5, className: "pg-story-grain"}),
       "\n      ",
-      each(7, v.storyParticles, "{{ storyParticles }}", (a1, i1) => h(F, {key: i1}, f213(v, a1, i1))),
+      each(7, v.storyParticles, "{{ storyParticles }}", (a1, i1) => h(F, {key: i1}, f214(v, a1, i1))),
       "\n\n      ",
-      (v.storyCover ? h(F, {key: 9}, f214(v)) : null),
+      (v.storyCover ? h(F, {key: 9}, f215(v)) : null),
       "\n\n      ",
-      (v.storyPlaying ? h(F, {key: 11}, f223(v)) : null),
+      (v.storyPlaying ? h(F, {key: 11}, f224(v)) : null),
       "\n    "),
   "\n  "
   ];
 }
-function f212(v, a1, i1) {
+function f213(v, a1, i1) {
   return [
   "\n        ",
   h("img", {key: 1, src: a1?.src, alt: "", "aria-hidden": "true", className: "pg-story-frame", style: css(a1?.style), decoding: "async"}),
   "\n      "
   ];
 }
-function f213(v, a1, i1) {
+function f214(v, a1, i1) {
   return [
   "\n        ",
   h("span", {key: 1, className: "pg-story-particle", style: css(a1?.style)}),
   "\n      "
   ];
 }
-function f214(v) {
+function f215(v) {
   return [
   "\n        ",
   h("div", {key: 1, className: "pg-story-cover"},
@@ -4127,7 +4132,7 @@ function f214(v) {
             h("path", {key: 0, d: "M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"}),
             h("path", {key: 1, d: "M5 19c1-5 4-8 8-9"}))),
         "\n            ",
-        h("div", {key: 3, style: {fontSize: "10px", fontWeight: "800", letterSpacing: ".2em", textTransform: "uppercase", color: "#7E916E", marginBottom: "10px"}},
+        h("div", {key: 3, style: {fontSize: "11px", fontWeight: "800", letterSpacing: ".2em", textTransform: "uppercase", color: "#7E916E", marginBottom: "10px"}},
           "An opening story · about one minute"),
         "\n            ",
         h("h2", {key: 5, tabindex: "-1", "data-pg-autofocus": "true", style: {fontFamily: "'Bricolage Grotesque',sans-serif", fontSize: "clamp(34px,5vw,53px)", letterSpacing: "-.04em", lineHeight: "1", margin: "0 0 15px", color: "#34412E", outline: "none"}},
@@ -4143,42 +4148,42 @@ function f214(v) {
           "\n              ",
           h("select", {key: 3, "data-testid": "language-select-story", value: val(v.locale), onChange: v.onLanguageChange, "aria-label": "Game language"},
             "\n                ",
-            each(1, v.languageOptions, "{{ languageOptions }}", (a1, i1) => h(F, {key: i1}, f215(v, a1, i1))),
+            each(1, v.languageOptions, "{{ languageOptions }}", (a1, i1) => h(F, {key: i1}, f216(v, a1, i1))),
             "\n              "),
           "\n            "),
         "\n            ",
-        h("div", {key: 11, style: {display: "inline-flex", alignItems: "center", gap: "7px", background: "#E8EDD9", border: "1px solid #D7E1C7", color: "#5B6D4F", fontSize: "11px", fontWeight: "700", padding: "7px 11px", borderRadius: "20px", marginBottom: "20px"}},
+        h("div", {key: 11, style: {display: "inline-flex", alignItems: "center", gap: "7px", background: "#E8EDD9", border: "1px solid #D7E1C7", color: "#5B6D4F", fontSize: "12px", fontWeight: "700", padding: "7px 11px", borderRadius: "20px", marginBottom: "20px"}},
           h("span", {key: 0, "aria-hidden": "true"},
             "♫"),
           " Gentle sound begins when you press play · captions stay on"),
         "\n            ",
-        (v.showEnglishAudioNote ? h(F, {key: 13}, f216(v)) : null),
+        (v.showEnglishAudioNote ? h(F, {key: 13}, f217(v)) : null),
         "\n            ",
-        (v.workshopCover ? h(F, {key: 15}, f217(v)) : null),
+        (v.workshopCover ? h(F, {key: 15}, f218(v)) : null),
         "\n            ",
         h("div", {key: 17, style: {display: "flex", flexDirection: "column", alignItems: "center", gap: "11px"}},
           "\n              ",
-          (v.coverBeginsStory ? h(F, {key: 1}, f219(v)) : null),
+          (v.coverBeginsStory ? h(F, {key: 1}, f220(v)) : null),
           "\n              ",
-          (v.coverBeginsAct ? h(F, {key: 3}, f220(v)) : null),
+          (v.coverBeginsAct ? h(F, {key: 3}, f221(v)) : null),
           "\n              ",
-          (v.coverShowsSkip ? h(F, {key: 5}, f221(v)) : null),
+          (v.coverShowsSkip ? h(F, {key: 5}, f222(v)) : null),
           "\n            "),
         "\n            ",
         "\n            ",
-        (v.showGroupEntry ? h(F, {key: 20}, f222(v)) : null),
+        (v.showGroupEntry ? h(F, {key: 20}, f223(v)) : null),
         "\n          "),
       "\n        "),
   "\n      "
   ];
 }
-function f215(v, a1, i1) {
+function f216(v, a1, i1) {
   return [
   h("option", {key: 0, "data-pg-no-i18n": "true", value: val(a1?.code)},
       h(F, {key: 0}, "", hole(1, a1?.label, "lo.label"), ""))
   ];
 }
-function f216(v) {
+function f217(v) {
   return [
   h("div", {key: 0, className: "pg-audio-language-note"},
       h("span", {key: 0, "aria-hidden": "true"},
@@ -4186,7 +4191,7 @@ function f216(v) {
       h(F, {key: 1}, "", hole(1, v.audioLanguageNote, "audioLanguageNote"), ""))
   ];
 }
-function f217(v) {
+function f218(v) {
   return [
   "\n              ",
   h("div", {key: 1, className: "pg-ws-start"},
@@ -4196,7 +4201,7 @@ function f217(v) {
       "\n                ",
       h("select", {key: 3, id: "pg-ws-start-select", "data-testid": "workshop-start", value: val(v.workshopStartValue), onChange: v.onWorkshopStartChange},
         "\n                  ",
-        each(1, v.workshopStartOptions, "{{ workshopStartOptions }}", (a1, i1) => h(F, {key: i1}, f218(v, a1, i1))),
+        each(1, v.workshopStartOptions, "{{ workshopStartOptions }}", (a1, i1) => h(F, {key: i1}, f219(v, a1, i1))),
         "\n                "),
       "\n                ",
       h("p", {key: 5},
@@ -4205,13 +4210,13 @@ function f217(v) {
   "\n            "
   ];
 }
-function f218(v, a1, i1) {
+function f219(v, a1, i1) {
   return [
   h("option", {key: 0, "data-pg-no-i18n": "true", value: val(a1?.value)},
       h(F, {key: 0}, "", hole(1, a1?.label, "wo.label"), ""))
   ];
 }
-function f219(v) {
+function f220(v) {
   return [
   "\n                ",
   h("button", {key: 1, onClick: v.onBeginStory, className: "pg-story-primary"},
@@ -4221,7 +4226,7 @@ function f219(v) {
   "\n              "
   ];
 }
-function f220(v) {
+function f221(v) {
   return [
   "\n                ",
   h("button", {key: 1, "data-testid": "workshop-begin", onClick: v.onWorkshopBegin, className: "pg-story-primary"},
@@ -4231,15 +4236,15 @@ function f220(v) {
   "\n              "
   ];
 }
-function f221(v) {
+function f222(v) {
   return [
   "\n                ",
-  h("button", {key: 1, onClick: v.onSkipStory, style: {border: "0", background: "transparent", color: "#78836F", font: "700 11px 'Hanken Grotesk',sans-serif", cursor: "pointer", padding: "5px 9px"}},
+  h("button", {key: 1, onClick: v.onSkipStory, style: {border: "0", background: "transparent", color: "#78836F", font: "700 12px 'Hanken Grotesk',sans-serif", cursor: "pointer", padding: "5px 9px"}},
       "Skip story"),
   "\n              "
   ];
 }
-function f222(v) {
+function f223(v) {
   return [
   "\n              ",
   h("p", {key: 1, className: "pg-group-entry", "data-testid": "group-entry-cover"},
@@ -4257,14 +4262,14 @@ function f222(v) {
   "\n            "
   ];
 }
-function f223(v) {
+function f224(v) {
   return [
   "\n        ",
   h("div", {key: 1, className: "pg-story-top"},
       "\n          ",
       h("div", {key: 1, className: "pg-story-top-title", style: {textShadow: "0 2px 14px rgba(0,0,0,.55)"}},
         "\n            ",
-        h("div", {key: 1, style: {fontSize: "10px", fontWeight: "800", letterSpacing: ".19em", textTransform: "uppercase", color: "#E7DCA9", marginBottom: "4px"}},
+        h("div", {key: 1, style: {fontSize: "11px", fontWeight: "800", letterSpacing: ".19em", textTransform: "uppercase", color: "#E7DCA9", marginBottom: "4px"}},
           "The Garden Is Waiting"),
         "\n            ",
         h("div", {key: 3, style: {fontFamily: "'Bricolage Grotesque',sans-serif", fontSize: "14px", fontWeight: "700", color: "#fff"}},
@@ -4295,17 +4300,17 @@ function f223(v) {
       h("p", {key: 5},
         h(F, {key: 0}, "", hole(1, v.storyCaption, "storyCaption"), "")),
       "\n          ",
-      (v.storyFinal ? h(F, {key: 7}, f224(v)) : null),
+      (v.storyFinal ? h(F, {key: 7}, f225(v)) : null),
       "\n        "),
   "\n\n        ",
   "\n        ",
   h("button", {key: 6, className: "pg-story-zone pg-story-zone-back", onClick: v.onStoryPrevious, "aria-label": "Previous chapter", tabindex: "-1"}),
   "\n        ",
-  (v.storyHasNext ? h(F, {key: 8}, f225(v)) : null),
+  (v.storyHasNext ? h(F, {key: 8}, f226(v)) : null),
   "\n\n        ",
   h("div", {key: 10, className: "pg-story-dots", role: "group", "aria-label": "Story chapters"},
       "\n          ",
-      each(1, v.storyDots, "{{ storyDots }}", (a1, i1) => h(F, {key: i1}, f226(v, a1, i1))),
+      each(1, v.storyDots, "{{ storyDots }}", (a1, i1) => h(F, {key: i1}, f227(v, a1, i1))),
       "\n        "),
   "\n        ",
   h("div", {key: 12, className: "pg-story-nav"},
@@ -4313,12 +4318,12 @@ function f223(v) {
       h("button", {key: 1, onClick: v.onStoryPrevious, className: "pg-story-arrow", "aria-label": "Previous chapter", title: "Previous chapter"},
         "←"),
       "\n          ",
-      (v.storyHasNext ? h(F, {key: 3}, f227(v)) : null),
+      (v.storyHasNext ? h(F, {key: 3}, f228(v)) : null),
       "\n        "),
   "\n      "
   ];
 }
-function f224(v) {
+function f225(v) {
   return [
   "\n            ",
   h("div", {key: 1, style: {display: "flex", flexWrap: "wrap", gap: "10px", justifyContent: "center", marginTop: "20px"}},
@@ -4334,21 +4339,21 @@ function f224(v) {
   "\n          "
   ];
 }
-function f225(v) {
+function f226(v) {
   return [
   "\n          ",
   h("button", {key: 1, className: "pg-story-zone pg-story-zone-fwd", onClick: v.onStoryNext, "aria-label": "Next chapter", tabindex: "-1"}),
   "\n        "
   ];
 }
-function f226(v, a1, i1) {
+function f227(v, a1, i1) {
   return [
   "\n            ",
   h("button", {key: 1, onClick: a1?.onClick, className: a1?.className, "aria-label": a1?.label, title: a1?.label}),
   "\n          "
   ];
 }
-function f227(v) {
+function f228(v) {
   return [
   "\n            ",
   h("button", {key: 1, onClick: v.onStoryNext, className: "pg-story-arrow", "aria-label": "Next chapter", title: "Next chapter"},
@@ -4356,14 +4361,14 @@ function f227(v) {
   "\n          "
   ];
 }
-function f228(v) {
+function f229(v) {
   return [
   "\n    ",
   h("div", {key: 1, className: "pg-modal-backdrop", style: {position: "absolute", inset: "0", background: "rgba(44,53,37,.59)", backdropFilter: "blur(4px)", display: "grid", placeItems: "center", zIndex: "68", padding: "24px"}, onClick: v.onCancelPayment},
       "\n      ",
       h("div", {key: 1, "data-pg-dialog": "payment", role: "dialog", "aria-modal": "true", "aria-labelledby": "pg-payment-title", tabindex: "-1", onClick: v.stopProp, style: {width: "min(470px,94vw)", background: "#FBF8F1", border: "1px solid #DCC98F", borderRadius: "22px", padding: "24px 26px", boxShadow: "0 30px 72px -24px rgba(20,25,12,.75)", animation: "floatIn .28s ease"}},
         "\n        ",
-        h("div", {key: 1, style: {fontSize: "10px", fontWeight: "900", letterSpacing: ".14em", textTransform: "uppercase", color: "#7A5D18", marginBottom: "5px"}},
+        h("div", {key: 1, style: {fontSize: "11px", fontWeight: "900", letterSpacing: ".14em", textTransform: "uppercase", color: "#7A5D18", marginBottom: "5px"}},
           "A real design trade-off"),
         "\n        ",
         h("h2", {key: 3, id: "pg-payment-title", style: {font: "800 22px/1.15 'Bricolage Grotesque',sans-serif", margin: "0", color: "#2C3525"}},
@@ -4376,12 +4381,12 @@ function f228(v) {
           "\n          ",
           h("button", {key: 1, onClick: v.onPayWithShares, style: {border: "1px solid #B9CE9F", background: "#EAF1DC", color: "#354B2D", borderRadius: "14px", padding: "14px 10px", fontWeight: "800", fontSize: "13px", fontFamily: "inherit", cursor: "pointer"}},
             h(F, {key: 0}, "Use ", hole(1, v.paymentBarter, "paymentBarter"), " shares"),
-            h("span", {key: 1, style: {display: "block", fontSize: "11px", fontWeight: "600", color: "#607255", marginTop: "4px"}},
+            h("span", {key: 1, style: {display: "block", fontSize: "12px", fontWeight: "600", color: "#607255", marginTop: "4px"}},
               "community participation")),
           "\n          ",
           h("button", {key: 3, onClick: v.onPayWithEuros, style: {border: "1px solid #E0C583", background: "#FBF3DC", color: "#6A501C", borderRadius: "14px", padding: "14px 10px", fontWeight: "800", fontSize: "13px", fontFamily: "inherit", cursor: "pointer"}},
             h(F, {key: 0}, "Use €", hole(1, v.paymentBuy, "paymentBuy"), ""),
-            h("span", {key: 1, style: {display: "block", fontSize: "11px", fontWeight: "600", color: "#806F48", marginTop: "4px"}},
+            h("span", {key: 1, style: {display: "block", fontSize: "12px", fontWeight: "600", color: "#806F48", marginTop: "4px"}},
               "project garden fund")),
           "\n        "),
         "\n        ",
@@ -4395,14 +4400,14 @@ function f228(v) {
   "\n  "
   ];
 }
-function f229(v) {
+function f230(v) {
   return [
   "\n    ",
   h("div", {key: 1, className: "pg-modal-backdrop", onClick: v.onDismissHelp, style: {position: "absolute", inset: "0", background: "rgba(44,53,37,.57)", backdropFilter: "blur(5px)", display: "grid", placeItems: "center", zIndex: "60", padding: "24px"}},
       "\n      ",
       h("div", {key: 1, className: "pg-intro-dialog", onClick: v.stopProp, "data-pg-dialog": "intro", role: "dialog", "aria-modal": "true", "aria-label": "Welcome to Le Jardin — how to play", tabindex: "-1", style: {width: "min(560px,94vw)", background: "#FBF8F1", border: "1px solid #E7DECB", borderRadius: "22px", padding: "28px 30px", boxShadow: "0 30px 70px -30px rgba(20,25,12,.7)", animation: "floatIn .35s ease"}},
         "\n        ",
-        (v.helpAgain ? h(F, {key: 1}, f230(v)) : null),
+        (v.helpAgain ? h(F, {key: 1}, f231(v)) : null),
         "\n        ",
         h("div", {key: 3, style: {display: "flex", alignItems: "center", gap: "13px", marginBottom: "14px"}},
           "\n          ",
@@ -4423,19 +4428,19 @@ function f229(v) {
         "\n        ",
         h("div", {key: 5, style: {display: "flex", gap: "6px", marginBottom: "16px"}},
           "\n          ",
-          h("span", {key: 1, style: {flex: "1", textAlign: "center", background: "#EAF1DC", color: "#4E6B3D", fontSize: "11px", fontWeight: "700", padding: "6px 4px", borderRadius: "9px"}},
+          h("span", {key: 1, style: {flex: "1", textAlign: "center", background: "#EAF1DC", color: "#4E6B3D", fontSize: "12px", fontWeight: "700", padding: "6px 4px", borderRadius: "9px"}},
             "🌍 Care for the earth"),
           "\n          ",
-          h("span", {key: 3, style: {flex: "1", textAlign: "center", background: "#F4EBDD", color: "#A0713F", fontSize: "11px", fontWeight: "700", padding: "6px 4px", borderRadius: "9px"}},
+          h("span", {key: 3, style: {flex: "1", textAlign: "center", background: "#F4EBDD", color: "#A0713F", fontSize: "12px", fontWeight: "700", padding: "6px 4px", borderRadius: "9px"}},
             "🤝 Care for people"),
           "\n          ",
-          h("span", {key: 5, style: {flex: "1", textAlign: "center", background: "#F6EFD9", color: "#9A7B2E", fontSize: "11px", fontWeight: "700", padding: "6px 4px", borderRadius: "9px"}},
+          h("span", {key: 5, style: {flex: "1", textAlign: "center", background: "#F6EFD9", color: "#9A7B2E", fontSize: "12px", fontWeight: "700", padding: "6px 4px", borderRadius: "9px"}},
             "🌾 Fair share"),
           "\n        "),
         "\n        ",
-        (v.helpAgain ? h(F, {key: 7}, f231(v)) : null),
+        (v.helpAgain ? h(F, {key: 7}, f232(v)) : null),
         "\n        ",
-        h("div", {key: 9, style: {fontFamily: "Georgia,'Times New Roman',serif", fontSize: "15px", lineHeight: "1.55", color: "#4B5542", textAlign: "center", padding: "3px 10px"}},
+        h("div", {key: 9, style: {fontFamily: "Lora,Georgia,'Times New Roman',serif", fontStyle: "italic", fontSize: "15px", lineHeight: "1.55", color: "#4B5542", textAlign: "center", padding: "3px 10px"}},
           "The garden will teach one relationship at a time — unless you would rather explore every tool freely."),
         "\n        ",
         h("div", {key: 11, className: "pg-mode-choice"},
@@ -4448,7 +4453,7 @@ function f229(v) {
             h("span", {key: 3, style: {display: "block", fontFamily: "'Bricolage Grotesque',sans-serif", fontSize: "14px", fontWeight: "800", color: "#3E5233", marginBottom: "4px"}},
               "Guided Journey"),
             "\n            ",
-            h("span", {key: 5, style: {display: "block", fontSize: "11px", lineHeight: "1.4", color: "#68715F"}},
+            h("span", {key: 5, style: {display: "block", fontSize: "12px", lineHeight: "1.4", color: "#68715F"}},
               "Recommended for a first visit. Begin with one clear act; new systems unfold as the garden grows."),
             "\n          "),
           "\n          ",
@@ -4460,30 +4465,30 @@ function f229(v) {
             h("span", {key: 3, style: {display: "block", fontFamily: "'Bricolage Grotesque',sans-serif", fontSize: "14px", fontWeight: "800", color: "#4B493F", marginBottom: "4px"}},
               "Free Garden"),
             "\n            ",
-            h("span", {key: 5, style: {display: "block", fontSize: "11px", lineHeight: "1.4", color: "#777062"}},
+            h("span", {key: 5, style: {display: "block", fontSize: "12px", lineHeight: "1.4", color: "#777062"}},
               "Open every element and system now. Best when you already know the garden or want to experiment."),
             "\n          "),
           "\n        "),
         "\n\n        ",
-        h("div", {key: 13, style: {fontSize: "11px", color: "#8A7E66", lineHeight: "1.45", textAlign: "center"}},
+        h("div", {key: 13, style: {fontSize: "12px", color: "#8A7E66", lineHeight: "1.45", textAlign: "center"}},
           "You can switch modes later without losing your garden."),
         "\n        ",
-        h("div", {key: 15, className: "pg-intro-keep", style: {fontSize: "11px", color: "#8A7E66", lineHeight: "1.45", textAlign: "center", marginTop: "4px"}},
+        h("div", {key: 15, className: "pg-intro-keep", style: {fontSize: "12px", color: "#8A7E66", lineHeight: "1.45", textAlign: "center", marginTop: "4px"}},
           "Your garden is kept in this browser. To keep it safe or play on another device, save it as a file with Garden file in the header or the menu."),
         "\n        ",
-        (v.showGroupEntry ? h(F, {key: 17}, f233(v)) : null),
+        (v.showGroupEntry ? h(F, {key: 17}, f234(v)) : null),
         "\n        ",
-        h("button", {key: 19, onClick: v.onReplayStory, style: {display: "block", margin: "9px auto 0", border: "0", background: "transparent", color: "#718263", fontSize: "11px", fontWeight: "700", cursor: "pointer", fontFamily: "inherit", padding: "5px 10px"}},
+        h("button", {key: 19, onClick: v.onReplayStory, style: {display: "block", margin: "9px auto 0", border: "0", background: "transparent", color: "#718263", fontSize: "12px", fontWeight: "700", cursor: "pointer", fontFamily: "inherit", padding: "5px 10px"}},
           "↺ Replay “The Garden Is Waiting”"),
         "\n        ",
-        h("div", {key: 21, style: {marginTop: "8px", paddingTop: "9px", borderTop: "1px solid #E9E0CF", fontSize: "9.5px", color: "#948A76", lineHeight: "1.45", textAlign: "center"}},
+        h("div", {key: 21, style: {marginTop: "8px", paddingTop: "9px", borderTop: "1px solid #E9E0CF", fontSize: "10.5px", color: "#948A76", lineHeight: "1.45", textAlign: "center"}},
           "Original experience directed for this project · ambient scene generated with Kling AI · narration and sound generated with ElevenLabs · visual explorations with Picsart and Lovable"),
         "\n      "),
       "\n    "),
   "\n  "
   ];
 }
-function f230(v) {
+function f231(v) {
   return [
   "\n          ",
   h("button", {key: 1, className: "pg-intro-close", "data-testid": "help-close", onClick: v.onDismissHelp, title: "Close", "aria-label": "Close"},
@@ -4491,12 +4496,12 @@ function f230(v) {
   "\n        "
   ];
 }
-function f231(v) {
+function f232(v) {
   return [
   "\n          ",
   h("ol", {key: 1, className: "pg-howto", "data-testid": "howto"},
       "\n            ",
-      each(1, v.howtoView, "{{ howtoView }}", (a1, i1) => h(F, {key: i1}, f232(v, a1, i1))),
+      each(1, v.howtoView, "{{ howtoView }}", (a1, i1) => h(F, {key: i1}, f233(v, a1, i1))),
       "\n          "),
   "\n          ",
   h("h3", {key: 3, className: "pg-howto-modes"},
@@ -4504,7 +4509,7 @@ function f231(v) {
   "\n        "
   ];
 }
-function f232(v, a1, i1) {
+function f233(v, a1, i1) {
   return [
   "\n              ",
   h("li", {key: 1},
@@ -4517,7 +4522,7 @@ function f232(v, a1, i1) {
   "\n            "
   ];
 }
-function f233(v) {
+function f234(v) {
   return [
   "\n          ",
   h("p", {key: 1, className: "pg-group-entry", "data-testid": "group-entry-help"},
@@ -4535,7 +4540,7 @@ function f233(v) {
   "\n        "
   ];
 }
-function f234(v) {
+function f235(v) {
   return [
   "\n    ",
   h("div", {key: 1, className: "pg-modal-backdrop", onClick: v.onToggleGuildList, style: {position: "absolute", inset: "0", background: "rgba(44,53,37,.57)", backdropFilter: "blur(4px)", zIndex: "56", display: "flex", justifyContent: "flex-end", alignItems: "center", padding: "22px", animation: "gfade .2s ease"}},
@@ -4559,14 +4564,14 @@ function f234(v) {
         "\n        ",
         h("div", {key: 3, style: {flex: "1", minHeight: "0", overflowY: "auto", padding: "12px", display: "flex", flexDirection: "column", gap: "8px"}},
           "\n          ",
-          each(1, v.guildListView, "{{ guildListView }}", (a1, i1) => h(F, {key: i1}, f235(v, a1, i1))),
+          each(1, v.guildListView, "{{ guildListView }}", (a1, i1) => h(F, {key: i1}, f236(v, a1, i1))),
           "\n        "),
         "\n      "),
       "\n    "),
   "\n  "
   ];
 }
-function f235(v, a1, i1) {
+function f236(v, a1, i1) {
   return [
   "\n            ",
   h("div", {key: 1, role: "button", tabindex: "0", "aria-label": a1?.ariaLabel, "aria-disabled": a1?.ariaDisabled, onClick: a1?.onRowClick, onKeyDown: a1?.onRowKeyDown, style: css(a1?.rowStyle), className: "pg-hover-15"},
@@ -4582,25 +4587,25 @@ function f235(v, a1, i1) {
       "\n              ",
       h("div", {key: 7, style: {flex: "1", minWidth: "0"}},
         "\n                ",
-        h("div", {key: 1, style: {fontSize: "11px", fontWeight: "600", color: "#5A5240", lineHeight: "1.2"}},
+        h("div", {key: 1, style: {fontSize: "12px", fontWeight: "600", color: "#5A5240", lineHeight: "1.2"}},
           h(F, {key: 0}, "", hole(1, a1?.pair, "gd.pair"), "")),
         "\n                ",
         h("div", {key: 3, style: css(a1?.nameStyle)},
           h(F, {key: 0}, "", hole(1, a1?.name, "gd.name"), "")),
         "\n              "),
       "\n              ",
-      (a1?.found ? h(F, {key: 9}, f236(v, a1, i1)) : null),
+      (a1?.found ? h(F, {key: 9}, f237(v, a1, i1)) : null),
       "\n            "),
   "\n          "
   ];
 }
-function f236(v, a1, i1) {
+function f237(v, a1, i1) {
   return [
   h("svg", {key: 0, width: "16", height: "16", viewBox: "0 0 24 24", fill: "none", stroke: "#5E7E4A", "stroke-width": "2.6", "stroke-linecap": "round", "stroke-linejoin": "round", style: {flex: "none"}},
       h("path", {key: 0, d: "M20 6 9 17l-5-5"}))
   ];
 }
-function f237(v) {
+function f238(v) {
   return [
   "\n    ",
   h("div", {key: 1, className: "pg-modal-backdrop", onClick: v.onDismissGuild, style: {position: "absolute", inset: "0", background: "rgba(44,53,37,.61)", backdropFilter: "blur(5px)", display: "grid", placeItems: "center", zIndex: "58", padding: "20px", animation: "gfade .2s ease"}},
@@ -4626,7 +4631,7 @@ function f237(v) {
           "\n          ",
           h("div", {key: 3, style: {minWidth: "0"}},
             "\n            ",
-            h("div", {key: 1, style: {fontSize: "10px", fontWeight: "700", color: "#7A5D18", letterSpacing: ".12em", textTransform: "uppercase"}},
+            h("div", {key: 1, style: {fontSize: "11px", fontWeight: "700", color: "#7A5D18", letterSpacing: ".12em", textTransform: "uppercase"}},
               h(F, {key: 0}, "", hole(1, v.guildCard?.eyebrow, "guildCard.eyebrow"), "")),
             "\n            ",
             h("div", {key: 3, style: {fontFamily: "'Bricolage Grotesque',sans-serif", fontWeight: "800", fontSize: "19px", color: "#2C3525", lineHeight: "1.1"}},
@@ -4634,31 +4639,31 @@ function f237(v) {
             "\n          "),
           "\n        "),
         "\n        ",
-        h("div", {key: 5, style: {fontSize: "9.5px", fontWeight: "700", color: "#9A8F77", letterSpacing: ".09em", textTransform: "uppercase", marginBottom: "4px"}},
+        h("div", {key: 5, style: {fontSize: "10.5px", fontWeight: "700", color: "#9A8F77", letterSpacing: ".09em", textTransform: "uppercase", marginBottom: "4px"}},
           "What this pairing suggests"),
         "\n        ",
         h("p", {key: 7, style: {fontSize: "12px", lineHeight: "1.5", color: "#4A4334", margin: "0 0 10px"}},
           h(F, {key: 0}, "", hole(1, v.guildCard?.what, "guildCard.what"), "")),
         "\n        ",
-        h("div", {key: 9, style: {fontSize: "9.5px", fontWeight: "700", color: "#9A8F77", letterSpacing: ".09em", textTransform: "uppercase", marginBottom: "4px"}},
+        h("div", {key: 9, style: {fontSize: "10.5px", fontWeight: "700", color: "#9A8F77", letterSpacing: ".09em", textTransform: "uppercase", marginBottom: "4px"}},
           "Why it may help"),
         "\n        ",
         h("p", {key: 11, style: {fontSize: "12px", lineHeight: "1.5", color: "#4A4334", margin: "0 0 10px"}},
           h(F, {key: 0}, "", hole(1, v.guildCard?.why, "guildCard.why"), "")),
         "\n        ",
-        h("div", {key: 13, style: {fontSize: "9.5px", fontWeight: "700", color: "#9A8F77", letterSpacing: ".09em", textTransform: "uppercase", marginBottom: "4px"}},
+        h("div", {key: 13, style: {fontSize: "10.5px", fontWeight: "700", color: "#9A8F77", letterSpacing: ".09em", textTransform: "uppercase", marginBottom: "4px"}},
           "Who may benefit"),
         "\n        ",
         h("p", {key: 15, style: {fontSize: "12px", lineHeight: "1.5", color: "#4A4334", margin: "0 0 14px"}},
           h(F, {key: 0}, "", hole(1, v.guildCard?.who, "guildCard.who"), "")),
         "\n        ",
-        (v.guildCardFresh ? h(F, {key: 17}, f238(v)) : null),
+        (v.guildCardFresh ? h(F, {key: 17}, f239(v)) : null),
         "\n        ",
         h("div", {key: 19, style: {display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap"}},
           "\n          ",
-          (v.guildCard?.isReview ? h(F, {key: 1}, f239(v)) : null),
+          (v.guildCard?.isReview ? h(F, {key: 1}, f240(v)) : null),
           "\n          ",
-          (v.guildCardFresh ? h(F, {key: 3}, f240(v)) : null),
+          (v.guildCardFresh ? h(F, {key: 3}, f241(v)) : null),
           "\n          ",
           h("button", {key: 5, type: "button", onClick: v.onReplayGuildVoice, "aria-label": "Replay the garden voice for this design connection", style: {marginLeft: "auto", background: "#FFFDF6", border: "1px solid #D8CEB8", color: "#5E6F4E", fontWeight: "700", fontSize: "12px", padding: "9px 12px", borderRadius: "11px", cursor: "pointer", fontFamily: "inherit", whiteSpace: "nowrap", transition: "background .15s,border-color .15s"}, className: "pg-hover-16"},
             "↻ Garden voice"),
@@ -4671,7 +4676,7 @@ function f237(v) {
   "\n  "
   ];
 }
-function f238(v) {
+function f239(v) {
   return [
   "\n          ",
   h("div", {key: 1, className: "pg-guild-voice"},
@@ -4680,18 +4685,18 @@ function f238(v) {
   "\n        "
   ];
 }
-function f239(v) {
+function f240(v) {
   return [
   "\n            ",
-  h("span", {key: 1, style: {display: "inline-flex", alignItems: "center", gap: "4px", background: "#EAF1DC", color: "#4E6B3D", fontSize: "11px", fontWeight: "700", padding: "3px 10px", borderRadius: "14px"}},
+  h("span", {key: 1, style: {display: "inline-flex", alignItems: "center", gap: "4px", background: "#EAF1DC", color: "#4E6B3D", fontSize: "12px", fontWeight: "700", padding: "3px 10px", borderRadius: "14px"}},
       "✓ Active in your garden"),
   "\n          "
   ];
 }
-function f240(v) {
+function f241(v) {
   return [
   "\n            ",
-  h("span", {key: 1, style: {display: "inline-flex", alignItems: "center", gap: "4px", background: "#EAF1DC", color: "#4E6B3D", fontSize: "11px", fontWeight: "700", padding: "3px 10px", borderRadius: "14px"}},
+  h("span", {key: 1, style: {display: "inline-flex", alignItems: "center", gap: "4px", background: "#EAF1DC", color: "#4E6B3D", fontSize: "12px", fontWeight: "700", padding: "3px 10px", borderRadius: "14px"}},
       h(F, {key: 0}, "", hole(1, v.reuseIconGuild, "reuseIconGuild"), " +1 game share")),
   "\n          "
   ];

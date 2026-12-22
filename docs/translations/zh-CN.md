@@ -268,6 +268,8 @@ A second reading on 13 November 2026 compared the Chinese (Simplified) texts wit
 | `journey.challenge.voice` | Turn the season. Read what changed, then act with the whole system in mind. | 让季节向前转。读懂发生了什么变化，再从整个系统出发行动。 | journey |
 | `journey.complete.eyebrow` | Six acts woven together | 六个步骤交织成整体 | journey |
 | `journey.complete.label` | The garden is ready to reflect | 花园已经准备好回应你 | journey |
+| `journey.after.label` | The garden goes on | 花园继续生长 | journey |
+| `journey.after.why` | Your first year is behind you, and the garden keeps growing. The hint above the plot says what would help it most right now. | 你的第一年已经过去，花园仍在继续生长。地块上方的提示会告诉你，现在什么对它最有帮助。 | journey |
 | `journey.complete.why` | You have cared for soil, water, food, habitat, community and a changing season, and at least two neighbours stand in a close relationship. The ending is now yours to open. Design connections, counted above the plot, are special pairs you can keep discovering. | 你已经照料了土壤、水、收成、栖息地和社区，也经历了季节变化，并且至少有两个元素建立了近邻关系。现在，可以由你开启结尾。地块上方计数的“设计关联”是一些特别的组合，你可以继续发现它们。 | journey |
 | `journey.ready.eyebrow` | One last relationship | 最后一种关系 | journey |
 | `journey.ready.label` | Just one thing left: bring two elements together | 只剩一件事：让两个元素靠在一起 | journey |
