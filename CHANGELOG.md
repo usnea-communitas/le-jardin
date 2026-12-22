@@ -27,6 +27,7 @@ The garden now fills the window, its hidden half can be seen, its connections ar
 ### Fixed
 
 - In Safari the garden in space could fail to start when the browser would not hand over a picture drawn on the graphics card. It no longer asks for one.
+- Since v0.93.1 the garden in space skipped every other frame while the view was turning. It draws all of them again, and a journey counts them.
 - The leaves far away no longer have a dark rim.
 - The opening story does not say its title twice, and its text no longer runs under the arrows.
 - The active tab of the Garden Book stays readable under the pointer, and panels open at their beginning.
@@ -34,12 +35,6 @@ The garden now fills the window, its hidden half can be seen, its connections ar
 ### Under the hood
 
 - CI is joined by a check in real Safari, on a Mac and on an iPhone in Apple's simulator (`.github/workflows/safari.yml`): it plays three looks, measures the pace and counts the colours of the picture.
-
-## v0.93.2 — 2026-12-22 — every frame counts
-
-### Fixed
-
-- Since v0.93.1 the garden in space skipped every other frame while the view was turning. It draws all of them again, and a journey now counts them.
 
 ## v0.93.1 — 2026-12-22 — the garden keeps its space
 
