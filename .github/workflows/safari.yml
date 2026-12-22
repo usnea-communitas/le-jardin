@@ -1,0 +1,37 @@
+name: Safari
+
+# The garden in space in real Safari, on an iPhone in Apple's simulator and on
+# the Mac (scripts/safari-garden.mjs). It runs only when the world changes; the
+# pictures of every look are kept with the run.
+on:
+  pull_request:
+    paths: ["world/**", "game.world.js", "scripts/safari-*", ".github/workflows/safari.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: safari-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  garden:
+    name: The garden in space on ${{ matrix.where }}
+    runs-on: macos-15
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        where: [iphone, mac]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node scripts/safari-garden.mjs ${{ matrix.where }} safari-pictures
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: safari-${{ matrix.where }}
+          path: safari-pictures

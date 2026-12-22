@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<!-- Plays the game in a frame and tells scripts/safari-garden.mjs what it sees. Never deployed (.vercelignore). -->
+<html lang="en"><head><meta charset="utf-8"><title>Le Jardin in Safari</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>html,body{margin:0;height:100%;background:#25331f;overflow:hidden}iframe{border:0;display:block;width:100%;height:100dvh}</style></head>
+<body><script>
+const say = report => fetch("/__report", { method: "POST", body: JSON.stringify(report) });
+const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+const errors = [];
+(async () => {
+  try {
+    const { save, looks, query } = await (await fetch("/__scene")).json();
+    localStorage.setItem("permagarden_v2", JSON.stringify(save));
+    localStorage.setItem("pg_world_v1", JSON.stringify({ been: true, light: "day" }));
+    const frame = document.createElement("iframe");
+    frame.src = "/" + query;
+    document.body.append(frame);
+    const page = frame.contentWindow, started = performance.now();
+    await new Promise(resolve => { frame.onload = resolve; });
+    page.addEventListener("error", event => errors.push(String(event.message)));
+    const warn = page.console.warn;
+    page.console.warn = (...parts) => { errors.push(parts.map(String).join(" ")); warn.apply(page.console, parts); };
+    let app = null;
+    for (let i = 0; i < 400; i++) { app = page.__PERMAGARDEN_APP__; if (app && app.worldOn && app.worldOn()) break; await wait(200); }
+    const world = app && app._world && app._world.stage && app._world.stage.world;
+    const about = { agent: navigator.userAgent, inSpace: !!world, status: app && app._world && app._world.status, seconds: Math.round((performance.now() - started) / 100) / 10, ratio: devicePixelRatio, window: [innerWidth, innerHeight] };
+    if (!world) return await say({ name: "no-world", ...about, errors, last: true });
+    const gl = world.renderer.getContext(), info = gl.getExtension("WEBGL_debug_renderer_info");
+    about.card = gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER);
+    for (const look of looks) {
+      await new Promise(resolve => app.setState(look.state, resolve));
+      if (look.light) world.update({ hour: look.light });
+      if (look.run) await new page.Function("app", "world", "wait", "return (async()=>{" + look.run + "})()")(app, world, wait);
+      await wait(2500);
+      const gaps = []; let last = 0;
+      await new Promise(resolve => { const tick = now => { if (last) gaps.push(now - last); last = now; world.touch && world.touch(); world.active = world.time + 1; gaps.length < 90 ? page.requestAnimationFrame(tick) : resolve(); }; page.requestAnimationFrame(tick); });
+      gaps.sort((a, b) => a - b);
+      const canvas = world.renderer.domElement;
+      await say({ name: look.name, ...about, middle: Math.round(gaps[45] * 10) / 10, slowest: Math.round(gaps[88] * 10) / 10, scale: world.scale || 1, canvas: [canvas.width, canvas.height], calls: world.renderer.info.render.calls, triangles: world.renderer.info.render.triangles, errors });
+    }
+    await say({ name: "end", last: true, errors });
+  } catch (error) { await say({ name: "broken", error: String(error && error.stack || error), errors, last: true }); }
+})();
+</script></body></html>
