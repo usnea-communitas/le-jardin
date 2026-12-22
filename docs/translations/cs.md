@@ -1852,3 +1852,16 @@ A second reading on 13 November 2026 compared the Czech texts with the English s
 | `groupEntry.workshop` | Open workshop mode | Otevřít režim workshopu | groupEntry |
 | `groupEntry.guide` | Facilitator guide (PDF) | Průvodce pro facilitátory (PDF) | groupEntry |
 | `intro.keepGarden` | Your garden is kept in this browser. To keep it safe or play on another device, save it as a file with Garden file in the header or the menu. | Tvoje zahrada je uložená v tomto prohlížeči. Aby se neztratila nebo aby se dalo hrát i jinde, ulož si ji do souboru přes Zahradu v souboru v záhlaví nebo v nabídce. | intro |
+| `world.tools` | Look around the garden | Rozhlédnout se po zahradě | world |
+| `world.near` | Come closer | Přijít blíž | world |
+| `world.far` | Step back | Poodstoupit | world |
+| `world.home` | See the whole garden | Vidět celou zahradu | world |
+| `world.walk` | Walk into the garden | Vejít do zahrady | world |
+| `world.above` | Look from above again | Podívat se zase shora | world |
+| `world.light` | Light: {light} | Světlo: {light} | world |
+| `world.light.auto` | by your clock | podle vašich hodin | world |
+| `world.light.day` | day | den | world |
+| `world.light.golden` | evening sun | večerní slunce | world |
+| `world.light.night` | night | noc | world |
+| `world.flat` | The garden in space | Zahrada v prostoru | world |
+| `world.keys` | Arrow keys turn the view, plus and minus bring it closer or farther, zero shows the whole garden. | Šipky otáčejí pohled, plus a minus ho přibližují a vzdalují, nula ukáže celou zahradu. | world |

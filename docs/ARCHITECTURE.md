@@ -24,6 +24,26 @@ The template is HTML with a few additions, which the build reads ([`scripts/temp
 | `sc-camel-on-click="{{ onSave }}"` | An attribute name with capitals, which HTML would lower: `sc-camel-on-click` is `onClick`, `sc-camel-view-box` is `viewBox`. `class` is `className` and `for` is `htmlFor`. |
 | `style-hover="color:#5E7E4A"` | Styles for `:hover`: the element gets a class and `game.css` the rule. |
 
+## The spatial garden
+
+The plot is a place seen from above that one can turn, come closer to and walk into. [`world/`](../world/) draws it with three.js; the build joins it into one script, `game.world.js`, which the game fetches only when a garden is on the screen, so the first visit does not grow. The world decides nothing and speaks nothing: the game hands it a plain model (season, elements with their places and stages, relationships, wild neighbours, what can be picked up) and it draws that. Every shape and texture is made by code; no model or picture is downloaded.
+
+| File | Holds |
+| --- | --- |
+| `index.js` | The stage: when the world moves and when it rests, gestures, keys, the light, photographs for the album and the closing scene |
+| `world.js` | The scene: building it in small steps, growing and moving elements, seasons, the marks the game's buttons follow, quality |
+| `camera.js` | Looking from above, walking, the first flight |
+| `core.js`, `atlas.js`, `kit.js` | Measures, the shared material (season, snow, wind, haze), drawn textures, building shapes |
+| `elements.js`, `plants.js`, `ground.js`, `critters.js` | What stands and lives in the garden |
+| `village.js`, `sky.js`, `effects.js` | Menet and its hills, the hours of the day, water, glass, relationships as threads, rain, snow, lamps |
+
+What keeps it honest:
+
+- **The game's own buttons stay.** Every element, harvest and visitor is the same button as on the painted plot. An element with `data-gx` and `data-gy` (percent of the plot) is moved each time the camera moves, so a mouse, a finger, a keyboard and a screen reader meet the same garden. `plotPoint()` turns a point of the screen into a place of the plot in either picture.
+- **The painted plot is always there.** It is shown while the world is being built, without WebGL 2, when the browser would paint on the processor, when `game.world.js` does not arrive, when the browser asks to save data, and when the player chooses it (remembered in `pg_world_v1` with the light). A device that stays too slow at the softest picture goes back to it by itself.
+- **It rests.** Nothing is drawn under a dialog, in a hidden tab or after a minute without a touch or a key; a quiet garden draws thirty pictures a second at most. With reduced motion only what changed is drawn again, and the camera arrives at once.
+- `?garden=3d` asks for the world even without a graphics card, `?garden=2d` for the painted plot. [`scripts/e2e-spatial-garden.mjs`](../scripts/e2e-spatial-garden.mjs) plays both.
+
 ## Rules decide, the game speaks
 
 The rules of the game live in six modules:

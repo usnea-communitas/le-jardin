@@ -1859,3 +1859,16 @@ A second reading on 13 November 2026 compared the Russian texts with the English
 | `groupEntry.workshop` | Open workshop mode | Открыть режим занятия | groupEntry |
 | `groupEntry.guide` | Facilitator guide (PDF) | Руководство для ведущего (PDF) | groupEntry |
 | `intro.keepGarden` | Your garden is kept in this browser. To keep it safe or play on another device, save it as a file with Garden file in the header or the menu. | Твой сад хранится в этом браузере. Чтобы не потерять его или играть на другом устройстве, сохрани его в файл через «Файл сада» в шапке или в меню. | intro |
+| `world.tools` | Look around the garden | Осмотреться в саду | world |
+| `world.near` | Come closer | Подойти ближе | world |
+| `world.far` | Step back | Отойти | world |
+| `world.home` | See the whole garden | Увидеть весь сад | world |
+| `world.walk` | Walk into the garden | Войти в сад | world |
+| `world.above` | Look from above again | Снова посмотреть сверху | world |
+| `world.light` | Light: {light} | Свет: {light} | world |
+| `world.light.auto` | by your clock | по вашим часам | world |
+| `world.light.day` | day | день | world |
+| `world.light.golden` | evening sun | вечернее солнце | world |
+| `world.light.night` | night | ночь | world |
+| `world.flat` | The garden in space | Сад в пространстве | world |
+| `world.keys` | Arrow keys turn the view, plus and minus bring it closer or farther, zero shows the whole garden. | Стрелки поворачивают вид, плюс и минус приближают или отдаляют его, ноль показывает весь сад. | world |

@@ -1597,6 +1597,65 @@ html:lang(zh-CN) .pg-living-lesson-voice{font-family:"Songti SC","Noto Serif SC"
 html:lang(zh-CN) .pg-game-shell [style*="text-transform:uppercase"]{letter-spacing:.05em!important}
 @media(max-width:1180px){.pg-header-audio-language{display:none}}
 @media(max-width:950px){.pg-header-language{display:none}.pg-language-control select{max-width:145px}}
+
+/* ===== The spatial garden (world/): the plot is a window into it, the game's own buttons follow the things they stand for ===== */
+.pg-world-canvas{display:none}
+.pg-plot.is-3d{background:#aebfc4!important;cursor:grab;touch-action:none;overflow:hidden}
+.pg-plot.is-3d.is-turning,.pg-plot.is-3d.is-turning *{cursor:grabbing!important}
+.pg-plot.is-3d.is-planting{cursor:crosshair}
+/* with something in the hand the pointer means the ground, where the element already shows itself */
+.pg-plot.is-3d.is-planting [data-drag-id],.pg-plot.is-3d.is-planting [data-drag-id] *{pointer-events:none!important}
+.pg-plot.is-3d .pg-world-canvas{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:0;animation:pgWorldIn .9s ease both}
+@keyframes pgWorldIn{from{opacity:0}to{opacity:1}}
+.pg-plot.is-3d .pg-flat{display:none!important}
+.pg-plot.is-3d [data-gx]{left:0!important;top:0!important;transform:translate(var(--sx,-999px),var(--sy,-999px)) translate(-50%,-50%)!important;z-index:var(--zi,5)!important}
+.pg-plot.is-3d [data-gx][data-away]{visibility:hidden}
+.pg-plot.is-3d [data-drag-id]{transform:translate(var(--sx,-999px),var(--sy,-999px)) translate(-50%,calc(-1*max(34px,var(--sh,60px))))!important;min-width:40px}
+.pg-plot.is-3d [data-drag-id].is-top{z-index:86!important}
+.pg-plot.is-3d .pg-token-art{width:max(40px,var(--sw,60px))!important;height:max(34px,var(--sh,60px))!important;opacity:0;animation:none!important;filter:none!important;transform:none!important}
+.pg-plot.is-3d [data-drag-id]:focus-visible{outline:3px solid #FFF3CC;outline-offset:2px;border-radius:14px;box-shadow:0 0 0 5px rgba(40,45,20,.55)}
+.pg-plot.is-3d .pg-seed-menu{left:50%!important;right:auto!important;top:auto!important;bottom:calc(100% + 5px)!important;transform:translateX(calc(-50% + var(--hx,0px)))!important;max-height:max(120px,calc(var(--sy,300px) - var(--sh,60px) - 16px))!important;animation:none!important}
+.pg-plot.is-3d .pg-token-name{position:relative;pointer-events:none;background:rgba(255,252,243,.96)!important}
+@media (hover:hover){.pg-plot.is-3d:not(.is-turning) [data-drag-id]:hover .pg-token-name{display:block!important}}
+.pg-plot.is-3d .pg-cherry-cluster,.pg-plot.is-3d .pg-prop{width:max(44px,var(--sw,44px))!important;height:max(44px,var(--sh,44px))!important;padding:0!important;filter:none!important;animation:none!important;border-radius:50%;background:none!important;box-shadow:none!important}
+.pg-plot.is-3d .pg-prop{transform:translate(var(--sx,-999px),var(--sy,-999px)) translate(-50%,-64%)!important}
+.pg-plot.is-3d .pg-cherry-cluster:before{display:none}
+.pg-plot.is-3d .pg-cherry-cluster>*,.pg-plot.is-3d .pg-prop>*{opacity:0}
+/* a small light on what is ready to be picked up; the ring comes with the pointer or the focus */
+.pg-plot.is-3d .pg-cherry-cluster:after,.pg-plot.is-3d .pg-prop:after{content:"";position:absolute;left:50%;top:50%;width:13px;height:13px;margin:-6.5px;border-radius:50%;background:radial-gradient(circle,#FFFDF0 22%,rgba(255,226,140,.75) 42%,rgba(255,214,120,0) 72%);box-shadow:0 0 0 1.5px rgba(255,250,228,.9),0 0 10px 3px rgba(255,206,96,.6)}
+.pg-plot.is-3d .pg-cherry-cluster:hover:after,.pg-plot.is-3d .pg-prop:hover:after,.pg-plot.is-3d .pg-cherry-cluster:focus-visible:after,.pg-plot.is-3d .pg-prop:focus-visible:after{width:34px;height:34px;margin:-17px;background:rgba(255,240,190,.22)}
+@media (prefers-reduced-motion:no-preference){.pg-plot.is-3d .pg-cherry-cluster:after,.pg-plot.is-3d .pg-prop:after{transition:width .2s,height .2s,margin .2s;animation:pgWorldCall 2.6s ease-in-out infinite}}
+@keyframes pgWorldCall{50%{box-shadow:0 0 0 5px rgba(255,250,228,.3),0 0 14px 6px rgba(255,206,96,.45)}}
+.pg-plot.is-3d .pg-critter>div{opacity:0}
+.pg-plot.is-3d .pg-critter{animation:none!important;width:30px!important;height:30px!important}
+.pg-world-tools{position:absolute;right:20px;bottom:22px;z-index:71;display:flex;flex-direction:column;gap:1px;padding:4px;border-radius:15px;background:rgba(255,251,240,.93);border:1px solid rgba(104,80,45,.28);box-shadow:0 14px 30px -16px rgba(20,30,14,.8)}
+.pg-world-tools button{display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:11px;background:transparent;color:#3F5236;cursor:pointer}
+.pg-world-tools button:hover{background:#E9EFDB}
+.pg-world-tools button[aria-pressed="true"]{background:#4E6E3C;color:#FFFCF0}
+.pg-world-tools button:focus-visible{outline:3px solid #7A5D18;outline-offset:1px}
+.pg-world-tools svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pg-world-tools.is-flat{bottom:22px}
+.pg-map-viewport:has(.is-3d) .pg-garden-whisper{max-width:calc(100% - 130px)}
+@media (pointer:coarse){.pg-world-tools button{width:44px;height:44px}.pg-world-zoom{display:none!important}}
+@container (max-height:300px){.pg-world-tools{flex-direction:row}}
+/* on a tablet and a phone the garden fills the whole window; words lie over its sky and its foreground */
+.pg-map-viewport>.pg-plot.is-3d{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;aspect-ratio:auto!important;border-radius:0!important;box-shadow:none!important}
+@media (min-width:1180px){.pg-map-viewport>.pg-plot.is-3d{inset:0 11px 11px!important;width:auto!important;height:auto!important;border-radius:14px!important;box-shadow:0 14px 34px -22px rgba(5,12,6,.9),0 0 0 1px rgba(80,62,34,.3)!important}}
+@media (max-width:1179px){.pg-map-viewport:has(.is-3d)>.pg-world-tools{right:10px;bottom:10px}}
+/* the closing scene and the album show the same garden */
+.pg-gp-film{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* the closing scene in space: the player's own garden is the whole screen, the words stand beside it */
+.pg-finale-space .pg-finale-shade{display:none}
+.pg-finale-space .pg-finale-sheet{align-self:end;justify-self:start;max-width:min(420px,100%);padding:0;background:none;box-shadow:none;animation:none!important;transform:none!important}
+.pg-finale-space .pg-finale-sheet .pg-gp{position:fixed;inset:0;aspect-ratio:auto;border-radius:0;z-index:-1;box-shadow:none}
+.pg-finale-space .pg-gp:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,20,12,0) 34%,rgba(12,20,12,.72) 66%,rgba(12,20,12,.86)),linear-gradient(180deg,rgba(12,20,12,.12),rgba(12,20,12,0) 30%)}
+.pg-finale-space .pg-finale-body{width:min(1500px,100%);min-height:100%;z-index:0}
+.pg-finale-space figcaption{padding:13px 17px 14px;border-radius:14px;color:#4A4334;background:rgba(255,251,241,.93);box-shadow:0 22px 50px -26px rgba(5,10,4,.95)}
+@media (max-width:1000px) and (min-height:600px){
+  .pg-finale-space .pg-finale-sheet{display:flex;align-items:flex-end;min-height:46vh;max-width:none}
+  .pg-finale-space .pg-gp:after{background:linear-gradient(180deg,rgba(12,20,12,.66),rgba(12,20,12,0) 22%,rgba(12,20,12,0) 46%,rgba(12,20,12,.8) 72%,rgba(12,20,12,.9))}
+}
+.pg-gp-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 /* the template's style-hover attributes (scripts/template-compiler.mjs) */
 .pg-hover-0:hover{border-color:#5E7E4A;color:#5E7E4A}
 .pg-hover-1:hover{border-color:#B5613A;color:#B5613A}

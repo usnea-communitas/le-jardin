@@ -1820,3 +1820,16 @@ A second reading on 13 November 2026 compared the Chinese (Simplified) texts wit
 | `groupEntry.workshop` | Open workshop mode | 打开工作坊模式 | groupEntry |
 | `groupEntry.guide` | Facilitator guide (PDF) | 引导者指南（PDF） | groupEntry |
 | `intro.keepGarden` | Your garden is kept in this browser. To keep it safe or play on another device, save it as a file with Garden file in the header or the menu. | 你的花园保存在这个浏览器里。为了不丢失或在别的设备上玩，可以通过页眉或菜单里的“花园文件”把它存成文件。 | intro |
+| `world.tools` | Look around the garden | 环顾花园 | world |
+| `world.near` | Come closer | 走近一点 | world |
+| `world.far` | Step back | 退后一点 | world |
+| `world.home` | See the whole garden | 查看整个花园 | world |
+| `world.walk` | Walk into the garden | 走进花园 | world |
+| `world.above` | Look from above again | 重新从上方看 | world |
+| `world.light` | Light: {light} | 光线：{light} | world |
+| `world.light.auto` | by your clock | 跟随你的时钟 | world |
+| `world.light.day` | day | 白天 | world |
+| `world.light.golden` | evening sun | 傍晚阳光 | world |
+| `world.light.night` | night | 夜晚 | world |
+| `world.flat` | The garden in space | 立体花园 | world |
+| `world.keys` | Arrow keys turn the view, plus and minus bring it closer or farther, zero shows the whole garden. | 方向键转动视角，加号和减号拉近或拉远，零显示整个花园。 | world |

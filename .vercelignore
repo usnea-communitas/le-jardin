@@ -15,6 +15,7 @@ v*-audit-*.png
 *.md
 Permaculture Garden v2.dc.html
 scripts
+world
 
 # Impeccable design skill and agent config: tooling only, never deployed
 .claude/

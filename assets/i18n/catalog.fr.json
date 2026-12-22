@@ -1839,7 +1839,20 @@
     "groupEntry.text": "En mode atelier, un groupe peut commencer à n’importe quel acte, et son jardin reste séparé de la partie personnelle de chacun.",
     "groupEntry.workshop": "Ouvrir le mode atelier",
     "groupEntry.guide": "Guide pour l’animation (PDF)",
-    "intro.keepGarden": "Ton jardin est gardé dans ce navigateur. Pour le mettre en sécurité ou jouer sur un autre appareil, enregistre-le dans un fichier avec Fichier du jardin, dans l’en-tête ou le menu."
+    "intro.keepGarden": "Ton jardin est gardé dans ce navigateur. Pour le mettre en sécurité ou jouer sur un autre appareil, enregistre-le dans un fichier avec Fichier du jardin, dans l’en-tête ou le menu.",
+    "world.tools": "Regarder autour du jardin",
+    "world.near": "S’approcher",
+    "world.far": "Reculer",
+    "world.home": "Voir tout le jardin",
+    "world.walk": "Entrer dans le jardin",
+    "world.above": "Regarder de nouveau d’en haut",
+    "world.light": "Lumière : {light}",
+    "world.light.auto": "selon votre horloge",
+    "world.light.day": "jour",
+    "world.light.golden": "soleil du soir",
+    "world.light.night": "nuit",
+    "world.flat": "Le jardin en relief",
+    "world.keys": "Les flèches tournent la vue, plus et moins l’approchent ou l’éloignent, zéro montre tout le jardin."
   },
   "templates": {
     "common.count.entries": "Entrées : {count}",

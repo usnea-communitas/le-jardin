@@ -1831,3 +1831,16 @@ A second reading on 13 November 2026 compared the German texts with the English 
 | `groupEntry.workshop` | Open workshop mode | Workshop-Modus öffnen | groupEntry |
 | `groupEntry.guide` | Facilitator guide (PDF) | Leitfaden für die Moderation (PDF) | groupEntry |
 | `intro.keepGarden` | Your garden is kept in this browser. To keep it safe or play on another device, save it as a file with Garden file in the header or the menu. | Dein Garten wird in diesem Browser gespeichert. Damit er sicher ist oder du auf einem anderen Gerät spielen kannst, speichere ihn mit Gartendatei in der Kopfzeile oder im Menü als Datei. | intro |
+| `world.tools` | Look around the garden | Im Garten umsehen | world |
+| `world.near` | Come closer | Näher kommen | world |
+| `world.far` | Step back | Zurücktreten | world |
+| `world.home` | See the whole garden | Den ganzen Garten sehen | world |
+| `world.walk` | Walk into the garden | In den Garten gehen | world |
+| `world.above` | Look from above again | Wieder von oben schauen | world |
+| `world.light` | Light: {light} | Licht: {light} | world |
+| `world.light.auto` | by your clock | nach Ihrer Uhr | world |
+| `world.light.day` | day | Tag | world |
+| `world.light.golden` | evening sun | Abendsonne | world |
+| `world.light.night` | night | Nacht | world |
+| `world.flat` | The garden in space | Der Garten im Raum | world |
+| `world.keys` | Arrow keys turn the view, plus and minus bring it closer or farther, zero shows the whole garden. | Pfeiltasten drehen die Ansicht, Plus und Minus holen sie näher oder weiter weg, Null zeigt den ganzen Garten. | world |

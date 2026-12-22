@@ -1839,7 +1839,20 @@
     "groupEntry.text": "Im Workshop-Modus kann eine Gruppe bei jeder Handlung beginnen, und ihr Garten bleibt getrennt von jedem eigenen Spiel.",
     "groupEntry.workshop": "Workshop-Modus öffnen",
     "groupEntry.guide": "Leitfaden für die Moderation (PDF)",
-    "intro.keepGarden": "Dein Garten wird in diesem Browser gespeichert. Damit er sicher ist oder du auf einem anderen Gerät spielen kannst, speichere ihn mit Gartendatei in der Kopfzeile oder im Menü als Datei."
+    "intro.keepGarden": "Dein Garten wird in diesem Browser gespeichert. Damit er sicher ist oder du auf einem anderen Gerät spielen kannst, speichere ihn mit Gartendatei in der Kopfzeile oder im Menü als Datei.",
+    "world.tools": "Im Garten umsehen",
+    "world.near": "Näher kommen",
+    "world.far": "Zurücktreten",
+    "world.home": "Den ganzen Garten sehen",
+    "world.walk": "In den Garten gehen",
+    "world.above": "Wieder von oben schauen",
+    "world.light": "Licht: {light}",
+    "world.light.auto": "nach Ihrer Uhr",
+    "world.light.day": "Tag",
+    "world.light.golden": "Abendsonne",
+    "world.light.night": "Nacht",
+    "world.flat": "Der Garten im Raum",
+    "world.keys": "Pfeiltasten drehen die Ansicht, Plus und Minus holen sie näher oder weiter weg, Null zeigt den ganzen Garten."
   },
   "templates": {
     "common.count.entries": "{count} Einträge",

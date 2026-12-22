@@ -1861,7 +1861,20 @@
     "groupEntry.text": "W trybie warsztatów grupa może zacząć od dowolnego działania, a jej ogród jest oddzielony od własnej gry każdej osoby.",
     "groupEntry.workshop": "Otwórz tryb warsztatów",
     "groupEntry.guide": "Przewodnik dla osoby prowadzącej (PDF)",
-    "intro.keepGarden": "Twój ogród jest zapisany w tej przeglądarce. Żeby go nie stracić albo grać na innym urządzeniu, zapisz go w pliku przez Plik ogrodu w nagłówku lub w menu."
+    "intro.keepGarden": "Twój ogród jest zapisany w tej przeglądarce. Żeby go nie stracić albo grać na innym urządzeniu, zapisz go w pliku przez Plik ogrodu w nagłówku lub w menu.",
+    "world.tools": "Rozejrzeć się po ogrodzie",
+    "world.near": "Podejść bliżej",
+    "world.far": "Cofnąć się",
+    "world.home": "Zobaczyć cały ogród",
+    "world.walk": "Wejść do ogrodu",
+    "world.above": "Znów spojrzeć z góry",
+    "world.light": "Światło: {light}",
+    "world.light.auto": "według twojego zegara",
+    "world.light.day": "dzień",
+    "world.light.golden": "wieczorne słońce",
+    "world.light.night": "noc",
+    "world.flat": "Ogród w przestrzeni",
+    "world.keys": "Strzałki obracają widok, plus i minus przybliżają go lub oddalają, zero pokazuje cały ogród."
   },
   "templates": {
     "common.count.entries": "Liczba wpisów: {count}",
