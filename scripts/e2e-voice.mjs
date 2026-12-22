@@ -172,14 +172,17 @@ try {
     await context.close();
   }
 
-  // The French story on a phone: the subtitle of every scene is the spoken text.
+  // The French story on a phone: the heading and subtitle of every scene are the spoken text.
   {
     const { context, page } = await open("fr", { width: 390, height: 844 });
     await page.locator(".pg-story-primary").first().click();
     for (let scene = 0; scene < 7; scene += 1) {
       await page.evaluate(index => window.__PERMAGARDEN_APP__.goStory(index), scene);
-      const caption = (await page.locator(".pg-story-caption p").first().textContent()).trim();
+      const text = (await page.locator(".pg-story-caption p").first().textContent()).trim();
+      const heading = (await page.locator(".pg-story-caption h2").first().textContent()).trim();
       const spoken = manifests.fr.cues.find(cue => cue.id === `story-0${scene + 1}`).caption;
+      // when the voice opens with the title, its first sentence is the heading
+      const caption = text !== spoken && spoken.startsWith(heading) ? `${heading} ${text}` : text;
       check(caption === spoken, `fr phone: scene ${scene + 1} shows what the voice says`, { caption, spoken });
     }
     await page.evaluate(() => window.__PERMAGARDEN_APP__.stopAllAudio());

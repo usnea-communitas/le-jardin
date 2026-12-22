@@ -2276,6 +2276,7 @@ class Component extends DCLogic {
   i18nText(key,fallback,vars=null){
     const i18n=this.i18n();return i18n?i18n.t(key,vars,fallback):fallback;
   }
+  i18nPart(text){const i18n=this.i18n();return i18n&&typeof i18n.alreadyTranslated==='function'?i18n.alreadyTranslated(text):text;}
   i18nValue(value){
     const i18n=this.i18n();return i18n?i18n.translateValue(value):value;
   }
@@ -5652,9 +5653,9 @@ class Component extends DCLogic {
     const storyDrift=[[-.7,-.35],[.6,-.5],[-.45,.45],[.55,.25],[-.4,-.3],[.45,-.15],[0,-.35]];
     // the voice sometimes opens with the title: its first sentence then stands as the heading, once
     const storyWords=(()=>{
-      const title=this.i18nValue(storyDef.title||''),caption=this.i18nValue(storyDef.caption||''),cut=caption.search(/[.!?…]\s/),first=cut>0?caption.slice(0,cut+1):'';
+      const title=this.i18nValue(storyDef.title||''),caption=this.i18nValue(storyDef.caption||''),cut=caption.search(/[.!?]\s/),first=cut>0?caption.slice(0,cut+1):'';
       const start=text=>text.toLocaleLowerCase().split(/\s+/).slice(0,2).join(' ').replace(/[^\p{L}\s]/gu,'');
-      return first&&start(first)===start(title)?{title:first,caption:caption.slice(cut+1).trim()}:{title:storyDef.title,caption:storyDef.caption};
+      return first&&start(first)===start(title)?{title:this.i18nPart(first),caption:this.i18nPart(caption.slice(cut+1).trim())}:{title:storyDef.title,caption:storyDef.caption};
     })();
     const storyCaptionSides=['left','right','right','left','left','right','left'];
     const transparentStoryFrame='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==';

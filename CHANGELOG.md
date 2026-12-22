@@ -26,7 +26,7 @@ The garden now fills the window, its hidden half can be seen, its connections ar
 
 ### Fixed
 
-- In Safari on a Mac the garden in space could fail to start.
+- In Safari the garden in space could fail to start when the browser would not hand over a picture drawn on the graphics card. It no longer asks for one.
 - The leaves far away no longer have a dark rim.
 - The opening story does not say its title twice, and its text no longer runs under the arrows.
 - The active tab of the Garden Book stays readable under the pointer, and panels open at their beginning.

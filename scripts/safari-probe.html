@@ -38,6 +38,18 @@ const errors = [];
       for (let i = 0; i < px.length; i += 148) seen.add((px[i] >> 3) * 1024 + (px[i + 1] >> 3) * 32 + (px[i + 2] >> 3));
       return seen.size;
     };
+    // from the numbers and a canvas on the processor: handing a picture over from the
+    // graphics card to a 2D canvas hangs the virtual Mac
+    const photograph = () => {
+      world.renderer.render(world.scene, world.view.camera);
+      const w = gl.drawingBufferWidth, h = gl.drawingBufferHeight, px = new page.Uint8Array(w * h * 4), sheet = document.createElement("canvas");
+      gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, px);
+      sheet.width = w; sheet.height = h;
+      const paper = sheet.getContext("2d", { willReadFrequently: true }), image = paper.createImageData(w, h);
+      for (let y = 0; y < h; y++) image.data.set(px.subarray((h - 1 - y) * w * 4, (h - y) * w * 4), y * w * 4);
+      paper.putImageData(image, 0, 0);
+      return sheet.toDataURL("image/jpeg", 0.7).split(",")[1];
+    };
     for (const look of looks) {
       await new Promise(resolve => app.setState(look.state, resolve));
       if (look.light) world.update({ hour: look.light });
@@ -64,8 +76,7 @@ const errors = [];
       }
       // the picture itself: a virtual Mac does not show WebGL in its window (a plain
       // square stays invisible there too), so a photograph of the screen is not enough
-      world.renderer.render(world.scene, world.view.camera);
-      const drawn = world.renderer.domElement.toDataURL("image/jpeg", 0.7).split(",")[1];
+      const drawn = photograph();
       await say({ name: look.name, drawn, ...about, colours: many, middle: Math.round(gaps[45] * 10) / 10, slowest: Math.round(gaps[88] * 10) / 10, scale: world.scale || 1, canvas: [canvas.width, canvas.height], calls: world.renderer.info.render.calls, triangles: world.renderer.info.render.triangles, errors });
     }
     await say({ name: "end", last: true, errors });

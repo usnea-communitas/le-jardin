@@ -1,9 +1,9 @@
 {
-  "version": "c96ee753a8a39357",
+  "version": "1b1ca5a425b738e9",
   "files": {
     "index.html": [13026,"450754d9e4f5265b"],
     "game.template.js": [250497,"37b45bf09af04a2d"],
-    "game.logic.js": [557441,"742b28730dc4cfbd"],
+    "game.logic.js": [557600,"12aee3399bcea595"],
     "game.css": [169562,"02059510884e3ec3"],
     "game.world.js": [703770,"62a5276167b05e9b"],
     "manifest.webmanifest": [761,"b7d51a0f09c5bd46"],
@@ -13,7 +13,7 @@
     "lib/community-table.js": [7394,"8cd30f1e2ef8bc44"],
     "lib/economy.js": [11878,"0f01dfe2f13c033d"],
     "lib/garden-file.js": [3669,"4284c50d6a0e39bc"],
-    "lib/i18n.js": [33690,"03389c5d55527146"],
+    "lib/i18n.js": [33811,"ad6e91630e89801f"],
     "lib/living-lesson.js": [22622,"94ec32fb2b4591b2"],
     "lib/offline.js": [12963,"7da93056f2ec6b97"],
     "lib/relationships.js": [7239,"2c7c02d64508e2fa"],
