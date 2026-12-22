@@ -21,6 +21,8 @@ const errors = [];
     page.addEventListener("error", event => errors.push(String(event.message)));
     const warn = page.console.warn;
     page.console.warn = (...parts) => { errors.push(parts.map(part => part && part.stack ? String(part) + " @ " + String(part.stack).replace(/\s+/g, " ").slice(0, 900) : String(part)).join(" ")); warn.apply(page.console, parts); };
+    const shout = page.console.error;
+    page.console.error = (...parts) => { errors.push(parts.map(part => part && part.stack ? String(part) + " @ " + String(part.stack).replace(/\s+/g, " ").slice(0, 900) : String(part)).join(" ").slice(0, 3000)); shout.apply(page.console, parts); };
     let app = null;
     for (let i = 0; i < 400; i++) { app = page.__PERMAGARDEN_APP__; if (app && app.worldOn && app.worldOn()) break; await wait(200); }
     const world = app && app._world && app._world.stage && app._world.stage.world;
@@ -28,6 +30,14 @@ const errors = [];
     if (!world) return await say({ name: "no-world", ...about, errors, last: true });
     const gl = world.renderer.getContext(), info = gl.getExtension("WEBGL_debug_renderer_info");
     about.card = gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER);
+    // how many colours the picture has: a garden has hundreds, an empty window one
+    const colours = () => {
+      world.renderer.render(world.scene, world.view.camera);
+      const w = gl.drawingBufferWidth, h = gl.drawingBufferHeight, px = new page.Uint8Array(w * h * 4), seen = new Set();
+      gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, px);
+      for (let i = 0; i < px.length; i += 148) seen.add((px[i] >> 3) * 1024 + (px[i + 1] >> 3) * 32 + (px[i + 2] >> 3));
+      return seen.size;
+    };
     for (const look of looks) {
       await new Promise(resolve => app.setState(look.state, resolve));
       if (look.light) world.update({ hour: look.light });
@@ -37,7 +47,22 @@ const errors = [];
       await new Promise(resolve => { const tick = now => { if (last) gaps.push(now - last); last = now; world.touch && world.touch(); world.active = world.time + 1; gaps.length < 90 ? page.requestAnimationFrame(tick) : resolve(); }; page.requestAnimationFrame(tick); });
       gaps.sort((a, b) => a - b);
       const canvas = world.renderer.domElement;
-      await say({ name: look.name, ...about, middle: Math.round(gaps[45] * 10) / 10, slowest: Math.round(gaps[88] * 10) / 10, scale: world.scale || 1, canvas: [canvas.width, canvas.height], calls: world.renderer.info.render.calls, triangles: world.renderer.info.render.triangles, errors });
+      const many = colours(), wrong = gl.getError();
+      if (wrong) errors.push("WebGL error " + wrong + " in " + look.name);
+      if (many < 60) {
+        errors.push("an empty picture (" + many + " colours) in " + look.name);
+        const tries = {}, meshes = [];
+        world.scene.traverse(o => { if (o.isMesh || o.isPoints) meshes.push(o); });
+        for (const m of meshes) {
+          const was = meshes.map(o => o.layers.mask); meshes.forEach(o => o.layers.disableAll()); m.layers.enable(0);
+          const n = colours(); const at = (m.name || m.material.type) + " " + (m.geometry.attributes.position ? m.geometry.attributes.position.count : 0) + (m.isInstancedMesh ? "i" + m.count : "");
+          tries[at] = n + (gl.getError() || "") + (m.visible ? "" : " hidden"); meshes.forEach((o, i) => { o.layers.mask = was[i]; });
+        }
+        world.renderer.shadowMap.enabled = false; world.scene.traverse(o => { if (o.material) o.material.needsUpdate = true; }); tries.withoutShadows = colours(); world.renderer.shadowMap.enabled = true;
+        tries.programs = world.renderer.info.programs.map(p => (p.diagnostics ? "BAD " + JSON.stringify(p.diagnostics).slice(0, 600) : "ok") + " " + p.name + " " + gl.getProgramParameter(p.program, gl.LINK_STATUS));
+        about.tries = tries;
+      }
+      await say({ name: look.name, ...about, colours: many, middle: Math.round(gaps[45] * 10) / 10, slowest: Math.round(gaps[88] * 10) / 10, scale: world.scale || 1, canvas: [canvas.width, canvas.height], calls: world.renderer.info.render.calls, triangles: world.renderer.info.render.triangles, errors });
     }
     await say({ name: "end", last: true, errors });
   } catch (error) { await say({ name: "broken", error: String(error && error.stack || error), errors, last: true }); }

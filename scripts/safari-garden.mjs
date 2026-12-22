@@ -49,7 +49,7 @@ let finish;
 const finished = new Promise(resolve => { finish = resolve; });
 createServer((request, response) => {
   const name = decodeURIComponent(new URL(request.url, "http://localhost").pathname);
-  if (name === "/__scene") return response.writeHead(200, { "Content-Type": "application/json" }).end(JSON.stringify({ save, looks, query: "?lang=cs" }));
+  if (name === "/__scene") return response.writeHead(200, { "Content-Type": "application/json" }).end(JSON.stringify({ save, looks, query: process.env.QUERY || "?lang=cs" }));
   if (name === "/__report") {
     let body = "";
     request.on("data", part => { body += part; });

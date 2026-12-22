@@ -4512,14 +4512,14 @@ class Component extends DCLogic {
       const wait=busy?760:this.quietIn();
       if(wait){this._residentStoryT=setTimeout(attempt,wait);return;}
       const beat=beats[0];
-      this.setState(s=>({residentStory:beat,storyTurn:s.seasonTurns||0}),()=>{this.setMusicMode('reflection');this.speakGarden(beat.id);});
+      this.setState({residentStory:beat},()=>{this.setMusicMode('reflection');this.speakGarden(beat.id);});
     };
     this._residentStoryT=setTimeout(attempt,delay);
   }
   dismissResidentStory(){
     const r=this.state.residentStory;
     if(r){this.stopGardenVoice(r.id);}
-    this.setState(s=>({residentStory:null,residentBeatsSeen:r&&r.id?Array.from(new Set([...(s.residentBeatsSeen||[]),r.id])):(s.residentBeatsSeen||[])}),()=>{
+    this.setState(s=>({residentStory:null,storyTurn:s.seasonTurns||0,residentBeatsSeen:r&&r.id?Array.from(new Set([...(s.residentBeatsSeen||[]),r.id])):(s.residentBeatsSeen||[])}),()=>{
       if(!this.activeDialogKey()){this.setMusicMode('garden');}
       this.scheduleResidentStory(420);
     });
@@ -4537,14 +4537,14 @@ class Component extends DCLogic {
       const wait=busy?800:this.quietIn();
       if(wait){this._pestStoryT=setTimeout(attempt,wait);return;}
       const beat=beats[0];
-      this.setState(s=>({pestStory:beat,storyTurn:s.seasonTurns||0}),()=>{this.setMusicMode('reflection');this.speakGarden(beat.id);});
+      this.setState({pestStory:beat},()=>{this.setMusicMode('reflection');this.speakGarden(beat.id);});
     };
     this._pestStoryT=setTimeout(attempt,delay);
   }
   _closePestStory(extra){
     const r=this.state.pestStory;
     if(r){this.stopGardenVoice(r.id);}
-    this.setState(s=>({...(extra||{}),pestStory:null,
+    this.setState(s=>({...(extra||{}),pestStory:null,storyTurn:s.seasonTurns||0,
       pestBeatsSeen:r&&r.id?Array.from(new Set([...(s.pestBeatsSeen||[]),r.id])):(s.pestBeatsSeen||[])}),()=>{
       if(!this.activeDialogKey()){this.setMusicMode('garden');}
       this.schedulePestStory(460);
