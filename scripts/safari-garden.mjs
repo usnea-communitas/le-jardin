@@ -54,7 +54,8 @@ createServer((request, response) => {
     let body = "";
     request.on("data", part => { body += part; });
     request.on("end", () => {
-      const report = JSON.parse(body);
+      const { drawn, ...report } = JSON.parse(body);
+      if (drawn) { writeFileSync(path.join(out, `${where}-${report.name}-drawn.jpg`), Buffer.from(drawn, "base64")); console.log(`DRAWN ${report.name} ${drawn}`); }
       reports.push(report);
       console.log(JSON.stringify(report));
       picture(report.name);
