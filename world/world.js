@@ -644,7 +644,7 @@ export class World {
   }
   project(x, y, up = 0, raw = false) {
     const w = raw ? { x, z: y } : toWorld(x, y),
-      p = (this.probe || (this.probe = new Vector3())).set(w.x, height(w.x, w.z) + up, w.z),
+      p = (this.spot || (this.spot = new Vector3())).set(w.x, height(w.x, w.z) + up, w.z),
       far = p.distanceTo(this.view.camera.position);
     p.project(this.view.camera);
     return {

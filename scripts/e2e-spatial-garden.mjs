@@ -137,6 +137,15 @@ const far = (a, b) => Math.hypot(...a.map((v, i) => v - b[i]));
   });
   check(pace.thirty === 1 && pace.helped < 1 && pace.useless === 1 && pace.kept === 0 && pace.gaveUp > 0, "the picture softens only when that makes it faster", pace);
   check(pace.behind === 1 && pace.calm === pace.kept, "a window in the background, held at a picture a second, is not taken for a slow device", pace);
+  // a moving view is drawn at every tick of the browser, not at every other one
+  const frames = await page.evaluate(() => {
+    const world = window.__PERMAGARDEN_APP__._world.stage.world, step = world.step; let steps = 0; world.stop(); cancelAnimationFrame(world.frame);
+    world.step = function (dt) { steps++; const did = step.call(this, dt, false); this.active = this.time + 1; return did; };
+    world.running = true; world.loop = () => {}; world.last = 0; world.view.path = null;
+    for (let i = 0; i < 20; i++) { world.view.turn(.01, 0); world.tick(1000 + i * 16.7); cancelAnimationFrame(world.frame); }
+    world.step = step; world.running = false; world.view.reset(); world.start(); return steps;
+  });
+  check(frames === 20, "a turning view is drawn at every frame", frames);
   const hurried = await page.evaluate(() => {
     const app = window.__PERMAGARDEN_APP__, world = app._world.stage.world; world.stop();
     world.view.arrive(); app.syncWorld(); for (let i = 0; i < 16; i++) world.step(.1, false); return { calmly: !!world.view.path };
