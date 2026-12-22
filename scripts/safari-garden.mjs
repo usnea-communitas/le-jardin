@@ -6,7 +6,7 @@
 //
 //   node scripts/safari-garden.mjs iphone|mac [output folder]
 import { execFileSync } from "node:child_process";
-import { createReadStream, existsSync, mkdirSync, statSync, writeFileSync } from "node:fs";
+import { createReadStream, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -38,6 +38,10 @@ const picture = name => {
   try {
     if (where === "iphone") execFileSync("xcrun", ["simctl", "io", "booted", "screenshot", file], { stdio: "ignore" });
     else execFileSync("screencapture", ["-x", file], { stdio: "ignore" });
+    // a small copy in the log: the pictures themselves are kept with the run
+    const small = path.join(out, `${where}-${name}-small.jpg`);
+    execFileSync("sips", ["-Z", "900", "-s", "format", "jpeg", "-s", "formatOptions", "45", file, "--out", small], { stdio: "ignore" });
+    console.log(`PICTURE ${name} ${readFileSync(small).toString("base64")}`);
   } catch (error) { console.log(`no picture of ${name}: ${error.message}`); }
 };
 const reports = [];

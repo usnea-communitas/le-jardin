@@ -19,7 +19,7 @@ const errors = [];
     await new Promise(resolve => { frame.onload = resolve; });
     page.addEventListener("error", event => errors.push(String(event.message)));
     const warn = page.console.warn;
-    page.console.warn = (...parts) => { errors.push(parts.map(String).join(" ")); warn.apply(page.console, parts); };
+    page.console.warn = (...parts) => { errors.push(parts.map(part => part && part.stack ? String(part) + " @ " + String(part.stack).replace(/\s+/g, " ").slice(0, 900) : String(part)).join(" ")); warn.apply(page.console, parts); };
     let app = null;
     for (let i = 0; i < 400; i++) { app = page.__PERMAGARDEN_APP__; if (app && app.worldOn && app.worldOn()) break; await wait(200); }
     const world = app && app._world && app._world.stage && app._world.stage.world;
