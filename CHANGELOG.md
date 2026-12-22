@@ -4,6 +4,25 @@ Notable changes to Le Jardin. Version numbers follow the game's internal release
 
 ## Unreleased
 
+## v0.93.0 — 2026-12-22 — a garden you can walk through
+
+The plot is no longer a painted map. It is a garden in space, with the village of Menet and the hills of the Cantal behind it, drawn live in the browser and built entirely by code. The rules, the words and every button are the same.
+
+### New
+
+- **The garden stands in a landscape.** All seventeen elements, the crops in their stages, the cherry, the gate and the fence are real shapes with light and shadow. Drag to turn the view, scroll or pinch to come closer, or walk in and stand among the flowers. One button shows the whole garden again. The arrow keys, plus, minus and zero do the same.
+- **Light by the hour.** The garden follows the player's own clock, from morning haze to dusk with the lamps lit; a button chooses day, evening sun or night instead, and the choice is remembered.
+- **The seasons really turn.** Leaves colour and fall, the cherry blossoms and bears fruit, grass dries, snow settles on roofs, fences and beds, and spring brings a shower. Soil that is cared for turns from bare earth to meadow.
+- **Relationships are threads between the plants**, in the colour of the help they give. An element in the hand already stands in the garden, with rings around the neighbours it could help and the threads it would form.
+- **The closing scene fills the screen** with the player's own garden, waking element by element while the camera moves around it, and **the season album holds photographs** of the garden instead of small maps.
+- **On a phone and a tablet the garden fills its whole window** instead of a strip in the middle.
+- **The painted plot is still here.** It stands in on devices without WebGL 2 or a graphics card, when the browser saves data and when the new file does not arrive; a slow device returns to it by itself, and one button switches at any time. With reduced motion nothing moves on its own.
+
+### Under the hood
+
+- `world/` is a new part of the source, built with esbuild and three.js into `game.world.js`. It is fetched only when the garden is first shown, so a first visit is as light as before, and it is part of the offline package.
+- A new browser journey, `npm run test:e2e:spatial`, plays the garden in space and each of its stand-ins.
+
 ## v0.92.0 — 2026-12-21 — a garden that shows its relationships
 
 Relationships are drawn as they form, a gift is heard of again a season later, one line always says what to do next, and the journey ends in the player's own garden. Dialogs on phones no longer hide under other things, the game updates about three times faster in every language but English, and dozens of bugs are fixed.

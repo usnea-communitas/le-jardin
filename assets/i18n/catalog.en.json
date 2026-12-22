@@ -1839,7 +1839,20 @@
     "groupEntry.text": "Workshop mode lets a group begin at any act and keeps its garden apart from anyone’s own game.",
     "groupEntry.workshop": "Open workshop mode",
     "groupEntry.guide": "Facilitator guide (PDF)",
-    "intro.keepGarden": "Your garden is kept in this browser. To keep it safe or play on another device, save it as a file with Garden file in the header or the menu."
+    "intro.keepGarden": "Your garden is kept in this browser. To keep it safe or play on another device, save it as a file with Garden file in the header or the menu.",
+    "world.tools": "Look around the garden",
+    "world.near": "Come closer",
+    "world.far": "Step back",
+    "world.home": "See the whole garden",
+    "world.walk": "Walk into the garden",
+    "world.above": "Look from above again",
+    "world.light": "Light: {light}",
+    "world.light.auto": "by your clock",
+    "world.light.day": "day",
+    "world.light.golden": "evening sun",
+    "world.light.night": "night",
+    "world.flat": "The garden in space",
+    "world.keys": "Arrow keys turn the view, plus and minus bring it closer or farther, zero shows the whole garden."
   },
   "templates": {
     "common.count.entries": "{count} entries",

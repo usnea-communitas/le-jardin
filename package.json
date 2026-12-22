@@ -1,7 +1,7 @@
 {
   "name": "le-jardin",
   "private": true,
-  "version": "0.92.0",
+  "version": "0.93.0",
   "description": "Le Jardin — a story-led educational browser game about designing a living permaculture garden in Menet, France.",
   "license": "MIT",
   "homepage": "https://permaculture-garden.vercel.app",
@@ -46,9 +46,10 @@
     "test:e2e:v82": "node scripts/run-local-e2e.mjs scripts/e2e-v82-economy-resize.mjs",
     "test:e2e:relationships": "node scripts/run-local-e2e.mjs scripts/e2e-relationships.mjs",
     "test:e2e:playthrough": "node scripts/run-local-e2e.mjs scripts/e2e-playthrough.mjs",
-    "test:e2e:core": "node scripts/run-local-e2e.mjs scripts/e2e-playthrough.mjs scripts/e2e-touch-placement.mjs scripts/e2e-responsive-platforms.mjs scripts/e2e-living-lesson.mjs scripts/e2e-release-audit.mjs scripts/e2e-workshop.mjs scripts/e2e-offline.mjs scripts/e2e-voice.mjs scripts/e2e-garden-file.mjs scripts/e2e-resilience.mjs scripts/e2e-accessibility.mjs scripts/e2e-edge-regression.mjs scripts/e2e-layout-audit.mjs scripts/e2e-v70-economy.mjs scripts/e2e-album-finale.mjs scripts/e2e-relationships.mjs",
+    "test:e2e:core": "node scripts/run-local-e2e.mjs scripts/e2e-playthrough.mjs scripts/e2e-touch-placement.mjs scripts/e2e-responsive-platforms.mjs scripts/e2e-living-lesson.mjs scripts/e2e-release-audit.mjs scripts/e2e-workshop.mjs scripts/e2e-offline.mjs scripts/e2e-voice.mjs scripts/e2e-garden-file.mjs scripts/e2e-resilience.mjs scripts/e2e-accessibility.mjs scripts/e2e-edge-regression.mjs scripts/e2e-layout-audit.mjs scripts/e2e-v70-economy.mjs scripts/e2e-album-finale.mjs scripts/e2e-relationships.mjs scripts/e2e-spatial-garden.mjs",
     "test:e2e:firefox": "BROWSER=firefox node scripts/run-local-e2e.mjs scripts/e2e-playthrough.mjs scripts/e2e-touch-placement.mjs scripts/e2e-responsive-platforms.mjs scripts/e2e-living-lesson.mjs scripts/e2e-release-audit.mjs scripts/e2e-workshop.mjs scripts/e2e-offline.mjs scripts/e2e-garden-file.mjs scripts/e2e-resilience.mjs scripts/e2e-album-finale.mjs",
     "test:e2e:webkit": "BROWSER=webkit node scripts/run-local-e2e.mjs scripts/e2e-playthrough.mjs scripts/e2e-touch-placement.mjs scripts/e2e-responsive-platforms.mjs scripts/e2e-living-lesson.mjs scripts/e2e-workshop.mjs scripts/e2e-offline.mjs scripts/e2e-garden-file.mjs scripts/e2e-resilience.mjs scripts/e2e-album-finale.mjs",
+    "test:e2e:spatial": "node scripts/run-local-e2e.mjs scripts/e2e-spatial-garden.mjs",
     "test:production": "node scripts/e2e-production-smoke.mjs",
     "test:workshop": "node scripts/test-workshop.mjs",
     "test:e2e:workshop": "node scripts/run-local-e2e.mjs scripts/e2e-workshop.mjs",
@@ -67,9 +68,11 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "esbuild": "0.28.2",
     "marked": "18.4.2",
     "parse5": "8.1.1",
     "playwright": "^1.66.1",
-    "qrcode-svg": "1.1.0"
+    "qrcode-svg": "1.1.0",
+    "three": "0.188.0"
   }
 }

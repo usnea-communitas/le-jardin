@@ -1861,3 +1861,16 @@ A second reading on 13 November 2026 compared the Polish texts with the English 
 | `groupEntry.workshop` | Open workshop mode | Otwórz tryb warsztatów | groupEntry |
 | `groupEntry.guide` | Facilitator guide (PDF) | Przewodnik dla osoby prowadzącej (PDF) | groupEntry |
 | `intro.keepGarden` | Your garden is kept in this browser. To keep it safe or play on another device, save it as a file with Garden file in the header or the menu. | Twój ogród jest zapisany w tej przeglądarce. Żeby go nie stracić albo grać na innym urządzeniu, zapisz go w pliku przez Plik ogrodu w nagłówku lub w menu. | intro |
+| `world.tools` | Look around the garden | Rozejrzeć się po ogrodzie | world |
+| `world.near` | Come closer | Podejść bliżej | world |
+| `world.far` | Step back | Cofnąć się | world |
+| `world.home` | See the whole garden | Zobaczyć cały ogród | world |
+| `world.walk` | Walk into the garden | Wejść do ogrodu | world |
+| `world.above` | Look from above again | Znów spojrzeć z góry | world |
+| `world.light` | Light: {light} | Światło: {light} | world |
+| `world.light.auto` | by your clock | według twojego zegara | world |
+| `world.light.day` | day | dzień | world |
+| `world.light.golden` | evening sun | wieczorne słońce | world |
+| `world.light.night` | night | noc | world |
+| `world.flat` | The garden in space | Ogród w przestrzeni | world |
+| `world.keys` | Arrow keys turn the view, plus and minus bring it closer or farther, zero shows the whole garden. | Strzałki obracają widok, plus i minus przybliżają go lub oddalają, zero pokazuje cały ogród. | world |

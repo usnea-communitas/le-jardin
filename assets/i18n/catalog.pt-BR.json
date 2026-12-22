@@ -1839,7 +1839,20 @@
     "groupEntry.text": "No modo oficina, um grupo pode começar em qualquer ação, e o jardim dele fica separado do jogo pessoal de qualquer pessoa.",
     "groupEntry.workshop": "Abrir o modo oficina",
     "groupEntry.guide": "Guia para quem facilita (PDF)",
-    "intro.keepGarden": "Seu jardim fica salvo neste navegador. Para não perdê-lo ou jogar em outro aparelho, salve-o em um arquivo com Arquivo do jardim, no cabeçalho ou no menu."
+    "intro.keepGarden": "Seu jardim fica salvo neste navegador. Para não perdê-lo ou jogar em outro aparelho, salve-o em um arquivo com Arquivo do jardim, no cabeçalho ou no menu.",
+    "world.tools": "Olhar em volta do jardim",
+    "world.near": "Aproximar-se",
+    "world.far": "Afastar-se",
+    "world.home": "Ver o jardim inteiro",
+    "world.walk": "Entrar no jardim",
+    "world.above": "Olhar de novo de cima",
+    "world.light": "Luz: {light}",
+    "world.light.auto": "pelo seu relógio",
+    "world.light.day": "dia",
+    "world.light.golden": "sol da tarde",
+    "world.light.night": "noite",
+    "world.flat": "O jardim no espaço",
+    "world.keys": "As setas giram a vista, mais e menos aproximam ou afastam, zero mostra o jardim inteiro."
   },
   "templates": {
     "common.count.entries": "{count} entradas",

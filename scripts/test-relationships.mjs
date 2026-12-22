@@ -29,6 +29,10 @@ const compost = at("c", "compost", 30, 30), house = at("g", "greenhouse", 40, 30
 assert.deepEqual(connections([compost, farHouse, house]).map(c => [c.key, c.a.id, c.b.id]), [["hotbed", "c", "g"]]);
 assert.deepEqual(connections([compost, farHouse]), []);
 
+// Every relationship of a garden, helper first: the threads the spatial garden draws
+assert.deepEqual(told(relationships.all([rain, bed, compost, house])).sort(), [["hotbed", "nutrients", "c", "g"], [null, "water", "r", "b"]].sort());
+assert.deepEqual(relationships.all([]), []);
+
 // What a placement has just formed
 assert.deepEqual(told(formed([rain], [rain, bed])), [[null, "water", "r", "b"]], "the bed placed beside the rain barrel");
 assert.deepEqual(told(formed([], [compost, house])), [["hotbed", "nutrients", "c", "g"]]);

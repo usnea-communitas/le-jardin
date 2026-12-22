@@ -1860,7 +1860,20 @@
     "groupEntry.text": "V režimu workshopu může skupina začít u kteréhokoli dějství a její zahrada zůstane oddělená od vlastní hry kohokoli.",
     "groupEntry.workshop": "Otevřít režim workshopu",
     "groupEntry.guide": "Průvodce pro facilitátory (PDF)",
-    "intro.keepGarden": "Tvoje zahrada je uložená v tomto prohlížeči. Aby se neztratila nebo aby se dalo hrát i jinde, ulož si ji do souboru přes Zahradu v souboru v záhlaví nebo v nabídce."
+    "intro.keepGarden": "Tvoje zahrada je uložená v tomto prohlížeči. Aby se neztratila nebo aby se dalo hrát i jinde, ulož si ji do souboru přes Zahradu v souboru v záhlaví nebo v nabídce.",
+    "world.tools": "Rozhlédnout se po zahradě",
+    "world.near": "Přijít blíž",
+    "world.far": "Poodstoupit",
+    "world.home": "Vidět celou zahradu",
+    "world.walk": "Vejít do zahrady",
+    "world.above": "Podívat se zase shora",
+    "world.light": "Světlo: {light}",
+    "world.light.auto": "podle vašich hodin",
+    "world.light.day": "den",
+    "world.light.golden": "večerní slunce",
+    "world.light.night": "noc",
+    "world.flat": "Zahrada v prostoru",
+    "world.keys": "Šipky otáčejí pohled, plus a minus ho přibližují a vzdalují, nula ukáže celou zahradu."
   },
   "templates": {
     "common.count.entries": "Počet záznamů: {count}",

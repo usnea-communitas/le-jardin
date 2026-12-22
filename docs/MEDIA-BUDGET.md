@@ -17,12 +17,12 @@ runtime (package J-12: 8 KiB less).
 
 | | Now | Limit |
 | --- | ---: | ---: |
-| Phone held upright (the 600 × 900 crop of the first painting) | 597 KiB | 700 KiB |
-| Desktop (the full 1600 × 900 painting) | 779 KiB | 900 KiB |
+| Phone held upright (the 600 × 900 crop of the first painting) | 652 KiB | 700 KiB |
+| Desktop (the full 1600 × 900 painting) | 834 KiB | 900 KiB |
 
-The largest parts are the game itself (`game.logic.js` 135 KiB, `game.template.js` 37 KiB
-and `game.css` 26 KiB compressed), the first painting (134 KiB on a phone, 316 KiB on a
-desktop), the fonts (128 KiB) and the English texts (48 KiB). The resilience journey
+The largest parts are the game itself (`game.logic.js` 159 KiB, `game.template.js` 38 KiB
+and `game.css` 33 KiB compressed), the first painting (134 KiB on a phone, 316 KiB on a
+desktop), the fonts (128 KiB) and the English texts (51 KiB). The resilience journey
 (`scripts/e2e-resilience.mjs`, part of CI) checks that a browser fetches exactly the files
 the budget names, on a phone and on a desktop, so this sum stays true when something new
 loads at the start.
@@ -44,6 +44,7 @@ All files, as the offline package (`offline-manifest.json`) counts them.
 | Game sounds | 1,134 KiB | 1,300 KiB |
 | Other pictures (299) | 13,019 KiB | 14,000 KiB |
 | Fonts | 182 KiB | 200 KiB |
+| The spatial garden (`game.world.js`, compressed; fetched when the garden is first shown) | 180 KiB | 230 KiB |
 | Texts, per language | 163–264 KiB | 300 KiB |
 
 ## When a line is exceeded
