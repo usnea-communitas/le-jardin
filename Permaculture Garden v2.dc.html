@@ -6870,7 +6870,7 @@ class Component extends DCLogic {
     if(w.stage){
       if(w.stage.plot!==document.getElementById('pg-garden-plot')){this.dropWorld();this.worldChanged();return;}
       if(this._worldHovering&&!st.plantType&&!st.movingPlacedId){this._worldHovering=false;w.stage.drag(null);}
-      w.stage.cover(!!this.activeDialogKey());w.stage.rest(!!this._ambientResting);w.stage.setStill(this.prefersStill());
+      w.stage.cover(!!this.activeDialogKey());w.stage.rest(!!this._ambientResting);if(st.plantType||st.movingPlacedId){w.stage.world.view.hurry();}w.stage.setStill(this.prefersStill());
       if(this._worldModel&&this._worldModel.key!==w.key){w.key=this._worldModel.key;w.stage.update(this._worldModel.model);}
       return;
     }

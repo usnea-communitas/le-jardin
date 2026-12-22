@@ -181,7 +181,7 @@ export class View {
     if (this.path) {
       const p = this.path,
         list = p.points;
-      p.at += dt;
+      p.at += dt * (p.hurry ? 5 : 1);
       const end = list[list.length - 1].t;
       let i = 0;
       while (i < list.length - 2 && p.at > list[i + 1].t) i++;
@@ -241,6 +241,10 @@ export class View {
       t = (height(clamp(x, -14, 14), clamp(z, -9, 12)) - o.y) / d.y;
     }
     return t > 0 ? { x: o.x + d.x * t, z: o.z + d.z * t } : null;
+  }
+  // someone wants to plant already: the way in ends quickly, over the garden
+  hurry() {
+    if (this.path) this.path.hurry = true;
   }
   // the way in: from among the flowers, across the soil and up over the garden
   arrive(done) {

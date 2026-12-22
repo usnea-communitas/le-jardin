@@ -4,6 +4,14 @@ Notable changes to Le Jardin. Version numbers follow the game's internal release
 
 ## Unreleased
 
+## v0.93.1 — 2026-12-22 — the garden keeps its space
+
+### Fixed
+
+- **A fast computer is no longer taken for a slow one.** A browser gives a window in the background about one picture a second, and the garden read that as a device too weak for the landscape and went back to the painted plot. Before it decides, it now stops drawing for four frames: when they come no sooner, the browser keeps the pace and the garden stays in space.
+- **Planting during the first flight over the garden.** Choosing an element while the camera is still arriving now brings it over the plot within a second and a half, so the element does not land by the back fence.
+- The check of the live site asks once more when a single connection times out.
+
 ## v0.93.0 — 2026-12-22 — a garden you can walk through
 
 The plot is no longer a painted map. It is a garden in space, with the village of Menet and the hills of the Cantal behind it, drawn live in the browser and built entirely by code. The rules, the words and every button are the same.

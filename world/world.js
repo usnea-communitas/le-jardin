@@ -773,6 +773,11 @@ export class World {
       return;
     }
     this.last = now;
+    if (this.probe) {
+      this.probeRhythm(gap);
+      this.frame = requestAnimationFrame(this.loop);
+      return;
+    }
     const dt = Math.min(0.1, gap / 1000),
       drew = this.step(dt);
     if (drew && !document.hidden && gap < 3000) this.measure(Math.min(400, gap));
@@ -789,14 +794,29 @@ export class World {
     this.slow = this.slow * 0.95 + gap * 0.05;
     this.seen = (this.seen || 0) + 1;
     if (this.seen < (this.slow > 130 ? 24 : 90)) return;
-    const slow = this.slow,
-      before = this.tried;
+    const slow = this.slow;
     this.seen = 0;
     this.slow = 0;
-    this.tried = 0;
     // a browser may hold every page at thirty pictures a second (a battery, a hidden rule): that is not slowness
-    if (slow < 40 || this.fixed) return;
-    if (before && slow > before * 0.92) {
+    if (slow < 40) this.tried = 0;
+    else if (!this.fixed || slow > 90) this.probe = { slow, seen: -1, sum: 0 };
+  }
+  // A window in the background gets a picture a second at most, however fast the device is. So before
+  // the garden calls the device slow, it draws nothing for four frames: if they come no sooner, the
+  // browser keeps the pace, not the drawing.
+  probeRhythm(gap) {
+    const probe = this.probe;
+    if (++probe.seen > 0) probe.sum += Math.min(400, gap); // the first gap still belongs to the last drawing
+    if (probe.seen < 4) return;
+    this.probe = null;
+    if (probe.sum / 4 < probe.slow * 0.6) this.soften(probe.slow);
+  }
+  soften(slow) {
+    const before = this.tried;
+    this.tried = 0;
+    if (this.fixed) {
+      // already as good as it gets
+    } else if (before && slow > before * 0.92) {
       // fewer points did not help, so the sharp picture may stay
       this.fixed = true;
       this.scale = 1;

@@ -129,12 +129,25 @@ const far = (a, b) => Math.hypot(...a.map((v, i) => v - b[i]));
 
   // a slow device: softer pictures when that helps, sharp ones when it does not, the painted plot when nothing does
   const pace = await page.evaluate(() => {
-    const world = window.__PERMAGARDEN_APP__._world.stage.world, told = world.onSlow, start = () => { Object.assign(world, { seen: 0, slow: 0, tried: 0, fixed: false, scale: 1, active: world.time + 9 }); };
-    const run = (gap, times) => { for (let i = 0; i < times; i++) world.measure(typeof gap === "function" ? gap(world.scale) : gap); return world.scale; }; let gaveUp = 0; world.onSlow = () => { gaveUp++; };
-    start(); const thirty = run(33.3, 400); start(); const helped = run(scale => 55 * scale * scale, 400); start(); const useless = run(50, 400), kept = gaveUp; start(); run(200, 200);
-    const out = { thirty, helped, useless, kept, gaveUp }; start(); world.onSlow = told; world.active = 0; return out;
+    const world = window.__PERMAGARDEN_APP__._world.stage.world, told = world.onSlow, start = () => { Object.assign(world, { seen: 0, slow: 0, tried: 0, probe: null, fixed: false, scale: 1, active: world.time + 9 }); };
+    // idle: how long a frame takes when nothing is drawn
+    const run = (gap, times, idle = 16) => { for (let i = 0; i < times; i++) { if (world.probe) { world.probeRhythm(idle); } else { world.measure(typeof gap === "function" ? gap(world.scale) : gap); } } return world.scale; }; let gaveUp = 0; world.onSlow = () => { gaveUp++; };
+    start(); const thirty = run(33.3, 400); start(); const helped = run(scale => 55 * scale * scale, 400); start(); const useless = run(50, 400), kept = gaveUp; start(); const behind = run(400, 300, 400), calm = gaveUp; start(); run(200, 200);
+    const out = { thirty, helped, useless, kept, behind, calm, gaveUp }; start(); world.onSlow = told; world.active = 0; return out;
   });
   check(pace.thirty === 1 && pace.helped < 1 && pace.useless === 1 && pace.kept === 0 && pace.gaveUp > 0, "the picture softens only when that makes it faster", pace);
+  check(pace.behind === 1 && pace.calm === pace.kept, "a window in the background, held at a picture a second, is not taken for a slow device", pace);
+  const hurried = await page.evaluate(() => {
+    const app = window.__PERMAGARDEN_APP__, world = app._world.stage.world; world.stop();
+    world.view.arrive(); app.syncWorld(); for (let i = 0; i < 16; i++) world.step(.1, false); return { calmly: !!world.view.path };
+  });
+  await set(page, { plantType: "compost" });
+  Object.assign(hurried, await page.evaluate(() => {
+    const app = window.__PERMAGARDEN_APP__, world = app._world.stage.world; world.stop(); world.view.arrive(); app.syncWorld();
+    for (let i = 0; i < 16; i++) world.step(.1, false); const landed = !world.view.path; world.wanted = true; world.start(); return { landed };
+  }));
+  await set(page, { plantType: null });
+  check(hurried.calmly && hurried.landed, "choosing something to plant brings the first flight quickly over the garden", hurried);
 
   // every season
   for (const season of ["Autumn", "Winter", "Spring"]) { await set(page, { season }); await settle(page); check(await page.evaluate(() => window.__PERMAGARDEN_APP__._world.stage.world.season) === season, `the garden turns to ${season}`); }
