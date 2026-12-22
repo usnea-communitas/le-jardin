@@ -1492,7 +1492,6 @@
     "season.skipVoice": "Tu as laissé passer le défi, mais la saison a quand même tourné. Il t’attendra au-dessus de la parcelle quand tu voudras t’en occuper.",
     "season.winterMature": "Les cultures arrivées à maturité restent, mais la croissance marque une pause.",
     "season.winterGreenhouse": "les salades sous serre ont continué à pousser",
-    "guild.undiscovered": "✦ À découvrir — place-les côte à côte",
     "systems.missing.soil": "Renforce le sol vivant — associe de la matière organique à un paillis protecteur proche",
     "systems.missing.water": "Relie l’eau recueillie à une zone de culture proche",
     "systems.missing.food": "Ajoute des strates comestibles et des plantes fleuries qui favorisent leur récolte",
@@ -1852,7 +1851,15 @@
     "world.light.golden": "soleil du soir",
     "world.light.night": "nuit",
     "world.flat": "Le jardin en relief",
-    "world.keys": "Les flèches tournent la vue, plus et moins l’approchent ou l’éloignent, zéro montre tout le jardin."
+    "world.keys": "Les flèches tournent la vue, plus et moins l’approchent ou l’éloignent, zéro montre tout le jardin.",
+    "guild.clue.hotbed": "Je chauffe en me décomposant, et l’hiver cette chaleur se perd. Qui aimerait la partager ?",
+    "guild.clue.dripcorner": "Je recueille plus d’eau que je ne peux en garder. Qui a la tête au sec et le pied humide ?",
+    "guild.clue.foodforest": "Ma pente reste riche et humide pendant des années. Qui voudrait grimper au-dessus de moi ?",
+    "guild.clue.pollinatorpair": "Mes hôtes se réveillent affamés au printemps. Que devrait-il fleurir à leur porte ?",
+    "guild.clue.seedlibrary": "Mes visiteurs changent les fleurs en graines. Où pourraient-elles attendre l’an prochain ?",
+    "guild.clue.classroom": "J’ai beaucoup à expliquer, mais on me lit debout. Qu’est-ce qui donnerait envie de rester ?",
+    "guild.clue.nectarcover": "Des bourdons et des coléoptères passent l’hiver sous moi. Que devraient-ils trouver en sortant ?",
+    "guild.clue.pestpatrol": "Mes petits ont besoin de centaines de chenilles par jour. Où envoyer leurs parents chasser ?"
   },
   "templates": {
     "common.count.entries": "Entrées : {count}",
@@ -1971,7 +1978,6 @@
     "relationship.new.close": "Nouvelle relation de voisinage. {pair}",
     "relationship.new.connection": "Nouveau lien fonctionnel de conception. {pair}",
     "guild.aria.discovered": "{first} et {second} — lien fonctionnel de conception découvert : {name}",
-    "guild.aria.undiscovered": "{first} et {second} — pas encore découvert",
     "resident.chapter": "Chapitre {current} sur {total}",
     "pest.missing.none": "Tout est déjà là. Il faudra peut-être encore une ou deux saisons avant de voir arriver cet allié : {ally}. La nature ne suit pas de calendrier précis.",
     "pest.missing.some": "Rien dans ce jardin n’offre encore ce qu’il faut à cet allié : {ally}. Tu pourrais ajouter : {elements}.",

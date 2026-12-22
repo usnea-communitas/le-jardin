@@ -579,6 +579,32 @@ export class World {
 
   // ---- a thing in the hand ----
   // {type, stage, id, x, y, reach, links: [{id, from, to, help}], ok}
+  // the edges of the window under the game's panels; the garden moves aside in a third of a second
+  setInset(goal) {
+    const same = this.insetGoal && ["left", "right", "top", "bottom"].every((k) => this.insetGoal[k] === goal[k]);
+    if (same) return;
+    this.insetGoal = goal;
+    if (!this.inset || this.still) {
+      this.inset = { ...goal };
+      if (this.width) this.view.fit(this.width, this.height, this.reel ? null : this.inset);
+      this.insetGo = false;
+    } else this.insetGo = true;
+    this.touch();
+  }
+  moveInset(dt) {
+    const k = 1 - Math.exp(-dt * 9);
+    let far = 0;
+    for (const e of ["left", "right", "top", "bottom"]) {
+      this.inset[e] = lerp(this.inset[e], this.insetGoal[e], k);
+      far = Math.max(far, Math.abs(this.inset[e] - this.insetGoal[e]));
+    }
+    if (far < 0.6) {
+      this.inset = { ...this.insetGoal };
+      this.insetGo = false;
+    }
+    this.view.fit(this.width, this.height, this.inset);
+    this.marksDirty = true;
+  }
   setDrag(d) {
     if (!d) {
       if (this.drag) {
@@ -631,7 +657,7 @@ export class World {
     this.ratio = Math.min(ratio, this.tier.ratio) * (this.scale || 1);
     this.renderer.setPixelRatio(this.ratio);
     this.renderer.setSize(this.width, this.height, false);
-    this.view.fit(this.width, this.height);
+    this.view.fit(this.width, this.height, this.reel ? null : this.inset);
     this.touch();
   }
   // plot percent under a point of the canvas (CSS pixels from its corner)
@@ -652,7 +678,7 @@ export class World {
       y: ((1 - p.y) / 2) * this.height,
       far,
       behind: p.z > 1,
-      size: this.height / (2 * Math.tan((this.view.camera.fov * Math.PI) / 360) * far),
+      size: (this.view.tall || this.height) / (2 * Math.tan((this.view.camera.fov * Math.PI) / 360) * far),
     };
   }
   collect() {
@@ -893,6 +919,10 @@ export class World {
     for (const a of Object.values(this.air)) a.step(dt, this.still);
     this.critters.step(this.time, dt, this.still);
     if (this.reel) this.filmStep(dt);
+    else if (this.insetGo) {
+      this.moveInset(dt);
+      moving = true;
+    }
     const turned = this.view.update(dt, this.still);
     U.uHazeFrom.value = Math.max(15, this.view.now.dist + 4);
     if (turned) moving = true;

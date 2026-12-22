@@ -5,7 +5,7 @@
 let h, F, hole, each, css, val, chk, cls;
 function render(v) {
   return [
-  h("div", {key: 0, className: v.shellClass, "data-viewport": v.viewportMode, "data-phone-pane": v.phonePane, "data-tablet-pane": v.tabletPane, "data-garden-size": v.gardenSize, "data-garden-height": v.gardenHeightMode, style: css(v.shellStyle)},
+  h("div", {key: 0, className: v.shellClass, "data-viewport": v.viewportMode, "data-phone-pane": v.phonePane, "data-tablet-pane": v.tabletPane, "data-open-pane": v.openPane, "data-garden-size": v.gardenSize, "data-garden-height": v.gardenHeightMode, style: css(v.shellStyle)},
     "\n\n  ",
     h("a", {key: 1, className: "pg-skip-link", href: "#pg-garden-plot"},
       "Skip to garden plot"),

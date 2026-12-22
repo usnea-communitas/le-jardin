@@ -155,6 +155,9 @@ export class Stage {
     this.world.update(model);
     this.world.touch();
   }
+  setInsets(insets) {
+    this.world.setInset(insets);
+  }
   // the player chose the painted plot: the world waits without drawing
   sleep(on) {
     this.asleep = on;

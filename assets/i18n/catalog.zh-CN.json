@@ -1468,7 +1468,6 @@
     "season.skipVoice": "你让这项挑战过去了，但季节依然照常更替。无论你什么时候想做，它都会在地块上方等着你。",
     "season.winterMature": "成熟的作物还在，但新的生长暂停了。",
     "season.winterGreenhouse": "温室里的沙拉菜继续生长",
-    "guild.undiscovered": "✦ 尚未发现——把它们并排放置",
     "systems.missing.soil": "增强有生命力的土壤——将有机质与附近的保护性覆盖物结合起来",
     "systems.missing.water": "把收集的水连接到附近的种植区",
     "systems.missing.food": "加入可食用层次和开花搭档，为收成提供支持",
@@ -1841,7 +1840,15 @@
     "world.light.golden": "傍晚阳光",
     "world.light.night": "夜晚",
     "world.flat": "立体花园",
-    "world.keys": "方向键转动视角，加号和减号拉近或拉远，零显示整个花园。"
+    "world.keys": "方向键转动视角，加号和减号拉近或拉远，零显示整个花园。",
+    "guild.clue.hotbed": "我在腐熟时会发热，可冬天这些热量都浪费了。谁愿意来分享？",
+    "guild.clue.dripcorner": "我接到的雨水多得装不下。谁的顶上干燥、脚下湿润？",
+    "guild.clue.foodforest": "我的坡地多年都肥沃湿润。谁想攀到我的上方？",
+    "guild.clue.pollinatorpair": "我的客人春天醒来时很饿。它们门口该开着什么？",
+    "guild.clue.seedlibrary": "我的访客把花变成种子。种子可以在哪里等到来年？",
+    "guild.clue.classroom": "我有很多话要讲，可大家都是站着读我。怎样才能让他们留下来？",
+    "guild.clue.nectarcover": "熊蜂和甲虫在我下面过冬。它们出来时应该遇见什么？",
+    "guild.clue.pestpatrol": "我的雏鸟每天需要几百条毛虫。我该让它们的父母去哪里捕食？"
   },
   "templates": {
     "common.count.entries": "{count}条记录",
@@ -1959,7 +1966,6 @@
     "relationship.new.close": "新的近邻关系。{pair}",
     "relationship.new.connection": "新的设计关联。{pair}",
     "guild.aria.discovered": "{first}和{second}——已发现设计关联{name}",
-    "guild.aria.undiscovered": "{first}和{second}——尚未发现",
     "resident.chapter": "第{current}章，共{total}章",
     "pest.missing.none": "所需的部分已经在这里。{ally}可能还需要一两个季节才能找到它们——这并不意味着它会按你的时间表出现。",
     "pest.missing.some": "目前花园里还没有任何东西能提供{ally}所需要的条件。可以考虑添加：{elements}。",

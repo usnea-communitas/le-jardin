@@ -1485,7 +1485,6 @@
     "season.skipVoice": "Výzva zůstala stranou a roční období se přesto změnilo. Až budeš chtít, bude čekat nad pozemkem.",
     "season.winterMature": "Dospělé plodiny zůstávají, ale nový růst se zastavil.",
     "season.winterGreenhouse": "saláty ve skleníku rostly dál",
-    "guild.undiscovered": "✦ Neobjeveno — umísti je vedle sebe",
     "systems.missing.soil": "Posilni živou půdu — spoj organickou hmotu s ochranným mulčem poblíž",
     "systems.missing.water": "Propoj zachycenou vodu s blízkou pěstební plochou",
     "systems.missing.food": "Přidej jedlé vrstvy a kvetoucí prvky, které podpoří jejich úrodu",
@@ -1873,7 +1872,15 @@
     "world.light.golden": "večerní slunce",
     "world.light.night": "noc",
     "world.flat": "Zahrada v prostoru",
-    "world.keys": "Šipky otáčejí pohled, plus a minus ho přibližují a vzdalují, nula ukáže celou zahradu."
+    "world.keys": "Šipky otáčejí pohled, plus a minus ho přibližují a vzdalují, nula ukáže celou zahradu.",
+    "guild.clue.hotbed": "Jak tleju, hřeju. V zimě to teplo přijde nazmar. Kdo by se o něj chtěl podělit?",
+    "guild.clue.dripcorner": "Zachytím víc vody, než unesu. Kdo má nahoře sucho a u paty vlhko?",
+    "guild.clue.foodforest": "Můj svah zůstane roky výživný a vlhký. Kdo by se chtěl vyšplhat nade mě?",
+    "guild.clue.pollinatorpair": "Moji hosté se na jaře probudí hladoví. Co by jim mělo kvést u dveří?",
+    "guild.clue.seedlibrary": "Moji návštěvníci mění květy v semena. Kde by mohla počkat do příštího roku?",
+    "guild.clue.classroom": "Mám toho hodně co vysvětlit, ale lidé mě čtou vestoje. Co by je přimělo zůstat?",
+    "guild.clue.nectarcover": "Zimují pode mnou čmeláci a brouci. Co by měli najít, až vylezou ven?",
+    "guild.clue.pestpatrol": "Moje mláďata potřebují stovky housenek denně. Kam mám jejich rodiče poslat na lov?"
   },
   "templates": {
     "common.count.entries": "Počet záznamů: {count}",
@@ -1994,7 +2001,6 @@
     "relationship.new.close": "Nový blízký vztah. {pair}",
     "relationship.new.connection": "Nové návrhové propojení. {pair}",
     "guild.aria.discovered": "{first} a {second} — objevené návrhové propojení {name}",
-    "guild.aria.undiscovered": "{first} a {second} — zatím neobjeveno",
     "resident.chapter": "Kapitola {current} z {total}",
     "pest.missing.none": "Všechno potřebné už tu je. Může ale trvat ještě jednu nebo dvě sezóny, než se ukáže tenhle spojenec: {ally}. Příroda se neřídí pevným rozvrhem.",
     "pest.missing.some": "Potřebné podmínky zde zatím chybějí. Týká se to: {ally}. Zvaž přidání: {elements}.",

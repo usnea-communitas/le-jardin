@@ -23,14 +23,18 @@ export class View {
     this.moved = true;
     this.last = "";
   }
-  // the whole plot in the window, whatever its shape
-  fit(width, height2) {
-    const aspect = (this.aspect = Math.max(0.3, width / Math.max(1, height2))),
+  // the whole plot in the window, whatever its shape; `inset` are the edges of the window covered by
+  // the game's panels: the garden is framed in what they leave free and goes on behind them
+  fit(width, height2, inset = null) {
+    const free = inset ? { w: Math.max(200, width - inset.left - inset.right), h: Math.max(200, height2 - inset.top - inset.bottom) } : { w: width, h: height2 },
+      aspect = (this.aspect = Math.max(0.3, free.w / Math.max(1, free.h))),
       tall = clamp((1.15 - aspect) / 0.65),
       wide = clamp((aspect - 1.6) / 1.1);
     this.camera.fov = 42 - tall * 5 - wide * 3;
     this.camera.aspect = aspect;
+    this.camera.clearViewOffset();
     this.camera.updateProjectionMatrix();
+    this.tall = free.h;
     const pitch = (16.5 + tall * 21) * D2R,
       probe = this.camera.clone(),
       p = new Vector3();
@@ -55,6 +59,7 @@ export class View {
       if (ok) hi = d;
       else lo = d;
     }
+    if (inset && (inset.left || inset.right || inset.top || inset.bottom)) this.camera.setViewOffset(free.w, free.h, -inset.left, -inset.top, width, height2);
     const old = this.home,
       was = old.dist;
     this.home = { az: 0, pitch, dist: hi, x: 0, z };

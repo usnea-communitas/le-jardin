@@ -1492,7 +1492,6 @@
     "season.skipVoice": "Du hast die Aufgabe verstreichen lassen, und die Jahreszeit hat sich trotzdem gedreht. Sie wartet über der Gartenfläche auf dich, wann immer du möchtest.",
     "season.winterMature": "Ausgewachsene Pflanzen bleiben, aber neues Wachstum macht Pause.",
     "season.winterGreenhouse": "Salate im Gewächshaus wuchsen weiter",
-    "guild.undiscovered": "✦ Noch unentdeckt – platziere sie nebeneinander",
     "systems.missing.soil": "Stärke den lebendigen Boden – kombiniere organische Substanz mit schützendem Mulch in der Nähe",
     "systems.missing.water": "Verbinde aufgefangenes Wasser mit einer nahe gelegenen Anbaufläche",
     "systems.missing.food": "Füge essbare Schichten und blühende Partner hinzu, die die Ernte unterstützen",
@@ -1852,7 +1851,15 @@
     "world.light.golden": "Abendsonne",
     "world.light.night": "Nacht",
     "world.flat": "Der Garten im Raum",
-    "world.keys": "Pfeiltasten drehen die Ansicht, Plus und Minus holen sie näher oder weiter weg, Null zeigt den ganzen Garten."
+    "world.keys": "Pfeiltasten drehen die Ansicht, Plus und Minus holen sie näher oder weiter weg, Null zeigt den ganzen Garten.",
+    "guild.clue.hotbed": "Beim Verrotten werde ich warm, und im Winter geht diese Wärme verloren. Wer möchte sie teilen?",
+    "guild.clue.dripcorner": "Ich fange mehr Wasser auf, als ich halten kann. Wer hat es oben trocken und unten feucht?",
+    "guild.clue.foodforest": "Mein Hang bleibt jahrelang nahrhaft und feucht. Wer möchte über mich klettern?",
+    "guild.clue.pollinatorpair": "Meine Gäste wachen im Frühling hungrig auf. Was sollte vor ihrer Tür blühen?",
+    "guild.clue.seedlibrary": "Meine Besucher machen aus Blüten Samen. Wo könnten sie auf das nächste Jahr warten?",
+    "guild.clue.classroom": "Ich habe viel zu erklären, doch man liest mich im Stehen. Was würde die Leute zum Bleiben bringen?",
+    "guild.clue.nectarcover": "Hummeln und Käfer überwintern unter mir. Was sollten sie finden, wenn sie herauskommen?",
+    "guild.clue.pestpatrol": "Meine Jungen brauchen jeden Tag Hunderte Raupen. Wohin schicke ich ihre Eltern auf die Jagd?"
   },
   "templates": {
     "common.count.entries": "{count} Einträge",
@@ -1974,7 +1981,6 @@
     "relationship.new.close": "Neue enge Nachbarschaft. {pair}",
     "relationship.new.connection": "Neue Gestaltungsbeziehung. {pair}",
     "guild.aria.discovered": "{first} und {second} – entdeckte Gestaltungsbeziehung {name}",
-    "guild.aria.undiscovered": "{first} und {second} – noch nicht entdeckt",
     "resident.chapter": "Kapitel {current} von {total}",
     "pest.missing.none": "Alles Nötige ist schon da. Vielleicht dauert es aber noch ein oder zwei Jahreszeiten, bis dieser Besuch kommt: {ally}. Die Natur hält sich an keinen festen Zeitplan.",
     "pest.missing.some": "Noch fehlen passende Angebote für {ally}. Du könntest Folgendes hinzufügen: {elements}.",

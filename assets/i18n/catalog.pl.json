@@ -1486,7 +1486,6 @@
     "season.skipVoice": "Wyzwanie minęło, a pora roku i tak się zmieniła. Będzie czekać nad działką, gdy tylko zechcesz do niego wrócić.",
     "season.winterMature": "Dojrzałe uprawy zostają, ale nowy wzrost ustaje.",
     "season.winterGreenhouse": "sałaty w szklarni rosły dalej",
-    "guild.undiscovered": "✦ Nieodkryte — umieść je obok siebie",
     "systems.missing.soil": "Wzmocnij żywą glebę — połącz materię organiczną z pobliską ochronną ściółką",
     "systems.missing.water": "Połącz zebraną wodę z pobliskim obszarem uprawy",
     "systems.missing.food": "Dodaj jadalne warstwy i kwitnących partnerów wspierających plony",
@@ -1874,7 +1873,15 @@
     "world.light.golden": "wieczorne słońce",
     "world.light.night": "noc",
     "world.flat": "Ogród w przestrzeni",
-    "world.keys": "Strzałki obracają widok, plus i minus przybliżają go lub oddalają, zero pokazuje cały ogród."
+    "world.keys": "Strzałki obracają widok, plus i minus przybliżają go lub oddalają, zero pokazuje cały ogród.",
+    "guild.clue.hotbed": "Rozkładając się, wydzielam ciepło, a zimą ono się marnuje. Kto chciałby się nim podzielić?",
+    "guild.clue.dripcorner": "Zbieram więcej wody, niż mogę pomieścić. Kto ma u góry sucho, a u stóp wilgotno?",
+    "guild.clue.foodforest": "Moje zbocze latami pozostaje żyzne i wilgotne. Kto chciałby wspiąć się nade mnie?",
+    "guild.clue.pollinatorpair": "Moi goście budzą się wiosną głodni. Co powinno kwitnąć przy ich drzwiach?",
+    "guild.clue.seedlibrary": "Moi goście zamieniają kwiaty w nasiona. Gdzie mogłyby poczekać do przyszłego roku?",
+    "guild.clue.classroom": "Mam wiele do wyjaśnienia, ale ludzie czytają mnie na stojąco. Co by ich zatrzymało?",
+    "guild.clue.nectarcover": "Trzmiele i chrząszcze zimują pode mną. Co powinny znaleźć, gdy wyjdą na zewnątrz?",
+    "guild.clue.pestpatrol": "Moje pisklęta potrzebują setek gąsienic dziennie. Dokąd mam wysłać ich rodziców na łowy?"
   },
   "templates": {
     "common.count.entries": "Liczba wpisów: {count}",
@@ -2000,7 +2007,6 @@
     "relationship.new.close": "Nowa bliska relacja. {pair}",
     "relationship.new.connection": "Nowe połączenie projektowe. {pair}",
     "guild.aria.discovered": "{first} i {second} — odkryte połączenie projektowe: {name}",
-    "guild.aria.undiscovered": "{first} i {second} — jeszcze nieodkryte",
     "resident.chapter": "Rozdział {current} z {total}",
     "pest.missing.none": "Wszystko, co potrzebne, już tu jest. Może jednak minąć jeszcze jedna lub dwie pory roku, zanim pojawi się ten sprzymierzeniec: {ally}. Przyroda nie trzyma się harmonogramu.",
     "pest.missing.some": "Na tym etapie w ogrodzie brakuje jeszcze warunków dla: {ally}. Rozważ dodanie: {elements}.",

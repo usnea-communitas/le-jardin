@@ -1492,7 +1492,6 @@
     "season.skipVoice": "Dejaste pasar el desafío, y la estación cambió de todos modos. Te estará esperando sobre la parcela cuando quieras retomarlo.",
     "season.winterMature": "Los cultivos maduros permanecen, pero el crecimiento nuevo se detiene.",
     "season.winterGreenhouse": "las lechugas del invernadero siguieron creciendo",
-    "guild.undiscovered": "✦ Sin descubrir: colócalos uno junto al otro",
     "systems.missing.soil": "Refuerza el suelo vivo: combina materia orgánica con acolchado protector cercano",
     "systems.missing.water": "Conecta el agua recogida con una zona de cultivo cercana",
     "systems.missing.food": "Añade capas comestibles y plantas florales complementarias que favorezcan su cosecha",
@@ -1852,7 +1851,15 @@
     "world.light.golden": "sol de la tarde",
     "world.light.night": "noche",
     "world.flat": "El jardín en el espacio",
-    "world.keys": "Las flechas giran la vista, más y menos la acercan o la alejan, cero muestra todo el jardín."
+    "world.keys": "Las flechas giran la vista, más y menos la acercan o la alejan, cero muestra todo el jardín.",
+    "guild.clue.hotbed": "Me caliento al descomponerme, y en invierno ese calor se pierde. ¿A quién le gustaría compartirlo?",
+    "guild.clue.dripcorner": "Recojo más agua de la que puedo guardar. ¿Quién tiene la cima seca y el pie húmedo?",
+    "guild.clue.foodforest": "Mi ladera sigue fértil y húmeda durante años. ¿Quién querría trepar por encima de mí?",
+    "guild.clue.pollinatorpair": "Mis huéspedes despiertan con hambre en primavera. ¿Qué debería florecer junto a su puerta?",
+    "guild.clue.seedlibrary": "Mis visitantes convierten las flores en semillas. ¿Dónde podrían esperar al año que viene?",
+    "guild.clue.classroom": "Tengo mucho que explicar, pero me leen de pie. ¿Qué haría que la gente se quedara?",
+    "guild.clue.nectarcover": "Abejorros y escarabajos pasan el invierno debajo de mí. ¿Qué deberían encontrar al salir?",
+    "guild.clue.pestpatrol": "Mis crías necesitan cientos de orugas al día. ¿Adónde mando a cazar a sus padres?"
   },
   "templates": {
     "common.count.entries": "{count} entradas",
@@ -1980,7 +1987,6 @@
     "relationship.new.close": "Nueva relación de vecindad. {pair}",
     "relationship.new.connection": "Nueva conexión de diseño. {pair}",
     "guild.aria.discovered": "{first} y {second} — conexión de diseño descubierta: {name}",
-    "guild.aria.undiscovered": "{first} y {second} — aún no descubierta",
     "resident.chapter": "Capítulo {current} de {total}",
     "pest.missing.none": "Todo lo necesario ya está aquí. Puede que pasen una o dos estaciones más antes de que aparezca este aliado: {ally}. La naturaleza no sigue un calendario fijo.",
     "pest.missing.some": "Todavía nada en este jardín ofrece lo que hace falta a {ally}. Considera añadir: {elements}.",

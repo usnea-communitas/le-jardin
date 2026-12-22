@@ -1492,7 +1492,6 @@
     "season.skipVoice": "Você deixou o desafio passar, e a estação mudou mesmo assim. Ele ficará esperando acima do canteiro quando você quiser.",
     "season.winterMature": "Os cultivos maduros permanecem, mas o crescimento novo faz uma pausa.",
     "season.winterGreenhouse": "as verduras da estufa continuaram crescendo",
-    "guild.undiscovered": "✦ Ainda não descoberto — coloque os elementos lado a lado",
     "systems.missing.soil": "Fortaleça o solo vivo — combine matéria orgânica com cobertura morta protetora nas proximidades",
     "systems.missing.water": "Conecte a água captada a uma área de cultivo próxima",
     "systems.missing.food": "Adicione camadas comestíveis e plantas floridas que contribuam para a colheita delas",
@@ -1852,7 +1851,15 @@
     "world.light.golden": "sol da tarde",
     "world.light.night": "noite",
     "world.flat": "O jardim no espaço",
-    "world.keys": "As setas giram a vista, mais e menos aproximam ou afastam, zero mostra o jardim inteiro."
+    "world.keys": "As setas giram a vista, mais e menos aproximam ou afastam, zero mostra o jardim inteiro.",
+    "guild.clue.hotbed": "Eu esquento enquanto me decomponho, e no inverno esse calor se perde. Quem gostaria de dividi-lo?",
+    "guild.clue.dripcorner": "Recolho mais água do que consigo guardar. Quem tem o topo seco e o pé úmido?",
+    "guild.clue.foodforest": "Minha encosta continua rica e úmida por anos. Quem gostaria de subir acima de mim?",
+    "guild.clue.pollinatorpair": "Meus hóspedes acordam com fome na primavera. O que deveria florir à porta deles?",
+    "guild.clue.seedlibrary": "Meus visitantes transformam flores em sementes. Onde elas poderiam esperar o próximo ano?",
+    "guild.clue.classroom": "Tenho muito a explicar, mas as pessoas me leem em pé. O que faria com que ficassem?",
+    "guild.clue.nectarcover": "Mamangavas e besouros passam o inverno embaixo de mim. O que deveriam encontrar ao sair?",
+    "guild.clue.pestpatrol": "Meus filhotes precisam de centenas de lagartas por dia. Para onde mando os pais caçarem?"
   },
   "templates": {
     "common.count.entries": "{count} entradas",
@@ -1980,7 +1987,6 @@
     "relationship.new.close": "Nova relação de vizinhança. {pair}",
     "relationship.new.connection": "Nova conexão de design. {pair}",
     "guild.aria.discovered": "{first} e {second} — conexão de design descoberta: {name}",
-    "guild.aria.undiscovered": "{first} e {second} — ainda não descoberta",
     "resident.chapter": "Capítulo {current} de {total}",
     "pest.missing.none": "Tudo o que é preciso já está aqui. Talvez ainda passem uma ou duas estações antes que este aliado apareça: {ally}. A natureza não segue um calendário fixo.",
     "pest.missing.some": "Nada neste jardim ainda oferece o necessário para {ally}. Considere adicionar: {elements}.",
