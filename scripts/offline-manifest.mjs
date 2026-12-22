@@ -41,10 +41,10 @@ export function groupOf(file) {
   return null;
 }
 
-// generated: the contents of index.html, game.template.js, game.logic.js, game.css and game.world.js as
+// generated: the contents of index.html, game.template.js, game.logic.js and game.css as
 // this build makes them (they may not be written yet when the build only checks).
 export async function buildOfflineManifest(root, generated) {
-  const shell = ["index.html", "game.template.js", "game.logic.js", "game.css", "game.world.js", "manifest.webmanifest", "favicon.ico"];
+  const shell = ["index.html", "game.template.js", "game.logic.js", "game.css", "manifest.webmanifest", "favicon.ico"];
   const lib = (await readdir(path.join(root, "lib"))).filter(f => f.endsWith(".js")).sort().map(f => "lib/" + f);
   const vendor = (await readdir(path.join(root, "vendor"))).filter(f => f.endsWith(".js")).sort().map(f => "vendor/" + f);
   const assets = (await walk(root, "assets")).sort();

@@ -659,7 +659,7 @@ class Component extends DCLogic {
     const viewportWidth=typeof window!=='undefined'?window.innerWidth:1440;
     const viewportHeight=typeof window!=='undefined'?window.innerHeight:900;
     const viewportMode=viewportWidth>=1180?'desktop':(viewportWidth>=768&&viewportHeight>=600?'tablet':'phone');
-    return {openPane:'',storyTurn:-1,gardenAlbum:[],albumThen:null,finaleSeen:false,gardenFinale:null,firstGift:null,placed:[],selectedType:null,selectedPlacedId:null,plantType:null,movingPlacedId:null,paymentChoice:null,seedMenuId:null,inspectCritter:null,dragType:null,giveMode:false,showSummary:false,showGuilds:false,guildReview:false,shares:this.rules.economy.START.shares,budget:this.rules.economy.START.budget,pool:this.rules.economy.START.pool,goodwill:this.rules.economy.START.goodwill,given:0,awarded:[],toast:null,market:this.freshMarket(season),lastCommunityCheck:null,story:openStory,storySeen:!openStory,storyStarted:false,storyScene:0,storyPaused:false,storyLeaving:false,gardenWarm:false,storyToIntro:openStory,intro:false,introSeen:!openStory,mode:'guided',journeyMoments:[],gardenEffects:{},lastChallengeKey:null,gardenWhisper:null,gardenWhisperQueue:[],gardenWhisperReplay:null,gardenReflection:null,gardenReflectionQueue:[],gardenReflectionsSeen:[],residentStory:null,residentBeatsSeen:[],residentSeasons:{},residentWinters:{},pestActive:null,pestSeasons:{},pestCleared:{},pestRelief:{},pestBeatsSeen:[],pestStory:null,pestLastSettled:null,livingLesson:null,livingLessonExperiment:null,livingLessonHistory:[],gardenCinematic:null,gardenPulse:null,seasonFlash:null,communityMemory:[],reflectionOpened:false,reflectionNote:'',endingSeen:false,certificatePreparing:false,discovered:[],guildCard:null,guildCardQueue:[],guildVoicePlayed:false,arrivalQueue:[],seenWildlife:[],sharedActs:0,rewardedGiftTypes:[],seasonTurns:0,seedAllowance:{},seedStock:{},seedbankOpen:false,seedPick:null,seedNote:null,unlockCard:null,unlocksSeen:[],grownHarvests:0,preservedCount:0,stallSales:0,freshSales:0,muted:this.state?!!this.state.muted:false,playerName:this.state?(this.state.playerName||''):'',season:season,springBonusDone:false,autumnHarvestDone:false,rakeRewardDone:false,springForageDone:false,harvestEver:false,gatesPlayed:{},leafPiles:season==='Autumn'?3:0,springSprouts:season==='Spring'?3:0,returnQueue:[],basket:{},materials:{},cherryPicks:season==='Summer'?3:0,keyboardPos:{x:50,y:62},gate:null,visit:null,visitTurn:null,postponedGate:null,guests:[],visitsDone:{},lastSystemChange:null,bookOpen:false,bookTab:'elements',bookLeaf:0,bookDir:'fwd',kitchenOpen:false,kitchenPick:null,kitchenNote:null,kitchenBusy:null,kitchenStage:'simmer',kitchenDragging:false,kitchenOver:null,kitchenMotionFailed:{},gateMotionFailed:{},seedbankMotionFailed:false,viewportMode:viewportMode,viewportWidth:viewportWidth,viewportHeight:viewportHeight,phonePane:'garden',tabletPane:'build',headerMenuOpen:false,gardenSize:'balanced',gardenWidth:0,gardenHeight:0,gardenSizeOpen:false,insightsExpanded:false};
+    return {storyTurn:-1,gardenAlbum:[],albumThen:null,finaleSeen:false,gardenFinale:null,firstGift:null,placed:[],selectedType:null,selectedPlacedId:null,plantType:null,movingPlacedId:null,paymentChoice:null,seedMenuId:null,inspectCritter:null,dragType:null,giveMode:false,showSummary:false,showGuilds:false,guildReview:false,shares:this.rules.economy.START.shares,budget:this.rules.economy.START.budget,pool:this.rules.economy.START.pool,goodwill:this.rules.economy.START.goodwill,given:0,awarded:[],toast:null,market:this.freshMarket(season),lastCommunityCheck:null,story:openStory,storySeen:!openStory,storyStarted:false,storyScene:0,storyPaused:false,storyLeaving:false,gardenWarm:false,storyToIntro:openStory,intro:false,introSeen:!openStory,mode:'guided',journeyMoments:[],gardenEffects:{},lastChallengeKey:null,gardenWhisper:null,gardenWhisperQueue:[],gardenWhisperReplay:null,gardenReflection:null,gardenReflectionQueue:[],gardenReflectionsSeen:[],residentStory:null,residentBeatsSeen:[],residentSeasons:{},residentWinters:{},pestActive:null,pestSeasons:{},pestCleared:{},pestRelief:{},pestBeatsSeen:[],pestStory:null,pestLastSettled:null,livingLesson:null,livingLessonExperiment:null,livingLessonHistory:[],gardenCinematic:null,gardenPulse:null,seasonFlash:null,communityMemory:[],reflectionOpened:false,reflectionNote:'',endingSeen:false,certificatePreparing:false,discovered:[],guildCard:null,guildCardQueue:[],guildVoicePlayed:false,arrivalQueue:[],seenWildlife:[],sharedActs:0,rewardedGiftTypes:[],seasonTurns:0,seedAllowance:{},seedStock:{},seedbankOpen:false,seedPick:null,seedNote:null,unlockCard:null,unlocksSeen:[],grownHarvests:0,preservedCount:0,stallSales:0,freshSales:0,muted:this.state?!!this.state.muted:false,playerName:this.state?(this.state.playerName||''):'',season:season,springBonusDone:false,autumnHarvestDone:false,rakeRewardDone:false,springForageDone:false,harvestEver:false,gatesPlayed:{},leafPiles:season==='Autumn'?3:0,springSprouts:season==='Spring'?3:0,returnQueue:[],basket:{},materials:{},cherryPicks:season==='Summer'?3:0,keyboardPos:{x:50,y:62},gate:null,visit:null,visitTurn:null,postponedGate:null,guests:[],visitsDone:{},lastSystemChange:null,bookOpen:false,bookTab:'elements',bookLeaf:0,bookDir:'fwd',kitchenOpen:false,kitchenPick:null,kitchenNote:null,kitchenBusy:null,kitchenStage:'simmer',kitchenDragging:false,kitchenOver:null,kitchenMotionFailed:{},gateMotionFailed:{},seedbankMotionFailed:false,viewportMode:viewportMode,viewportWidth:viewportWidth,viewportHeight:viewportHeight,phonePane:'garden',tabletPane:'build',headerMenuOpen:false,gardenSize:'balanced',gardenWidth:0,gardenHeight:0,gardenSizeOpen:false,insightsExpanded:false};
   }
   hasJourneyMoment(st,key){return this.rules.acts.hasMoment(st,key);}
   milestoneArt={soil:'assets/milestones/soil.webp',water:'assets/milestones/water.webp',food:'assets/milestones/food.webp',shelter:'assets/milestones/shelter.webp',share:'assets/milestones/share.webp',challenge:'assets/milestones/challenge.webp'};
@@ -1350,12 +1350,6 @@ class Component extends DCLogic {
     const art=p=>this.cropDefs[p.type]?this.harvestArt.stages[p.type][Math.max(1,Math.min(3,p.stage||1))-1]
       :(p.type==='appletree'?(this.harvestArt.apple[season]||this.harvestArt.apple.Summer):((season==='Winter'&&this.winterScenes[p.type])||this.sprites[p.type]));
     const src=ground||stage(placed.length?'growing':'bare');
-    if(this.worldOn()){
-      const frame={className:'pg-gp pg-gp-world pg-gp-'+String(season).toLowerCase(),role:label?'img':null,'aria-label':label||null};
-      if(timing!==null||ground){this._filmWakes=timing?placed.reduce((all,p)=>({...all,[p.id]:timing(p)}),{}):null;return E('div',frame,E('canvas',{key:'film',className:'pg-gp-film',ref:this._filmRef}));}
-      const photo=this.worldPhoto(placed,season);
-      if(photo){return E('div',frame,E('img',{key:'photo',className:'pg-gp-photo',src:photo,alt:'',draggable:false}));}
-    }
     return E('div',{className:'pg-gp pg-gp-'+String(season).toLowerCase()+(timing?' pg-gp-alive':''),role:label?'img':null,'aria-label':label||null},
       timing?layer('bare',stage('bare')):null,
       layer('ground',src,timing?' pg-gp-wake':''),
@@ -1399,8 +1393,8 @@ class Component extends DCLogic {
     const oldest=(st.placed||[]).reduce((a,p)=>!a||(p.placedAtTurn||0)<(a.placedAtTurn||0)?p:a,null);
     const wild=this.wildlifeKeys(st.placed),delay=s=>still?null:{animationDelay:s.toFixed(2)+'s'},wordsAt=start+act*acts.length,held=()=>{this._finaleHeld=true;};
     const back=()=>this.closeFinale(false),picture={className:'pg-cinematic-image',draggable:false};
-    const space=this.worldOn(),loop=!space&&!still&&!saveData&&!st.gardenFinale.noLoop&&passage.loop;
-    return E('div',{className:'pg-cinematic pg-finale'+(still?'':' pg-finale-plays')+(space?' pg-finale-space':''),'data-pg-dialog':'garden-finale',role:'dialog','aria-modal':'true','aria-labelledby':'pg-finale-title',tabIndex:-1,onWheel:held,onTouchMove:held,onKeyDown:held},
+    const loop=!still&&!saveData&&!st.gardenFinale.noLoop&&passage.loop;
+    return E('div',{className:'pg-cinematic pg-finale'+(still?'':' pg-finale-plays'),'data-pg-dialog':'garden-finale',role:'dialog','aria-modal':'true','aria-labelledby':'pg-finale-title',tabIndex:-1,onWheel:held,onTouchMove:held,onKeyDown:held},
       loop?E('video',{...picture,key:'scene',className:'pg-cinematic-image pg-cinematic-motion',src:loop,poster:passage.image,autoPlay:true,muted:true,loop:true,playsInline:true,'aria-hidden':'true',onError:()=>this.setState(s=>s.gardenFinale?{gardenFinale:{...s.gardenFinale,noLoop:true}}:null)})
         :E('img',{...picture,key:'scene',src:passage.image,alt:''}),
       E('div',{className:'pg-cinematic-shade pg-finale-shade'}),
@@ -2123,9 +2117,8 @@ class Component extends DCLogic {
     const add=(selector,weight)=>plot.querySelectorAll(selector).forEach(el=>{const q=el.getBoundingClientRect();if(q.width){blocks.push({l:q.left-box.left-4,t:q.top-box.top-4,r:q.right-box.left+4,b:q.bottom-box.top+4,k:typeof weight==='function'?weight(el):weight});}});
     add('[data-drag-id]',el=>pair.has(el.getAttribute('data-drag-id'))?40:8);
     add('.pg-garden-whisper,.pg-toast,.pg-impact-pulse,.pg-whisper-replay',30);add('.pg-guild-label,.pg-cherry-cluster',8);
-    const seen=fx.links.map(l=>({...l,from:this.plotSeen(l.from),to:this.plotSeen(l.to)}));
-    seen.forEach(l=>this.relationPath(l,box.width,box.height).points.forEach(q=>blocks.push({l:q.x-14,t:q.y-14,r:q.x+14,b:q.y+14,k:30})));
-    const link=seen[0],mx=(link.from.x+link.to.x)/200*box.width,my=(link.from.y+link.to.y)/200*box.height;
+    fx.links.forEach(l=>this.relationPath(l,box.width,box.height).points.forEach(q=>blocks.push({l:q.x-14,t:q.y-14,r:q.x+14,b:q.y+14,k:30})));
+    const link=fx.links[0],mx=(link.from.x+link.to.x)/200*box.width,my=(link.from.y+link.to.y)/200*box.height;
     let best=null;
     for(let i=0;i<=10;i++){for(let j=0;j<=14;j++){
       const x=8+(box.width-w-16)*i/10,y=8+(box.height-h-16)*j/14;
@@ -2384,20 +2377,11 @@ class Component extends DCLogic {
   viewportModeFor(width,height){
     return width>=1180?'desktop':(width>=768&&height>=600?'tablet':'phone');
   }
-  // On a wide screen the garden in space is the whole window: the tools lie over it, and what is
-  // read (the community table, what the garden teaches) opens at the right side when it is wanted.
-  gardenOpen(st){return (st.viewportMode||'desktop')==='desktop'&&!st.story&&typeof document!=='undefined'&&this.worldPossible()&&!this.world().flat&&this.world().status!=='failed';}
-  gardenInsets(st){
-    if(!this.gardenOpen(st)){return {left:0,right:0,top:0,bottom:0};}
-    const focus=st.gardenSize==='focus';
-    return {left:focus?0:290,right:focus||!st.openPane?0:354,top:focus?56:100,bottom:focus?40:64};
-  }
   setAdaptivePane(key,keyboardInitiated=false){
     const allowed=['garden','build','community','learn'];
     if(allowed.indexOf(key)<0){return;}
     // a panel opens at its beginning, never in the middle of what was read last
-    const pane=document.querySelector('[data-adaptive-pane="'+key+'"]');if(pane&&!pane.offsetHeight){this.later(()=>{pane.scrollTop=0;},0);}else if(pane&&this.gardenOpen(this.state)&&this.state.openPane!==key){pane.scrollTop=0;}
-    if(this.gardenOpen(this.state)){if(key==='community'||key==='learn'){this.setState({openPane:key,headerMenuOpen:false,...(this.state.gardenSize==='focus'?{gardenSize:'balanced',gardenWidth:0,gardenHeight:0}:{})});}else if(key==='build'&&this.state.gardenSize==='focus'){this.setGardenSize('balanced');}return;}
+    const pane=document.querySelector('[data-adaptive-pane="'+key+'"]');if(pane&&!pane.offsetHeight){this.later(()=>{pane.scrollTop=0;},0);}
     const field=this.state.viewportMode==='tablet'?'tabletPane':'phonePane';
     if(field==='tabletPane'&&key==='garden'){key=this.state.tabletPane||'build';}
     this.setState({[field]:key,headerMenuOpen:false},()=>{
@@ -2432,7 +2416,6 @@ class Component extends DCLogic {
   }
   toggleGardenSize(){
     if((this.state.viewportMode||'desktop')!=='desktop'){return;}
-    if(this.gardenOpen(this.state)){this.setGardenSize(this.state.gardenSize==='focus'?'balanced':'focus');return;}
     this.setState(s=>({gardenSizeOpen:!s.gardenSizeOpen,headerMenuOpen:false}));
   }
   toggleInsights(){
@@ -2724,7 +2707,7 @@ class Component extends DCLogic {
     this.scheduleFitHeader();
     // asked once the first render is over: with the fonts already in, document.fonts.ready lays the page out at once
     this.later(()=>{if(document.fonts&&document.fonts.ready){document.fonts.ready.then(()=>{if(!this._unmounted){this.scheduleFitHeader();}});}},0);
-    this.later(()=>{this.syncResponsiveAccess();this.syncDialogAccess();this.syncAmbientVideoPlayback();this.syncWorld();},0);
+    this.later(()=>{this.syncResponsiveAccess();this.syncDialogAccess();this.syncAmbientVideoPlayback();},0);
     // the second story picture loads at the first touch or key, not while the cover is still arriving
     this._warmOnInput=()=>{window.removeEventListener('pointerdown',this._warmOnInput,true);window.removeEventListener('keydown',this._warmOnInput,true);this.warmNextStory();};
     window.addEventListener('pointerdown',this._warmOnInput,true);
@@ -2732,7 +2715,7 @@ class Component extends DCLogic {
   }
   componentWillUnmount(){
     const flushReflection=!!this._reflectionPersistT||!!this._storageUnavailable;
-    this._unmounted=true;this.dropWorld();
+    this._unmounted=true;
     if(flushReflection){this.persist();}
     if(window.__PERMAGARDEN_APP__===this){delete window.__PERMAGARDEN_APP__;}
     if(this._warmOnInput){window.removeEventListener('pointerdown',this._warmOnInput,true);window.removeEventListener('keydown',this._warmOnInput,true);}
@@ -3003,10 +2986,9 @@ class Component extends DCLogic {
       }
       if(ev.cancelable){ ev.preventDefault(); }
       ghost.style.left=ev.clientX+'px'; ghost.style.top=ev.clientY+'px';
-      ghost.style.opacity=self.worldDrag(info,ev)?'0':'.92';
     };
     const cleanup=()=>{
-      self._dragActive=false;self.worldDrag(info,null);
+      self._dragActive=false;
       document.removeEventListener(EV.move,mv,true);
       document.removeEventListener(EV.up,up,true);
       if(EV.cancel){document.removeEventListener(EV.cancel,cancel,true);}
@@ -3037,7 +3019,9 @@ class Component extends DCLogic {
         return;
       }
       if(!el || !el.getAttribute){ if(info.mode==='add'){ self.flash('Drop it on the green plot to plant it.'); } return; }
-      const {x,y}=self.plotPoint(ev.clientX,ev.clientY,el);
+      const rect=el.getBoundingClientRect();
+      let x=((ev.clientX-rect.left)/rect.width)*100, y=((ev.clientY-rect.top)/rect.height)*100;
+      x=Math.max(5,Math.min(95,x)); y=Math.max(8,Math.min(92,y));
       if(info.mode==='move'){ self.moveElement(info.id,x,y); }
       else { self.setState({plantType:null}); self.placeType(info.type,x,y,'auto'); }
     };
@@ -3116,7 +3100,7 @@ class Component extends DCLogic {
     this.syncDialogAccess();
     this.keepFocus();
     this.syncDialogAccess();this.syncGateStage();
-    this.syncAmbientVideoPlayback();this.syncWorld();
+    this.syncAmbientVideoPlayback();
     const st=this.state;
     if(this.WORKSHOP.enabled){this.observeWorkshop(st);}
     const headerTools=document.querySelector('.pg-header-actions');
@@ -3133,7 +3117,6 @@ class Component extends DCLogic {
     if(!st.unlockCard&&!this._unlockT&&this.pendingUnlock(st)){this.scheduleUnlock();}
     if(!this._finaleStartT&&!st.gardenFinale&&this.finalePending(st)){this.scheduleFinale();}
     if(st.linkFx){this.placeRelationChips();}
-    this.leanToNews(st,prevPlaced,journeyCount>prevJourneyCount);
     if(st.showSummary&&(st.unlocksSeen||[]).indexOf(this.rules.acts.CYCLE_SEEN)<0&&this.completionModel(st).firstCycleReady){this.setState(s=>({unlocksSeen:Array.from(new Set([...(s.unlocksSeen||[]),this.rules.acts.CYCLE_SEEN]))}));}
     if(journeyCount>prevJourneyCount){
       // the next act begins with choosing again, whatever still is selected, and at the top of the panel
@@ -3218,10 +3201,9 @@ class Component extends DCLogic {
       }
       if(ev.cancelable){ ev.preventDefault(); }
       ghost.style.left=ev.clientX+'px'; ghost.style.top=ev.clientY+'px';
-      ghost.style.opacity=self.worldDrag(info,ev)?'0':'.92';
     };
     const cleanup=()=>{
-      self._dragActive=false;self.worldDrag(info,null);
+      self._dragActive=false;
       targets.forEach(t=>{
         t.removeEventListener(EV.move,mv);
         t.removeEventListener(EV.up,up);
@@ -3242,7 +3224,9 @@ class Component extends DCLogic {
       let el=document.elementFromPoint(ev.clientX,ev.clientY);
       while(el && el.getAttribute && !el.getAttribute('data-plot')){ el=el.parentElement; }
       if(!el || !el.getAttribute){ if(info.mode==='add'){ self.flash('Drop it on the green plot to plant it.'); } return; }
-      const {x,y}=self.plotPoint(ev.clientX,ev.clientY,el);
+      const rect=el.getBoundingClientRect();
+      let x=((ev.clientX-rect.left)/rect.width)*100, y=((ev.clientY-rect.top)/rect.height)*100;
+      x=Math.max(5,Math.min(95,x)); y=Math.max(8,Math.min(92,y));
       if(info.mode==='move'){ self.moveElement(info.id,x,y); }
       else { self.setState({plantType:null}); self.placeType(info.type,x,y,'auto'); }
     };
@@ -3275,192 +3259,17 @@ class Component extends DCLogic {
       return ns;
     });
   }
-  // ---- the spatial garden (world/, built into game.world.js) ----
-  // The plot as a small world the player can turn, come closer to and walk through. It only
-  // shows: what stands where, who helps whom and what a click does stays here and in the
-  // rules. It loads after the story, once the plot is on screen; a device without WebGL (or
-  // with it only in software), a player who saves data or prefers the painted plot keeps
-  // the painted plot, and nothing in the game depends on which one is drawn.
-  world(){return this._world||(this._world={status:'off',stage:null});}
-  worldPossible(){
-    const w=this.world();
-    if(w.possible===undefined){
-      let asked='';try{asked=new URLSearchParams(location.search).get('garden')||'';}catch(_){}
-      const saves=typeof navigator!=='undefined'&&!!(navigator.connection&&navigator.connection.saveData);
-      let flat=null;try{const kept=JSON.parse(localStorage.getItem('pg_world_v1'))||{};flat=typeof kept.flat==='boolean'?kept.flat:null;}catch(_){}
-      w.possible=false;w.patient=asked==='3d';
-      if(asked!=='2d'&&typeof ResizeObserver!=='undefined'){
-        try{
-          const canvas=document.createElement('canvas'),gl=canvas.getContext('webgl2',{failIfMajorPerformanceCaveat:asked!=='3d'});
-          w.possible=!!gl;
-          // without a graphics card the browser would paint the world on the processor: the painted plot serves better
-          if(gl&&asked!=='3d'){const info=gl.getExtension('WEBGL_debug_renderer_info'),card=String(gl.getParameter(info?info.UNMASKED_RENDERER_WEBGL:gl.RENDERER)||'');if(/swiftshader|llvmpipe|softpipe|software|basic render/i.test(card)){w.possible=false;}}
-          const lose=gl&&gl.getExtension('WEBGL_lose_context');if(lose){lose.loseContext();}
-        }catch(_){}
-      }
-      w.flat=flat===null?saves:flat;
-    }
-    return w.possible;
-  }
-  worldOn(){const w=this._world;return !!(w&&w.status==='on'&&w.stage);}
-  worldChanged(){if(!this._unmounted){this.setState({worldView:(this.state.worldView||0)+1});}}
-  syncWorld(){
-    const st=this.state;if(this._unmounted||st.story||typeof document==='undefined'||!this.worldPossible()){return;}
-    const w=this.world();
-    if(w.stage){
-      if(w.stage.plot!==document.getElementById('pg-garden-plot')){this.dropWorld();this.worldChanged();return;}
-      if(this._worldHovering&&!st.plantType&&!st.movingPlacedId){this._worldHovering=false;w.stage.drag(null);}
-      w.stage.setInsets(this.gardenInsets(st));
-      w.stage.cover(!!this.activeDialogKey());w.stage.rest(!!this._ambientResting);if(st.plantType||st.movingPlacedId||st.giveMode){w.stage.world.view.hurry();this.lookUnder(false);}w.stage.setStill(this.prefersStill());
-      if(this._worldModel&&this._worldModel.key!==w.key){w.key=this._worldModel.key;w.stage.update(this._worldModel.model);}
-      return;
-    }
-    if(w.flat||w.status!=='off'||this.activeDialogKey()){return;}
-    const plot=document.getElementById('pg-garden-plot');if(!plot||plot.offsetParent===null||plot.offsetWidth<40){return;}
-    w.status='loading';
-    this.loadWorld().then(()=>new Promise(resolve=>setTimeout(resolve,60))).then(()=>{
-      const canvas=plot.querySelector('.pg-world-canvas');
-      if(this._unmounted||w.flat||!canvas||!plot.isConnected){w.status='off';return;}
-      const stage=new window.PermacultureWorld.Stage({plot:plot,canvas:canvas,still:this.prefersStill(),onChange:()=>this.worldChanged(),onSlow:()=>{if(!w.patient&&this.worldOn()){w.patient=true;w.flat=true;w.asleep=w.stage;w.stage.sleep(true);w.stage=null;w.status='off';this.worldChanged();}},onLost:()=>{w.stage=null;w.status='failed';this.worldChanged();}});
-      w.building=stage;const model=this._worldModel;w.key=model&&model.key;stage.setInsets(this.gardenInsets(this.state));
-      return stage.start(model?model.model:{}).then(ok=>{
-        w.building=null;if(!ok||this._unmounted||w.flat){stage.destroy();w.status='off';return;}
-        w.stage=stage;w.status='on';['pointermove','pointerleave'].forEach(name=>plot.addEventListener(name,this._worldHover));this.worldChanged();
-      });
-    }).catch(error=>{if(w.building){w.building.destroy();w.building=null;}w.status='failed';if(typeof console!=='undefined'&&console.warn){console.warn('[Permaculture Garden] The spatial garden could not start; the painted plot stays.',error);}this.worldChanged();});
-  }
-  loadWorld(){
-    if(window.PermacultureWorld){return Promise.resolve();}
-    return new Promise((resolve,reject)=>{const el=document.createElement('script');el.src='game.world.js';el.async=true;el.onload=()=>window.PermacultureWorld?resolve():reject(new Error('game.world.js is empty'));el.onerror=()=>{el.remove();reject(new Error('game.world.js did not arrive'));};document.head.appendChild(el);});
-  }
-  dropWorld(){const w=this._world;if(!w){return;}if(w.stage){w.stage.destroy();}w.stage=null;w.status='off';this._worldPictures=null;}
-  toggleWorld(){
-    const w=this.world();w.flat=!w.flat;try{localStorage.setItem('pg_world_v1',JSON.stringify({...(JSON.parse(localStorage.getItem('pg_world_v1'))||{}),flat:w.flat}));}catch(_){}
-    if(w.flat){
-      // a canvas that has had a WebGL context cannot start a new one after it is lost, so the page keeps the world and only puts it to sleep
-      if(w.stage){w.asleep=w.stage;w.stage.sleep(true);w.stage=null;w.status='off';}
-    }else if(w.asleep){w.patient=true;w.stage=w.asleep;w.asleep=null;w.stage.sleep(false);w.status='on';w.key='';}
-    this.worldChanged();
-  }
-  // The percent of the plot under a point of the screen, in either picture of the garden.
-  plotPoint(clientX,clientY,plot){
-    const el=plot||document.querySelector('[data-plot]'),rect=el.getBoundingClientRect();
-    let at=this.worldOn()?this._world.stage.pick(clientX,clientY):null;
-    if(!at){at={x:((clientX-rect.left)/rect.width)*100,y:this.worldOn()?8:((clientY-rect.top)/rect.height)*100};}
-    return {x:Math.max(5,Math.min(95,at.x)),y:Math.max(8,Math.min(92,at.y))};
-  }
-  // Where a place of the garden is on the screen, in percent of the plot's box.
-  plotSeen(p){if(!this.worldOn()){return p;}const stage=this._world.stage,q=stage.world.project(p.x,p.y,.3);return {...p,x:q.x/stage.w*100,y:q.y/stage.h*100};}
-  // With something chosen to plant or to move, the mouse shows it standing where it would go.
-  _worldHover=(ev)=>{
-    const st=this.state,type=st.plantType,moving=st.movingPlacedId;if(ev.pointerType!=='mouse'||ev.buttons||this._dragActive||!(type||moving)){return;}
-    this._worldHovering=ev.type!=='pointerleave';
-    this.worldDrag(moving?{mode:'move',id:moving}:{mode:'plant',type:type},this._worldHovering?ev:null);
-  };
-  // A thing in the hand is shown in the garden itself, with the relationships it would form there.
-  worldDrag(info,ev){
-    if(!this.worldOn()){return false;}
-    const stage=this._world.stage;if(!ev){stage.drag(null);return false;}
-    const under=document.elementFromPoint(ev.clientX,ev.clientY);
-    if(!stage.inside(ev.clientX,ev.clientY)||!(under&&under.closest&&under.closest('[data-plot]'))){stage.drag(null);return false;}
-    const at=this.plotPoint(ev.clientX,ev.clientY),st=this.state,placed=st.placed||[],own=info.mode==='move'?placed.find(p=>p.id===info.id):null,type=own?own.type:info.type;if(!type){return false;}
-    const id=own?own.id:'hand',item={...(own||{}),id:id,type:type,x:at.x,y:at.y},reach=this.linkPreview(type,st);
-    const links=this.rules.relationships.all([...placed.filter(p=>p.id!==id),item]).filter(l=>l.from.id===id||l.to.id===id).map(l=>({id:l.from.id+l.to.id+l.help,to:l.from.id===id?l.to.id:l.from.id,help:l.help}));
-    stage.drag({type:type,id:own?own.id:null,stage:(item.stage||1)-1,x:at.x,y:at.y,links:links,partners:Array.from(reach.ids).filter(k=>k!==id),reach:reach.limit});
-    return true;
-  }
-  // What the world needs to know of the garden, with a key that changes only when it does.
-  worldModelOf(st,season,extra){
-    const crops=this.cropDefs,links=this.rules.relationships.all(st.placed||[]);
-    const model={season:season,turn:st.seasonTurns||0,seekers:this.seekingPairs(st),placing:!!(st.plantType||st.movingPlacedId||st.giveMode),selected:st.selectedPlacedId||null,
-      placed:(st.placed||[]).map(p=>({id:p.id,type:p.type,x:Number(p.x)||50,y:Number(p.y)||50,stage:crops[p.type]?(p.stage||1)-1:0,grown:p.type==='appletree'?this.treeGrowth(st,p):1,ready:extra.ready.has(p.id)})),
-      links:links.map(l=>({id:(l.connection||l.help)+':'+[l.from.id,l.to.id].join('|'),from:l.from.id,to:l.to.id,help:l.help,strong:!!l.connection})),
-      critters:extra.critters,props:extra.props,partners:extra.partners,reach:extra.reach,health:extra.health,cursor:(st.plantType||st.movingPlacedId)?(st.keyboardPos||{x:50,y:62}):null};
-    return {model:model,key:JSON.stringify(model)};
-  }
-  // A garden of the album as a photograph of the world. Each is taken once, one at a time and
-  // after the page has answered; until then (and without the world) the painted picture is shown.
-  worldPhoto(placed,season){
-    if(!this.worldOn()){return '';}
-    const kept=this._worldPictures||(this._worldPictures={done:{},wait:[]}),key=season+'|'+placed.map(p=>[p.type,Math.round(p.x),Math.round(p.y),p.stage||1].join()).join(';');
-    if(kept.done[key]){return kept.done[key];}
-    if(!kept.wait.some(k=>k.key===key)){kept.wait.push({key:key,placed:placed,season:season});}
-    if(!kept.timer){
-      const next=()=>{
-        kept.timer=null;const job=kept.wait.shift();if(!job||!this.worldOn()||this._worldPictures!==kept){return;}
-        const all=job.placed.map((p,i)=>({...p,id:p.id||'photo'+i})),st={...this.state,placed:all,selectedPlacedId:null,plantType:null,movingPlacedId:null};
-        const model=this.worldModelOf(st,job.season,{ready:new Set(),critters:this.neighbourSpots(all).map(c=>({key:c.key,x:c.x,y:c.y})),props:[],partners:[],reach:0,health:Math.min(1,all.length/14)}).model;
-        kept.done[job.key]=this._world.stage.picture(job.key,model,{width:1120,height:630});
-        if(kept.wait.length){kept.timer=setTimeout(next,40);}
-        this.worldChanged();
-      };
-      kept.timer=setTimeout(next,60);
-    }
-    return '';
-  }
-  _filmRef=(el)=>{const w=this._world;if(!this.worldOn()){return;}if(el){w.stage.film(el,this._filmWakes);}else{w.stage.endFilm();}};
-  // How wide and how tall a thing stands in the world, in metres: the size of its button there.
-  WORLD_SIZE={compost:[1.2,.95],hugel:[1.4,.8],rain:[.9,1.4],mulch:[1.2,.45],bughotel:[.95,1.35],arch:[1.4,1.75],herbspiral:[1.4,.95],pollinator:[1.3,.8],greenhouse:[1.5,1.6],seedbank:[1,1.2],birdbath:[1,.95],birdhouse:[.7,1.6],bench:[1.35,.95],sign:[1.2,1.05],kitchen:[1.8,1.85],appletree:[1.7,2.4]};
-  worldSize(p){return this.WORLD_SIZE[p.type]||[1.25,[.4,.55,.7][Math.max(1,Math.min(3,p.stage||1))-1]];}
-  worldIcon(name){
-    const E=React.createElement,paths={near:['M12 5v14','M5 12h14'],far:['M5 12h14'],home:['M4 9V5h4','M20 9V5h-4','M4 15v4h4','M20 15v4h-4','M9 12h6'],walk:['M13 4.6a1.4 1.4 0 1 0 0-.1','M9 21l2.6-6-2.4-2.6.9-5 3.4 1.2 1.9 2.8 2.6.8','M12 15l3.2 2.4.8 3.6','M9.9 7.6 7 9.6l-.6 3'],above:['M12 5c-5 0-8.4 4.4-9.4 7 1 2.6 4.4 7 9.4 7s8.4-4.4 9.4-7c-1-2.6-4.4-7-9.4-7Z','M12 9.4a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2Z'],
-      auto:['M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17Z','M12 7.5V12l3 2'],day:['M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z','M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4'],golden:['M7 15a5 5 0 0 1 10 0','M3 15h2M19 15h2M12 5.5v2M5.3 8.3l1.4 1.4M18.7 8.3l-1.4 1.4','M3 19h18'],night:['M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10Z'],under:['M3 8h18','M12 8v12','M12 11c-2 2-5 1.5-6 5','M12 13c2 2 4.5 1.2 5.8 4.6','M12 3v5','M12 5c1-2 3-2 4-1.6-.4 1.8-2 2.6-4 1.6Z'],up:['M3 17h18','M12 17V5','M7 10l5-5 5 5'],flat:['M12 3.5 20 8v8l-8 4.5L4 16V8Z','M4 8l8 4.5L20 8','M12 12.5v8']};
-    return E('svg',{viewBox:'0 0 24 24','aria-hidden':'true',focusable:'false'},paths[name].map((d,i)=>E('path',{key:i,d:d})));
-  }
-  // Among the roots: the same garden from below, where neighbours who help each other are joined
-  // by threads, and those who have not met yet reach out into the dark.
-  lookUnder(on){
-    if(!this.worldOn()){return;}
-    const stage=this._world.stage,go=on==null?!stage.under:on;if(go===stage.under){return;}
-    if(go&&(this.state.plantType||this.state.movingPlacedId||this.state.giveMode)){this.setState({plantType:null,movingPlacedId:null,giveMode:false});}
-    stage.toggleUnder(go);this.underSound(go);
-  }
-  underSound(on){
-    if(on&&!this.state.muted){try{const a=this._underAudio||(this._underAudio=new Audio('assets/audio/game/underground.mp3'));a.loop=true;a.volume=.42;const p=a.play();if(p&&p.catch){p.catch(()=>{});}}catch(_){}}
-    else if(this._underAudio){this._underAudio.pause();}
-  }
-  // What has just begun gets a closer look: the element that finished an act, or two neighbours
-  // who start to help each other. The view comes back by itself, or as soon as the player moves it.
-  leanToNews(st,before,newAct){
-    const news=st.linkFx&&st.linkFx!==this._leantTo?st.linkFx:null;this._leantTo=st.linkFx;
-    if(!this.worldOn()||st.plantType||st.movingPlacedId||st.giveMode||this.activeDialogKey(st)){return;}
-    const last=st.placed.length>before.length?st.placed[st.placed.length-1]:null,stage=this._world.stage;
-    if(news){const l=news.links[0];stage.lean((l.from.x+l.to.x)/2,(l.from.y+l.to.y)/2);}
-    else if(newAct&&last){stage.lean(last.x,last.y);}
-  }
-  seekingPairs(st){
-    const placed=st.placed||[],joined=new Set(this.activeGuilds(placed).map(g=>g.key)),all=this.rules.relationships.CONNECTIONS;
-    return Object.keys(all).filter(key=>!joined.has(key)&&(st.discovered||[]).indexOf(key)<0).map(key=>all[key].types.map(type=>placed.find(p=>p.type===type))).filter(pair=>pair[0]&&pair[1]).map(pair=>pair.map(p=>p.id));
-  }
-  underLine(st){
-    const t=(key,fallback,vars)=>this.i18nText(key,fallback,vars),links=this.rules.relationships.all(st.placed||[]).length;
-    if(!(st.placed||[]).length){return t('world.under.bare','Only the old cherry has roots here so far. It is waiting for company.');}
-    if(this.seekingPairs(st).length){return t('world.under.seeking','Some pale threads reach out and end in the dark. Follow them: who are they looking for?');}
-    if(!links){return t('world.under.alone','Every root here still works on its own. Threads join neighbours that stand close enough to help each other.');}
-    if((st.season||'')==='Winter'){return t('world.under.winter','Up there nothing seems to happen. Down here the garden is getting ready for spring.');}
-    return t('world.under.joined','What glows here is water and food on its way between neighbours. The nearer they stand, the more they share.');
-  }
-  worldValues(st){
-    const possible=!st.story&&typeof document!=='undefined'&&this.worldPossible()&&this.world().status!=='failed',on=possible&&this.worldOn(),t=(key,fallback,vars)=>this.i18nText(key,fallback,vars);
-    if(!possible){return {worldTools:false,worldOn:false,worldToolsCls:'',worldText:{},worldIcons:{},worldWalking:false,worldUnder:false};}
-    const stage=on?this._world.stage:null,walking=!!stage&&stage.walking,under=!!stage&&stage.under,light=stage?stage.light:'auto',act=fn=>()=>{if(this.worldOn()){fn(this._world.stage);}};
-    const lights={auto:t('world.light.auto','by your clock'),day:t('world.light.day','day'),golden:t('world.light.golden','evening sun'),night:t('world.light.night','night')};
-    return {worldTools:true,worldOn:on,worldWalking:walking,worldUnder:under,worldToolsCls:'pg-world-tools'+(on?'':' is-flat'),
-      worldText:{group:t('world.tools','Look around the garden'),near:t('world.near','Come closer'),far:t('world.far','Step back'),home:t('world.home','See the whole garden'),walk:walking?t('world.above','Look from above again'):t('world.walk','Walk into the garden'),light:t('world.light','Light: {light}',{light:lights[light]}),flat:t('world.flat','The garden in space'),under:under?t('world.under.up','Back to the light'):t('world.under','Look under the ground'),underTitle:t('world.under.title','Under the ground'),underLine:under?this.underLine(st):''},
-      worldIcons:{near:this.worldIcon('near'),far:this.worldIcon('far'),home:this.worldIcon('home'),walk:this.worldIcon('walk'),light:this.worldIcon(light),under:this.worldIcon(under?'up':'under'),flat:this.worldIcon('flat')},
-      onWorldNear:act(s=>s.zoom(.8)),onWorldFar:act(s=>s.zoom(1.25)),onWorldHome:act(s=>s.home()),onWorldWalk:act(s=>s.toggleWalk()),onWorldLight:act(s=>s.nextLight()),onWorldUnder:()=>this.lookUnder(),onWorldFlat:()=>this.toggleWorld()};
-  }
   // The painting behind the garden rests after a minute without a touch or a key,
   // so a garden left open does not go on decoding video; the next input wakes it.
   noteInput(){
     this._lastInputAt=Date.now();
-    if(this._ambientResting){this._ambientResting=false;this.syncAmbientVideoPlayback();this.syncWorld();}
+    if(this._ambientResting){this._ambientResting=false;this.syncAmbientVideoPlayback();}
     if(this._ambientRestT){return;}
     const check=()=>{
       this._ambientRestT=null;
       const left=60000-(Date.now()-this._lastInputAt);
       if(left>0){this._ambientRestT=setTimeout(check,left);return;}
-      this._ambientResting=true;this.syncAmbientVideoPlayback();this.syncWorld();
+      this._ambientResting=true;this.syncAmbientVideoPlayback();
     };
     this._ambientRestT=setTimeout(check,60000);
   }
@@ -3491,11 +3300,13 @@ class Component extends DCLogic {
     const next={selectedPlacedId:id,selectedType:type,plantType:null,movingPlacedId:null};
     if(this.state.viewportMode==='phone'){next.phonePane='learn';}
     if(this.state.viewportMode==='tablet'){next.tabletPane='learn';}
-    if(this.gardenOpen(this.state)){next.openPane='learn';}
     this.setState(next);};}
   onMapDrop(e){
     e.preventDefault();
-    const {x,y}=this.plotPoint(e.clientX,e.clientY,e.currentTarget);
+    const rect=e.currentTarget.getBoundingClientRect();
+    let x=((e.clientX-rect.left)/rect.width)*100;
+    let y=((e.clientY-rect.top)/rect.height)*100;
+    x=Math.max(5,Math.min(95,x));y=Math.max(8,Math.min(92,y));
     const d=this.dragData;if(!d){return;}
     if(d.mode==='move'){ this.moveElement(d.id,x,y); }
     else { this.placeType(d.type,x,y,'auto'); }
@@ -5192,7 +5003,7 @@ class Component extends DCLogic {
 
     const sel=st.selectedPlacedId;
     const links=this.activeGuilds(st.placed);
-    const pendingGuild=this.pendingConnection(st),underground=this.worldOn()&&this._world.stage.under;
+    const pendingGuild=this.pendingConnection(st);
     const nudgeNow=this.journeyNudge(st);
     const nudgePair=(nudgeNow&&nudgeNow.pair)||[];
     const sel2=st.plantType||st.dragType;
@@ -5245,7 +5056,6 @@ class Component extends DCLogic {
       const artSize=(()=>{const baseN=(p.type==='appletree')?Math.round(76*(0.52+0.48*this.treeGrowth(st,p))):(cdP?((p.stage||1)===1?40:((p.stage||1)===2?50:56)):62);return Math.round(baseN*depth)+'px';})();
       const menuOpen=st.seedMenuId===p.id;
       return {
-        gx:p.x,gy:p.y,wide:this.worldSize(p)[0],tall:this.worldSize(p)[1],cls:'pg-token'+((menuOpen||selected)?' is-top':''),
         id:p.id,label:c.name,ariaLabel:(harvestable?'Harvest ':'Select ')+c.name+'. Use arrow keys to move it on the garden plot.',scene:art,seasonArt:cdP?null:mkSeasonArt(),seasonArtStyle:seasonArtStyle,
         isSeedbank:p.type==='seedbank',notSeedbank:p.type!=='seedbank',
         seedIcon:this.uiIcon('seed',11),
@@ -5269,10 +5079,10 @@ class Component extends DCLogic {
         }):[],
         tokenStyle:{position:'absolute',left:p.x+'%',top:p.y+'%',transform:'translate(-50%,-86%)',display:'flex',flexDirection:'column',alignItems:'center',gap:'0',cursor:harvestable?'pointer':'grab',touchAction:'none',zIndex:menuOpen?85:(selected?60:Math.round(5+p.y/4))},
         artStyle:{width:artSize,height:artSize,animation:hot&&!named?'bob 1.4s ease-in-out infinite':'pop .4s cubic-bezier(.2,.9,.3,1.4)',filter:selected?(shadow+' drop-shadow(0 0 4px rgba(201,154,60,.95))'):(hot?(shadow+' drop-shadow(0 0 7px rgba(201,154,60,.95))'):shadow),transition:'transform .15s'},
-        linkHot:linkHot,ripe:harvestable,
+        linkHot:linkHot,
         ringStyle:{position:'absolute',bottom:named?'-5px':'2px',left:'50%',transform:'translateX(-50%)',width:named?'74px':'56px',height:named?'26px':'15px',borderRadius:'50%',border:named?'2.5px solid #FFE3A3':'none',boxShadow:named?'0 0 0 1.5px rgba(40,45,20,.6),0 0 14px rgba(255,220,140,.75)':'none',background:'radial-gradient(circle,rgba(201,154,60,.55),rgba(201,154,60,0) 70%)',display:(selected||hot)?'block':'none',pointerEvents:'none',animation:hot&&!named?'shimmer 1.4s ease-in-out infinite':'none'},
         captionStyle:{marginTop:'1px',background:hot?'#FBF3DC':'rgba(255,253,248,.95)',padding:'1px 8px',borderRadius:'7px',fontSize:'11px',fontWeight:'700',color:hot?'#7A5D18':'#4A4334',whiteSpace:'nowrap',boxShadow:'0 2px 5px -2px rgba(0,0,0,.3)',display:(selected||partnerHot||harvestable)?'block':'none'},
-        partnerLabel:underground?c.name:harvestable?'🧺 ripe — click to harvest!':(partnerHot?('✦ plant '+((this.catalog[sel2]||{}).name||'')+' next to me!'):(pendHot?'✦ move us side by side!':c.name)),
+        partnerLabel:harvestable?'🧺 ripe — click to harvest!':(partnerHot?('✦ plant '+((this.catalog[sel2]||{}).name||'')+' next to me!'):(pendHot?'✦ move us side by side!':c.name)),
         onSelect:harvestable?((e)=>{ if(this._justDragged){return;} if(cropReady){ this.harvestCrop(p.id,e); } else { this.harvestApples(p.id,e); } }):this.selectPlaced(p.id,p.type),
         onKeyDown:(e)=>{
           if(e.target!==e.currentTarget){return;}
@@ -5295,7 +5105,7 @@ class Component extends DCLogic {
         const kk=Math.round(gx/6)+'_'+Math.round(gy/6);
         if(seen[kk])return; seen[kk]=1;
         const placeGuild=(e)=>{if(e&&e.stopPropagation)e.stopPropagation();const t=st.plantType;this.setState({plantType:null});this.placeType(t,gx,gy,'auto');};
-        ghostTargets.push({gx:gx,gy:gy,
+        ghostTargets.push({
           style:{position:'absolute',left:gx+'%',top:gy+'%',transform:'translate(-50%,-50%)',width:'54px',height:'54px',borderRadius:'50%',border:'2.5px dashed #C99A3C',background:'radial-gradient(circle,rgba(251,243,220,.9),rgba(251,243,220,.35) 70%)',display:'grid',placeItems:'center',cursor:'pointer',zIndex:58,animation:'ghostPulse 1.5s ease-in-out infinite',boxShadow:'0 6px 16px -8px rgba(120,90,20,.5)'},
           onPlace:placeGuild,onKeyDown:(e)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();placeGuild(e);}}
         });
@@ -5336,7 +5146,7 @@ class Component extends DCLogic {
       const m=this.critterMeta[w.key];
       const x=Math.max(4,Math.min(94,anchor.x+(sleeping?m.dx*0.4:m.dx)));
       const y=Math.max(6,Math.min(92,anchor.y+(sleeping?2:m.dy)));
-      critterView.push({gx:x,gy:y,critter:{key:w.key,x:x,y:y,asleep:sleeping},name:sleeping?(w.name+' — potential winter shelter or low activity'):w.name,art:critArt(w.key),
+      critterView.push({name:sleeping?(w.name+' — potential winter shelter or low activity'):w.name,art:critArt(w.key),
         zzz:sleeping?'💤':'',
         posStyle:{position:'absolute',left:x+'%',top:y+'%',transform:'translate(-50%,-50%)',width:(isWinter?m.size+8:m.size)+'px',height:(isWinter?m.size+8:m.size)+'px',zIndex:Math.round(6+y/4),pointerEvents:'auto',cursor:'default',animation:'pop .5s cubic-bezier(.2,.9,.3,1.4)',filter:sleeping?'drop-shadow(0 2px 2px rgba(40,30,10,.25))':'drop-shadow(0 2px 2px rgba(40,30,10,.3))'},
         animStyle:{width:'100%',height:'100%',animation:sleeping?'none':m.anim}});
@@ -5477,7 +5287,7 @@ class Component extends DCLogic {
       title:this.MATS[k].name+' — saves €'+this.MATS[k].value+' when building the kitchen or greenhouse',art:prodImg(this.MATS[k].img)}));
     const materialsVisible=materialsView.length>0;
     const cherrySpots=((sharingIntroduced&&seasonNow==='Summer'&&(st.cherryPicks||0)>0)?[{l:44,t:21},{l:53,t:15},{l:49,t:28}].slice(0,st.cherryPicks||0):[]).map((sp,i)=>({
-      key:'ch'+i,gx:[-1.05,.95,-.1][i],gy:[-3.35,-3.2,-2.75][i],gz:[2.35,2.6,2.05][i],art:prodImg('harvest-cherries'),onPick:(e)=>this.pickCherries(e),
+      key:'ch'+i,art:prodImg('harvest-cherries'),onPick:(e)=>this.pickCherries(e),
       cls:'pg-cherry-cluster'+((nudgeNow&&nudgeNow.key==='pick')?' pg-cherry-call':''),
       onKeyDown:(e)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();this.pickCherries(e);}},
       style:{position:'absolute',left:sp.l+'%',top:sp.t+'%',transform:'translate(-50%,-50%)',width:'36px',height:'36px',boxSizing:'content-box',padding:'7px',cursor:'pointer',zIndex:45,animation:'bob 2.4s ease-in-out infinite',filter:'drop-shadow(0 3px 4px rgba(40,30,10,.35)) drop-shadow(0 0 6px rgba(201,154,60,.85))'}
@@ -5498,7 +5308,7 @@ class Component extends DCLogic {
     ]:null;
     const relationChips=linkFx?linkFx.links.map((l,i)=>({key:'chip'+i,cls:'pg-relation pg-relation-chip pg-relation-'+l.help,icon:this.uiIcon(this.helpDefs[l.help].icon,14),text:this.relationText(l)})):[];
     const guildLabels=links.map(g=>({
-      key:g.key,gx:(g.a.x+g.b.x)/2,gy:(g.a.y+g.b.y)/2,text:g.def.emoji+' '+g.def.name,
+      key:g.key,text:g.def.emoji+' '+g.def.name,
       style:{position:'absolute',left:((g.a.x+g.b.x)/2)+'%',top:((g.a.y+g.b.y)/2)+'%',transform:'translate(-50%,-50%)',background:'rgba(255,251,240,.95)',border:'1px solid #E0C583',color:'#7A5D18',fontSize:'10.5px',fontWeight:'700',padding:'2px 8px',borderRadius:'12px',whiteSpace:'nowrap',boxShadow:'0 3px 8px -3px rgba(120,90,20,.4)',pointerEvents:'none',zIndex:5,animation:'floatIn .35s ease'}
     }));
     const discCount=activeGuildList.length;
@@ -5680,21 +5490,14 @@ class Component extends DCLogic {
     if(!firstCycleReady&&summaryImprove.indexOf(readinessWhy)<0){summaryImprove.unshift(readinessWhy);}
     const completionButtonStyle={marginTop:'11px',width:'100%',display:'flex',alignItems:'center',justifyContent:'center',gap:'7px',background:flourishingReady?'linear-gradient(150deg,#B8872E,#84611F)':(firstCycleReady?'linear-gradient(150deg,#688A50,#4A6B3B)':'transparent'),border:firstCycleReady?'none':'1px solid #CDBF9E',color:firstCycleReady?'#FFF9EB':'#5A5240',fontWeight:firstCycleReady?'800':'700',fontSize:'13px',padding:'11px',borderRadius:'11px',cursor:'pointer',fontFamily:"'Bricolage Grotesque',sans-serif",boxShadow:firstCycleReady?'0 8px 18px -9px rgba(63,92,51,.7)':'none',transition:'transform .15s'};
     const mapStage=st.placed.length===0?'bare':((flourishingReady||score>=70)?'flourishing':'growing');
-    const propsOf=(list,kind)=>list.map((v,i)=>({id:kind+i,kind:kind,x:v.x,y:v.y}));
-    this._worldModel=st.story?null:this.worldModelOf(st,seasonNow,{ready:new Set(placedView.filter(v=>v.ripe).map(v=>v.id)),critters:critterView.map(v=>v.critter),
-      props:[...(seasonNow==='Spring'?propsOf(this.sproutSpots.slice(0,st.springSprouts||0),'sprout'):[]),...(seasonNow==='Autumn'?propsOf(this.pileSpots.slice(0,st.leafPiles||0),'leafpile'):[]),...cherrySpots.map(v=>({id:v.key,kind:'cherries',raw:true,x:v.gx,y:v.gz,z:v.gy}))],
-      partners:Array.from(linkPrev.ids),reach:linkPrev.limit||0,health:Math.max(0,Math.min(1,score/100))});
     // The summary mini-map reuses the plot's stage image, so it is usually already cached.
     const phoneArt=typeof window!=='undefined'&&typeof window.matchMedia==='function'&&window.matchMedia(this.phoneArtQuery).matches;
-    // the reflection shows the player's own garden as it stands in the world
-    const summaryPhoto=st.showSummary?this.worldPhoto(st.placed,seasonNow):'';
     const mapStageSrc=mapStage==='bare'?(phoneArt?'assets/map-stages/garden-bare-960.webp':'assets/map-stages/garden-bare.webp'):(mapStage==='growing'?(phoneArt?'assets/map-stages/garden-growing-960.webp':'assets/map-stages/garden-growing.webp'):'assets/story/story-07-invitation.webp');
     const reducedMotion=typeof window!=='undefined'&&window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     // a reader who asked to save data keeps the still poster instead of the moving loop
     const saveData=typeof navigator!=='undefined'&&!!(navigator.connection&&navigator.connection.saveData);
     const communityAvailable=!guided||journey.index>=4||journey.ready;
-    const gardenOpen=this.gardenOpen(st),openInsets=this.gardenInsets(st);
-    const activePane=gardenOpen?(st.openPane||''):(st.viewportMode==='tablet'?(st.tabletPane||'build'):(st.phonePane||'garden'));
+    const activePane=st.viewportMode==='tablet'?(st.tabletPane||'build'):(st.phonePane||'garden');
     const navDefs=[
       {key:'garden',label:'Garden',icon:this.uiIcon('spring',18)},
       {key:'build',label:'Build',icon:this.uiIcon('seed',18)},
@@ -5703,8 +5506,8 @@ class Component extends DCLogic {
     ];
     const adaptiveNavItems=navDefs.map((nav)=>{
       const active=nav.key===activePane;
-      return {key:nav.key,label:nav.label,icon:nav.icon,active:active,buttonId:'pg-nav-'+nav.key,panelId:'pg-pane-'+nav.key,className:'pg-adaptive-nav-item pg-nav-'+nav.key+(active?' is-active':'')+(nav.key==='community'&&!active&&(st.market||[]).length?' has-news':''),
-        onClick:()=>{if(gardenOpen&&active){this.setState({openPane:''});return;}this.setAdaptivePane(nav.key,false);},
+      return {key:nav.key,label:nav.label,icon:nav.icon,active:active,buttonId:'pg-nav-'+nav.key,panelId:'pg-pane-'+nav.key,className:'pg-adaptive-nav-item pg-nav-'+nav.key+(active?' is-active':''),
+        onClick:()=>{this.setAdaptivePane(nav.key,false);},
         onKeyDown:(e)=>{
           if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].indexOf(e.key)<0){return;}
           e.preventDefault();
@@ -5738,8 +5541,7 @@ class Component extends DCLogic {
       '--pg-header-y':Math.max(6,10-Math.round(4*gardenHeightRatio))+'px',
       '--pg-toolbar-height':Math.max(42,50-Math.round(8*gardenHeightRatio))+'px',
       '--pg-toolbar-top':Math.max(6,10-Math.round(4*gardenHeightRatio))+'px',
-      '--pg-toolbar-bottom':Math.max(5,8-Math.round(3*gardenHeightRatio))+'px',
-      '--pg-open-left':openInsets.left+'px','--pg-open-right':openInsets.right+'px'
+      '--pg-toolbar-bottom':Math.max(5,8-Math.round(3*gardenHeightRatio))+'px'
     };
     const gardenSizeOptions=[
       {key:'balanced',label:localText('viewSize.balanced','Balanced'),hint:localText('viewSize.balancedHint','tools + plot')},
@@ -5847,7 +5649,7 @@ class Component extends DCLogic {
       workshopLogEmpty:!workshopEntries,workshopHasEntries:workshopEntries>0,workshopNote:st.workshopNote||'',
       onWorkshopSaveLog:()=>this.downloadWorkshopLog(),onWorkshopPrintLog:()=>this.printWorkshopLog(),
       onWorkshopPrepareNext:()=>this.prepareNextGroup(),
-      shellClass:'pg-game-shell pg-viewport-'+(st.viewportMode||'desktop')+(gardenOpen?' pg-open':''),openPane:gardenOpen?(st.openPane||''):'',
+      shellClass:'pg-game-shell pg-viewport-'+(st.viewportMode||'desktop'),
       shellStyle:shellStyle,
       gardenSize:gardenSize,
       gardenHeightMode:gardenHeight>0?'adjusted':'natural',
@@ -5955,7 +5757,7 @@ class Component extends DCLogic {
       guidedJourneyVisible:guided,freeExplore:!guided,
       journeyEyebrow:guidedEndingReady?'Six acts woven together':yearAhead?this.i18nText('journey.year.eyebrow','Six acts done'):(journey.ready?'One last relationship':journey.current.eyebrow),
       journeyLabel:guidedEndingReady?endingLabel:yearAhead?this.i18nText('journey.year.label','Now give it a whole year'):(journey.ready?'Just one thing left: bring two elements together':journey.current.label),
-      journeyWhy:yearAfter?this.i18nText('journey.after.why','Your first year is behind you, and the garden keeps growing. The hint above the plot says what would help it most right now.'):guidedEndingReady?'You have cared for soil, water, food, habitat, community and a changing season, and at least two neighbours stand in a close relationship. The ending is now yours to open. Design connections, counted above the plot, are special pairs you can keep discovering.':yearAhead?this.i18nText('journey.year.why','Everything is in place. A garden shows what it can do only once all four seasons have passed over it. Harvest, give, look under the ground, and let time work.'):readinessWhy,
+      journeyWhy:yearAfter?this.i18nText('journey.after.why','Your first year is behind you, and the garden keeps growing. The hint above the plot says what would help it most right now.'):guidedEndingReady?'You have cared for soil, water, food, habitat, community and a changing season, and at least two neighbours stand in a close relationship. The ending is now yours to open. Design connections, counted above the plot, are special pairs you can keep discovering.':yearAhead?this.i18nText('journey.year.why','Everything is in place. A garden shows what it can do only once all four seasons have passed over it. Harvest, give, and let time work.'):readinessWhy,
       // on a desktop and a tablet the strip above the plot says what to do; the card keeps the act
       journeyWhyVisible:st.viewportMode==='phone'||!nudgeNow||guidedEndingReady,
       journeyIcon:designIcon(guidedEndingReady?designIcons.voice:(journey.ready?designIcons.guild:journeyIconSrc)),
@@ -5973,8 +5775,7 @@ class Component extends DCLogic {
       wildlifeVisible:!guided||journey.index>=1||journey.ready,
       hasPendingGuild:!!pendingGuild&&!nudgePair.length&&!st.plantType&&!st.toast&&!st.gardenPulse&&!nudgeNow&&!openDialog&&(!guided||journey.index>=5||journey.ready),
       pendingGuildText:pendingGuild?(this.catalog[pendingGuild.types[0]].name+' and '+this.catalog[pendingGuild.types[1]].name+' could form a design connection — move them side by side! ✦'):'',
-      plotClass:(st.story?'pg-plot-suspended':'pg-plot')+' pg-stage-'+mapStage+' pg-season-'+season.toLowerCase()+((st.plantType||st.movingPlacedId)?' plot-drop-hot is-planting':'')+(this.worldOn()&&!st.story?' is-3d'+(underground?' is-under':''):''),
-      ...this.worldValues(st),
+      plotClass:(st.story?'pg-plot-suspended':'pg-plot')+' pg-stage-'+mapStage+' pg-season-'+season.toLowerCase()+((st.plantType||st.movingPlacedId)?' plot-drop-hot':''),
       onOpenIntro:()=>this.openIntro(),
       muted:!!st.muted,soundOn:!st.muted,
       soundButtonLabel:st.muted?'Turn sound on':'Mute garden sounds',
@@ -5986,7 +5787,6 @@ class Component extends DCLogic {
       // in the guided acts, what cannot go into the ground this season waits below what can
       groups:guided&&!journey.ready?groups.map(g=>({...g,items:g.items.filter(i=>!i.offSeason).concat(g.items.filter(i=>i.offSeason))})):groups,
       plotAriaLabel:st.movingPlacedId?'Garden plot. Move mode is active. Tap a new place, or move the marker with arrow keys and press Enter.':(st.plantType?('Garden plot. '+this.catalog[st.plantType].name+' selected. Move the planting marker with arrow keys and press Enter to plant.'):'Garden plot. Select a garden element first, or use Tab to explore placed elements and seasonal harvests.'),
-      plotLook:this.worldOn()&&!st.story?this.i18nText('world.keys','Arrow keys turn the view, plus and minus bring it closer or farther, zero shows the whole garden.'):null,
       onMapKeyDown:(e)=>this.onMapKeyDown(e),
       keyboardCursorVisible:!!st.plantType||!!st.movingPlacedId,
       keyboardCursorStyle:{position:'absolute',left:(st.keyboardPos||{x:50}).x+'%',top:(st.keyboardPos||{y:62}).y+'%',transform:'translate(-50%,-50%)',width:'42px',height:'42px',borderRadius:'50%',border:'2px solid #7A5D18',background:'rgba(251,243,220,.82)',boxShadow:'0 0 0 4px rgba(251,243,220,.42)',display:'grid',placeItems:'center',pointerEvents:'none',zIndex:59},
@@ -5994,7 +5794,9 @@ class Component extends DCLogic {
       onMapDrop:(e)=>this.onMapDrop(e),
       onMapClick:(e)=>{
         if(this.state.movingPlacedId||this.state.plantType){
-          const {x,y}=this.plotPoint(e.clientX,e.clientY,e.currentTarget);
+          const rect=e.currentTarget.getBoundingClientRect();
+          let x=((e.clientX-rect.left)/rect.width)*100, y=((e.clientY-rect.top)/rect.height)*100;
+          x=Math.max(5,Math.min(95,x));y=Math.max(8,Math.min(92,y));
           const moving=this.state.movingPlacedId,t=this.state.plantType;
           if(moving){this.moveElement(moving,x,y);}
           else{this.setState({plantType:null});this.placeType(t,x,y,'auto');}
@@ -6002,7 +5804,7 @@ class Component extends DCLogic {
       },
       gridVisible:this.props.gridGuides!==false,
       seasonFlashEl:(()=>{const sf=st.seasonFlash;if(!sf)return null;return E('div',{key:'sf'+sf.n,style:{position:'absolute',inset:0,pointerEvents:'none',zIndex:6,overflow:'hidden'}},[
-        E('div',{key:'sw',className:'pg-flat',style:{position:'absolute',top:0,bottom:0,width:'48%',left:0,background:'linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent)',animation:'seasonSweep .95s ease-out forwards'}}),
+        E('div',{key:'sw',style:{position:'absolute',top:0,bottom:0,width:'48%',left:0,background:'linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent)',animation:'seasonSweep .95s ease-out forwards'}}),
         E('div',{key:'bd',style:{position:'absolute',left:'50%',top:'15%',display:'flex',flexDirection:'column',alignItems:'center',gap:'4px',animation:'seasonPop 1.05s ease-out forwards'}},[
           E('div',{key:'e',style:{width:'42px',height:'42px',borderRadius:'50%',display:'grid',placeItems:'center',color:'#435A39',background:'rgba(245,242,230,.9)',boxShadow:'0 5px 14px -7px rgba(30,40,15,.65)'}},seasonIcon(sf.k,25)),
           E('div',{key:'l',style:{fontFamily:"'Bricolage Grotesque',sans-serif",fontWeight:800,fontSize:'12px',letterSpacing:'.03em',color:'#2C3A24',background:'rgba(245,242,230,.85)',padding:'1px 11px',borderRadius:'20px',boxShadow:'0 5px 12px -5px rgba(30,40,15,.45)'}},sf.k)
@@ -6022,12 +5824,12 @@ class Component extends DCLogic {
       snowGroundStyle:{position:'absolute',inset:0,pointerEvents:'none',zIndex:2,opacity:sd.snow,transition:'opacity .6s',background:'radial-gradient(30% 18% at 20% 80%,rgba(255,255,255,.55),transparent 70%),radial-gradient(26% 15% at 75% 30%,rgba(255,255,255,.5),transparent 70%),radial-gradient(34% 20% at 55% 62%,rgba(255,255,255,.45),transparent 70%),radial-gradient(24% 14% at 38% 42%,rgba(255,255,255,.4),transparent 70%),radial-gradient(28% 16% at 85% 85%,rgba(255,255,255,.5),transparent 70%)'},
       showFall:(season==='Spring'||season==='Autumn'),
       fallView:(season==='Spring'||season==='Autumn')?this.fallSpots.map((f,i)=>({style:{position:'absolute',left:f.l+'%',top:'-4%',width:season==='Spring'?'12px':'9px',height:season==='Spring'?'8px':'6px',borderRadius:season==='Spring'?'100% 0 100% 0':'50% 10% 50% 10%',background:season==='Spring'?(i%2?'linear-gradient(135deg,#F49CC0,#F8CCDD)':'linear-gradient(135deg,#F7B7D0,#FCE0EC)'):(i%3===0?'#CE8F3B':(i%3===1?'#E3B45C':'#B0702F')),boxShadow:season==='Spring'?'inset 1px -1px 1.5px rgba(200,90,140,.28)':'none',opacity:0,animation:'fallDrift '+f.t+'s linear '+f.d+'s infinite',pointerEvents:'none',zIndex:4}})):[],
-      springSproutsView:(season==='Spring'&&(st.springSprouts||0)>0)?this.sproutSpots.slice(0,st.springSprouts).map((p,i)=>({gx:p.x,gy:p.y,
+      springSproutsView:(season==='Spring'&&(st.springSprouts||0)>0)?this.sproutSpots.slice(0,st.springSprouts).map((p,i)=>({
         onForage:(e)=>{e.stopPropagation();this.forageSprouts();},
         onKeyDown:(e)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();this.forageSprouts();}},
         art:React.createElement('img',{src:'assets/pk2-s'+((i%3)+1)+'.webp',alt:'',loading:'lazy',draggable:false,style:{width:'100%',display:'block',pointerEvents:'none'}}),
         style:{position:'absolute',left:p.x+'%',top:p.y+'%',transform:'translate(-50%,-50%)',width:'52px',cursor:'pointer',zIndex:5,filter:'drop-shadow(0 3px 3px rgba(40,30,10,.3))',animation:'floatIn .4s ease,pickup-hover 4.2s ease-in-out infinite'}})):[],
-      leafPilesView:(season==='Autumn'&&(st.leafPiles||0)>0)?this.pileSpots.slice(0,st.leafPiles).map((p,i)=>({gx:p.x,gy:p.y,
+      leafPilesView:(season==='Autumn'&&(st.leafPiles||0)>0)?this.pileSpots.slice(0,st.leafPiles).map((p,i)=>({
         onRake:(e)=>{e.stopPropagation();this.rakeLeaves();},
         onKeyDown:(e)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();this.rakeLeaves();}},
         art:React.createElement('img',{src:'assets/pk2-a'+((i%3)+1)+'.webp',alt:'',loading:'lazy',draggable:false,style:{width:'100%',display:'block',pointerEvents:'none'}}),
@@ -6277,8 +6079,8 @@ class Component extends DCLogic {
       playerName:st.playerName||'',
       onNameChange:(e)=>this.setState({playerName:e.target.value.slice(0,80)}),
       sumScore:summaryScore,sumStatus:flourishingReady?('Learning certificate earned · '+statusText):(firstCycleReady?'First learning cycle complete · keep tending toward flourishing':statusText),sumDate:today,summaryCredit:localText('completion.summary.credit','Le Jardin'),
-      summaryMapStyle:summaryPhoto?{position:'relative',isolation:'isolate',aspectRatio:'1120 / 560',borderRadius:'14px',overflow:'hidden',marginBottom:'12px',background:'url("'+summaryPhoto+'") center 60% / cover no-repeat',boxShadow:'inset 0 0 0 1px rgba(90,110,60,.3)'}:{position:'relative',isolation:'isolate',height:'150px',borderRadius:'14px',overflow:'hidden',marginBottom:'12px',background:'linear-gradient(rgba(20,34,17,.05),rgba(20,34,17,.12)),url("'+mapStageSrc+'") center 55% / cover no-repeat',boxShadow:'inset 0 0 0 1px rgba(90,110,60,.3),inset 0 10px 24px -14px rgba(40,60,20,.45)'},
-      miniPlaced:summaryPhoto?[]:miniPlaced,miniCritters:summaryPhoto?[]:miniCritters,
+      summaryMapStyle:{position:'relative',isolation:'isolate',height:'150px',borderRadius:'14px',overflow:'hidden',marginBottom:'12px',background:'linear-gradient(rgba(20,34,17,.05),rgba(20,34,17,.12)),url("'+mapStageSrc+'") center 55% / cover no-repeat',boxShadow:'inset 0 0 0 1px rgba(90,110,60,.3),inset 0 10px 24px -14px rgba(40,60,20,.45)'},
+      miniPlaced:miniPlaced,miniCritters:miniCritters,
       sumCritters:arrivedList,sumCritterCount:arrivedList.length,sumCritterLine:'🐾 '+arrivedList.length+'/10 potential wild neighbours',
       sumGuilds:foundGuilds,sumGuildCount:foundGuilds.length,hasGuilds:foundGuilds.length>0,
       sumStrengths:strengths,hasStrengths:strengths.length>0,

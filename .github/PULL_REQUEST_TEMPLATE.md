@@ -4,7 +4,7 @@ Closes #
 
 ## Checklist
 
-- [ ] I edited `Permaculture Garden v2.dc.html` / `lib/` / `world/` / `api/` / `assets/` / `scripts/` — not the generated `index.html`, `game.template.js`, `game.logic.js`, `game.css`, `game.world.js` or `offline-manifest.json`.
+- [ ] I edited `Permaculture Garden v2.dc.html` / `lib/` / `api/` / `assets/` / `scripts/` — not the generated `index.html`, `game.template.js`, `game.logic.js`, `game.css` or `offline-manifest.json`.
 - [ ] `npm run generate` was run and the generated files are included.
 - [ ] `npm test` passes.
 - [ ] Text changes: `npm run check:i18n` passes and all nine catalogues are updated (or the PR says which are pending).

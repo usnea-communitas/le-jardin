@@ -57,19 +57,6 @@ if (ENGINE !== "chromium") {
       options.firefoxUserPrefs = { ...options.firefoxUserPrefs, "media.autoplay.default": 0, "media.autoplay.blocking_policy": 0 };
     }
     const browser = await launch(options);
-    if (ENGINE === "webkit") {
-      // WebKit names no graphics card, so it cannot say that the machine in CI has
-      // none and would paint the spatial garden on its processor; without WebGL the
-      // journeys play the painted plot, as they do in the other engines.
-      const plain = () => {
-        const get = HTMLCanvasElement.prototype.getContext;
-        HTMLCanvasElement.prototype.getContext = function (kind, ...rest) { return /webgl/.test(kind) ? null : get.call(this, kind, ...rest); };
-      };
-      for (const open of ["newContext", "newPage"]) {
-        const make = browser[open].bind(browser);
-        browser[open] = async options => { const made = await make(options); await made.addInitScript(plain); return made; };
-      }
-    }
     if (ENGINE === "firefox") {
       // Firefox reports the fonts a navigation interrupts as console errors
       // (status 2152398850, NS_BINDING_ABORTED); the journeys never hear of them

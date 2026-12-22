@@ -44,7 +44,6 @@ All files, as the offline package (`offline-manifest.json`) counts them.
 | Game sounds | 1,284 KiB | 1,300 KiB |
 | Other pictures (299) | 13,019 KiB | 14,000 KiB |
 | Fonts (a language brings only the letters it writes with) | 252 KiB | 290 KiB |
-| The spatial garden (`game.world.js`, compressed; fetched when the garden is first shown) | 187 KiB | 230 KiB |
 | Texts, per language | 163–264 KiB | 300 KiB |
 
 ## When a line is exceeded

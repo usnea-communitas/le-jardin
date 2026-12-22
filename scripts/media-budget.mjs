@@ -20,8 +20,7 @@ export const BUDGET = {
   gameSounds: 1300,
   pictures: 14000,
   fonts: 290,
-  catalogPerLanguage: 300,
-  world: 230
+  catalogPerLanguage: 300
 };
 
 // What the opening story's cover fetches, before anyone presses a key: the
@@ -77,7 +76,6 @@ export function measure(root) {
   const core = manifest.groups.core;
   const sum = files => files.reduce((total, file) => total + transferSize(root, file), 0) / KIB;
   return {
-    world: transferSize(root, "game.world.js") / KIB,
     firstVisitPhone: sum([...FIRST_VISIT.phone, ...FIRST_VISIT_SOMETIMES]),
     firstVisitDesktop: sum([...FIRST_VISIT.desktop, ...FIRST_VISIT_SOMETIMES]),
     gates: Object.fromEntries(core.filter(file => file.startsWith("assets/gates/")).map(file => [file, manifest.files[file][0] / KIB])),
