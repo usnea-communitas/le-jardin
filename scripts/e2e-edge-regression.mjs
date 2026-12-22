@@ -383,6 +383,7 @@ try {
       placed: physicalGarden(),
       journeyMoments: ['share', 'challenge'],
       sharedActs: 1,
+      seasonTurns: 4,
       harvestEver: false,
       discovered: []
     }));

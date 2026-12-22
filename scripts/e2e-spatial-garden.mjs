@@ -108,6 +108,7 @@ const far = (a, b) => Math.hypot(...a.map((v, i) => v - b[i]));
   await set(page, { seedMenuId: null });
 
   // looking around
+  await page.mouse.move(5, 5); await settle(page);
   const over = await camera(page);
   await plot.focus(); await page.keyboard.press("ArrowRight"); await page.keyboard.press("ArrowRight"); await settle(page);
   const turned = await camera(page); check(far(over, turned) > .8, "the arrow keys turn the view", { over, turned });
@@ -160,6 +161,28 @@ const far = (a, b) => Math.hypot(...a.map((v, i) => v - b[i]));
 
   // every season
   for (const season of ["Autumn", "Winter", "Spring"]) { await set(page, { season }); await settle(page); check(await page.evaluate(() => window.__PERMAGARDEN_APP__._world.stage.world.season) === season, `the garden turns to ${season}`); }
+
+  // a closer look at what has just begun, and back; the player's own hand ends it
+  const leaning = await page.evaluate(() => {
+    const stage = window.__PERMAGARDEN_APP__._world.stage, world = stage.world, view = world.view, at = () => view.camera.position.toArray(), run = n => { for (let i = 0; i < n; i++) world.step(.1, false); };
+    world.stop(); const start = at(); stage.lean(30, 70); run(22); const near = at(); run(40); const back = at(); stage.lean(30, 70); run(15); view.turn(.01, 0); const mine = !view.leaning; view.reset(); run(30); world.start(); return { start, near, back, mine };
+  });
+  check(far(leaning.start, leaning.near) > 2 && far(leaning.start, leaning.back) < .2 && leaning.mine, "the view leans in to what has begun and comes back by itself", leaning);
+
+  // under the garden
+  await set(page, { season: "Summer" }); await page.getByTestId("world-under").click(); await settle(page); await settle(page);
+  const below = await page.evaluate(() => { const world = window.__PERMAGARDEN_APP__._world.stage.world; return { y: world.view.camera.position.y, roots: world.earth.items.size, threads: world.earth.threads.geometry.attributes.position.count }; });
+  check(below.y < -1 && below.roots === (await state(page, "placed")).length && below.threads > 0, "under the ground every element has its roots, and neighbours are joined by threads", below);
+  check(await page.getByTestId("under-note").isVisible() && await page.getByTestId("world-under").getAttribute("aria-pressed") === "true", "the game says where the player is and shows the way back");
+  await set(page, { plantType: "mulch" }); await settle(page);
+  check((await camera(page))[1] > 1 && await page.getByTestId("under-note").count() === 0, "choosing something to plant brings the player back to the light", await camera(page));
+  await set(page, { plantType: null });
+
+  // the garden behind the whole window
+  await page.setViewportSize({ width: 1440, height: 900 }); await page.waitForTimeout(400); await settle(page);
+  const wide = await plot.boundingBox(); check(wide.width >= 1438 && wide.height >= 898, "on a wide screen the garden fills the window", wide);
+  const dock = () => page.locator("#pg-pane-learn"); check(!await dock().isVisible(), "the side panels wait behind their buttons");
+  await page.locator("#pg-nav-learn").click(); check(await dock().isVisible(), "a button opens its panel"); await page.locator("#pg-nav-learn").click(); check(!await dock().isVisible(), "and closes it again");
 
   // pictures of the same garden
   await set(page, { bookOpen: true, bookTab: "album" });

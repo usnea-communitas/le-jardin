@@ -1,9 +1,9 @@
 {
-  "version": "9f3d6da8c825c4d9",
+  "version": "5b6600d67f58ed81",
   "files": {
     "index.html": [13026,"450754d9e4f5265b"],
     "game.template.js": [250497,"d2ca6de934dd0993"],
-    "game.logic.js": [557324,"ddbb3c71563e1032"],
+    "game.logic.js": [557401,"97731f7b818ec513"],
     "game.css": [169560,"b168d95612fba2c9"],
     "game.world.js": [703770,"62a5276167b05e9b"],
     "manifest.webmanifest": [761,"b7d51a0f09c5bd46"],

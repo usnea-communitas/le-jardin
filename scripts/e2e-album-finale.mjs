@@ -28,7 +28,7 @@ const almost = {
   placed: [element("p1", "mulch", 30, 46), element("p2", "herbspiral", 37, 42), element("p3", "rain", 62, 34, 1), element("p4", "bughotel", 16, 62, 1), element("p5", "pollinator", 48, 64, 1)],
   shares: 7, budget: 210, pool: 65, goodwill: 0, given: 0, sharedActs: 0, awarded: [], market: [],
   storySeen: true, introSeen: true, mode: "guided", journeyMoments: ["soil", "water", "food", "shelter", "challenge"], gardenEffects: { rain: 1 },
-  discovered: ["mulch+herbspiral"], seenWildlife: ["worm", "fungi", "bee", "butterfly", "bird", "hedgehog", "ladybug", "beetle", "frog", "mushroom"], muted: false, playerName: "", season: "Summer", seasonTurns: 1,
+  discovered: ["mulch+herbspiral"], seenWildlife: ["worm", "fungi", "bee", "butterfly", "bird", "hedgehog", "ladybug", "beetle", "frog", "mushroom"], muted: false, playerName: "", season: "Summer", seasonTurns: 4,
   seedStock: { crop_potato: 2 }, harvestEver: true, gatesPlayed: { rain: 1 }, finaleSeen: false,
   unlocksSeen: ["sharing", "seedbank", "kitchen", "askgarden", "seedsaved"],
   // read already: an unread chapter comes back a moment after `quiet`, over the

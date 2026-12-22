@@ -139,7 +139,11 @@ try {
     check(await six.page.evaluate(() => window.__PERMAGARDEN_APP__.state.movingPlacedId) === 'r', `${tag}: and one of them is ready to be moved`);
     await six.page.evaluate(() => { const a = window.__PERMAGARDEN_APP__; a.moveElement('r', 62, 45); a.setState({ movingPlacedId: null }); });
     await six.page.waitForTimeout(400);
-    check(/Look back at your first garden cycle/.test(await strip(six.page).innerText()), `${tag}: then it leads to the reflection`);
+    const year = await strip(six.page).innerText();
+    check(/whole year: 1 of 4 seasons/.test(year), `${tag}: then the garden asks for a whole year`, year);
+    await six.page.evaluate(() => window.__PERMAGARDEN_APP__.setState({ seasonTurns: 4, finaleSeen: true }));
+    await six.page.waitForTimeout(300);
+    check(/Look back at your first garden cycle/.test(await strip(six.page).innerText()), `${tag}: and after it leads to the reflection`);
     await calm(six.page);
     await strip(six.page).click();
     await six.page.waitForTimeout(700);

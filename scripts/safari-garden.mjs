@@ -22,7 +22,7 @@ const save = {
   placed: [element("p1", "mulch", 30, 56), element("p2", "herbspiral", 38, 48), element("p3", "rain", 24, 40), element("p4", "seedbank", 74, 58), element("p5", "pollinator", 58, 66), element("p6", "crop_leafy", 46, 82, { stage: 2 }), element("p7", "compost", 66, 40), element("p8", "appletree", 82, 36)],
   shares: 7, budget: 210, pool: 65, goodwill: 0, given: 3, sharedActs: 2, awarded: [], market: [], storySeen: true, introSeen: true, mode: "guided",
   journeyMoments: ["soil", "water", "food", "shelter", "challenge", "share"], gardenEffects: { rain: 1 }, discovered: ["mulch+herbspiral"],
-  seenWildlife: ["worm", "winecap", "field", "oyster", "bee", "butterfly", "bird", "hedgehog", "ladybug", "beetle", "fungi", "frog", "mushroom"], muted: true, playerName: "", season: "Summer", seasonTurns: 3, cherryPicks: 3,
+  seenWildlife: ["worm", "winecap", "field", "oyster", "bee", "butterfly", "bird", "hedgehog", "ladybug", "beetle", "fungi", "frog", "mushroom"], muted: true, playerName: "", season: "Summer", seasonTurns: 3, storyTurn: 3, cherryPicks: 3,
   seedStock: {}, harvestEver: true, gatesPlayed: { rain: 1 }, finaleSeen: true, unlocksSeen: ["sharing", "seedbank", "kitchen", "askgarden", "seedsaved", "cycle", "firstcycle"], gardenAlbum: [],
 };
 const quiet = { gardenWhisper: null, gardenWhisperQueue: [], unlockCard: null, residentStory: null, pestStory: null, gardenReflection: null, gardenReflectionQueue: [], guildCard: null, guildCardQueue: [], arrivalQueue: [], returnQueue: [], inspectCritter: null, visit: null, gardenCinematic: null, gate: null };

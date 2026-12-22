@@ -5122,7 +5122,7 @@ class Component extends DCLogic {
   restoredStory(s,placed,seasonTurns){
     const gift=s.firstGift,kinds={produce:this.produceMeta,seed:this.cropDefs,element:this.econ};
     const own=(table,key)=>typeof key==='string'&&Object.prototype.hasOwnProperty.call(table,key);
-    const moments=Array.isArray(s.journeyMoments)?s.journeyMoments:[],restored={placed:placed,journeyMoments:moments,sharedActs:Number(s.sharedActs)||0,mode:'guided'};
+    const moments=Array.isArray(s.journeyMoments)?s.journeyMoments:[],restored={placed:placed,journeyMoments:moments,sharedActs:Number(s.sharedActs)||0,mode:'guided',seasonTurns:this.rules.acts.YEAR}; // a cycle was complete without a year then
     return {
       gardenAlbum:this.rules.album.clean(s.gardenAlbum,{turns:seasonTurns,known:type=>own(this.econ,type),grows:type=>own(this.cropDefs,type)}),
       firstGift:gift&&typeof gift==='object'&&own(kinds,gift.kind)&&own(kinds[gift.kind],gift.key)?{kind:gift.kind,key:gift.key}:null,
