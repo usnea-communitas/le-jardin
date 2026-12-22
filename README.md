@@ -41,15 +41,16 @@ It is an independent project and is not affiliated with or endorsed by Erasmus+.
 Players design a living garden rather than optimise isolated objects. They place soil, water, food and habitat elements; discover useful design connections; welcome wildlife; grow, harvest and preserve seasonal food; and contribute genuine surplus to a community sharing table.
 
 - a garden in space: the plot, the village of Menet and its hills drawn live in WebGL, with light by the hour, four seasons, rain and snow; turn it, come closer or walk through it, or play on the painted plot instead;
+- the garden from below: roots, worms and the mycelium that joins neighbours who help each other;
 - a seven-scene, first-person cinematic introduction narrated by the Garden of Menet;
 - a guided first journey and a free-exploration mode;
 - four seasons with crop windows, dormancy, preservation and ecological change;
 - eleven replayable learning challenges without timers or punitive failure — a wrong answer gives a clue and invites another attempt;
-- eight pairwise design connections and ten wildlife relationships with a visual relationship score; the game explicitly distinguishes a useful pair from a complete plant guild;
+- eight pairwise design connections to discover from clues, and ten wildlife relationships with a visual relationship score; the game explicitly distinguishes a useful pair from a complete plant guild;
 - a garden kitchen with four preservation methods, a village stall and a seed bank;
 - a fair-share economy: community gifts build a shared fund and goodwill, but never convert into personal currency;
 - relationships drawn on the plot as they form, one *Now* line that says what to do next, and gifts whose story comes back a season later;
-- an ending in the player's own garden, a season album that compares the garden then and now, earned reflections, a learning journal and an exportable garden certificate;
+- an ending in the player's own garden once it has lived through a year, a season album that compares the garden then and now, earned reflections, a learning journal and an exportable garden certificate;
 - a workshop mode for groups, with a facilitator panel, a session log and a printable guide (see [Workshops](#workshops));
 - an optional download for playing without a connection, for gardens and classrooms with a weak signal (see [Playing without a connection](#playing-without-a-connection));
 - the garden saved to a file and loaded back, on another device or after the browser was cleared (see [Your garden in a file](#your-garden-in-a-file));

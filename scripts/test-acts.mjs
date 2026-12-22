@@ -126,6 +126,11 @@ assert.deepEqual(acts.firstGift({ sharedActs: 0 }, "seed", "crop_leafy"), { kind
 assert.deepEqual(acts.firstGift({ sharedActs: 4, firstGift: { kind: "element", key: "mulch" } }, "seed", "crop_leafy"), { kind: "element", key: "mulch" });
 assert.equal(acts.firstGift({ sharedActs: 4 }, "seed", "crop_leafy"), null, "a later gift is not the first");
 
+// a workshop has an afternoon, not a year
+assert.equal(acts.yearLived({ seasonTurns: 1 }), false);
+assert.equal(acts.yearLived({ seasonTurns: 4 }), true);
+assert.equal(acts.yearLived({ seasonTurns: 1, workshopLog: { events: [] } }), true);
+
 console.log("Act rules OK: six acts, progress, what opens, unlock cards, suggestions, first cycle, finale and flourishing.");
 // …and what it suggests after the six acts
 const facts = { links: 1, values: strong, connections: 2 };

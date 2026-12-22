@@ -4,6 +4,37 @@ Notable changes to Le Jardin. Version numbers follow the game's internal release
 
 ## Unreleased
 
+## v0.94.0 — 2026-12-22 — the garden above and below
+
+The garden now fills the window, its hidden half can be seen, its connections are there to be discovered, and the journey ends when the garden has lived through a year.
+
+### New
+
+- **Under the garden.** One button takes the player down among the roots: each element has its own, from the lettuce's threads to the cherry's timber. Neighbours who help each other are joined by glowing mycelium in the colour of the help, those who could help but stand too far apart reach out into the dark, worms work where the soil is cared for, and in winter a queen bumblebee sleeps there. The ground has a sound of its own.
+- **The garden fills the window** on a wide screen. Build tools float at the left, the community table and the learning panel open from the right only when they are wanted, and the season stands below.
+- **Connections are to be discovered.** The list no longer gives them away: it shows one partner and a clue, and hints about a pair the player already has come only after a season.
+- **A year before the ending.** The closing scene and the reflection wait until the garden has seen all four seasons; one line says how far it is. Gardens that have already had their ending keep it.
+- **A closer look at what begins.** When an act is completed or two neighbours start to help each other, the view leans in and comes back by itself; a touch ends it.
+- **Lora, a typeface for the garden's own voice**, in all alphabets the game uses except Chinese; small text is larger throughout.
+
+### Changed
+
+- Neighbours tell one chapter of their story in a season, not three in a row.
+- The reflection shows a photograph of the player's garden instead of a small map, and after it the side panel looks ahead.
+- In the guided acts, what cannot be planted this season stands below what can.
+- The seed bank opens on a crop that can be sown now, and empty drawers no longer count zeros.
+
+### Fixed
+
+- In Safari on a Mac the garden in space could fail to start.
+- The leaves far away no longer have a dark rim.
+- The opening story does not say its title twice, and its text no longer runs under the arrows.
+- The active tab of the Garden Book stays readable under the pointer, and panels open at their beginning.
+
+### Under the hood
+
+- CI is joined by a check in real Safari, on a Mac and on an iPhone in Apple's simulator (`.github/workflows/safari.yml`): it plays three looks, measures the pace and counts the colours of the picture.
+
 ## v0.93.2 — 2026-12-22 — every frame counts
 
 ### Fixed
