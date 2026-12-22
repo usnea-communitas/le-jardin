@@ -13,7 +13,7 @@ const sha256 = buffer => createHash('sha256').update(buffer).digest('hex');
 // The domain can take a moment to point at a new deployment, so it is asked again
 // for up to 90 seconds.
 if (process.env.EXPECT_LOCAL_BUILD === '1') {
-  for (const file of ['index.html', 'game.template.js', 'game.logic.js', 'game.css', 'game.world.js', 'lib/runtime.js']) {
+  for (const file of ['index.html', 'game.template.js', 'game.logic.js', 'game.css', 'lib/runtime.js']) {
     const local = sha256(await readFile(path.join(root, file)));
     let live = '';
     for (let waited = 0; ; waited += 5000) {
@@ -80,8 +80,7 @@ if (process.env.EXPECT_LOCAL_BUILD === '1') {
   const missing = [];
   for (let i = 0; i < listed.length; i += 8) {
     await Promise.all(listed.slice(i, i + 8).map(async ([file, [size]]) => {
-      const ask = () => fetch(new URL(file, baseUrl), { method: 'HEAD' });
-      const response = await ask().catch(ask); // among hundreds of requests one connection may time out; a second failure counts
+      const response = await fetch(new URL(file, baseUrl), { method: 'HEAD' });
       // a compressed answer names the compressed length, so only a plain one is compared
       const length = response.headers.get('content-encoding') ? 0 : Number(response.headers.get('content-length'));
       if (!response.ok || (length && length !== size)) missing.push(`${file} (${response.status}, ${length} of ${size})`);

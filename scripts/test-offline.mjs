@@ -189,7 +189,7 @@ for (const [file, [size]] of Object.entries(real.files)) {
 }
 assert.ok(!Object.keys(real.files).some(f => /\.(webm|mp4)$/.test(f)), "moving pictures stay online");
 assert.deepEqual(Object.keys(real.groups.catalogs).sort(), ["cs", "de", "en", "es", "fr", "pl", "pt-BR", "ru", "zh-CN"]);
-for (const needed of ["index.html", "game.template.js", "game.logic.js", "game.css", "game.world.js", "lib/offline.js", "lib/i18n.js", "lib/runtime.js"]) {
+for (const needed of ["index.html", "game.template.js", "game.logic.js", "game.css", "lib/offline.js", "lib/i18n.js", "lib/runtime.js"]) {
   assert.ok(real.groups.core.includes(needed), `the package holds ${needed}`);
 }
 assert.deepEqual(Object.keys(real.groups.voice).sort(), ["cs", "en", "fr"], "the English, Czech and French voices are listed");

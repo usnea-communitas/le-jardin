@@ -16,7 +16,6 @@ const rows = [
   ["game sounds", m.gameSounds, BUDGET.gameSounds],
   ["other pictures", m.pictures, BUDGET.pictures],
   ["fonts", m.fonts, BUDGET.fonts],
-  ["the spatial garden", m.world, BUDGET.world],
   ...Object.entries(m.catalogs).map(([lang, kib]) => [`texts, ${lang}`, kib, BUDGET.catalogPerLanguage])
 ];
 const over = rows.filter(([, kib, limit]) => kib > limit);

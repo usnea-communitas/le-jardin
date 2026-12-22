@@ -142,3 +142,24 @@ At the same time two Czech recordings (`milestone-soil.mp3`, `season-spring.mp3`
 received the length header the others have, by copying their audio unchanged into a
 new file, and three Czech subtitles (the spring passage, the mulch and ladybug
 challenges) were corrected to what the Czech voice actually says.
+
+## The plot in spring, autumn and winter (22 December 2026)
+
+`assets/map-stages/garden-{growing,flourishing}-{spring,autumn,winter}.webp` are the summer
+paintings of the plot (`garden-growing.webp` and `assets/story/story-07-invitation.webp`) in
+the other three seasons. They were made in ElevenLabs: Seedream 5.5 edited each painting with
+the instruction to keep the composition, the brushwork and every object in its place and to
+change only the season. Two takes of each, one kept:
+
+| Picture | Generation |
+| --- | --- |
+| growing, spring | `LacXS2AXAhhCOboAPVHF` |
+| growing, autumn | `q9rqT5YPiNkfc00ednJw` |
+| growing, winter | `dnPPwVn85gQMvozudCIC` |
+| flourishing, spring | `vaLWaXqRE1DwdcDvd5Wd` |
+| flourishing, autumn | `JZW6sri575RlZgRuUVXx` |
+| flourishing, winter | `ODQ4Fg2F0vtpD8M1wsyO` |
+
+Locally they were cropped to the shape of the originals, scaled to 1600 × 900 and 960 × 540 and
+encoded as WebP (quality 68 and 66). The winter pictures were darkened by a seventh, so the
+snow does not outshine the elements, and the autumn ones lightened a little.

@@ -102,7 +102,8 @@ assert.deepEqual(acts.completion({ ...flourishing, seasonTurns: 3 }, { links: 1,
 assert.equal(acts.completion({ ...flourishing, gardenEffects: { compost: 1, rain: 1 } }, { links: 1, values: strong, connections: 2 }).flourishingReady, false, "three different challenges");
 
 // The finale: once, in the guided journey, when the first cycle is complete
-const cycle = { ...all, mode: "guided", finaleSeen: false };
+const cycle = { ...all, mode: "guided", finaleSeen: false, seasonTurns: 4 };
+assert.equal(acts.finaleDue({ ...cycle, seasonTurns: 3 }, 1), false, "a cycle is a whole year");
 assert.equal(acts.finaleDue(cycle, 1), true);
 assert.equal(acts.finaleDue(cycle, 0), false, "not before the garden shows a relationship");
 assert.equal(acts.finaleDue({ ...cycle, finaleSeen: true }, 1), false, "once");
@@ -125,11 +126,19 @@ assert.deepEqual(acts.firstGift({ sharedActs: 0 }, "seed", "crop_leafy"), { kind
 assert.deepEqual(acts.firstGift({ sharedActs: 4, firstGift: { kind: "element", key: "mulch" } }, "seed", "crop_leafy"), { kind: "element", key: "mulch" });
 assert.equal(acts.firstGift({ sharedActs: 4 }, "seed", "crop_leafy"), null, "a later gift is not the first");
 
+// a workshop has an afternoon, not a year
+assert.equal(acts.yearLived({ seasonTurns: 1 }), false);
+assert.equal(acts.yearLived({ seasonTurns: 4 }), true);
+assert.equal(acts.yearLived({ seasonTurns: 1, workshopLog: { events: [] } }), true);
+
 console.log("Act rules OK: six acts, progress, what opens, unlock cards, suggestions, first cycle, finale and flourishing.");
 // …and what it suggests after the six acts
 const facts = { links: 1, values: strong, connections: 2 };
 const looked = { ...flourishing, unlocksSeen: [acts.CYCLE_SEEN] };
-assert.equal(acts.nudge(all, true, facts), "reflect", "the first cycle is complete: look back on it");
+assert.equal(acts.nudge({ ...all, seasonTurns: 2 }, true, facts), "year", "the garden still has to live through a year");
+assert.equal(acts.nudge({ ...all, seasonTurns: 2 }, true, { ...facts, ripe: true }), "harvest", "…and what is ripe comes first");
+assert.equal(acts.completion({ ...all, seasonTurns: 2, finaleSeen: true }, facts).firstCycleReady, true, "a finale that was played is not taken back");
+assert.equal(acts.nudge({ ...all, seasonTurns: 4 }, true, facts), "reflect", "the first cycle is complete: look back on it");
 assert.equal(acts.nudge(flourishing, true, facts), "certificate", "a flourishing garden opens its certificate");
 assert.equal(acts.nudge({ ...flourishing, endingSeen: true }, true, facts), null, "and then nothing is asked any more");
 assert.equal(acts.nudge(looked, true, { ...facts, links: 0 }), "relationship", "whatever else is done, a missing relationship comes first");

@@ -17,12 +17,12 @@ runtime (package J-12: 8 KiB less).
 
 | | Now | Limit |
 | --- | ---: | ---: |
-| Phone held upright (the 600 × 900 crop of the first painting) | 652 KiB | 700 KiB |
-| Desktop (the full 1600 × 900 painting) | 834 KiB | 900 KiB |
+| Phone held upright (the 600 × 900 crop of the first painting) | 677 KiB | 700 KiB |
+| Desktop (the full 1600 × 900 painting) | 859 KiB | 900 KiB |
 
-The largest parts are the game itself (`game.logic.js` 159 KiB, `game.template.js` 38 KiB
-and `game.css` 33 KiB compressed), the first painting (134 KiB on a phone, 316 KiB on a
-desktop), the fonts (128 KiB) and the English texts (51 KiB). The resilience journey
+The largest parts are the game itself (`game.logic.js` 158 KiB, `game.template.js` 38 KiB
+and `game.css` 35 KiB compressed), the first painting (134 KiB on a phone, 316 KiB on a
+desktop), the fonts (153 KiB) and the English texts (51 KiB). The resilience journey
 (`scripts/e2e-resilience.mjs`, part of CI) checks that a browser fetches exactly the files
 the budget names, on a phone and on a desktop, so this sum stays true when something new
 loads at the start.
@@ -41,10 +41,9 @@ All files, as the offline package (`offline-manifest.json`) counts them.
 | The story's paintings (seven, and seven crops for phones) | 3,843 KiB | 4,200 KiB |
 | The Garden's voice, per language (49 recordings) | 8,208–8,987 KiB | 9,500 KiB |
 | Music | 6,084 KiB | 6,500 KiB |
-| Game sounds | 1,134 KiB | 1,300 KiB |
-| Other pictures (299) | 13,019 KiB | 14,000 KiB |
-| Fonts | 182 KiB | 200 KiB |
-| The spatial garden (`game.world.js`, compressed; fetched when the garden is first shown) | 180 KiB | 230 KiB |
+| Game sounds | 1,284 KiB | 1,300 KiB |
+| Other pictures (311, with the plot's painting in four seasons) | 14,063 KiB | 14,500 KiB |
+| Fonts (a language brings only the letters it writes with) | 252 KiB | 290 KiB |
 | Texts, per language | 163–264 KiB | 300 KiB |
 
 ## When a line is exceeded

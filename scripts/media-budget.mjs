@@ -18,15 +18,14 @@ export const BUDGET = {
   voicePerLanguage: 9500,
   music: 6500,
   gameSounds: 1300,
-  pictures: 14000,
-  fonts: 200,
-  catalogPerLanguage: 300,
-  world: 230
+  pictures: 14500,
+  fonts: 290,
+  catalogPerLanguage: 300
 };
 
 // What the opening story's cover fetches, before anyone presses a key: the
 // page and the game (its template, styles and logic), its rules and runtime,
-// three fonts, the English texts and the story's first painting (a 600 × 900
+// five fonts, the English texts and the story's first painting (a 600 × 900
 // crop on a phone held upright). The interface's pictures wait for the garden.
 const FIRST_VISIT_SHARED = [
   "index.html",
@@ -48,6 +47,8 @@ const FIRST_VISIT_SHARED = [
   "vendor/react.production.min.js",
   "assets/fonts/048df43a-fe9b-45a8-b411-e39d84d8ca7f.woff2",
   "assets/fonts/268f057e-7d88-4bfc-af3c-98d4cd308f56.woff2",
+  "assets/fonts/lora-bold-latin.woff2",
+  "assets/fonts/lora-italic-latin.woff2",
   "assets/fonts/b55210b1-8cf9-41e5-9983-ed758dbf9ceb.woff2",
   "assets/i18n/catalog.en.json"
 ];
@@ -75,7 +76,6 @@ export function measure(root) {
   const core = manifest.groups.core;
   const sum = files => files.reduce((total, file) => total + transferSize(root, file), 0) / KIB;
   return {
-    world: transferSize(root, "game.world.js") / KIB,
     firstVisitPhone: sum([...FIRST_VISIT.phone, ...FIRST_VISIT_SOMETIMES]),
     firstVisitDesktop: sum([...FIRST_VISIT.desktop, ...FIRST_VISIT_SOMETIMES]),
     gates: Object.fromEntries(core.filter(file => file.startsWith("assets/gates/")).map(file => [file, manifest.files[file][0] / KIB])),

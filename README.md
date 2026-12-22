@@ -14,17 +14,11 @@ Le Jardin is an open-source project built and maintained by [Martin Pazderník](
 
 ---
 
-![The garden plot on a desktop: the garden in space under the cherry tree with the village of Menet behind it, the fair-share community table, the harvest basket and the design-connection panel](docs/screenshots/garden-desktop.webp)
+![The garden plot on a desktop: elements placed in a watercolour garden, the fair-share community table, the harvest basket and the design-connection panel](docs/screenshots/garden-desktop.webp)
 
 <p align="center">
   <img src="docs/screenshots/story-intro.webp" alt="The opening story card: The Garden Is Waiting, with the language selector" width="68%">
   <img src="docs/screenshots/garden-phone.webp" alt="The same garden on a phone in portrait" width="19%">
-</p>
-
-<p align="center">
-  <img src="docs/screenshots/garden-evening.webp" alt="A spring evening: the cherry in blossom, lamps lit at the gate" width="32%">
-  <img src="docs/screenshots/garden-winter.webp" alt="Winter: snow on the greenhouse, the fence and the roofs of Menet" width="32%">
-  <img src="docs/screenshots/garden-walk.webp" alt="Walking through the garden among the flowers" width="32%">
 </p>
 
 
@@ -40,16 +34,16 @@ It is an independent project and is not affiliated with or endorsed by Erasmus+.
 
 Players design a living garden rather than optimise isolated objects. They place soil, water, food and habitat elements; discover useful design connections; welcome wildlife; grow, harvest and preserve seasonal food; and contribute genuine surplus to a community sharing table.
 
-- a garden in space: the plot, the village of Menet and its hills drawn live in WebGL, with light by the hour, four seasons, rain and snow; turn it, come closer or walk through it, or play on the painted plot instead;
 - a seven-scene, first-person cinematic introduction narrated by the Garden of Menet;
 - a guided first journey and a free-exploration mode;
+- a painted plot with a gentle depth: planes that lean with the pointer, soft shadows, moving light, and the same painting in every season;
 - four seasons with crop windows, dormancy, preservation and ecological change;
 - eleven replayable learning challenges without timers or punitive failure — a wrong answer gives a clue and invites another attempt;
-- eight pairwise design connections and ten wildlife relationships with a visual relationship score; the game explicitly distinguishes a useful pair from a complete plant guild;
+- eight pairwise design connections to discover from clues, and ten wildlife relationships with a visual relationship score; the game explicitly distinguishes a useful pair from a complete plant guild;
 - a garden kitchen with four preservation methods, a village stall and a seed bank;
 - a fair-share economy: community gifts build a shared fund and goodwill, but never convert into personal currency;
 - relationships drawn on the plot as they form, one *Now* line that says what to do next, and gifts whose story comes back a season later;
-- an ending in the player's own garden, a season album that compares the garden then and now, earned reflections, a learning journal and an exportable garden certificate;
+- an ending in the player's own garden once it has lived through a year, a season album that compares the garden then and now, earned reflections, a learning journal and an exportable garden certificate;
 - a workshop mode for groups, with a facilitator panel, a session log and a printable guide (see [Workshops](#workshops));
 - an optional download for playing without a connection, for gardens and classrooms with a weak signal (see [Playing without a connection](#playing-without-a-connection));
 - the garden saved to a file and loaded back, on another device or after the browser was cleared (see [Your garden in a file](#your-garden-in-a-file));
@@ -123,8 +117,7 @@ The game is a local-first static site generated from a single editable source in
 | Path | Role |
 | --- | --- |
 | `Permaculture Garden v2.dc.html` | **The canonical source**: template, styles and the game class, which keeps every word, picture and sound and asks the rule modules. Edit this, then run `npm run generate`. |
-| `index.html`, `game.template.js`, `game.logic.js`, `game.css`, `game.world.js`, `offline-manifest.json` | Generated output — never edit by hand (`sw.js` too gets its version from the build). |
-| `world/` | The spatial garden: the plot, the village and the seasons in WebGL ([docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#the-spatial-garden)); built into `game.world.js`. |
+| `index.html`, `game.template.js`, `game.logic.js`, `game.css`, `offline-manifest.json` | Generated output — never edit by hand (`sw.js` too gets its version from the build). |
 | `scripts/build.mjs`, `scripts/template-compiler.mjs` | Build the loading shell, the game's template as code (`game.template.js`), its logic class (`game.logic.js`) and its styles (`game.css`) from the source. |
 | `scripts/check.mjs`, `scripts/check-i18n.mjs` | Validate script syntax, local resource references, production invariants and catalogue completeness. |
 | `assets/i18n/audio.cs.json`, `audio.fr.json` | The Garden's 49 recorded lines in Czech and French: file, spoken text and length. `scripts/test-voice.mjs` checks that no recording is missing, that each has a length header and that the subtitles match. |
@@ -150,7 +143,7 @@ Requirements: Node.js 22+ and npm (the API tests use `module.registerHooks`, ava
 
 ```sh
 npm ci
-npm run generate   # rebuild index.html, game.template.js, game.logic.js, game.css and game.world.js
+npm run generate   # rebuild index.html, game.template.js, game.logic.js and game.css from the canonical source
 npm test           # structural checks, i18n catalogue checks, Living Lesson engine and API tests, the rules of the game, workshop mode and guide, offline package, the recorded voice, the garden file, the media budget
 ```
 
@@ -190,7 +183,7 @@ Coverage includes adaptive navigation, safe-area and overflow boundaries, 44-pix
 
 `main` deploys to the Vercel project behind <https://permaculture-garden.vercel.app/> with the **Other** framework preset and no custom build command; `vercel.json` only sets security headers and the cache for fonts and media, and the content security policy for scripts, pictures and connections is a meta tag the build writes into `index.html`; Vercel installs locked dependencies from `package-lock.json`. The Living Lesson function needs one variable on the Vercel side only, `ANTHROPIC_API_KEY` (a key from the Claude Console workspace whose spend limit caps the cost); nothing is required in the browser. [`.env.example`](.env.example) lists the optional variables for local work.
 
-After every production deployment the *Production smoke test* workflow (`.github/workflows/production-smoke.yml`) runs `npm run test:production` on the deployed commit with `EXPECT_LOCAL_BUILD=1`: the live site must serve exactly that commit's `index.html`, `game.template.js`, `game.logic.js`, `game.css`, `game.world.js` and `lib/runtime.js`, and the short playthrough must pass without console errors. It never blocks a deploy; a failure shows on the commit and in Actions.
+After every production deployment the *Production smoke test* workflow (`.github/workflows/production-smoke.yml`) runs `npm run test:production` on the deployed commit with `EXPECT_LOCAL_BUILD=1`: the live site must serve exactly that commit's `index.html`, `game.template.js`, `game.logic.js`, `game.css` and `lib/runtime.js`, and the short playthrough must pass without console errors. It never blocks a deploy; a failure shows on the commit and in Actions.
 
 ## Project history
 
@@ -209,7 +202,6 @@ After every production deployment the *Production smoke test* workflow (`.github
 - **v0.90.0 (3 December 2026)** — a runtime of the game's own: the template is made into code when the game is built, so the browser no longer reads and compiles it at every start (on an emulated phone the cover appears after about 350 ms instead of 490 ms) and the design canvas's runtime is no longer shipped. Details in [CHANGELOG.md](CHANGELOG.md).
 - **v0.91.0 (4 December 2026)** — a winter gate painted in ElevenLabs to match the other three, names for four dialogs and rows that screen readers read as empty, and the facilitator guide all rights reserved for now. Details in [CHANGELOG.md](CHANGELOG.md).
 - **v0.92.0 (21 December 2026)** — relationships drawn as they form, gifts that are heard of again, one *Now* line through the whole journey, an ending in the player's own garden and a season album; dialogs that stay above everything on phones, about three times faster updates in every language but English, and dozens of fixes. Details in [CHANGELOG.md](CHANGELOG.md).
-- **v0.93.0 (22 December 2026)** — the garden in space: the plot becomes a landscape one can turn and walk through, with light by the hour, living seasons, relationships as threads between the plants, a closing scene that fills the screen and photographs in the album; the painted plot stays as the stand-in. Details in [CHANGELOG.md](CHANGELOG.md).
 
 Planned next — tracked as issues: [first playtests with young people and facilitators](https://github.com/usnea-communitas/le-jardin/issues/8), a [shared workshop mode](https://github.com/usnea-communitas/le-jardin/issues/4) for groups of 10–25 players where each person tends their own garden around a common Community Table and [voice narration for the remaining six languages](https://github.com/usnea-communitas/le-jardin/issues/5).
 

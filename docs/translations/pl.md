@@ -279,6 +279,8 @@ A second reading on 13 November 2026 compared the Polish texts with the English 
 | `journey.challenge.voice` | Turn the season. Read what changed, then act with the whole system in mind. | Zmień porę roku. Zobacz, co się zmieniło, a potem działaj, mając na uwadze cały system. | journey |
 | `journey.complete.eyebrow` | Six acts woven together | Sześć działań splecionych w całość | journey |
 | `journey.complete.label` | The garden is ready to reflect | Ogród jest gotowy odpowiedzieć | journey |
+| `journey.after.label` | The garden goes on | Ogród rośnie dalej | journey |
+| `journey.after.why` | Your first year is behind you, and the garden keeps growing. The hint above the plot says what would help it most right now. | Pierwszy rok masz już za sobą, a ogród rośnie dalej. Podpowiedź nad działką powie ci, co teraz najbardziej mu pomoże. | journey |
 | `journey.complete.why` | You have cared for soil, water, food, habitat, community and a changing season, and at least two neighbours stand in a close relationship. The ending is now yours to open. Design connections, counted above the plot, are special pairs you can keep discovering. | Masz za sobą troskę o glebę, wodę, plony, siedlisko, społeczność i zmieniającą się porę roku, a co najmniej dwa elementy łączy bliska relacja. Zakończenie czeka teraz, aż je otworzysz. Połączenia projektowe, liczone nad poletkiem, to szczególne pary, które możesz odkrywać dalej. | journey |
 | `journey.ready.eyebrow` | One last relationship | Jeszcze jedna relacja | journey |
 | `journey.ready.label` | Just one thing left: bring two elements together | Została już tylko jedna rzecz: zbliż do siebie dwa elementy | journey |
@@ -1513,7 +1515,6 @@ A second reading on 13 November 2026 compared the Polish texts with the English 
 | `season.skipVoice` | You let the challenge pass, and the season turned all the same. It will be waiting above the plot whenever you want it. | Wyzwanie minęło, a pora roku i tak się zmieniła. Będzie czekać nad działką, gdy tylko zechcesz do niego wrócić. | season |
 | `season.winterMature` | Mature crops remain, but new growth pauses. | Dojrzałe uprawy zostają, ale nowy wzrost ustaje. | season |
 | `season.winterGreenhouse` | greenhouse salads kept growing | sałaty w szklarni rosły dalej | season |
-| `guild.undiscovered` | ✦ Undiscovered — place them side by side | ✦ Nieodkryte — umieść je obok siebie | guild |
 | `systems.missing.soil` | Strengthen living soil — combine organic matter with nearby protective mulch | Wzmocnij żywą glebę — połącz materię organiczną z pobliską ochronną ściółką | systems |
 | `systems.missing.water` | Connect caught water to a nearby growing area | Połącz zebraną wodę z pobliskim obszarem uprawy | systems |
 | `systems.missing.food` | Add edible layers and flowering partners that support their harvest | Dodaj jadalne warstwy i kwitnących partnerów wspierających plony | systems |
@@ -1861,16 +1862,14 @@ A second reading on 13 November 2026 compared the Polish texts with the English 
 | `groupEntry.workshop` | Open workshop mode | Otwórz tryb warsztatów | groupEntry |
 | `groupEntry.guide` | Facilitator guide (PDF) | Przewodnik dla osoby prowadzącej (PDF) | groupEntry |
 | `intro.keepGarden` | Your garden is kept in this browser. To keep it safe or play on another device, save it as a file with Garden file in the header or the menu. | Twój ogród jest zapisany w tej przeglądarce. Żeby go nie stracić albo grać na innym urządzeniu, zapisz go w pliku przez Plik ogrodu w nagłówku lub w menu. | intro |
-| `world.tools` | Look around the garden | Rozejrzeć się po ogrodzie | world |
-| `world.near` | Come closer | Podejść bliżej | world |
-| `world.far` | Step back | Cofnąć się | world |
-| `world.home` | See the whole garden | Zobaczyć cały ogród | world |
-| `world.walk` | Walk into the garden | Wejść do ogrodu | world |
-| `world.above` | Look from above again | Znów spojrzeć z góry | world |
-| `world.light` | Light: {light} | Światło: {light} | world |
-| `world.light.auto` | by your clock | według twojego zegara | world |
-| `world.light.day` | day | dzień | world |
-| `world.light.golden` | evening sun | wieczorne słońce | world |
-| `world.light.night` | night | noc | world |
-| `world.flat` | The garden in space | Ogród w przestrzeni | world |
-| `world.keys` | Arrow keys turn the view, plus and minus bring it closer or farther, zero shows the whole garden. | Strzałki obracają widok, plus i minus przybliżają go lub oddalają, zero pokazuje cały ogród. | world |
+| `guild.clue.hotbed` | I warm up as I rot, and in winter that warmth goes to waste. Who would like to share it? | Rozkładając się, wydzielam ciepło, a zimą ono się marnuje. Kto chciałby się nim podzielić? | guild |
+| `guild.clue.dripcorner` | I catch more water than I can hold. Who has a dry top and a damp foot? | Zbieram więcej wody, niż mogę pomieścić. Kto ma u góry sucho, a u stóp wilgotno? | guild |
+| `guild.clue.foodforest` | My slope stays rich and damp for years. Who would like to climb above me? | Moje zbocze latami pozostaje żyzne i wilgotne. Kto chciałby wspiąć się nade mnie? | guild |
+| `guild.clue.pollinatorpair` | My guests wake up hungry in spring. What should be in bloom at their door? | Moi goście budzą się wiosną głodni. Co powinno kwitnąć przy ich drzwiach? | guild |
+| `guild.clue.seedlibrary` | My visitors turn blossom into seed. Where could it wait for next year? | Moi goście zamieniają kwiaty w nasiona. Gdzie mogłyby poczekać do przyszłego roku? | guild |
+| `guild.clue.classroom` | I have a lot to explain, but people read me standing up. What would make them stay? | Mam wiele do wyjaśnienia, ale ludzie czytają mnie na stojąco. Co by ich zatrzymało? | guild |
+| `guild.clue.nectarcover` | Bumblebees and beetles spend the winter under me. What should they find when they come out? | Trzmiele i chrząszcze zimują pode mną. Co powinny znaleźć, gdy wyjdą na zewnątrz? | guild |
+| `guild.clue.pestpatrol` | My young need hundreds of caterpillars every day. Where shall I send their parents hunting? | Moje pisklęta potrzebują setek gąsienic dziennie. Dokąd mam wysłać ich rodziców na łowy? | guild |
+| `journey.year.eyebrow` | Six acts done | Sześć aktów za tobą | journey |
+| `journey.year.label` | Now give it a whole year | Teraz daj mu cały rok | journey |
+| `journey.year.why` | Everything is in place. A garden shows what it can do only once all four seasons have passed over it. Harvest, give, and let time work. | Wszystko jest na swoim miejscu. Ogród pokazuje, co potrafi, dopiero gdy przejdą przez niego wszystkie cztery pory roku. Zbieraj, dziel się i pozwól działać czasowi. | journey |

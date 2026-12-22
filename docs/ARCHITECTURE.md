@@ -24,25 +24,15 @@ The template is HTML with a few additions, which the build reads ([`scripts/temp
 | `sc-camel-on-click="{{ onSave }}"` | An attribute name with capitals, which HTML would lower: `sc-camel-on-click` is `onClick`, `sc-camel-view-box` is `viewBox`. `class` is `className` and `for` is `htmlFor`. |
 | `style-hover="color:#5E7E4A"` | Styles for `:hover`: the element gets a class and `game.css` the rule. |
 
-## The spatial garden
+## The painted plot and its gentle depth
 
-The plot is a place seen from above that one can turn, come closer to and walk into. [`world/`](../world/) draws it with three.js; the build joins it into one script, `game.world.js`, which the game fetches only when a garden is on the screen, so the first visit does not grow. The world decides nothing and speaks nothing: the game hands it a plain model (season, elements with their places and stages, relationships, wild neighbours, what can be picked up) and it draws that. Every shape and texture is made by code; no model or picture is downloaded.
+The plot is a painting and stays one. Its depth is a few styles (`Gentle depth` in the source) and two numbers:
 
-| File | Holds |
-| --- | --- |
-| `index.js` | The stage: when the world moves and when it rests, gestures, keys, the light, photographs for the album and the closing scene |
-| `world.js` | The scene: building it in small steps, growing and moving elements, seasons, the marks the game's buttons follow, quality |
-| `camera.js` | Looking from above, walking, the first flight |
-| `core.js`, `atlas.js`, `kit.js` | Measures, the shared material (season, snow, wind, haze), drawn textures, building shapes |
-| `elements.js`, `plants.js`, `ground.js`, `critters.js` | What stands and lives in the garden |
-| `village.js`, `sky.js`, `effects.js` | Menet and its hills, the hours of the day, water, glass, relationships as threads, rain, snow, lamps |
-
-What keeps it honest:
-
-- **The game's own buttons stay.** Every element, harvest and visitor is the same button as on the painted plot. An element with `data-gx` and `data-gy` (percent of the plot) is moved each time the camera moves, so a mouse, a finger, a keyboard and a screen reader meet the same garden. `plotPoint()` turns a point of the screen into a place of the plot in either picture.
-- **The painted plot is always there.** It is shown while the world is being built, without WebGL 2, when the browser would paint on the processor, when `game.world.js` does not arrive, when the browser asks to save data, and when the player chooses it (remembered in `pg_world_v1` with the light). A device that stays too slow at the softest picture goes back to it by itself.
-- **It rests.** Nothing is drawn under a dialog, in a hidden tab or after a minute without a touch or a key; a quiet garden draws thirty pictures a second at most. With reduced motion only what changed is drawn again, and the camera arrives at once.
-- `?garden=3d` asks for the world even without a graphics card, `?garden=2d` for the painted plot. [`scripts/e2e-spatial-garden.mjs`](../scripts/e2e-spatial-garden.mjs) plays both.
+- **Planes.** `.pg-depth` holds the plot's own background five times, each behind a soft mask: the village, three bands of soil, the leaves at the edges. `syncDepth()` writes how far the view leans into `--pg-lx` and `--pg-ly` on the plot (`--pg-ux` and `--pg-uy` for the drawings measured in hundredths); each plane and each element takes its share of it. `depthAt(y)` is the share of a place: little by the fence, most by the gate; `shiftAt(y)` is the same as a CSS `translate`, which leaves the element's own `transform` alone.
+- **It never decides where something is.** Places are percent of the plot as before. While something is planted, moved or given, under a dialog and with reduced motion the view stands still, so an element lands where the player points.
+- **Shadows** are the element's own picture once more (`shadeOf()`), dark, blurred and laid on the ground away from the sun over the village; `--skew` follows from the place.
+- **Seasons.** `stagePainting(stage, season, phone)` names the painting: `assets/map-stages/garden-<growing|flourishing>-<season>.webp`, with a 960 px copy for phones; summer has the original pictures and the bare plot one for all year. The styles of `.pg-plot.pg-stage-*.pg-season-*` name the same files.
+- **It rests.** `data-pg-rest` on the body pauses everything on the plot in a hidden tab, under a dialog and after a minute without a touch; `data-pg-calm` stops the sun and the air on a screen that cannot keep up.
 
 ## Rules decide, the game speaks
 
@@ -53,7 +43,7 @@ The rules of the game live in six modules:
 | [`lib/economy.js`](../lib/economy.js) | `PermacultureEconomy` | Prices in euros and game shares, reclaimed materials, how a placement is paid, milestones, what a gift changes and that it never pays the giver, which elements are a genuine surplus, stall income, chore rewards, and what the seasons do to the shared pool. |
 | [`lib/community-table.js`](../lib/community-table.js) | `PermacultureCommunityTable` | When the community table answers, how likely a neighbour leaves an offer and which one, the table as the seasons turn, and what taking an offer costs the shared pool. |
 | [`lib/seasons.js`](../lib/seasons.js) | `PermacultureSeasons` | The order of the seasons, planting windows, sowing from the seed bank, growth and winter, harvest windows and yields, apple trees and their pollination, and what each season leaves to gather. |
-| [`lib/acts.js`](../lib/acts.js) | `PermacultureActs` | The six acts of the guided journey, what opens when (the community table, asking the garden, wild neighbours, pests), the unlock cards, the journey's suggestions, the first cycle, a flourishing garden, when the closing scene is due and what it can truly tell of each act. |
+| [`lib/acts.js`](../lib/acts.js) | `PermacultureActs` | The six acts of the guided journey, what opens when (the community table, asking the garden, wild neighbours, pests), the unlock cards, the journey's suggestions, the first cycle (six acts, one relationship and a year of four seasons), a flourishing garden, when the closing scene is due and what it can truly tell of each act. |
 | [`lib/wildlife.js`](../lib/wildlife.js) | `PermacultureWildlife` | What each wild neighbour needs, who arrives and who may visit, how the residents' stories advance, and when a pest breaks out, holds the crops and settles. |
 | [`lib/album.js`](../lib/album.js) | `PermacultureAlbum` | The small pictures of the garden kept at each season change: what one holds, which twelve stay, how a saved album is checked on load, and what changed between two of them. |
 | [`lib/relationships.js`](../lib/relationships.js) | `PermacultureRelationships` | Which elements help each other and how close they must stand, the design connections, which relationships a placement has just formed, and which pair is easiest to bring together. |
