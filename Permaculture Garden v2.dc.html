@@ -389,7 +389,7 @@ html,body{margin:0;padding:0}
 .pg-story-tools{display:flex;align-items:center;gap:7px;padding:5px;border-radius:16px;background:rgba(20,28,18,.38);border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(12px);box-shadow:0 12px 30px rgba(0,0,0,.12)}
 .pg-story-tool{height:34px;min-width:34px;padding:0 11px;border:0;border-radius:11px;background:transparent;color:rgba(255,255,255,.9);font:700 12px 'Hanken Grotesk',sans-serif;letter-spacing:.02em;cursor:pointer;display:inline-grid;place-items:center;transition:background .18s,color .18s,transform .18s}
 .pg-story-tool:hover{background:rgba(255,255,255,.14);color:#fff;transform:translateY(-1px)}
-.pg-story-caption{position:absolute;z-index:20;left:clamp(18px,5.5vw,92px);bottom:clamp(68px,9vh,104px);width:min(610px,calc(100vw - 36px));padding:clamp(19px,2.5vw,30px) clamp(20px,3vw,36px);border-radius:25px;background:linear-gradient(135deg,rgba(248,244,232,.94),rgba(241,237,220,.84));border:1px solid rgba(255,255,255,.68);box-shadow:0 28px 70px -25px rgba(6,12,6,.7);backdrop-filter:blur(16px);color:#263222}
+.pg-story-caption{position:absolute;z-index:20;left:clamp(18px,5.5vw,92px);bottom:clamp(104px,13vh,126px);width:min(610px,calc(100vw - 36px));padding:clamp(19px,2.5vw,30px) clamp(20px,3vw,36px);border-radius:25px;background:linear-gradient(135deg,rgba(248,244,232,.94),rgba(241,237,220,.84));border:1px solid rgba(255,255,255,.68);box-shadow:0 28px 70px -25px rgba(6,12,6,.7);backdrop-filter:blur(16px);color:#263222}
 .pg-story-kicker{font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#5A6D4D;margin-bottom:8px}
 .pg-story-caption h2{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(25px,3vw,42px);line-height:1.04;letter-spacing:-.028em;margin:0 0 11px;color:#2F3B2A}
 .pg-story-caption p{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(16px,1.65vw,22px);line-height:1.47;letter-spacing:-.008em;margin:0;color:#46513F;text-wrap:balance}
@@ -9338,9 +9338,9 @@ class Component extends DCLogic {
     const storyDrift=[[-.7,-.35],[.6,-.5],[-.45,.45],[.55,.25],[-.4,-.3],[.45,-.15],[0,-.35]];
     // the voice sometimes opens with the title: its first sentence then stands as the heading, once
     const storyWords=(()=>{
-      const title=storyDef.title||'',caption=storyDef.caption||'',cut=caption.search(/[.!?…]\s/),first=cut>0?caption.slice(0,cut+1):'';
+      const title=this.i18nValue(storyDef.title||''),caption=this.i18nValue(storyDef.caption||''),cut=caption.search(/[.!?…]\s/),first=cut>0?caption.slice(0,cut+1):'';
       const start=text=>text.toLocaleLowerCase().split(/\s+/).slice(0,2).join(' ').replace(/[^\p{L}\s]/gu,'');
-      return first&&start(first)===start(title)?{title:first,caption:caption.slice(cut+1).trim()}:{title:title,caption:caption};
+      return first&&start(first)===start(title)?{title:first,caption:caption.slice(cut+1).trim()}:{title:storyDef.title,caption:storyDef.caption};
     })();
     const storyCaptionSides=['left','right','right','left','left','right','left'];
     const transparentStoryFrame='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==';

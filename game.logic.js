@@ -5652,9 +5652,9 @@ class Component extends DCLogic {
     const storyDrift=[[-.7,-.35],[.6,-.5],[-.45,.45],[.55,.25],[-.4,-.3],[.45,-.15],[0,-.35]];
     // the voice sometimes opens with the title: its first sentence then stands as the heading, once
     const storyWords=(()=>{
-      const title=storyDef.title||'',caption=storyDef.caption||'',cut=caption.search(/[.!?…]\s/),first=cut>0?caption.slice(0,cut+1):'';
+      const title=this.i18nValue(storyDef.title||''),caption=this.i18nValue(storyDef.caption||''),cut=caption.search(/[.!?…]\s/),first=cut>0?caption.slice(0,cut+1):'';
       const start=text=>text.toLocaleLowerCase().split(/\s+/).slice(0,2).join(' ').replace(/[^\p{L}\s]/gu,'');
-      return first&&start(first)===start(title)?{title:first,caption:caption.slice(cut+1).trim()}:{title:title,caption:caption};
+      return first&&start(first)===start(title)?{title:first,caption:caption.slice(cut+1).trim()}:{title:storyDef.title,caption:storyDef.caption};
     })();
     const storyCaptionSides=['left','right','right','left','left','right','left'];
     const transparentStoryFrame='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==';

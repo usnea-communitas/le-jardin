@@ -64,6 +64,19 @@ const errors = [];
       }
       await say({ name: look.name, ...about, colours: many, middle: Math.round(gaps[45] * 10) / 10, slowest: Math.round(gaps[88] * 10) / 10, scale: world.scale || 1, canvas: [canvas.width, canvas.height], calls: world.renderer.info.render.calls, triangles: world.renderer.info.render.triangles, errors });
     }
+    // drawn is not yet shown: what the canvas is on the page, and whether the browser shows any
+    // WebGL here at all (a plain orange square in the corner)
+    const canvas = world.renderer.domElement, look = page.getComputedStyle(canvas);
+    const shown = { opacity: look.opacity, display: look.display, animation: look.animationName, box: canvas.getBoundingClientRect().toJSON() };
+    const square = document.createElement("canvas"); square.width = square.height = 160; square.style.cssText = "position:fixed;left:20px;bottom:20px;z-index:9;width:160px;height:160px";
+    document.body.append(square);
+    const plain = square.getContext("webgl2", { alpha: false });
+    for (let i = 0; i < 30; i++) { plain.clearColor(1, 0.5, 0, 1); plain.clear(plain.COLOR_BUFFER_BIT); await new Promise(requestAnimationFrame); }
+    await say({ name: "square", shown, errors });
+    canvas.style.animation = "none"; world.touch(); await wait(1500);
+    await say({ name: "no-animation", errors });
+    canvas.style.zIndex = "auto"; canvas.style.willChange = "transform"; world.resize(world.w || canvas.clientWidth, world.h || canvas.clientHeight); world.touch(); await wait(1500);
+    await say({ name: "own-layer", errors });
     await say({ name: "end", last: true, errors });
   } catch (error) { await say({ name: "broken", error: String(error && error.stack || error), errors, last: true }); }
 })();
