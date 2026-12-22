@@ -18,7 +18,7 @@ export const BUDGET = {
   voicePerLanguage: 9500,
   music: 6500,
   gameSounds: 1300,
-  pictures: 14000,
+  pictures: 14500,
   fonts: 290,
   catalogPerLanguage: 300
 };

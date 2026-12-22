@@ -200,8 +200,8 @@ const cherryEvidence = await page.locator(".pg-cherry-cluster").evaluateAll(elem
 check(
   cherryEvidence.length === 3 &&
     cherryEvidence.every(item => item.width >= 49.9 && item.height >= 49.9) &&
-    cherryEvidence.every(item => item.background !== "none" && item.shadow !== "none"),
-  "all ripe cherry clusters have a large golden aura and accessible hit area",
+    cherryEvidence.every(item => item.background.includes("gradient") && Number(item.opacity) > 0.3),
+  "all ripe cherry clusters have a golden glow and an accessible hit area",
   cherryEvidence
 );
 

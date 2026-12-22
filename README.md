@@ -36,6 +36,7 @@ Players design a living garden rather than optimise isolated objects. They place
 
 - a seven-scene, first-person cinematic introduction narrated by the Garden of Menet;
 - a guided first journey and a free-exploration mode;
+- a painted plot with a gentle depth: planes that lean with the pointer, soft shadows, moving light, and the same painting in every season;
 - four seasons with crop windows, dormancy, preservation and ecological change;
 - eleven replayable learning challenges without timers or punitive failure — a wrong answer gives a clue and invites another attempt;
 - eight pairwise design connections to discover from clues, and ten wildlife relationships with a visual relationship score; the game explicitly distinguishes a useful pair from a complete plant guild;

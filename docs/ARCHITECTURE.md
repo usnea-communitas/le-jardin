@@ -24,6 +24,16 @@ The template is HTML with a few additions, which the build reads ([`scripts/temp
 | `sc-camel-on-click="{{ onSave }}"` | An attribute name with capitals, which HTML would lower: `sc-camel-on-click` is `onClick`, `sc-camel-view-box` is `viewBox`. `class` is `className` and `for` is `htmlFor`. |
 | `style-hover="color:#5E7E4A"` | Styles for `:hover`: the element gets a class and `game.css` the rule. |
 
+## The painted plot and its gentle depth
+
+The plot is a painting and stays one. Its depth is a few styles (`Gentle depth` in the source) and two numbers:
+
+- **Planes.** `.pg-depth` holds the plot's own background five times, each behind a soft mask: the village, three bands of soil, the leaves at the edges. `syncDepth()` writes how far the view leans into `--pg-lx` and `--pg-ly` on the plot (`--pg-ux` and `--pg-uy` for the drawings measured in hundredths); each plane and each element takes its share of it. `depthAt(y)` is the share of a place: little by the fence, most by the gate; `shiftAt(y)` is the same as a CSS `translate`, which leaves the element's own `transform` alone.
+- **It never decides where something is.** Places are percent of the plot as before. While something is planted, moved or given, under a dialog and with reduced motion the view stands still, so an element lands where the player points.
+- **Shadows** are the element's own picture once more (`shadeOf()`), dark, blurred and laid on the ground away from the sun over the village; `--skew` follows from the place.
+- **Seasons.** `stagePainting(stage, season, phone)` names the painting: `assets/map-stages/garden-<growing|flourishing>-<season>.webp`, with a 960 px copy for phones; summer has the original pictures and the bare plot one for all year. The styles of `.pg-plot.pg-stage-*.pg-season-*` name the same files.
+- **It rests.** `data-pg-rest` on the body pauses everything on the plot in a hidden tab, under a dialog and after a minute without a touch; `data-pg-calm` stops the sun and the air on a screen that cannot keep up.
+
 ## Rules decide, the game speaks
 
 The rules of the game live in six modules:

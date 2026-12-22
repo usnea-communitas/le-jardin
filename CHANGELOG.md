@@ -4,37 +4,42 @@ Notable changes to Le Jardin. Version numbers follow the game's internal release
 
 ## Unreleased
 
-## v0.94.0 — 2026-12-22 — the garden above and below
+## v0.94.0 — 2026-12-22 — the painted garden again, with a little depth
 
-The garden now fills the window, its hidden half can be seen, its connections are there to be discovered, and the journey ends when the garden has lived through a year.
+The garden is the painting it used to be. The landscape in space of v0.93 has left the game; what stays is a painted plot that is only gently three-dimensional, and everything that made the game better on the way.
 
 ### New
 
-- **Under the garden.** One button takes the player down among the roots: each element has its own, from the lettuce's threads to the cherry's timber. Neighbours who help each other are joined by glowing mycelium in the colour of the help, those who could help but stand too far apart reach out into the dark, worms work where the soil is cared for, and in winter a queen bumblebee sleeps there. The ground has a sound of its own.
-- **The garden fills the window** on a wide screen. Build tools float at the left, the community table and the learning panel open from the right only when they are wanted, and the season stands below.
+- **A painting with depth.** The painting of the plot lies in five planes: the village, three bands of soil and the leaves at the edges. They lean a few pixels with the pointer, a finger or a phone tilted in the hand, and what stands in the garden moves with its own place. While something is planted or moved the view stands still.
+- **Light.** The low sun over Menet throws a soft shadow of every element towards the player, its rays breathe, and now and then the shade of a cloud passes over the soil. A breath of air moves the plants with every season, and a new element rises from the ground.
+- **The same painting in four seasons.** Blossom in spring, copper leaves and mist in autumn, snow in winter, both for a growing and for a flourishing garden, painted from the summer picture. Petals, leaves and snowflakes fall; in summer pollen floats in the light.
+- **The reflection and the album** show the player's garden in these paintings, with the same shadows; in the closing scene the view drifts slowly along it.
 - **Connections are to be discovered.** The list no longer gives them away: it shows one partner and a clue, and hints about a pair the player already has come only after a season.
 - **A year before the ending.** The closing scene and the reflection wait until the garden has seen all four seasons; one line says how far it is. Gardens that have already had their ending keep it.
-- **A closer look at what begins.** When an act is completed or two neighbours start to help each other, the view leans in and comes back by itself; a touch ends it.
 - **Lora, a typeface for the garden's own voice**, in all alphabets the game uses except Chinese; small text is larger throughout.
 
 ### Changed
 
+- The three-column layout of the desktop is back. The village behind the plot, the panels and the community table stand where they stood in v0.92.
 - Neighbours tell one chapter of their story in a season, not three in a row.
-- The reflection shows a photograph of the player's garden instead of a small map, and after it the side panel looks ahead.
+- After the reflection the side panel looks ahead.
 - In the guided acts, what cannot be planted this season stands below what can.
 - The seed bank opens on a crop that can be sown now, and empty drawers no longer count zeros.
+- Ripe cherries glow quietly instead of covering their tree, the cherry fits a phone, and the gate steps back when something grows behind it.
 
 ### Fixed
 
-- In Safari the garden in space could fail to start when the browser would not hand over a picture drawn on the graphics card. It no longer asks for one.
-- Since v0.93.1 the garden in space skipped every other frame while the view was turning. It draws all of them again, and a journey counts them.
-- The leaves far away no longer have a dark rim.
 - The opening story does not say its title twice, and its text no longer runs under the arrows.
 - The active tab of the Garden Book stays readable under the pointer, and panels open at their beginning.
+- In winter the garden's pictures show its neighbours in their winter shelters.
+
+### Removed
+
+- The garden in space (`world/`, `game.world.js`), its controls, sound and texts, and three.js. Saved gardens are the same in both versions; the choice kept in `pg_world_v1` is no longer read.
 
 ### Under the hood
 
-- CI is joined by a check in real Safari, on a Mac and on an iPhone in Apple's simulator (`.github/workflows/safari.yml`): it plays three looks, measures the pace and counts the colours of the picture.
+- `npm run test:e2e:depth` plays the gentle depth with a mouse, a finger and reduced motion, and checks that every season fetches only its own painting. A quiet garden rests: under a dialog, in a hidden tab and after a minute nothing on the plot moves, and a screen that cannot keep up lets the sun and the air stand still.
 
 ## v0.93.1 — 2026-12-22 — the garden keeps its space
 

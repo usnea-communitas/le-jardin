@@ -222,6 +222,8 @@ html,body{margin:0;padding:0}
 .give-hot{box-shadow:inset 0 0 0 3px rgba(201,154,60,.6) !important;border-style:solid !important;border-color:#7A5D18 !important;background:#FBF3DC !important;}
 .give-hot svg{transform:scale(1.12);transition:transform .18s}
 @keyframes fallDrift{0%{top:-4%;opacity:0;transform:translateX(0) rotate(0deg)}6%{opacity:.95}88%{opacity:.8}100%{top:102%;opacity:0;transform:translateX(26px) rotate(310deg)}}
+@keyframes pgSnowfall{0%{top:-4%;opacity:0;transform:translateX(0)}8%{opacity:.9}50%{transform:translateX(16px)}90%{opacity:.8}100%{top:101%;opacity:0;transform:translateX(-6px)}}
+@keyframes pgPollen{0%{opacity:0;transform:translate(0,14px)}30%{opacity:.8}70%{opacity:.55}100%{opacity:0;transform:translate(34px,-46px)}}
 /* ===== Final seasonal animation pack (pg-*) ===== */
 @keyframes pg-sway{0%,100%{transform:rotate(-1.3deg)}50%{transform:rotate(1.3deg)}}
 @keyframes pg-leaf-sway{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(1.8deg) translateY(-1px)}}
@@ -577,7 +579,8 @@ html,body{margin:0;padding:0}
 .pg-nudge-text small{font:800 12px/1.2 'Hanken Grotesk',sans-serif;color:#7A5D18}
 @keyframes pgCherryCall{0%,100%{filter:drop-shadow(0 3px 4px rgba(40,30,10,.35)) drop-shadow(0 0 6px rgba(201,154,60,.85));transform:translate(-50%,-50%) scale(1)}50%{filter:drop-shadow(0 3px 6px rgba(40,30,10,.4)) drop-shadow(0 0 16px rgba(255,196,64,1));transform:translate(-50%,-50%) scale(1.16)}}
 .pg-cherry-cluster{isolation:isolate;border-radius:50%;outline:none}
-.pg-cherry-cluster:before{content:"";position:absolute;inset:-9px;z-index:-1;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,239,140,.9) 0%,rgba(255,207,63,.52) 38%,rgba(255,190,45,.16) 62%,transparent 74%);box-shadow:0 0 9px 3px rgba(255,213,77,.64),0 0 23px 8px rgba(255,194,45,.28);animation:pgRipeAura 2.7s ease-in-out infinite}
+.pg-cherry-cluster:before{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,238,160,.62) 0%,rgba(255,212,96,.28) 46%,transparent 72%);animation:pgRipeAura 3.4s ease-in-out infinite}
+@media (max-width:720px){.pg-cherry-cluster:before{inset:11px}}
 .pg-cherry-cluster:focus-visible{outline:3px solid #FFF3A0;outline-offset:5px}
 .pg-cherry-cluster img{position:relative;z-index:1;filter:saturate(1.22) contrast(1.06)}
 @keyframes pgRipeAura{0%,100%{opacity:.72;transform:scale(.9)}50%{opacity:1;transform:scale(1.12)}}
@@ -925,10 +928,20 @@ html[data-pg-header="tighter"] .pg-header-progress,html[data-pg-header="tighter"
 /* The player's garden drawn from its layout: the finale, the season album and the comparison */
 .pg-gp{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#3b4630;border-radius:inherit;isolation:isolate}
 .pg-gp-ground,.pg-gp-links{position:absolute;inset:0;width:100%;height:100%}
-.pg-gp-ground{background:center/cover no-repeat;filter:brightness(1.32) saturate(1.04)}
-.pg-gp-spring .pg-gp-ground{filter:brightness(1.4) saturate(1.16) hue-rotate(9deg)}
-.pg-gp-autumn .pg-gp-ground{filter:brightness(1.28) saturate(1.06) sepia(.26)}
-.pg-gp-winter .pg-gp-ground{filter:brightness(1.62) saturate(.34) hue-rotate(20deg)}
+.pg-gp-ground{background:center/cover no-repeat;filter:brightness(1.26) saturate(1.04)}
+.pg-gp-spring .pg-gp-ground,.pg-gp-autumn .pg-gp-ground{filter:brightness(1.14)}
+.pg-gp-winter .pg-gp-ground{filter:brightness(1.04)}
+.pg-gp-bare.pg-gp-spring .pg-gp-ground{filter:brightness(1.4) saturate(1.16) hue-rotate(9deg)}
+.pg-gp-bare.pg-gp-autumn .pg-gp-ground{filter:brightness(1.28) saturate(1.06) sepia(.26)}
+.pg-gp-bare.pg-gp-winter .pg-gp-ground{filter:brightness(1.62) saturate(.34) hue-rotate(20deg)}
+/* the same shadows and the same low sun as on the plot */
+.pg-gp-sun{position:absolute;inset:0;background:radial-gradient(60% 46% at 36% -4%,rgba(255,224,156,.32),transparent)}
+.pg-gp-art{position:relative;-webkit-mask-image:linear-gradient(#000 87%,transparent 97%);mask-image:linear-gradient(#000 87%,transparent 97%)}
+.pg-gp-cast{position:absolute;inset:0;transform-origin:50% 91%;transform:matrix(1,0,var(--skew,0),-.48,0,0);opacity:.46;filter:brightness(0) blur(1.6px);-webkit-mask-image:linear-gradient(0deg,#000 12%,rgba(0,0,0,.12) 92%);mask-image:linear-gradient(0deg,#000 12%,rgba(0,0,0,.12) 92%)}
+.pg-gp-winter .pg-gp-cast{opacity:.3}
+/* in the closing scene the view drifts slowly along the garden */
+.pg-gp-leaves{position:absolute;inset:-5%;z-index:60;background:center/cover no-repeat;-webkit-mask-image:radial-gradient(17% 74% at 0 48%,#000 45%,transparent),radial-gradient(24% 44% at 100% 82%,#000 45%,transparent);mask-image:radial-gradient(17% 74% at 0 48%,#000 45%,transparent),radial-gradient(24% 44% at 100% 82%,#000 45%,transparent);--d:2.2;animation:pgGpDrift 13s ease-in-out infinite alternate}
+@keyframes pgGpDrift{from{translate:calc(9px*var(--d,.3))}to{translate:calc(-9px*var(--d,.3))}}
 .pg-gp-item,.pg-gp-neighbour{position:absolute;aspect-ratio:1;pointer-events:none}
 .pg-gp-item{width:9.4%;transform:translate(-50%,-84%);filter:drop-shadow(0 3px 3px rgba(26,30,14,.42))}
 .pg-gp-crop{width:7.6%}
@@ -937,7 +950,7 @@ html[data-pg-header="tighter"] .pg-header-progress,html[data-pg-header="tighter"
 .pg-gp-links{z-index:4;overflow:visible}
 .pg-gp-links path{fill:none;stroke:#F3DE9C;stroke-width:.55;stroke-linecap:round;stroke-dasharray:1;opacity:.72}
 .pg-gp-alive .pg-gp-wake{animation:pgGpFade 7s 1s ease-in-out both}
-.pg-gp-alive .pg-gp-item{animation:pgGpGrow .95s cubic-bezier(.2,.85,.3,1.16) both}
+.pg-gp-alive .pg-gp-item{animation:pgGpGrow .95s cubic-bezier(.2,.85,.3,1.16) both,pgGpDrift 13s 0s ease-in-out infinite alternate}
 .pg-gp-alive .pg-gp-neighbour{animation:pgGpArrive 1.1s ease-out both}
 .pg-gp-alive .pg-gp-links path{animation:pgGpLink 1.3s ease-in-out both}
 @keyframes pgGpFade{from{opacity:0}to{opacity:1}}
@@ -1128,8 +1141,8 @@ html[data-pg-header="tighter"] .pg-header-progress,html[data-pg-header="tighter"
 .pg-calm-focus p{margin:0;font-size:12px;line-height:1.48;color:#5D6656}
 /* On desktop the guided act card already shows the act; the calm view keeps only choose, place, notice. */
 .pg-viewport-desktop .pg-calm-focus-guided>strong,.pg-viewport-desktop .pg-calm-focus-guided>p{display:none}
-.pg-calm-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:10px}
-.pg-calm-step{display:flex;align-items:center;justify-content:center;gap:4px;min-width:0;border-radius:8px;background:rgba(255,253,246,.7);padding:6px 4px;font-size:12px;font-weight:800;color:#756B58}
+.pg-calm-steps{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.pg-calm-step{display:flex;flex:1 1 auto;white-space:nowrap;align-items:center;justify-content:center;gap:4px;min-width:0;border-radius:8px;background:rgba(255,253,246,.7);padding:6px 4px;font-size:12px;font-weight:800;color:#756B58}
 .pg-calm-step.is-current{background:#4E6E3C;color:#FFF9EA}
 .pg-insights-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;border:1px solid rgba(108,87,56,.22);border-radius:10px;background:rgba(255,253,246,.62);color:#526249;padding:8px 10px;font:800 12px 'Hanken Grotesk',sans-serif;cursor:pointer}
 .pg-insights-toggle:hover{border-color:#7F9B6B;background:#F1F5E8}
@@ -1217,6 +1230,21 @@ button,input,select,textarea{font-family:inherit}
 }
 .pg-plot.pg-stage-flourishing{
   background:linear-gradient(180deg,rgba(255,248,220,.015),rgba(20,34,17,.08)),url("assets/story/story-07-invitation.webp") center 58%/cover no-repeat!important;
+}
+/* the same painting in the other three seasons */
+.pg-plot.pg-stage-growing.pg-season-spring{background:linear-gradient(180deg,rgba(255,248,220,.015),rgba(20,34,17,.08)),url("assets/map-stages/garden-growing-spring.webp") center 50%/cover no-repeat!important}
+.pg-plot.pg-stage-growing.pg-season-autumn{background:linear-gradient(180deg,rgba(255,248,220,.015),rgba(20,34,17,.08)),url("assets/map-stages/garden-growing-autumn.webp") center 50%/cover no-repeat!important}
+.pg-plot.pg-stage-growing.pg-season-winter{background:linear-gradient(180deg,rgba(255,248,220,.015),rgba(20,34,17,.08)),url("assets/map-stages/garden-growing-winter.webp") center 50%/cover no-repeat!important}
+.pg-plot.pg-stage-flourishing.pg-season-spring{background:linear-gradient(180deg,rgba(255,248,220,.015),rgba(20,34,17,.08)),url("assets/map-stages/garden-flourishing-spring.webp") center 58%/cover no-repeat!important}
+.pg-plot.pg-stage-flourishing.pg-season-autumn{background:linear-gradient(180deg,rgba(255,248,220,.015),rgba(20,34,17,.08)),url("assets/map-stages/garden-flourishing-autumn.webp") center 58%/cover no-repeat!important}
+.pg-plot.pg-stage-flourishing.pg-season-winter{background:linear-gradient(180deg,rgba(255,248,220,.015),rgba(20,34,17,.08)),url("assets/map-stages/garden-flourishing-winter.webp") center 58%/cover no-repeat!important}
+@media (max-width:430px) and (max-resolution:2dppx),(max-height:430px) and (max-width:900px) and (max-resolution:2dppx){
+  .pg-plot.pg-stage-growing.pg-season-spring{background-image:linear-gradient(180deg,rgba(255,248,220,.015),rgba(20,34,17,.08)),url("assets/map-stages/garden-growing-spring-960.webp")!important}
+  .pg-plot.pg-stage-growing.pg-season-autumn{background-image:linear-gradient(180deg,rgba(255,248,220,.015),rgba(20,34,17,.08)),url("assets/map-stages/garden-growing-autumn-960.webp")!important}
+  .pg-plot.pg-stage-growing.pg-season-winter{background-image:linear-gradient(180deg,rgba(255,248,220,.015),rgba(20,34,17,.08)),url("assets/map-stages/garden-growing-winter-960.webp")!important}
+  .pg-plot.pg-stage-flourishing.pg-season-spring{background-image:linear-gradient(180deg,rgba(255,248,220,.015),rgba(20,34,17,.08)),url("assets/map-stages/garden-flourishing-spring-960.webp")!important}
+  .pg-plot.pg-stage-flourishing.pg-season-autumn{background-image:linear-gradient(180deg,rgba(255,248,220,.015),rgba(20,34,17,.08)),url("assets/map-stages/garden-flourishing-autumn-960.webp")!important}
+  .pg-plot.pg-stage-flourishing.pg-season-winter{background-image:linear-gradient(180deg,rgba(255,248,220,.015),rgba(20,34,17,.08)),url("assets/map-stages/garden-flourishing-winter-960.webp")!important}
 }
 .pg-learning-model summary::marker{color:#5A7549}
 .pg-learning-model[open] summary{margin-bottom:2px}
@@ -1606,6 +1634,54 @@ html:lang(zh-CN) .pg-living-lesson-voice{font-family:"Songti SC","Noto Serif SC"
 html:lang(zh-CN) .pg-game-shell [style*="text-transform:uppercase"]{letter-spacing:.05em!important}
 @media(max-width:1180px){.pg-header-audio-language{display:none}}
 @media(max-width:950px){.pg-header-language{display:none}.pg-language-control select{max-width:145px}}
+/* ===== Gentle depth: the painted garden, seen as if through a window =====
+   The painting itself is laid in five planes (village, three bands of soil, the leaves at the
+   edges). Each is the same picture behind a soft mask and moves a few pixels more than the one
+   behind it. syncDepth() writes how far, in pixels, into --pg-lx and --pg-ly; what stands in
+   the garden moves by its own share (depthAt). Nothing here decides anything. */
+.pg-depth{position:absolute;inset:0;z-index:0;overflow:hidden;border-radius:inherit;pointer-events:none;background:inherit;filter:brightness(1.13) saturate(1.03)}
+.pg-season-spring .pg-depth,.pg-season-autumn .pg-depth{filter:brightness(1.07)}
+.pg-season-winter:not(.pg-stage-bare) .pg-depth{filter:none}
+.pg-depth i{will-change:translate;position:absolute;inset:-4% -3.4%;background:inherit;translate:calc(var(--pg-lx,0px)*var(--d)) calc(var(--pg-ly,0px)*var(--d))}
+.pg-depth .pg-depth-far{--d:-.5}
+.pg-depth .pg-depth-back{--d:.12;-webkit-mask-image:linear-gradient(transparent 25%,#000 39%);mask-image:linear-gradient(transparent 25%,#000 39%)}
+.pg-depth .pg-depth-mid{--d:.48;-webkit-mask-image:linear-gradient(transparent 43%,#000 60%);mask-image:linear-gradient(transparent 43%,#000 60%)}
+.pg-depth .pg-depth-near{--d:.86;-webkit-mask-image:linear-gradient(transparent 64%,#000 84%);mask-image:linear-gradient(transparent 64%,#000 84%)}
+.pg-depth .pg-depth-leaves{--d:2.1;-webkit-mask-image:radial-gradient(17% 74% at 0 48%,#000 45%,transparent),radial-gradient(30% 24% at 12% 100%,#000 35%,transparent),radial-gradient(24% 44% at 100% 82%,#000 45%,transparent);mask-image:radial-gradient(17% 74% at 0 48%,#000 45%,transparent),radial-gradient(30% 24% at 12% 100%,#000 35%,transparent),radial-gradient(24% 44% at 100% 82%,#000 45%,transparent)}
+/* the low sun over the village, its breath, and the shade of a cloud passing over the soil */
+.pg-depth-sun{position:absolute;inset:0;background:radial-gradient(62% 46% at 36% -4%,rgba(255,222,150,.34),rgba(255,214,130,.1) 52%,transparent),radial-gradient(58% 44% at 48% 58%,rgba(255,226,168,.11),transparent)}
+.pg-season-winter .pg-depth-sun{background:radial-gradient(62% 46% at 36% -4%,rgba(255,240,214,.3),transparent)}
+.pg-depth-rays{position:absolute;left:36%;top:-14%;width:150%;height:150%;margin-left:-75%;opacity:.5;transform-origin:50% 0;background:conic-gradient(from 118deg at 50% 0,transparent 0 7deg,rgba(255,232,176,.13) 13deg,transparent 20deg 33deg,rgba(255,232,176,.1) 41deg,transparent 48deg 66deg,rgba(255,232,176,.14) 75deg,transparent 84deg 97deg,rgba(255,232,176,.09) 104deg,transparent 112deg);-webkit-mask-image:linear-gradient(#000,transparent 64%);mask-image:linear-gradient(#000,transparent 64%);animation:pgRays 17s ease-in-out infinite alternate}
+.pg-depth-cloud{position:absolute;top:18%;left:0;width:90%;height:90%;background:radial-gradient(46% 38% at 42% 46%,rgba(12,20,14,.3),transparent),radial-gradient(34% 30% at 72% 62%,rgba(12,20,14,.22),transparent);transform:translateX(-120%);animation:pgCloud 64s linear infinite}
+.pg-season-winter .pg-depth-cloud{opacity:.55}
+@keyframes pgRays{from{opacity:.25;transform:rotate(-2.4deg)}to{opacity:.75;transform:rotate(2.4deg)}}
+@keyframes pgCloud{from{transform:translateX(-120%)}to{transform:translateX(150%)}}
+.pg-plot>*{backface-visibility:visible}
+/* every element stands on the soil: a dark touch under it and the shadow the low sun throws towards us */
+.pg-cast{position:absolute;left:50%;top:0;width:var(--s);height:var(--s);margin-left:calc(var(--s)/-2);pointer-events:none;transform-origin:50% 91%;transform:matrix(1,0,var(--skew,0),-.56,0,0);opacity:.66;filter:brightness(0) blur(1.7px);-webkit-mask-image:linear-gradient(0deg,#000 14%,rgba(0,0,0,.34) 96%);mask-image:linear-gradient(0deg,#000 14%,rgba(0,0,0,.34) 96%)}
+.pg-token:before{content:"";position:absolute;left:50%;top:calc(var(--s)*.8);width:calc(var(--s)*.86);height:calc(var(--s)*.24);transform:translateX(-50%);border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(14,16,6,.68),rgba(14,16,6,.36) 55%,transparent)}
+.pg-season-autumn .pg-cast{transform:matrix(1,0,var(--skew,0),-.72,0,0)}
+.pg-season-winter .pg-cast{transform:matrix(1,0,var(--skew,0),-.78,0,0);opacity:.42;filter:brightness(0) blur(2.4px)}
+.pg-season-winter:not(.pg-stage-bare) .pg-token:before{background:radial-gradient(closest-side,rgba(38,48,66,.56),rgba(38,48,66,.28) 55%,transparent)}
+.pg-token-art{position:relative;transform-origin:50% 91%}
+/* the lower edge of a picture sinks into the soil instead of ending in a line */
+.pg-token-art>*{-webkit-mask-image:linear-gradient(#000 88%,transparent 98%);mask-image:linear-gradient(#000 88%,transparent 98%)}
+/* what is green moves in the air, its shadow with it */
+.pg-grows .pg-token-art>*,.pg-grows .pg-cast>*{transform-origin:50% 92%;animation:pgAir 6.4s ease-in-out 3;animation-delay:var(--air,0s)}
+/* a breath of air when something is planted and with every season, then the plants rest: no control moves without end; the second name starts the breath again */
+.pg-season-spring .pg-grows .pg-token-art>*,.pg-season-spring .pg-grows .pg-cast>*,.pg-season-autumn .pg-grows .pg-token-art>*,.pg-season-autumn .pg-grows .pg-cast>*{animation-name:pgAirAgain}
+@keyframes pgAir{0%,100%{transform:none}25%{transform:rotate(-1.15deg)}75%{transform:rotate(1.15deg) scaleY(1.012)}}
+@keyframes pgAirAgain{0%,100%{transform:none}25%{transform:rotate(-1.15deg)}75%{transform:rotate(1.15deg) scaleY(1.012)}}
+@keyframes pgStand{0%{transform:scale(.55,.12);opacity:0}55%{transform:scale(.97,1.09);opacity:1}78%{transform:scale(1.02,.975)}100%{transform:none;opacity:1}}
+.pg-tree-cast{position:absolute;left:0;top:0;width:100%;transform-origin:50% 94%;transform:matrix(1,0,-.28,-.34,0,0);opacity:.5;filter:brightness(0) blur(3px);-webkit-mask-image:linear-gradient(0deg,#000 14%,rgba(0,0,0,.4) 94%);mask-image:linear-gradient(0deg,#000 14%,rgba(0,0,0,.4) 94%)}
+/* the gate stands in front of the whole garden; it steps back when something grows behind it */
+.pg-fixed-gate{transition:opacity .35s}
+.pg-fixed-gate.is-behind{opacity:.62}
+/* a quiet garden rests: nothing moves in a hidden tab, under a dialog or after a minute without a touch */
+body[data-pg-rest] .pg-plot *{animation-play-state:paused!important}
+body[data-pg-calm] .pg-depth-rays,body[data-pg-calm] .pg-depth-cloud{display:none}
+body[data-pg-calm] .pg-grows .pg-token-art>*,body[data-pg-calm] .pg-grows .pg-cast>*{animation:none}
+@media (prefers-reduced-motion:reduce){.pg-depth-rays,.pg-depth-cloud,.pg-grows .pg-token-art>*,.pg-grows .pg-cast>*{animation:none!important}.pg-depth-cloud{display:none}}
 .pg-guild-unknown{display:grid;place-items:center;width:34px;height:34px;border:1.5px dashed #B9AE8E;border-radius:50%;background:#F4EEDC;color:#8A7A4E;font:700 17px/1 'Bricolage Grotesque',sans-serif}
 /* the template's style-hover attributes (scripts/template-compiler.mjs) */
 .pg-hover-0:hover{border-color:#5E7E4A;color:#5E7E4A}

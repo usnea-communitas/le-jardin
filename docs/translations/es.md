@@ -1843,19 +1843,6 @@ A second reading on 13 November 2026 compared the Spanish texts with the English
 | `groupEntry.workshop` | Open workshop mode | Abrir el modo taller | groupEntry |
 | `groupEntry.guide` | Facilitator guide (PDF) | Guía para quien facilita (PDF) | groupEntry |
 | `intro.keepGarden` | Your garden is kept in this browser. To keep it safe or play on another device, save it as a file with Garden file in the header or the menu. | Tu jardín se guarda en este navegador. Para no perderlo o jugar en otro dispositivo, guárdalo en un archivo con Archivo del jardín, en la cabecera o en el menú. | intro |
-| `world.tools` | Look around the garden | Mirar alrededor del jardín | world |
-| `world.near` | Come closer | Acercarse | world |
-| `world.far` | Step back | Alejarse | world |
-| `world.home` | See the whole garden | Ver todo el jardín | world |
-| `world.walk` | Walk into the garden | Entrar en el jardín | world |
-| `world.above` | Look from above again | Mirar de nuevo desde arriba | world |
-| `world.light` | Light: {light} | Luz: {light} | world |
-| `world.light.auto` | by your clock | según tu reloj | world |
-| `world.light.day` | day | día | world |
-| `world.light.golden` | evening sun | sol de la tarde | world |
-| `world.light.night` | night | noche | world |
-| `world.flat` | The garden in space | El jardín en el espacio | world |
-| `world.keys` | Arrow keys turn the view, plus and minus bring it closer or farther, zero shows the whole garden. | Las flechas giran la vista, más y menos la acercan o la alejan, cero muestra todo el jardín. | world |
 | `guild.clue.hotbed` | I warm up as I rot, and in winter that warmth goes to waste. Who would like to share it? | Me caliento al descomponerme, y en invierno ese calor se pierde. ¿A quién le gustaría compartirlo? | guild |
 | `guild.clue.dripcorner` | I catch more water than I can hold. Who has a dry top and a damp foot? | Recojo más agua de la que puedo guardar. ¿Quién tiene la cima seca y el pie húmedo? | guild |
 | `guild.clue.foodforest` | My slope stays rich and damp for years. Who would like to climb above me? | Mi ladera sigue fértil y húmeda durante años. ¿Quién querría trepar por encima de mí? | guild |
@@ -1864,14 +1851,6 @@ A second reading on 13 November 2026 compared the Spanish texts with the English
 | `guild.clue.classroom` | I have a lot to explain, but people read me standing up. What would make them stay? | Tengo mucho que explicar, pero me leen de pie. ¿Qué haría que la gente se quedara? | guild |
 | `guild.clue.nectarcover` | Bumblebees and beetles spend the winter under me. What should they find when they come out? | Abejorros y escarabajos pasan el invierno debajo de mí. ¿Qué deberían encontrar al salir? | guild |
 | `guild.clue.pestpatrol` | My young need hundreds of caterpillars every day. Where shall I send their parents hunting? | Mis crías necesitan cientos de orugas al día. ¿Adónde mando a cazar a sus padres? | guild |
-| `world.under` | Look under the ground | Mirar bajo la tierra | world |
-| `world.under.up` | Back to the light | Volver a la luz | world |
-| `world.under.title` | Under the ground | Bajo la tierra | world |
-| `world.under.bare` | Only the old cherry has roots here so far. It is waiting for company. | Por ahora solo el viejo cerezo tiene raíces aquí. Espera compañía. | world |
-| `world.under.seeking` | Some pale threads reach out and end in the dark. Follow them: who are they looking for? | Algunos hilos pálidos se alargan y acaban en la oscuridad. Síguelos: ¿a quién buscan? | world |
-| `world.under.alone` | Every root here still works on its own. Threads join neighbours that stand close enough to help each other. | Aquí cada raíz trabaja todavía por su cuenta. Los hilos unen a los vecinos que están lo bastante cerca para ayudarse. | world |
-| `world.under.winter` | Up there nothing seems to happen. Down here the garden is getting ready for spring. | Arriba parece que no pasa nada. Aquí abajo el jardín se prepara para la primavera. | world |
-| `world.under.joined` | What glows here is water and food on its way between neighbours. The nearer they stand, the more they share. | Lo que brilla aquí es agua y alimento que viajan entre vecinos. Cuanto más cerca están, más comparten. | world |
 | `journey.year.eyebrow` | Six acts done | Seis actos completos | journey |
 | `journey.year.label` | Now give it a whole year | Ahora dale un año entero | journey |
-| `journey.year.why` | Everything is in place. A garden shows what it can do only once all four seasons have passed over it. Harvest, give, look under the ground, and let time work. | Todo está en su sitio. Un jardín solo muestra lo que puede hacer cuando han pasado por él las cuatro estaciones. Cosecha, regala, mira bajo la tierra y deja que el tiempo trabaje. | journey |
+| `journey.year.why` | Everything is in place. A garden shows what it can do only once all four seasons have passed over it. Harvest, give, and let time work. | Todo está en su sitio. Un jardín solo muestra lo que puede hacer cuando han pasado por él las cuatro estaciones. Cosecha, regala y deja que el tiempo trabaje. | journey |

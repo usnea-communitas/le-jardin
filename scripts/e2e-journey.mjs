@@ -127,7 +127,11 @@ try {
   await page.getByRole('button', { name: /Enter (Spring|Summer|Autumn|Winter)/i }).click();
   await page.waitForTimeout(250);
   await dismissGarden();
-  check(await textVisible('The garden is ready to reflect'), 'all six acts unlock the first-cycle reflection');
+  check(await textVisible('Now give it a whole year') && !await textVisible('The garden is ready to reflect'), 'six acts done, the garden still asks for a whole year');
+  await page.evaluate(() => window.__PERMAGARDEN_APP__.setState({ seasonTurns: window.__PERMAGARDEN_APP__.rules.acts.YEAR }));
+  await page.waitForTimeout(200);
+  await dismissGarden();
+  check(await textVisible('The garden is ready to reflect'), 'six acts and four seasons unlock the first-cycle reflection');
 
   const stateEvidence = await page.evaluate(() => {
     const app = window.__PERMAGARDEN_APP__;

@@ -1340,24 +1340,33 @@ class Component extends DCLogic {
     return names.slice(0,-1).join(', ')+' and '+names[names.length-1];
   }
   elementName(type){return this.i18nValue((this.catalog[type]||{}).name||'');}
+  // The painting of a garden: how far it has come, in which season. The bare plot has one picture.
+  stagePainting(stage,season,phone){
+    const cut=phone?'-960':'',other=['Spring','Autumn','Winter'].indexOf(season)>=0?'-'+season.toLowerCase():'';
+    if(stage==='bare'){return 'assets/map-stages/garden-bare'+cut+'.webp';}
+    if(stage==='flourishing'&&!other){return 'assets/story/story-07-invitation.webp';}
+    return 'assets/map-stages/garden-'+stage+other+cut+'.webp';
+  }
   // A garden drawn from its layout: the finale, the season album and the comparison.
   // timing(p) and arrival give the seconds at which an element and the neighbours appear.
   gardenPicture(placed,season,{label='',ground='',neighbours=true,links=null,timing=null,arrival=0}={}){
     const E=React.createElement,phoneArt=typeof window!=='undefined'&&!!window.matchMedia&&window.matchMedia(this.phoneArtQuery).matches;
-    const stage=name=>'assets/map-stages/garden-'+name+(phoneArt?'-960':'')+'.webp';
+    const stage=name=>this.stagePainting(name,season,phoneArt);
     const layer=(key,src,cls)=>E('div',{key:key,className:'pg-gp-ground'+(cls||''),style:{backgroundImage:'url("'+src+'")'}});
-    const at=(x,y,delay)=>({left:x+'%',top:y+'%',zIndex:Math.round(5+y/4),...(timing?{animationDelay:delay.toFixed(2)+'s'}:{})});
+    const at=(x,y,delay)=>({left:x+'%',top:y+'%',zIndex:Math.round(5+y/4),...(timing?{animationDelay:delay.toFixed(2)+'s, 0s','--d':this.depthAt(y)}:{})});
     const art=p=>this.cropDefs[p.type]?this.harvestArt.stages[p.type][Math.max(1,Math.min(3,p.stage||1))-1]
       :(p.type==='appletree'?(this.harvestArt.apple[season]||this.harvestArt.apple.Summer):((season==='Winter'&&this.winterScenes[p.type])||this.sprites[p.type]));
     const src=ground||stage(placed.length?'growing':'bare');
-    return E('div',{className:'pg-gp pg-gp-'+String(season).toLowerCase()+(timing?' pg-gp-alive':''),role:label?'img':null,'aria-label':label||null},
+    return E('div',{className:'pg-gp pg-gp-'+String(season).toLowerCase()+(placed.length||ground?'':' pg-gp-bare')+(timing?' pg-gp-alive':''),role:label?'img':null,'aria-label':label||null},
       timing?layer('bare',stage('bare')):null,
       layer('ground',src,timing?' pg-gp-wake':''),
+      E('div',{key:'sun',className:'pg-gp-sun'}),
+      timing?E('div',{key:'leaves',className:'pg-gp-leaves',style:{backgroundImage:'url("'+src+'")'}}):null,
       links&&links.length?E('svg',{key:'links',className:'pg-gp-links',viewBox:'0 0 100 100',preserveAspectRatio:'none','aria-hidden':'true'},links.map((l,i)=>E('path',{key:i,pathLength:1,
         d:'M'+l.a.x+' '+l.a.y+' Q'+(l.a.x+l.b.x)/2+' '+(Math.min(l.a.y,l.b.y)-7)+' '+l.b.x+' '+l.b.y,
         style:timing?{animationDelay:(Math.max(timing(l.a),timing(l.b))+.7).toFixed(2)+'s'}:null}))):null,
-      placed.map(p=>E('div',{key:p.id,className:'pg-gp-item'+(this.cropDefs[p.type]?' pg-gp-crop':(p.type==='appletree'?' pg-gp-tree':'')),style:at(Math.max(4,Math.min(96,p.x)),Math.max(9,Math.min(97,p.y)),timing?timing(p):0)},art(p))),
-      neighbours?this.neighbourSpots(placed).map((c,i)=>E('div',{key:'n-'+c.key,className:'pg-gp-neighbour',style:at(c.x,c.y,arrival+i*.22)},this.critters[c.key])):null);
+      placed.map(p=>E('div',{key:p.id,className:'pg-gp-item'+(this.cropDefs[p.type]?' pg-gp-crop':(p.type==='appletree'?' pg-gp-tree':'')),style:at(Math.max(4,Math.min(96,p.x)),Math.max(9,Math.min(97,p.y)),timing?timing(p):0)},[E('div',{key:'cast',className:'pg-gp-cast',style:{'--skew':(-Math.max(-.62,Math.min(.62,(p.x-36)/70))).toFixed(2)}},this.shadeOf(art(p))),E('div',{key:'art',className:'pg-gp-art'},art(p))])),
+      neighbours?this.neighbourSpots(placed).map((c,i)=>E('div',{key:'n-'+c.key,className:'pg-gp-neighbour',style:at(c.x,c.y,arrival+i*.22)},(season==='Winter'&&this.winterBugs&&this.winterBugs[c.key])||this.critters[c.key])):null);
   }
   finaleLine(a){
     const t=(key,fallback,vars)=>this.i18nText(key,fallback,vars),names=types=>this.nameList(types.map(k=>this.elementName(k)));
@@ -2377,6 +2386,62 @@ class Component extends DCLogic {
   viewportModeFor(width,height){
     return width>=1180?'desktop':(width>=768&&height>=600?'tablet':'phone');
   }
+  // ---- gentle depth (the styles are under "Gentle depth") ----
+  // How much of the garden's movement a place takes: little by the fence, most by the gate.
+  depthAt(y){return Math.round(Math.max(.06,Math.min(1.1,(Number(y)-26)/64))*100)/100;}
+  // The same as a CSS translate; 'u' is for the drawings measured in hundredths of the plot.
+  shiftAt(y,unit){const d=this.depthAt(y),x=unit?'--pg-ux':'--pg-lx',v=unit?'--pg-uy':'--pg-ly';return 'calc(var('+x+',0px)*'+d+') calc(var('+v+',0px)*'+d+')';}
+  GROWS=new Set(['appletree','herbspiral','pollinator','hugel','arch']);
+  // A picture once more, for its own shadow.
+  shadeOf(art){return art&&art.props?React.cloneElement(art,{alt:'','aria-hidden':'true'}):null;}
+  // The pointer over the plot, a finger on it or a phone tilted in the hand leans the view a
+  // little. It comes back when it is left alone, and stands still while something is being
+  // planted or moved, so an element lands exactly where the player points.
+  watchDepth(){
+    this._depth={x:0,y:0,tx:0,ty:0,frame:0};
+    this._depthMove=ev=>{
+      const plot=ev.target&&ev.target.closest&&ev.target.closest('.pg-plot');
+      if(!plot){this.leanDepth(0,0);return;}
+      const box=plot.getBoundingClientRect();
+      this.leanDepth((ev.clientX-box.left)/box.width*2-1,(ev.clientY-box.top)/box.height*2-1);
+    };
+    this._depthLeave=()=>this.leanDepth(0,0);
+    this._depthTilt=ev=>{
+      if(ev.gamma==null||ev.beta==null){return;}
+      const turned=(window.screen&&window.screen.orientation&&window.screen.orientation.angle)||0,side=turned===90?ev.beta:(turned===270?-ev.beta:ev.gamma),nod=turned===90?-ev.gamma:(turned===270?ev.gamma:ev.beta);
+      const rest=this._depthRest||(this._depthRest={side:side,nod:nod});rest.side+=(side-rest.side)*.015;rest.nod+=(nod-rest.nod)*.015;
+      this.leanDepth((side-rest.side)/14,(nod-rest.nod)/14);
+    };
+    window.addEventListener('pointermove',this._depthMove,{passive:true});
+    window.addEventListener('pointerup',ev=>{if(ev.pointerType!=='mouse'){this._depthLeave();}},{passive:true,signal:(this._depthOff=new AbortController()).signal});
+    document.documentElement.addEventListener('pointerleave',this._depthLeave);
+    // only where the browser gives the tilt without asking: a picture is not worth a question
+    const Tilt=window.DeviceOrientationEvent;
+    if(Tilt&&typeof Tilt.requestPermission!=='function'&&window.matchMedia&&window.matchMedia('(pointer: coarse)').matches){window.addEventListener('deviceorientation',this._depthTilt,{passive:true});}
+  }
+  unwatchDepth(){
+    window.removeEventListener('pointermove',this._depthMove);window.removeEventListener('deviceorientation',this._depthTilt);
+    document.documentElement.removeEventListener('pointerleave',this._depthLeave);
+    if(this._depthOff){this._depthOff.abort();}if(this._depth){cancelAnimationFrame(this._depth.frame);}
+  }
+  leanDepth(x,y){
+    const d=this._depth,st=this.state;if(!d){return;}
+    const still=st.story||st.plantType||st.movingPlacedId||st.giveMode||this._dragActive||this.prefersStill()||!!this.activeDialogKey();
+    d.tx=still?0:Math.max(-1,Math.min(1,x));d.ty=still?0:Math.max(-1,Math.min(1,y));
+    if(!d.frame&&(Math.abs(d.tx-d.x)>.004||Math.abs(d.ty-d.y)>.004)){d.frame=requestAnimationFrame(()=>this.syncDepth());}
+  }
+  syncDepth(){
+    const d=this._depth,plot=document.querySelector('.pg-plot');d.frame=0;
+    if(!plot){d.x=d.y=d.tx=d.ty=0;return;}
+    // the same pace on a fast and on a slow screen; one that cannot keep up lets the sun and the air stand still
+    const now=performance.now(),gap=d.at?now-d.at:16;d.at=now;
+    if(gap>70&&gap<400){d.late=(d.late||0)+1;if(d.late===14){document.body.setAttribute('data-pg-calm','');}}else if(d.late&&d.late<14){d.late--;}
+    const share=1-Math.exp(-Math.min(gap,400)/180);d.x+=(d.tx-d.x)*share;d.y+=(d.ty-d.y)*share;
+    const settled=Math.abs(d.tx-d.x)<.004&&Math.abs(d.ty-d.y)<.004;if(settled){d.x=d.tx;d.y=d.ty;d.at=0;}
+    const w=plot.clientWidth||1,h=plot.clientHeight||1,reach=Math.max(5,Math.min(13,w*.017)),x=-d.x*reach,y=-d.y*reach*.5,put=(name,value)=>plot.style.setProperty(name,value.toFixed(2)+'px');
+    put('--pg-lx',x);put('--pg-ly',y);put('--pg-ux',x/w*100);put('--pg-uy',y/h*100);
+    if(!settled){d.frame=requestAnimationFrame(()=>this.syncDepth());}
+  }
   setAdaptivePane(key,keyboardInitiated=false){
     const allowed=['garden','build','community','learn'];
     if(allowed.indexOf(key)<0){return;}
@@ -2445,6 +2510,7 @@ class Component extends DCLogic {
   }
 
   componentDidMount(){
+    this.watchDepth();
     this._unmounted=false;
     let restored=false;
     const boot=document.getElementById('pg-boot');if(boot){boot.remove();}
@@ -2714,6 +2780,7 @@ class Component extends DCLogic {
     window.addEventListener('keydown',this._warmOnInput,true);
   }
   componentWillUnmount(){
+    this.unwatchDepth();
     const flushReflection=!!this._reflectionPersistT||!!this._storageUnavailable;
     this._unmounted=true;
     if(flushReflection){this.persist();}
@@ -3274,6 +3341,7 @@ class Component extends DCLogic {
     this._ambientRestT=setTimeout(check,60000);
   }
   syncAmbientVideoPlayback(){
+    document.body.toggleAttribute('data-pg-rest',document.hidden||!!this._ambientResting||!!this.activeDialogKey());
     const video=document.querySelector('.pg-game-ambient');if(!video){return;}
     const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const shouldPause=document.hidden||reduced||this._ambientResting||!!this.activeDialogKey();
@@ -5077,11 +5145,12 @@ class Component extends DCLogic {
             style:{display:'flex',alignItems:'center',gap:'8px',width:'100%',padding:'4px 7px',borderRadius:'9px',background:off?'#F1EADB':'#fff',border:off?'1px dashed #D8CDB6':'1px solid #EBE2D0',fontFamily:'inherit',fontSize:'12px',fontWeight:'600',textAlign:'left',color:off?'#655D4B':'#3A3527',cursor:off?'not-allowed':'pointer',userSelect:'none'},
             onPlant:plantSeed,onKeyDown:(e)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();plantSeed(e);}}};
         }):[],
-        tokenStyle:{position:'absolute',left:p.x+'%',top:p.y+'%',transform:'translate(-50%,-86%)',display:'flex',flexDirection:'column',alignItems:'center',gap:'0',cursor:harvestable?'pointer':'grab',touchAction:'none',zIndex:menuOpen?85:(selected?60:Math.round(5+p.y/4))},
-        artStyle:{width:artSize,height:artSize,animation:hot&&!named?'bob 1.4s ease-in-out infinite':'pop .4s cubic-bezier(.2,.9,.3,1.4)',filter:selected?(shadow+' drop-shadow(0 0 4px rgba(201,154,60,.95))'):(hot?(shadow+' drop-shadow(0 0 7px rgba(201,154,60,.95))'):shadow),transition:'transform .15s'},
+        shade:this.shadeOf(art),tokenCls:'pg-token'+(cdP||this.GROWS.has(p.type)?' pg-grows':''),
+        tokenStyle:{position:'absolute','--s':artSize,'--skew':(-Math.max(-.62,Math.min(.62,(p.x-36)/70))).toFixed(2),'--air':-((p.x*7+p.y*3)%64)/10+'s',translate:this.shiftAt(p.y),left:p.x+'%',top:p.y+'%',transform:'translate(-50%,-86%)',display:'flex',flexDirection:'column',alignItems:'center',gap:'0',cursor:harvestable?'pointer':'grab',touchAction:'none',zIndex:menuOpen?85:(selected?60:Math.round(5+p.y/4))},
+        artStyle:{width:artSize,height:artSize,animation:hot&&!named?'bob 1.4s ease-in-out infinite':'pgStand .62s cubic-bezier(.25,.8,.35,1)',filter:selected?(shadow+' drop-shadow(0 0 4px rgba(201,154,60,.95))'):(hot?(shadow+' drop-shadow(0 0 7px rgba(201,154,60,.95))'):shadow),transition:'transform .15s'},
         linkHot:linkHot,
         ringStyle:{position:'absolute',bottom:named?'-5px':'2px',left:'50%',transform:'translateX(-50%)',width:named?'74px':'56px',height:named?'26px':'15px',borderRadius:'50%',border:named?'2.5px solid #FFE3A3':'none',boxShadow:named?'0 0 0 1.5px rgba(40,45,20,.6),0 0 14px rgba(255,220,140,.75)':'none',background:'radial-gradient(circle,rgba(201,154,60,.55),rgba(201,154,60,0) 70%)',display:(selected||hot)?'block':'none',pointerEvents:'none',animation:hot&&!named?'shimmer 1.4s ease-in-out infinite':'none'},
-        captionStyle:{marginTop:'1px',background:hot?'#FBF3DC':'rgba(255,253,248,.95)',padding:'1px 8px',borderRadius:'7px',fontSize:'11px',fontWeight:'700',color:hot?'#7A5D18':'#4A4334',whiteSpace:'nowrap',boxShadow:'0 2px 5px -2px rgba(0,0,0,.3)',display:(selected||partnerHot||harvestable)?'block':'none'},
+        captionStyle:{position:'relative',zIndex:1,marginTop:'1px',background:hot?'#FBF3DC':'rgba(255,253,248,.95)',padding:'1px 8px',borderRadius:'7px',fontSize:'11px',fontWeight:'700',color:hot?'#7A5D18':'#4A4334',whiteSpace:'nowrap',boxShadow:'0 2px 5px -2px rgba(0,0,0,.3)',display:(selected||partnerHot||harvestable)?'block':'none'},
         partnerLabel:harvestable?'🧺 ripe — click to harvest!':(partnerHot?('✦ plant '+((this.catalog[sel2]||{}).name||'')+' next to me!'):(pendHot?'✦ move us side by side!':c.name)),
         onSelect:harvestable?((e)=>{ if(this._justDragged){return;} if(cropReady){ this.harvestCrop(p.id,e); } else { this.harvestApples(p.id,e); } }):this.selectPlaced(p.id,p.type),
         onKeyDown:(e)=>{
@@ -5148,7 +5217,7 @@ class Component extends DCLogic {
       const y=Math.max(6,Math.min(92,anchor.y+(sleeping?2:m.dy)));
       critterView.push({name:sleeping?(w.name+' — potential winter shelter or low activity'):w.name,art:critArt(w.key),
         zzz:sleeping?'💤':'',
-        posStyle:{position:'absolute',left:x+'%',top:y+'%',transform:'translate(-50%,-50%)',width:(isWinter?m.size+8:m.size)+'px',height:(isWinter?m.size+8:m.size)+'px',zIndex:Math.round(6+y/4),pointerEvents:'auto',cursor:'default',animation:'pop .5s cubic-bezier(.2,.9,.3,1.4)',filter:sleeping?'drop-shadow(0 2px 2px rgba(40,30,10,.25))':'drop-shadow(0 2px 2px rgba(40,30,10,.3))'},
+        posStyle:{position:'absolute',left:x+'%',top:y+'%',translate:this.shiftAt(y),transform:'translate(-50%,-50%)',width:(isWinter?m.size+8:m.size)+'px',height:(isWinter?m.size+8:m.size)+'px',zIndex:Math.round(6+y/4),pointerEvents:'auto',cursor:'default',animation:'pop .5s cubic-bezier(.2,.9,.3,1.4)',filter:sleeping?'drop-shadow(0 2px 2px rgba(40,30,10,.25))':'drop-shadow(0 2px 2px rgba(40,30,10,.3))'},
         animStyle:{width:'100%',height:'100%',animation:sleeping?'none':m.anim}});
     });
 
@@ -5290,14 +5359,14 @@ class Component extends DCLogic {
       key:'ch'+i,art:prodImg('harvest-cherries'),onPick:(e)=>this.pickCherries(e),
       cls:'pg-cherry-cluster'+((nudgeNow&&nudgeNow.key==='pick')?' pg-cherry-call':''),
       onKeyDown:(e)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();this.pickCherries(e);}},
-      style:{position:'absolute',left:sp.l+'%',top:sp.t+'%',transform:'translate(-50%,-50%)',width:'36px',height:'36px',boxSizing:'content-box',padding:'7px',cursor:'pointer',zIndex:45,animation:'bob 2.4s ease-in-out infinite',filter:'drop-shadow(0 3px 4px rgba(40,30,10,.35)) drop-shadow(0 0 6px rgba(201,154,60,.85))'}
+      style:{position:'absolute',left:sp.l+'%',top:sp.t+'%',transform:'translate(-50%,-50%)',width:'36px',height:'36px',boxSizing:'content-box',padding:'7px',cursor:'pointer',zIndex:45,animation:'bob 2.4s ease-in-out infinite',filter:'drop-shadow(0 3px 4px rgba(40,30,10,.4)) drop-shadow(0 0 3px rgba(255,214,120,.55))',translate:this.shiftAt(40)}
     }));
 
     const guildLinksArt=E('svg',{viewBox:'0 0 100 100',preserveAspectRatio:'none',style:{position:'absolute',inset:0,width:'100%',height:'100%',pointerEvents:'none',zIndex:2}},
-      links.map(g=>E('line',{key:g.key,x1:g.a.x,y1:g.a.y,x2:g.b.x,y2:g.b.y,stroke:'#C99A3C',strokeWidth:2.5,strokeDasharray:'5 4',strokeLinecap:'round',opacity:.85,vectorEffect:'non-scaling-stroke'})));
+      links.map(g=>E('line',{key:g.key,x1:g.a.x,y1:g.a.y,x2:g.b.x,y2:g.b.y,stroke:'#C99A3C',strokeWidth:2.5,strokeDasharray:'5 4',strokeLinecap:'round',opacity:.85,vectorEffect:'non-scaling-stroke',style:{translate:this.shiftAt((g.a.y+g.b.y)/2,'u')}})));
     const systemLinkColors={soil:'#D9AE72',water:'#93C4E4',food:'#F0C36C',habitat:'#ABD184'};
     const systemLinksArt=E('svg',{viewBox:'0 0 100 100',preserveAspectRatio:'none',ariaHidden:true,style:{position:'absolute',inset:0,width:'100%',height:'100%',pointerEvents:'none',zIndex:2}},
-      systems.links.map((g,i)=>E('line',{key:'sys'+i,x1:g.a.x,y1:g.a.y,x2:g.b.x,y2:g.b.y,stroke:systemLinkColors[g.kind]||'#6E924F',strokeWidth:2.4,strokeDasharray:'2 5',strokeLinecap:'round',opacity:.85,vectorEffect:'non-scaling-stroke'})));
+      systems.links.map((g,i)=>E('line',{key:'sys'+i,x1:g.a.x,y1:g.a.y,x2:g.b.x,y2:g.b.y,stroke:systemLinkColors[g.kind]||'#6E924F',strokeWidth:2.4,strokeDasharray:'2 5',strokeLinecap:'round',opacity:.85,vectorEffect:'non-scaling-stroke',style:{translate:this.shiftAt((g.a.y+g.b.y)/2,'u')}})));
     const linkFx=st.linkFx,relationItems=(linkFx&&linkFx.w)?linkFx.links.map((l,i)=>({key:'rel'+i,help:l.help,path:this.relationPath(l,linkFx.w,linkFx.h)})):[];
     const relationArt=relationItems.length?[
       E('svg',{key:'lines',viewBox:'0 0 '+linkFx.w+' '+linkFx.h,preserveAspectRatio:'none'},relationItems.map(l=>E('g',{key:l.key,className:'pg-relation pg-relation-'+l.help},[
@@ -5309,7 +5378,7 @@ class Component extends DCLogic {
     const relationChips=linkFx?linkFx.links.map((l,i)=>({key:'chip'+i,cls:'pg-relation pg-relation-chip pg-relation-'+l.help,icon:this.uiIcon(this.helpDefs[l.help].icon,14),text:this.relationText(l)})):[];
     const guildLabels=links.map(g=>({
       key:g.key,text:g.def.emoji+' '+g.def.name,
-      style:{position:'absolute',left:((g.a.x+g.b.x)/2)+'%',top:((g.a.y+g.b.y)/2)+'%',transform:'translate(-50%,-50%)',background:'rgba(255,251,240,.95)',border:'1px solid #E0C583',color:'#7A5D18',fontSize:'10.5px',fontWeight:'700',padding:'2px 8px',borderRadius:'12px',whiteSpace:'nowrap',boxShadow:'0 3px 8px -3px rgba(120,90,20,.4)',pointerEvents:'none',zIndex:5,animation:'floatIn .35s ease'}
+      style:{position:'absolute',left:((g.a.x+g.b.x)/2)+'%',top:((g.a.y+g.b.y)/2)+'%',translate:this.shiftAt((g.a.y+g.b.y)/2),transform:'translate(-50%,-50%)',background:'rgba(255,251,240,.95)',border:'1px solid #E0C583',color:'#7A5D18',fontSize:'10.5px',fontWeight:'700',padding:'2px 8px',borderRadius:'12px',whiteSpace:'nowrap',boxShadow:'0 3px 8px -3px rgba(120,90,20,.4)',pointerEvents:'none',zIndex:5,animation:'floatIn .35s ease'}
     }));
     const discCount=activeGuildList.length;
     const _steps=guided?journey.steps:[
@@ -5366,10 +5435,6 @@ class Component extends DCLogic {
     }:{title:'',what:'',why:'',eyebrow:'',isReview:false,vignette:null,artA:null,artB:null};
 
     // ---- summary card ----
-    const miniPlaced=st.placed.map(p=>({id:p.id,art:(seasonNow==='Winter'?(this.winterScenes[p.type]||this.sprites[p.type]):this.sprites[p.type]),
-      style:{position:'absolute',left:p.x+'%',top:p.y+'%',transform:'translate(-50%,-82%)',width:'27px',height:'27px',zIndex:Math.round(5+p.y/4),filter:'drop-shadow(0 2px 2px rgba(40,30,10,.3))',pointerEvents:'none'}}));
-    const miniCritters=this.neighbourSpots(st.placed).map(c=>({key:c.key,art:this.critters[c.key],
-      style:{position:'absolute',left:c.x+'%',top:c.y+'%',transform:'translate(-50%,-50%)',width:'11px',height:'11px',zIndex:12,pointerEvents:'none'}}));
     const arrivedList=this.wildlife.filter(w=>activeSet.has(w.key)).map(w=>({name:w.name,art:this.critters[w.key]}));
     const foundGuilds=activeGuildList.map(g=>g.def.emoji+' '+g.def.name);
     const strengths=[];
@@ -5492,7 +5557,7 @@ class Component extends DCLogic {
     const mapStage=st.placed.length===0?'bare':((flourishingReady||score>=70)?'flourishing':'growing');
     // The summary mini-map reuses the plot's stage image, so it is usually already cached.
     const phoneArt=typeof window!=='undefined'&&typeof window.matchMedia==='function'&&window.matchMedia(this.phoneArtQuery).matches;
-    const mapStageSrc=mapStage==='bare'?(phoneArt?'assets/map-stages/garden-bare-960.webp':'assets/map-stages/garden-bare.webp'):(mapStage==='growing'?(phoneArt?'assets/map-stages/garden-growing-960.webp':'assets/map-stages/garden-growing.webp'):'assets/story/story-07-invitation.webp');
+    const mapStageSrc=this.stagePainting(mapStage,seasonNow,phoneArt);
     const reducedMotion=typeof window!=='undefined'&&window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     // a reader who asked to save data keeps the still poster instead of the moving loop
     const saveData=typeof navigator!=='undefined'&&!!(navigator.connection&&navigator.connection.saveData);
@@ -5810,7 +5875,7 @@ class Component extends DCLogic {
           E('div',{key:'l',style:{fontFamily:"'Bricolage Grotesque',sans-serif",fontWeight:800,fontSize:'12px',letterSpacing:'.03em',color:'#2C3A24',background:'rgba(245,242,230,.85)',padding:'1px 11px',borderRadius:'20px',boxShadow:'0 5px 12px -5px rgba(30,40,15,.45)'}},sf.k)
         ])
       ]);})(),
-      seasonTintStyle:{position:'absolute',inset:0,background:sd.tint,pointerEvents:'none',transition:'background .5s',mixBlendMode:'multiply',zIndex:2},
+      seasonTintStyle:{position:'absolute',inset:0,background:mapStage==='bare'?sd.tint:'transparent',pointerEvents:'none',transition:'background .5s',mixBlendMode:'multiply',zIndex:2},
       seasonsView:((pipSize)=>['Spring','Summer','Autumn','Winter'].map(k=>{const order=['Spring','Summer','Autumn','Winter'];const nextK=order[(order.indexOf(season)+1)%4];const current=k===season,next=k===nextK;return {name:k+(current?' — current':(next?' — next':' — locked until its turn')),icon:seasonIcon(k,pipSize>=34?16:14),
         pressed:current,onPick:()=>this.applySeason(k),
         style:{width:pipSize+'px',height:pipSize+'px',borderRadius:'50%',border:'none',display:'grid',placeItems:'center',background:current?'#FBF8F1':(next?'#E8F0D9':'transparent'),boxShadow:current?'0 2px 6px -2px rgba(60,50,30,.45)':(next?'0 0 0 1px #CFE0AC':'none'),cursor:next?'pointer':'default',opacity:current||next?1:.5,fontSize:(pipSize>=34?'15px':'13px'),padding:'0',fontFamily:'inherit',transition:'all .15s'}};}))(((st.viewportHeight||900)<800)?28:36),
@@ -5821,19 +5886,22 @@ class Component extends DCLogic {
       onReopenGate:()=>this.reopenGate(),
       nextSeason:(()=>{const ord=['Spring','Summer','Autumn','Winter'];const nk=ord[(ord.indexOf(season)+1)%4];return {name:nk,icon:seasonIcon(nk,13),label:'Next season',onClick:()=>this.applySeason(nk)};})(),
       decorWrapStyle:{opacity:sd.decor,transition:'opacity .5s'},
-      snowGroundStyle:{position:'absolute',inset:0,pointerEvents:'none',zIndex:2,opacity:sd.snow,transition:'opacity .6s',background:'radial-gradient(30% 18% at 20% 80%,rgba(255,255,255,.55),transparent 70%),radial-gradient(26% 15% at 75% 30%,rgba(255,255,255,.5),transparent 70%),radial-gradient(34% 20% at 55% 62%,rgba(255,255,255,.45),transparent 70%),radial-gradient(24% 14% at 38% 42%,rgba(255,255,255,.4),transparent 70%),radial-gradient(28% 16% at 85% 85%,rgba(255,255,255,.5),transparent 70%)'},
-      showFall:(season==='Spring'||season==='Autumn'),
-      fallView:(season==='Spring'||season==='Autumn')?this.fallSpots.map((f,i)=>({style:{position:'absolute',left:f.l+'%',top:'-4%',width:season==='Spring'?'12px':'9px',height:season==='Spring'?'8px':'6px',borderRadius:season==='Spring'?'100% 0 100% 0':'50% 10% 50% 10%',background:season==='Spring'?(i%2?'linear-gradient(135deg,#F49CC0,#F8CCDD)':'linear-gradient(135deg,#F7B7D0,#FCE0EC)'):(i%3===0?'#CE8F3B':(i%3===1?'#E3B45C':'#B0702F')),boxShadow:season==='Spring'?'inset 1px -1px 1.5px rgba(200,90,140,.28)':'none',opacity:0,animation:'fallDrift '+f.t+'s linear '+f.d+'s infinite',pointerEvents:'none',zIndex:4}})):[],
+      snowGroundStyle:{position:'absolute',inset:0,pointerEvents:'none',zIndex:2,opacity:mapStage==='bare'?sd.snow:0,transition:'opacity .6s',background:'radial-gradient(30% 18% at 20% 80%,rgba(255,255,255,.55),transparent 70%),radial-gradient(26% 15% at 75% 30%,rgba(255,255,255,.5),transparent 70%),radial-gradient(34% 20% at 55% 62%,rgba(255,255,255,.45),transparent 70%),radial-gradient(24% 14% at 38% 42%,rgba(255,255,255,.4),transparent 70%),radial-gradient(28% 16% at 85% 85%,rgba(255,255,255,.5),transparent 70%)'},
+      showFall:true,
+      fallView:(season==='Spring'||season==='Autumn')?this.fallSpots.map((f,i)=>({style:{position:'absolute',left:f.l+'%',top:'-4%',width:season==='Spring'?'12px':'9px',height:season==='Spring'?'8px':'6px',borderRadius:season==='Spring'?'100% 0 100% 0':'50% 10% 50% 10%',background:season==='Spring'?(i%2?'linear-gradient(135deg,#F49CC0,#F8CCDD)':'linear-gradient(135deg,#F7B7D0,#FCE0EC)'):(i%3===0?'#CE8F3B':(i%3===1?'#E3B45C':'#B0702F')),boxShadow:season==='Spring'?'inset 1px -1px 1.5px rgba(200,90,140,.28)':'none',opacity:0,animation:'fallDrift '+f.t+'s linear '+f.d+'s infinite',pointerEvents:'none',zIndex:4}})):(season==='Winter'?this.fallSpots.concat(this.fallSpots.map(f=>({l:(f.l+43)%97,d:f.d+3.3,t:f.t+3}))).map((f,i)=>{const size=[3,5,7][i%3];return {style:{position:'absolute',left:f.l+'%',top:'-4%',width:size+'px',height:size+'px',borderRadius:'50%',background:'radial-gradient(circle,#fff 30%,rgba(255,255,255,.2))',opacity:0,animation:'pgSnowfall '+(f.t+9-size*.6)+'s linear '+(-f.d*2.2)+'s infinite',pointerEvents:'none',zIndex:i%3===2?48:4}};})
+        :this.fallSpots.map((f,i)=>({style:{position:'absolute',left:f.l+'%',top:(24+(f.d*9.7+i*13)%58)+'%',width:'3px',height:'3px',borderRadius:'50%',background:'#FFF0B8',boxShadow:'0 0 5px 1px rgba(255,226,140,.65)',opacity:0,animation:'pgPollen '+(f.t+3)+'s ease-in-out '+(-f.d*1.7)+'s infinite',pointerEvents:'none',zIndex:4}}))),
       springSproutsView:(season==='Spring'&&(st.springSprouts||0)>0)?this.sproutSpots.slice(0,st.springSprouts).map((p,i)=>({
         onForage:(e)=>{e.stopPropagation();this.forageSprouts();},
         onKeyDown:(e)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();this.forageSprouts();}},
         art:React.createElement('img',{src:'assets/pk2-s'+((i%3)+1)+'.webp',alt:'',loading:'lazy',draggable:false,style:{width:'100%',display:'block',pointerEvents:'none'}}),
-        style:{position:'absolute',left:p.x+'%',top:p.y+'%',transform:'translate(-50%,-50%)',width:'52px',cursor:'pointer',zIndex:5,filter:'drop-shadow(0 3px 3px rgba(40,30,10,.3))',animation:'floatIn .4s ease,pickup-hover 4.2s ease-in-out infinite'}})):[],
+        style:{position:'absolute',left:p.x+'%',top:p.y+'%',translate:this.shiftAt(p.y),transform:'translate(-50%,-50%)',width:'52px',cursor:'pointer',zIndex:5,filter:'drop-shadow(0 3px 3px rgba(40,30,10,.3))',animation:'floatIn .4s ease,pickup-hover 4.2s ease-in-out infinite'}})):[],
       leafPilesView:(season==='Autumn'&&(st.leafPiles||0)>0)?this.pileSpots.slice(0,st.leafPiles).map((p,i)=>({
         onRake:(e)=>{e.stopPropagation();this.rakeLeaves();},
         onKeyDown:(e)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();this.rakeLeaves();}},
         art:React.createElement('img',{src:'assets/pk2-a'+((i%3)+1)+'.webp',alt:'',loading:'lazy',draggable:false,style:{width:'100%',display:'block',pointerEvents:'none'}}),
-        style:{position:'absolute',left:p.x+'%',top:p.y+'%',transform:'translate(-50%,-50%)',width:'62px',cursor:'pointer',zIndex:5,filter:'drop-shadow(0 3px 3px rgba(40,30,10,.3))',animation:'floatIn .4s ease,pickup-hover 4.6s ease-in-out infinite'}})):[],
+        style:{position:'absolute',left:p.x+'%',top:p.y+'%',translate:this.shiftAt(p.y),transform:'translate(-50%,-50%)',width:'62px',cursor:'pointer',zIndex:5,filter:'drop-shadow(0 3px 3px rgba(40,30,10,.3))',animation:'floatIn .4s ease,pickup-hover 4.6s ease-in-out infinite'}})):[],
+      treeShift:this.shiftAt(40),gateShift:this.shiftAt(104),treeShadeEl:React.createElement('img',{src:'assets/tree-'+season.toLowerCase()+'.webp',alt:'',draggable:false,style:{width:'100%',display:'block'}}),
+      gateCls:'pg-fixed-gate'+((st.placed||[]).some(p=>Math.abs(p.x-50)<15&&p.y>66)?' is-behind':''),
       treeEl:React.createElement('img',{src:'assets/tree-'+season.toLowerCase()+'.webp',alt:'Cherry tree',draggable:false,style:{width:'100%',display:'block'}}),
       gateEl:React.createElement('img',{src:(this.gates[season]||this.gates.Summer),alt:'Garden gate',draggable:false,style:{width:'100%',display:'block'}}),
       decor:this._decorV2,
@@ -6079,8 +6147,8 @@ class Component extends DCLogic {
       playerName:st.playerName||'',
       onNameChange:(e)=>this.setState({playerName:e.target.value.slice(0,80)}),
       sumScore:summaryScore,sumStatus:flourishingReady?('Learning certificate earned · '+statusText):(firstCycleReady?'First learning cycle complete · keep tending toward flourishing':statusText),sumDate:today,summaryCredit:localText('completion.summary.credit','Le Jardin'),
-      summaryMapStyle:{position:'relative',isolation:'isolate',height:'150px',borderRadius:'14px',overflow:'hidden',marginBottom:'12px',background:'linear-gradient(rgba(20,34,17,.05),rgba(20,34,17,.12)),url("'+mapStageSrc+'") center 55% / cover no-repeat',boxShadow:'inset 0 0 0 1px rgba(90,110,60,.3),inset 0 10px 24px -14px rgba(40,60,20,.45)'},
-      miniPlaced:miniPlaced,miniCritters:miniCritters,
+      summaryMapStyle:{position:'relative',isolation:'isolate',borderRadius:'14px',overflow:'hidden',marginBottom:'12px',boxShadow:'inset 0 0 0 1px rgba(90,110,60,.3)'},
+      summaryGardenEl:st.showSummary?this.gardenPicture(st.placed,seasonNow,{ground:mapStageSrc}):null,
       sumCritters:arrivedList,sumCritterCount:arrivedList.length,sumCritterLine:'🐾 '+arrivedList.length+'/10 potential wild neighbours',
       sumGuilds:foundGuilds,sumGuildCount:foundGuilds.length,hasGuilds:foundGuilds.length>0,
       sumStrengths:strengths,hasStrengths:strengths.length>0,
