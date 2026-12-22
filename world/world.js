@@ -788,15 +788,28 @@ export class World {
     if (!busy) return;
     this.slow = this.slow * 0.95 + gap * 0.05;
     this.seen = (this.seen || 0) + 1;
-    if (this.seen < (this.slow > 130 ? 24 : 90) || this.slow < 30) return;
-    if ((this.scale || 1) > 0.55) {
-      this.scale = (this.scale || 1) * (this.slow > 60 ? 0.7 : 0.82);
+    if (this.seen < (this.slow > 130 ? 24 : 90)) return;
+    const slow = this.slow,
+      before = this.tried;
+    this.seen = 0;
+    this.slow = 0;
+    this.tried = 0;
+    // a browser may hold every page at thirty pictures a second (a battery, a hidden rule): that is not slowness
+    if (slow < 40 || this.fixed) return;
+    if (before && slow > before * 0.92) {
+      // fewer points did not help, so the sharp picture may stay
+      this.fixed = true;
+      this.scale = 1;
+    } else if ((this.scale || 1) > 0.55) {
+      this.scale = (this.scale || 1) * (slow > 60 ? 0.7 : 0.82);
+      this.tried = slow;
+    }
+    if (this.tried || this.fixed) {
       const v = { ...this.view.goal };
       this.resize(this.width, this.height);
       this.view.goal = v;
-    } else if (this.slow > 90 && this.onSlow) this.onSlow(); // still hardly moving: the painted plot serves better
-    this.seen = 0;
-    this.slow = 0;
+    }
+    if (!this.tried && slow > 90 && this.onSlow) this.onSlow(); // still hardly moving: the painted plot serves better
   }
   step(dt, draw = true) {
     this.time += this.still ? 0 : dt;
