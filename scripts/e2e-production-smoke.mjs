@@ -80,7 +80,8 @@ if (process.env.EXPECT_LOCAL_BUILD === '1') {
   const missing = [];
   for (let i = 0; i < listed.length; i += 8) {
     await Promise.all(listed.slice(i, i + 8).map(async ([file, [size]]) => {
-      const response = await fetch(new URL(file, baseUrl), { method: 'HEAD' });
+      const ask = () => fetch(new URL(file, baseUrl), { method: 'HEAD' });
+      const response = await ask().catch(ask); // among hundreds of requests one connection may time out; a second failure counts
       // a compressed answer names the compressed length, so only a plain one is compared
       const length = response.headers.get('content-encoding') ? 0 : Number(response.headers.get('content-length'));
       if (!response.ok || (length && length !== size)) missing.push(`${file} (${response.status}, ${length} of ${size})`);
