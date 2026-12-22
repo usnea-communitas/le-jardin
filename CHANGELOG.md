@@ -4,6 +4,12 @@ Notable changes to Le Jardin. Version numbers follow the game's internal release
 
 ## Unreleased
 
+## v0.93.2 — 2026-12-22 — every frame counts
+
+### Fixed
+
+- Since v0.93.1 the garden in space skipped every other frame while the view was turning. It draws all of them again, and a journey now counts them.
+
 ## v0.93.1 — 2026-12-22 — the garden keeps its space
 
 ### Fixed
