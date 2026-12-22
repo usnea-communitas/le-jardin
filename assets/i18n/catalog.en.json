@@ -1859,7 +1859,18 @@
     "guild.clue.seedlibrary": "My visitors turn blossom into seed. Where could it wait for next year?",
     "guild.clue.classroom": "I have a lot to explain, but people read me standing up. What would make them stay?",
     "guild.clue.nectarcover": "Bumblebees and beetles spend the winter under me. What should they find when they come out?",
-    "guild.clue.pestpatrol": "My young need hundreds of caterpillars every day. Where shall I send their parents hunting?"
+    "guild.clue.pestpatrol": "My young need hundreds of caterpillars every day. Where shall I send their parents hunting?",
+    "world.under": "Look under the ground",
+    "world.under.up": "Back to the light",
+    "world.under.title": "Under the ground",
+    "world.under.bare": "Only the old cherry has roots here so far. It is waiting for company.",
+    "world.under.seeking": "Some pale threads reach out and end in the dark. Follow them: who are they looking for?",
+    "world.under.alone": "Every root here still works on its own. Threads join neighbours that stand close enough to help each other.",
+    "world.under.winter": "Up there nothing seems to happen. Down here the garden is getting ready for spring.",
+    "world.under.joined": "What glows here is water and food on its way between neighbours. The nearer they stand, the more they share.",
+    "journey.year.eyebrow": "Six acts done",
+    "journey.year.label": "Now give it a whole year",
+    "journey.year.why": "Everything is in place. A garden shows what it can do only once all four seasons have passed over it. Harvest, give, look under the ground, and let time work."
   },
   "templates": {
     "common.count.entries": "{count} entries",
@@ -2124,6 +2135,7 @@
     "common.twoSentences": "{first} {second}",
     "summary.wildNeighbours": "🐾 {count}/10 potential wild neighbours",
     "completion.keyDecision.placed": "You placed {first} close to {second}, creating a useful relationship instead of two isolated objects.",
-    "completion.keyDecision.chose": "You chose {name} as one of the garden’s first building blocks."
+    "completion.keyDecision.chose": "You chose {name} as one of the garden’s first building blocks.",
+    "journey.now.year": "Let the garden live through a whole year: {count} of {total} seasons behind you."
   }
 }

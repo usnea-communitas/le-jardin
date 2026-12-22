@@ -1487,7 +1487,6 @@ A second reading on 13 November 2026 compared the Chinese (Simplified) texts wit
 | `season.skipVoice` | You let the challenge pass, and the season turned all the same. It will be waiting above the plot whenever you want it. | 你让这项挑战过去了，但季节依然照常更替。无论你什么时候想做，它都会在地块上方等着你。 | season |
 | `season.winterMature` | Mature crops remain, but new growth pauses. | 成熟的作物还在，但新的生长暂停了。 | season |
 | `season.winterGreenhouse` | greenhouse salads kept growing | 温室里的沙拉菜继续生长 | season |
-| `guild.undiscovered` | ✦ Undiscovered — place them side by side | ✦ 尚未发现——把它们并排放置 | guild |
 | `systems.missing.soil` | Strengthen living soil — combine organic matter with nearby protective mulch | 增强有生命力的土壤——将有机质与附近的保护性覆盖物结合起来 | systems |
 | `systems.missing.water` | Connect caught water to a nearby growing area | 把收集的水连接到附近的种植区 | systems |
 | `systems.missing.food` | Add edible layers and flowering partners that support their harvest | 加入可食用层次和开花搭档，为收成提供支持 | systems |
@@ -1833,3 +1832,22 @@ A second reading on 13 November 2026 compared the Chinese (Simplified) texts wit
 | `world.light.night` | night | 夜晚 | world |
 | `world.flat` | The garden in space | 立体花园 | world |
 | `world.keys` | Arrow keys turn the view, plus and minus bring it closer or farther, zero shows the whole garden. | 方向键转动视角，加号和减号拉近或拉远，零显示整个花园。 | world |
+| `guild.clue.hotbed` | I warm up as I rot, and in winter that warmth goes to waste. Who would like to share it? | 我在腐熟时会发热，可冬天这些热量都浪费了。谁愿意来分享？ | guild |
+| `guild.clue.dripcorner` | I catch more water than I can hold. Who has a dry top and a damp foot? | 我接到的雨水多得装不下。谁的顶上干燥、脚下湿润？ | guild |
+| `guild.clue.foodforest` | My slope stays rich and damp for years. Who would like to climb above me? | 我的坡地多年都肥沃湿润。谁想攀到我的上方？ | guild |
+| `guild.clue.pollinatorpair` | My guests wake up hungry in spring. What should be in bloom at their door? | 我的客人春天醒来时很饿。它们门口该开着什么？ | guild |
+| `guild.clue.seedlibrary` | My visitors turn blossom into seed. Where could it wait for next year? | 我的访客把花变成种子。种子可以在哪里等到来年？ | guild |
+| `guild.clue.classroom` | I have a lot to explain, but people read me standing up. What would make them stay? | 我有很多话要讲，可大家都是站着读我。怎样才能让他们留下来？ | guild |
+| `guild.clue.nectarcover` | Bumblebees and beetles spend the winter under me. What should they find when they come out? | 熊蜂和甲虫在我下面过冬。它们出来时应该遇见什么？ | guild |
+| `guild.clue.pestpatrol` | My young need hundreds of caterpillars every day. Where shall I send their parents hunting? | 我的雏鸟每天需要几百条毛虫。我该让它们的父母去哪里捕食？ | guild |
+| `world.under` | Look under the ground | 看看地下 | world |
+| `world.under.up` | Back to the light | 回到阳光里 | world |
+| `world.under.title` | Under the ground | 地下 | world |
+| `world.under.bare` | Only the old cherry has roots here so far. It is waiting for company. | 目前只有老樱桃树在这里扎了根。它在等待同伴。 | world |
+| `world.under.seeking` | Some pale threads reach out and end in the dark. Follow them: who are they looking for? | 有些淡色的菌丝伸出去，却断在黑暗里。跟着它们看看：它们在找谁？ | world |
+| `world.under.alone` | Every root here still works on its own. Threads join neighbours that stand close enough to help each other. | 这里的每条根还在各自忙碌。菌丝会把站得足够近、能互相帮助的邻居连起来。 | world |
+| `world.under.winter` | Up there nothing seems to happen. Down here the garden is getting ready for spring. | 地面上好像什么也没发生。而在这下面，花园正在为春天做准备。 | world |
+| `world.under.joined` | What glows here is water and food on its way between neighbours. The nearer they stand, the more they share. | 这里发光的，是在邻居之间流动的水和养分。它们站得越近，分享得越多。 | world |
+| `journey.year.eyebrow` | Six acts done | 六幕已完成 | journey |
+| `journey.year.label` | Now give it a whole year | 现在，给它整整一年 | journey |
+| `journey.year.why` | Everything is in place. A garden shows what it can do only once all four seasons have passed over it. Harvest, give, look under the ground, and let time work. | 一切都已就位。只有四季都从花园上空走过，才看得出它的本领。去收获，去分享，看看地下，让时间慢慢发挥作用。 | journey |

@@ -6,7 +6,7 @@ import { height } from "./core.js";
 
 const P = CELL.plain,
   eye = (k, x, y, z, r = 0.012) => k.lump(r, r, r, { x, y, z, color: "#16100b", cell: P, rough: 0, rows: 4, sides: 6, vary: 0 });
-const SHAPES = {
+export const SHAPES = {
   bee(k) {
     k.lump(0.045, 0.042, 0.066, { y: 0, color: "#e8a92a", cell: P, rough: 0, paint: (ny, s) => "#e8a92a" });
     for (const z of [-0.03, 0.008, -0.056])

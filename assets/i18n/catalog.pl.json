@@ -1881,7 +1881,18 @@
     "guild.clue.seedlibrary": "Moi goście zamieniają kwiaty w nasiona. Gdzie mogłyby poczekać do przyszłego roku?",
     "guild.clue.classroom": "Mam wiele do wyjaśnienia, ale ludzie czytają mnie na stojąco. Co by ich zatrzymało?",
     "guild.clue.nectarcover": "Trzmiele i chrząszcze zimują pode mną. Co powinny znaleźć, gdy wyjdą na zewnątrz?",
-    "guild.clue.pestpatrol": "Moje pisklęta potrzebują setek gąsienic dziennie. Dokąd mam wysłać ich rodziców na łowy?"
+    "guild.clue.pestpatrol": "Moje pisklęta potrzebują setek gąsienic dziennie. Dokąd mam wysłać ich rodziców na łowy?",
+    "world.under": "Zajrzeć pod ziemię",
+    "world.under.up": "Z powrotem na światło",
+    "world.under.title": "Pod ziemią",
+    "world.under.bare": "Na razie korzenie ma tu tylko stara czereśnia. Czeka na towarzystwo.",
+    "world.under.seeking": "Niektóre blade nici wyciągają się i kończą w ciemności. Podążaj za nimi: kogo szukają?",
+    "world.under.alone": "Każdy korzeń pracuje tu jeszcze sam. Nici łączą sąsiadów, którzy stoją dość blisko, by sobie pomagać.",
+    "world.under.winter": "Na górze pozornie nic się nie dzieje. Tu, na dole, ogród szykuje się do wiosny.",
+    "world.under.joined": "To, co tu świeci, to woda i pokarm w drodze między sąsiadami. Im bliżej stoją, tym więcej się dzielą.",
+    "journey.year.eyebrow": "Sześć aktów za tobą",
+    "journey.year.label": "Teraz daj mu cały rok",
+    "journey.year.why": "Wszystko jest na swoim miejscu. Ogród pokazuje, co potrafi, dopiero gdy przejdą przez niego wszystkie cztery pory roku. Zbieraj, dziel się, zajrzyj pod ziemię i pozwól działać czasowi."
   },
   "templates": {
     "common.count.entries": "Liczba wpisów: {count}",
@@ -2140,6 +2151,7 @@
     "common.twoSentences": "{first} {second}",
     "summary.wildNeighbours": "🐾 Potencjalni dzicy sąsiedzi: {count}/10",
     "completion.keyDecision.placed": "Blisko siebie stoją {first} i {second} — zamiast dwóch odizolowanych obiektów powstała użyteczna relacja.",
-    "completion.keyDecision.chose": "Jednym z pierwszych elementów ogrodu jest twój wybór: {name}."
+    "completion.keyDecision.chose": "Jednym z pierwszych elementów ogrodu jest twój wybór: {name}.",
+    "journey.now.year": "Pozwól ogrodowi przeżyć cały rok: za tobą {count} z {total} pór roku."
   }
 }

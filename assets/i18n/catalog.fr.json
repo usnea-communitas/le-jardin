@@ -1859,7 +1859,18 @@
     "guild.clue.seedlibrary": "Mes visiteurs changent les fleurs en graines. Où pourraient-elles attendre l’an prochain ?",
     "guild.clue.classroom": "J’ai beaucoup à expliquer, mais on me lit debout. Qu’est-ce qui donnerait envie de rester ?",
     "guild.clue.nectarcover": "Des bourdons et des coléoptères passent l’hiver sous moi. Que devraient-ils trouver en sortant ?",
-    "guild.clue.pestpatrol": "Mes petits ont besoin de centaines de chenilles par jour. Où envoyer leurs parents chasser ?"
+    "guild.clue.pestpatrol": "Mes petits ont besoin de centaines de chenilles par jour. Où envoyer leurs parents chasser ?",
+    "world.under": "Regarder sous la terre",
+    "world.under.up": "Revenir à la lumière",
+    "world.under.title": "Sous la terre",
+    "world.under.bare": "Pour l’instant, seul le vieux cerisier a des racines ici. Il attend de la compagnie.",
+    "world.under.seeking": "Quelques fils pâles se tendent et s’arrêtent dans le noir. Suis-les : qui cherchent-ils ?",
+    "world.under.alone": "Ici, chaque racine travaille encore seule. Les fils relient les voisins assez proches pour s’entraider.",
+    "world.under.winter": "Là-haut, rien ne semble se passer. Ici-dessous, le jardin prépare le printemps.",
+    "world.under.joined": "Ce qui brille ici, c’est l’eau et la nourriture qui circulent entre voisins. Plus ils sont proches, plus ils partagent.",
+    "journey.year.eyebrow": "Six actes accomplis",
+    "journey.year.label": "Offre-lui maintenant une année entière",
+    "journey.year.why": "Tout est en place. Un jardin ne montre ce qu’il sait faire qu’après le passage des quatre saisons. Récolte, donne, regarde sous la terre et laisse le temps travailler."
   },
   "templates": {
     "common.count.entries": "Entrées : {count}",
@@ -2109,6 +2120,7 @@
     "common.twoSentences": "{first} {second}",
     "summary.wildNeighbours": "🐾 Voisins sauvages potentiels : {count}/10",
     "completion.keyDecision.placed": "Tu as placé {first} près de {second}, créant une relation utile au lieu de deux objets isolés.",
-    "completion.keyDecision.chose": "Tu as choisi {name} comme l’un des premiers éléments de base du jardin."
+    "completion.keyDecision.chose": "Tu as choisi {name} comme l’un des premiers éléments de base du jardin.",
+    "journey.now.year": "Laisse le jardin vivre une année entière : {count} saisons sur {total} sont passées."
   }
 }

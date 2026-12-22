@@ -1513,7 +1513,6 @@ A second reading on 13 November 2026 compared the Polish texts with the English 
 | `season.skipVoice` | You let the challenge pass, and the season turned all the same. It will be waiting above the plot whenever you want it. | Wyzwanie minęło, a pora roku i tak się zmieniła. Będzie czekać nad działką, gdy tylko zechcesz do niego wrócić. | season |
 | `season.winterMature` | Mature crops remain, but new growth pauses. | Dojrzałe uprawy zostają, ale nowy wzrost ustaje. | season |
 | `season.winterGreenhouse` | greenhouse salads kept growing | sałaty w szklarni rosły dalej | season |
-| `guild.undiscovered` | ✦ Undiscovered — place them side by side | ✦ Nieodkryte — umieść je obok siebie | guild |
 | `systems.missing.soil` | Strengthen living soil — combine organic matter with nearby protective mulch | Wzmocnij żywą glebę — połącz materię organiczną z pobliską ochronną ściółką | systems |
 | `systems.missing.water` | Connect caught water to a nearby growing area | Połącz zebraną wodę z pobliskim obszarem uprawy | systems |
 | `systems.missing.food` | Add edible layers and flowering partners that support their harvest | Dodaj jadalne warstwy i kwitnących partnerów wspierających plony | systems |
@@ -1874,3 +1873,22 @@ A second reading on 13 November 2026 compared the Polish texts with the English 
 | `world.light.night` | night | noc | world |
 | `world.flat` | The garden in space | Ogród w przestrzeni | world |
 | `world.keys` | Arrow keys turn the view, plus and minus bring it closer or farther, zero shows the whole garden. | Strzałki obracają widok, plus i minus przybliżają go lub oddalają, zero pokazuje cały ogród. | world |
+| `guild.clue.hotbed` | I warm up as I rot, and in winter that warmth goes to waste. Who would like to share it? | Rozkładając się, wydzielam ciepło, a zimą ono się marnuje. Kto chciałby się nim podzielić? | guild |
+| `guild.clue.dripcorner` | I catch more water than I can hold. Who has a dry top and a damp foot? | Zbieram więcej wody, niż mogę pomieścić. Kto ma u góry sucho, a u stóp wilgotno? | guild |
+| `guild.clue.foodforest` | My slope stays rich and damp for years. Who would like to climb above me? | Moje zbocze latami pozostaje żyzne i wilgotne. Kto chciałby wspiąć się nade mnie? | guild |
+| `guild.clue.pollinatorpair` | My guests wake up hungry in spring. What should be in bloom at their door? | Moi goście budzą się wiosną głodni. Co powinno kwitnąć przy ich drzwiach? | guild |
+| `guild.clue.seedlibrary` | My visitors turn blossom into seed. Where could it wait for next year? | Moi goście zamieniają kwiaty w nasiona. Gdzie mogłyby poczekać do przyszłego roku? | guild |
+| `guild.clue.classroom` | I have a lot to explain, but people read me standing up. What would make them stay? | Mam wiele do wyjaśnienia, ale ludzie czytają mnie na stojąco. Co by ich zatrzymało? | guild |
+| `guild.clue.nectarcover` | Bumblebees and beetles spend the winter under me. What should they find when they come out? | Trzmiele i chrząszcze zimują pode mną. Co powinny znaleźć, gdy wyjdą na zewnątrz? | guild |
+| `guild.clue.pestpatrol` | My young need hundreds of caterpillars every day. Where shall I send their parents hunting? | Moje pisklęta potrzebują setek gąsienic dziennie. Dokąd mam wysłać ich rodziców na łowy? | guild |
+| `world.under` | Look under the ground | Zajrzeć pod ziemię | world |
+| `world.under.up` | Back to the light | Z powrotem na światło | world |
+| `world.under.title` | Under the ground | Pod ziemią | world |
+| `world.under.bare` | Only the old cherry has roots here so far. It is waiting for company. | Na razie korzenie ma tu tylko stara czereśnia. Czeka na towarzystwo. | world |
+| `world.under.seeking` | Some pale threads reach out and end in the dark. Follow them: who are they looking for? | Niektóre blade nici wyciągają się i kończą w ciemności. Podążaj za nimi: kogo szukają? | world |
+| `world.under.alone` | Every root here still works on its own. Threads join neighbours that stand close enough to help each other. | Każdy korzeń pracuje tu jeszcze sam. Nici łączą sąsiadów, którzy stoją dość blisko, by sobie pomagać. | world |
+| `world.under.winter` | Up there nothing seems to happen. Down here the garden is getting ready for spring. | Na górze pozornie nic się nie dzieje. Tu, na dole, ogród szykuje się do wiosny. | world |
+| `world.under.joined` | What glows here is water and food on its way between neighbours. The nearer they stand, the more they share. | To, co tu świeci, to woda i pokarm w drodze między sąsiadami. Im bliżej stoją, tym więcej się dzielą. | world |
+| `journey.year.eyebrow` | Six acts done | Sześć aktów za tobą | journey |
+| `journey.year.label` | Now give it a whole year | Teraz daj mu cały rok | journey |
+| `journey.year.why` | Everything is in place. A garden shows what it can do only once all four seasons have passed over it. Harvest, give, look under the ground, and let time work. | Wszystko jest na swoim miejscu. Ogród pokazuje, co potrafi, dopiero gdy przejdą przez niego wszystkie cztery pory roku. Zbieraj, dziel się, zajrzyj pod ziemię i pozwól działać czasowi. | journey |

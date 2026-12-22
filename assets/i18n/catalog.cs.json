@@ -1867,7 +1867,7 @@
     "world.walk": "Vejít do zahrady",
     "world.above": "Podívat se zase shora",
     "world.light": "Světlo: {light}",
-    "world.light.auto": "podle vašich hodin",
+    "world.light.auto": "podle tvých hodin",
     "world.light.day": "den",
     "world.light.golden": "večerní slunce",
     "world.light.night": "noc",
@@ -1880,7 +1880,18 @@
     "guild.clue.seedlibrary": "Moji návštěvníci mění květy v semena. Kde by mohla počkat do příštího roku?",
     "guild.clue.classroom": "Mám toho hodně co vysvětlit, ale lidé mě čtou vestoje. Co by je přimělo zůstat?",
     "guild.clue.nectarcover": "Zimují pode mnou čmeláci a brouci. Co by měli najít, až vylezou ven?",
-    "guild.clue.pestpatrol": "Moje mláďata potřebují stovky housenek denně. Kam mám jejich rodiče poslat na lov?"
+    "guild.clue.pestpatrol": "Moje mláďata potřebují stovky housenek denně. Kam mám jejich rodiče poslat na lov?",
+    "world.under": "Podívat se pod zem",
+    "world.under.up": "Zpátky na světlo",
+    "world.under.title": "Pod zemí",
+    "world.under.bare": "Zatím tu má kořeny jen stará třešeň. Čeká na společnost.",
+    "world.under.seeking": "Některá bledá vlákna tápou a končí ve tmě. Sleduj je: koho asi hledají?",
+    "world.under.alone": "Každý kořen tu zatím pracuje sám. Vlákna spojí sousedy, kteří stojí dost blízko, aby si pomáhali.",
+    "world.under.winter": "Nahoře se zdánlivě nic neděje. Tady dole se zahrada chystá na jaro.",
+    "world.under.joined": "To, co tu září, je voda a potrava na cestě mezi sousedy. Čím blíž si stojí, tím víc sdílejí.",
+    "journey.year.eyebrow": "Šest dějství hotovo",
+    "journey.year.label": "Teď jí dopřej celý rok",
+    "journey.year.why": "Všechno je na svém místě. Co zahrada dokáže, se ukáže, až se nad ní vystřídají všechna čtyři období. Sklízej, daruj, nahlédni pod zem a nech pracovat čas."
   },
   "templates": {
     "common.count.entries": "Počet záznamů: {count}",
@@ -2134,6 +2145,7 @@
     "common.twoSentences": "{first} {second}",
     "summary.wildNeighbours": "🐾 Možní divocí sousedé: {count}/10",
     "completion.keyDecision.placed": "Blízko sebe stojí {first} a {second} — místo dvou osamocených objektů tak vznikl užitečný vztah.",
-    "completion.keyDecision.chose": "Jedním z prvních stavebních kamenů zahrady je tvoje volba: {name}."
+    "completion.keyDecision.chose": "Jedním z prvních stavebních kamenů zahrady je tvoje volba: {name}.",
+    "journey.now.year": "Nech zahradu prožít celý rok: za sebou máš {count} ze {total} období."
   }
 }

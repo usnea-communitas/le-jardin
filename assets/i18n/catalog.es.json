@@ -1859,7 +1859,18 @@
     "guild.clue.seedlibrary": "Mis visitantes convierten las flores en semillas. ¿Dónde podrían esperar al año que viene?",
     "guild.clue.classroom": "Tengo mucho que explicar, pero me leen de pie. ¿Qué haría que la gente se quedara?",
     "guild.clue.nectarcover": "Abejorros y escarabajos pasan el invierno debajo de mí. ¿Qué deberían encontrar al salir?",
-    "guild.clue.pestpatrol": "Mis crías necesitan cientos de orugas al día. ¿Adónde mando a cazar a sus padres?"
+    "guild.clue.pestpatrol": "Mis crías necesitan cientos de orugas al día. ¿Adónde mando a cazar a sus padres?",
+    "world.under": "Mirar bajo la tierra",
+    "world.under.up": "Volver a la luz",
+    "world.under.title": "Bajo la tierra",
+    "world.under.bare": "Por ahora solo el viejo cerezo tiene raíces aquí. Espera compañía.",
+    "world.under.seeking": "Algunos hilos pálidos se alargan y acaban en la oscuridad. Síguelos: ¿a quién buscan?",
+    "world.under.alone": "Aquí cada raíz trabaja todavía por su cuenta. Los hilos unen a los vecinos que están lo bastante cerca para ayudarse.",
+    "world.under.winter": "Arriba parece que no pasa nada. Aquí abajo el jardín se prepara para la primavera.",
+    "world.under.joined": "Lo que brilla aquí es agua y alimento que viajan entre vecinos. Cuanto más cerca están, más comparten.",
+    "journey.year.eyebrow": "Seis actos completos",
+    "journey.year.label": "Ahora dale un año entero",
+    "journey.year.why": "Todo está en su sitio. Un jardín solo muestra lo que puede hacer cuando han pasado por él las cuatro estaciones. Cosecha, regala, mira bajo la tierra y deja que el tiempo trabaje."
   },
   "templates": {
     "common.count.entries": "{count} entradas",
@@ -2124,6 +2135,7 @@
     "common.twoSentences": "{first} {second}",
     "summary.wildNeighbours": "🐾 {count}/10 posibles vecinos silvestres",
     "completion.keyDecision.placed": "Colocaste {first} cerca de {second} y creaste una relación útil en lugar de dos objetos aislados.",
-    "completion.keyDecision.chose": "Elegiste {name} como uno de los primeros elementos básicos del jardín."
+    "completion.keyDecision.chose": "Elegiste {name} como uno de los primeros elementos básicos del jardín.",
+    "journey.now.year": "Deja que el jardín viva un año entero: llevas {count} de {total} estaciones."
   }
 }

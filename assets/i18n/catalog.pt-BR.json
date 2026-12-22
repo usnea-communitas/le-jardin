@@ -1859,7 +1859,18 @@
     "guild.clue.seedlibrary": "Meus visitantes transformam flores em sementes. Onde elas poderiam esperar o próximo ano?",
     "guild.clue.classroom": "Tenho muito a explicar, mas as pessoas me leem em pé. O que faria com que ficassem?",
     "guild.clue.nectarcover": "Mamangavas e besouros passam o inverno embaixo de mim. O que deveriam encontrar ao sair?",
-    "guild.clue.pestpatrol": "Meus filhotes precisam de centenas de lagartas por dia. Para onde mando os pais caçarem?"
+    "guild.clue.pestpatrol": "Meus filhotes precisam de centenas de lagartas por dia. Para onde mando os pais caçarem?",
+    "world.under": "Olhar embaixo da terra",
+    "world.under.up": "Voltar para a luz",
+    "world.under.title": "Embaixo da terra",
+    "world.under.bare": "Por enquanto, só a velha cerejeira tem raízes aqui. Ela espera companhia.",
+    "world.under.seeking": "Alguns fios pálidos se estendem e terminam no escuro. Siga-os: quem eles procuram?",
+    "world.under.alone": "Aqui cada raiz ainda trabalha sozinha. Os fios unem vizinhos que estão perto o bastante para se ajudar.",
+    "world.under.winter": "Lá em cima parece que nada acontece. Aqui embaixo o jardim se prepara para a primavera.",
+    "world.under.joined": "O que brilha aqui é água e alimento viajando entre vizinhos. Quanto mais perto estão, mais compartilham.",
+    "journey.year.eyebrow": "Seis atos concluídos",
+    "journey.year.label": "Agora dê a ele um ano inteiro",
+    "journey.year.why": "Tudo está no lugar. Um jardim só mostra o que sabe fazer depois que as quatro estações passam por ele. Colha, doe, olhe embaixo da terra e deixe o tempo trabalhar."
   },
   "templates": {
     "common.count.entries": "{count} entradas",
@@ -2124,6 +2135,7 @@
     "common.twoSentences": "{first} {second}",
     "summary.wildNeighbours": "🐾 {count}/10 possíveis vizinhos silvestres",
     "completion.keyDecision.placed": "Você colocou {first} perto de {second}, criando uma relação útil em vez de dois objetos isolados.",
-    "completion.keyDecision.chose": "Você escolheu {name} como um dos primeiros blocos de construção do jardim."
+    "completion.keyDecision.chose": "Você escolheu {name} como um dos primeiros blocos de construção do jardim.",
+    "journey.now.year": "Deixe o jardim viver um ano inteiro: {count} de {total} estações já passaram."
   }
 }

@@ -198,10 +198,21 @@ export class Stage {
     if (shown != null && next !== "auto" && Math.abs(HOUR[next] - shown) < 1.5) next = LIGHTS[(at + 2) % LIGHTS.length];
     this.setLight(next);
   }
+  get under() {
+    return this.world.view.depthGoal === 1;
+  }
+  // down among the roots, or back to the light
+  toggleUnder(on = !this.under) {
+    if (on === this.under) return;
+    this.world.veil = (k) => this.plot.style.setProperty("--pg-veil", k.toFixed(3));
+    this.world.setUnder(on);
+    this.onChange();
+  }
   get walking() {
     return this.world.view.mode === "walk";
   }
   toggleWalk() {
+    this.toggleUnder(false);
     this.world.view.path = null;
     this.world.view.setWalk(!this.walking);
     this.world.touch();
@@ -213,6 +224,7 @@ export class Stage {
   }
   home() {
     const was = this.walking;
+    this.toggleUnder(false);
     this.world.view.reset();
     this.world.touch();
     if (was) this.onChange();

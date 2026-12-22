@@ -1615,6 +1615,17 @@ html:lang(zh-CN) .pg-game-shell [style*="text-transform:uppercase"]{letter-spaci
 .pg-plot.is-3d .pg-token-art{width:max(40px,var(--sw,60px))!important;height:max(34px,var(--sh,60px))!important;opacity:0;animation:none!important;filter:none!important;transform:none!important}
 .pg-plot.is-3d [data-drag-id]:focus-visible{outline:3px solid #FFF3CC;outline-offset:2px;border-radius:14px;box-shadow:0 0 0 5px rgba(40,45,20,.55)}
 .pg-plot.is-3d .pg-seed-menu{left:50%!important;right:auto!important;top:auto!important;bottom:calc(100% + 5px)!important;transform:translateX(calc(-50% + var(--hx,0px)))!important;max-height:max(120px,calc(var(--sy,300px) - var(--sh,60px) - 16px))!important;animation:none!important}
+.pg-plot.is-3d:after{content:"";position:absolute;inset:0;z-index:95;pointer-events:none;background:#140c06;opacity:var(--pg-veil,0)}
+.pg-plot.is-3d.is-under .pg-token-name{display:block!important}
+.pg-plot.is-3d.is-under [data-drag-id]{transform:translate(var(--sx,-999px),var(--sy,-999px)) translate(-50%,-100%)!important}
+.pg-plot.is-3d.is-under .pg-token-art{height:20px!important}
+.pg-plot.is-3d.is-under .pg-cherry-cluster,.pg-plot.is-3d.is-under .pg-prop,.pg-plot.is-3d.is-under .pg-critter,.pg-plot.is-3d.is-under .pg-ghost-target{display:none!important}
+.pg-under-note{pointer-events:auto!important;display:flex;align-items:center;gap:4px 14px;flex-wrap:wrap;width:min(620px,100%);padding:11px 12px 11px 18px;border-radius:18px;background:rgba(34,22,12,.88);box-shadow:0 0 0 1px rgba(233,198,128,.3),0 18px 40px -20px #000;color:#F2E4C6;font-size:14px;line-height:1.45}
+.pg-under-note strong{flex:1 0 100%;font-size:12px;font-weight:800;color:#E5BE76}
+.pg-under-note span{flex:1 1 240px}
+.pg-under-note button{min-height:40px;padding:6px 16px;border:0;border-radius:12px;background:#E9CB8B;color:#33200F;font:800 13px 'Hanken Grotesk',sans-serif;cursor:pointer}
+.pg-under-note button:hover{background:#F6DDA5}
+.pg-map-panel:has(.is-under) .pg-garden-whisper,.pg-map-panel:has(.is-under) .pg-whisper-replay{display:none!important}
 .pg-plot.is-3d .pg-token-name{position:relative;pointer-events:none;background:rgba(255,252,243,.96)!important}
 @media (hover:hover){.pg-plot.is-3d:not(.is-turning) [data-drag-id]:hover .pg-token-name{display:block!important}}
 .pg-plot.is-3d .pg-cherry-cluster,.pg-plot.is-3d .pg-prop{width:max(44px,var(--sw,44px))!important;height:max(44px,var(--sh,44px))!important;padding:0!important;filter:none!important;animation:none!important;border-radius:50%;background:none!important;box-shadow:none!important}

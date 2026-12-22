@@ -2,6 +2,7 @@
 // one that decides; it hands over what stands where (`update`), asks where a pointer
 // meets the ground (`pick`) and keeps its own buttons, which this world moves to the
 // right place on the screen (`overlay`).
+import { Under } from "./under.js";
 import {
   NeutralToneMapping,
   Color,
@@ -425,6 +426,7 @@ export class World {
     }
     this.weather();
     this.applyLight();
+    if (this.earth && this.below) this.fillEarth();
     this.renderer.shadowMap.needsUpdate = true;
     this.collect();
     this.touch();
@@ -445,6 +447,25 @@ export class World {
       this.air[k].goal = goal[k] * calm;
       if (this.still) this.air[k].step(1, true);
     }
+  }
+  // ---- under the ground (under.js), made when the player first looks there ----
+  setUnder(on) {
+    if (!this.ready || this.reel) on = false;
+    if (on && !this.earth) this.earth = new Under({ still: this.still });
+    this.below = on;
+    if (on) {
+      this.fillEarth();
+      this.sprout = this.still ? 1 : 0;
+    }
+    this.view.setDepth(on);
+    this.touch();
+  }
+  get under() {
+    return !!this.earth && this.view.depth > 0.5;
+  }
+  fillEarth() {
+    const seekers = (this.model.seekers || []).map(([a, b]) => ({ a: this.at.get(a), b: this.at.get(b) })).filter((l) => l.a && l.b);
+    this.earth.set(this.at, this.pairs || [], seekers, this.model.health || 0, this.season);
   }
   circle() {
     const m = this.model,
@@ -715,6 +736,9 @@ export class World {
   // wakes: {id: seconds} says when each thing grows.
   film(canvas, wakes = null) {
     if (!this.ready) return false;
+    this.setUnder(false);
+    this.view.depth = 0;
+    if (this.veil) this.veil(0);
     this.reel = { canvas, at: 0, keep: { w: this.width, h: this.height, goal: { ...this.view.goal }, mode: this.view.mode } };
     this.view.setWalk(false);
     this.view.blend = 0;
@@ -933,10 +957,17 @@ export class World {
       this.sync();
       this.marksDirty = false;
     }
+    if (this.earth && (this.below || this.view.depth > 0)) {
+      if (this.view.depth !== this.view.depthGoal) moving = true;
+      if (this.view.depth > 0.6) this.sprout = Math.min(1, this.sprout + (this.still ? 1 : dt * 0.4));
+      this.earth.grow(this.sprout);
+      if (!this.still) this.earth.move(this.time);
+      if (this.veil) this.veil(this.still ? 0 : clamp(1.35 - Math.abs(this.view.depth - 0.5) * 4.5));
+    }
     if (this.still && !moving && !shadows) return false;
     this.wanted = false;
     if (draw) {
-      this.renderer.render(this.scene, this.view.camera);
+      this.renderer.render(this.under ? this.earth.scene : this.scene, this.view.camera);
       if (this.reel && this.reel.w) {
         const c = this.reel.canvas;
         c.getContext("2d").drawImage(this.canvas, 0, 0, c.width, c.height);
@@ -981,6 +1012,9 @@ export class World {
       soil: this.soil.now.slice(),
       tilt: { ...this.view.tilt },
       scale: this.scale,
+      depth: this.view.depth,
+      depthGoal: this.view.depthGoal,
+      below: this.below,
       born: new Map([...this.threads.born]),
     };
     const picture = document.createElement("canvas");
@@ -989,6 +1023,8 @@ export class World {
     try {
       this.still = true;
       this.scale = 1;
+      this.below = false;
+      this.view.depth = this.view.depthGoal = 0;
       const ground = this.model.placed;
       if (model || hour != null)
         this.update({ selected: null, cursor: null, ...(model || {}), ...(hour != null ? { hour } : {}) }, { settle: true });
@@ -1048,8 +1084,11 @@ export class World {
         blend: keep.blend,
         path: keep.path,
         tilt: keep.tilt,
+        depth: keep.depth,
+        depthGoal: keep.depthGoal,
         last: "",
       });
+      this.below = keep.below;
       this.weather();
       this.applyLight();
       this.lamps();
@@ -1065,6 +1104,7 @@ export class World {
     this.scene.traverse((o) => {
       if (o.geometry) o.geometry.dispose();
     });
+    if (this.earth) this.earth.dispose();
     this.renderer.dispose();
   }
 }

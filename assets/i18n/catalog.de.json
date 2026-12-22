@@ -1859,7 +1859,18 @@
     "guild.clue.seedlibrary": "Meine Besucher machen aus Blüten Samen. Wo könnten sie auf das nächste Jahr warten?",
     "guild.clue.classroom": "Ich habe viel zu erklären, doch man liest mich im Stehen. Was würde die Leute zum Bleiben bringen?",
     "guild.clue.nectarcover": "Hummeln und Käfer überwintern unter mir. Was sollten sie finden, wenn sie herauskommen?",
-    "guild.clue.pestpatrol": "Meine Jungen brauchen jeden Tag Hunderte Raupen. Wohin schicke ich ihre Eltern auf die Jagd?"
+    "guild.clue.pestpatrol": "Meine Jungen brauchen jeden Tag Hunderte Raupen. Wohin schicke ich ihre Eltern auf die Jagd?",
+    "world.under": "Unter die Erde schauen",
+    "world.under.up": "Zurück ans Licht",
+    "world.under.title": "Unter der Erde",
+    "world.under.bare": "Bisher hat hier nur der alte Kirschbaum Wurzeln. Er wartet auf Gesellschaft.",
+    "world.under.seeking": "Einige blasse Fäden tasten sich vor und enden im Dunkeln. Folge ihnen: Wen suchen sie wohl?",
+    "world.under.alone": "Jede Wurzel arbeitet hier noch für sich. Fäden verbinden Nachbarn, die nah genug stehen, um einander zu helfen.",
+    "world.under.winter": "Oben scheint nichts zu geschehen. Hier unten bereitet sich der Garten auf den Frühling vor.",
+    "world.under.joined": "Was hier leuchtet, sind Wasser und Nahrung auf dem Weg zwischen Nachbarn. Je näher sie stehen, desto mehr teilen sie.",
+    "journey.year.eyebrow": "Sechs Akte vollendet",
+    "journey.year.label": "Jetzt gönn ihm ein ganzes Jahr",
+    "journey.year.why": "Alles ist an seinem Platz. Was ein Garten kann, zeigt sich erst, wenn alle vier Jahreszeiten über ihn gegangen sind. Ernte, gib weiter, schau unter die Erde und lass die Zeit arbeiten."
   },
   "templates": {
     "common.count.entries": "{count} Einträge",
@@ -2118,6 +2129,7 @@
     "common.twoSentences": "{first} {second}",
     "summary.wildNeighbours": "🐾 {count}/10 mögliche wilde Nachbarn",
     "completion.keyDecision.placed": "Du hast {first} nahe an {second} gesetzt und so eine nützliche Beziehung statt zwei isolierter Objekte geschaffen.",
-    "completion.keyDecision.chose": "Du hast {name} als einen der ersten Bausteine des Gartens gewählt."
+    "completion.keyDecision.chose": "Du hast {name} als einen der ersten Bausteine des Gartens gewählt.",
+    "journey.now.year": "Lass den Garten ein ganzes Jahr erleben: {count} von {total} Jahreszeiten liegen hinter dir."
   }
 }

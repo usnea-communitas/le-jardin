@@ -19,6 +19,8 @@ export class View {
     this.tilt = { x: 0, y: 0 };
     this.tiltGoal = { x: 0, y: 0 };
     this.path = null;
+    this.depth = 0; // 0 above the ground, 1 under it (under.js)
+    this.depthGoal = 0;
     this.ray = new Raycaster();
     this.moved = true;
     this.last = "";
@@ -77,7 +79,29 @@ export class View {
     }
     this.moved = true;
   }
+  // from under the ground: the same circle around the garden, below the roots
+  dive(camera, v) {
+    const k = clamp(this.depth * 2 - 1),
+      e = 1 - (1 - k) * (1 - k),
+      d = Math.min(10.6, 5.6 + (v.dist / Math.max(1, this.home.dist)) * 4.8),
+      deep = lerp(0.5, 2.05 + clamp(v.pitch - 0.29, -0.2, 0.9) * 1.2, e);
+    camera.position.set(v.x * 0.6 + Math.sin(v.az) * d, -deep, v.z * 0.4 + 0.6 + Math.cos(v.az) * d * 0.86);
+    camera.lookAt(v.x * 0.8, lerp(-0.5, -1.32, e), v.z * 0.4 - 0.6);
+  }
+  setDepth(on) {
+    this.depthGoal = on ? 1 : 0;
+    if (on) {
+      this.setWalk(false);
+      this.path = null;
+    }
+  }
   place(camera, v) {
+    if (this.depth > 0.5) return this.dive(camera, v);
+    if (this.depth > 0) {
+      // the way down: closer and lower, until the grass closes over the player
+      const e = this.depth * this.depth * 4;
+      v = { ...v, dist: lerp(v.dist, v.dist * 0.42, e), pitch: lerp(v.pitch, 0.02, e), z: lerp(v.z, 1.5, e) };
+    }
     const y = height(v.x, v.z) * 0.4 + 0.35,
       c = Math.cos(v.pitch) * v.dist;
     camera.position.set(v.x + Math.sin(v.az) * c, y + Math.sin(v.pitch) * v.dist, v.z + Math.cos(v.az) * c);
@@ -179,6 +203,7 @@ export class View {
     w.look = near(w.look, wg.look, turn);
     this.blend = still ? this.blendGoal : near(this.blend, this.blendGoal, 1 - Math.exp(-dt * 2.4));
     if (Math.abs(this.blend - this.blendGoal) < 0.002) this.blend = this.blendGoal;
+    if (this.depth !== this.depthGoal) this.depth = still ? this.depthGoal : clamp(this.depth + Math.sign(this.depthGoal - this.depth) * dt * 0.62);
     const tk = still ? 1 : 1 - Math.exp(-dt * 3);
     this.tilt.x = near(this.tilt.x, this.tiltGoal.x, tk);
     this.tilt.y = near(this.tilt.y, this.tiltGoal.y, tk);
@@ -228,7 +253,7 @@ export class View {
       }
     }
     camera.updateMatrixWorld();
-    const sig = camera.matrixWorld.elements.map((v) => v.toFixed(4)).join() + camera.fov.toFixed(2) + camera.aspect.toFixed(3);
+    const sig = camera.matrixWorld.elements.map((v) => v.toFixed(4)).join() + camera.fov.toFixed(2) + camera.aspect.toFixed(3) + (this.depth > 0.5);
     this.moved = sig !== this.last;
     this.last = sig;
     return this.moved;
